@@ -1,0 +1,306 @@
+{
+  "candidate_budget": 2,
+  "grammar": {
+    "all_spin_directions_supported": false,
+    "boundaries": "fixed SHM, real Hermitian Dirac scalar density; loop ratio <=0.1; no arbitrary function/code",
+    "delta_keV": [
+      0,
+      400
+    ],
+    "exchange_mass_GeV": [
+      0.05,
+      10000
+    ],
+    "forms": [
+      "polynomial",
+      "scalar_pole",
+      "scalar_loop"
+    ],
+    "halo_search": false,
+    "instructions": "Set unused exchange fields to null; exchange requires a0=1,a1=0. The common coefficient is profiled by deterministic likelihood, not a distinct spectral proposal.",
+    "kappa_GeV": [
+      0,
+      1000
+    ],
+    "loop": "same pole times [1+Pi_R(t)/(M^2-t)]; specified scalar self-energy only",
+    "mass_GeV": [
+      500,
+      5000
+    ],
+    "neutron_ratio": [
+      -4,
+      4
+    ],
+    "pole": "F_N(t)=1e-8 GeV^-2 * r_N * M^2/(M^2-t)",
+    "polynomial": "F_N(t)=1e-8 GeV^-2 * r_N * (a0+a1*(-t)/(.25 GeV)^2)",
+    "polynomial_coefficients": [
+      -16,
+      16
+    ],
+    "representation": "M_N = F_N(t) [ubar_b u_a][ubar_N u_N]"
+  },
+  "memory": {
+    "candidates": [
+      {
+        "card": {
+          "a0": 1.0,
+          "a1": 0.0,
+          "delta_keV": 350.0,
+          "form": "polynomial",
+          "intermediate_GeV": null,
+          "kappa_GeV": null,
+          "mass_GeV": 1000.0,
+          "mediator_GeV": null,
+          "neutron_ratio": 1.0
+        },
+        "id": "assistant_r1_constant350",
+        "rationale": "High-splitting control with known sensitivity to the ER-tail assumption. Recompute using the integrated engine.",
+        "result": {
+          "feedback": {
+            "baseline_candidate_cell_signal": 0.009837368232834388,
+            "baseline_other_cell_signal": 0.9610291019400606,
+            "baseline_q0": 6.161062238188379,
+            "baseline_selected_signal": 0.9708664701728951,
+            "q0_by_condition": {
+              "ER_broad_tail_1pct": 0.0,
+              "public_rates": 6.161062238188379,
+              "rare_shapes_broad": 6.040280298378775
+            },
+            "remaining_data_gap": "Extreme ER tail, selected high-energy NR response and component background PDFs are uncalibrated",
+            "score_interpretation": "Selected stress minimum is a sensitivity diagnostic, not statistical coverage/significance",
+            "stress_min_q0": 0.0,
+            "stress_range_q0": 6.161062238188379,
+            "xenon_missing_response_bound": 16.147900368038666,
+            "xenon_status": "missing_high_or_low_energy_response"
+          },
+          "status": "conditional_completed"
+        },
+        "round": 1,
+        "shape_hash": "f893cd2d6bd867028461de8fb5525cd9fa1ac937e3ed8f1dad63662e6e10ce90"
+      },
+      {
+        "card": {
+          "a0": 0.0,
+          "a1": 1.0,
+          "delta_keV": 0.0,
+          "form": "polynomial",
+          "intermediate_GeV": null,
+          "kappa_GeV": null,
+          "mass_GeV": 1000.0,
+          "mediator_GeV": null,
+          "neutron_ratio": 1.0
+        },
+        "id": "assistant_r1_q2_elastic",
+        "rationale": "Elastic q-squared control previously retained a small ER-tail improvement, but predicted several other selected recoils. Test coverage and location of the improvement.",
+        "result": {
+          "feedback": {
+            "baseline_candidate_cell_signal": 0.0016944026958552966,
+            "baseline_other_cell_signal": 6.839201063825724,
+            "baseline_q0": 6.496486732231915,
+            "baseline_selected_signal": 6.840895466521579,
+            "q0_by_condition": {
+              "ER_broad_tail_1pct": 0.27707837600109997,
+              "public_rates": 6.496486732231915,
+              "rare_shapes_broad": 6.431148908968453
+            },
+            "remaining_data_gap": "Extreme ER tail, selected high-energy NR response and component background PDFs are uncalibrated",
+            "score_interpretation": "Selected stress minimum is a sensitivity diagnostic, not statistical coverage/significance",
+            "stress_min_q0": 0.27707837600109997,
+            "stress_range_q0": 6.219408356230815,
+            "xenon_missing_response_bound": 10.017308632578517,
+            "xenon_status": "missing_high_or_low_energy_response"
+          },
+          "status": "conditional_completed"
+        },
+        "round": 1,
+        "shape_hash": "45d77b7fd641dfcd43ddeb2ccb9216c91d09b069351649faca7249968d5c9411"
+      }
+    ],
+    "failures": [],
+    "rounds": [
+      {
+        "proposal_source": "assistant_in_current_conversation",
+        "round": 1,
+        "status": "evaluated",
+        "strategy": "Use two previously understood anchors to check the new loop: a high-splitting constant F and an elastic q-squared F. Compare each under the same public-rate, ER-tail and rare-background conditions; inspect whether improvement is concentrated in the candidate cell and whether XENON1T response coverage exists."
+      }
+    ]
+  },
+  "memory_hash": "6210b3412c501b4491ea7057f220f673018090fa400f6a0cf7e127938f526da0",
+  "proposal_schema": {
+    "$defs": {
+      "AgentCard": {
+        "additionalProperties": false,
+        "description": "Existing scalar-density F grammar, with fixed SHM and reference units.\n\nThis intentionally does not accept arbitrary expressions, extra spin\ndirections, elementary/SM cards, halo choices or detector parameters.",
+        "properties": {
+          "a0": {
+            "maximum": 16,
+            "minimum": -16,
+            "title": "A0",
+            "type": "number"
+          },
+          "a1": {
+            "maximum": 16,
+            "minimum": -16,
+            "title": "A1",
+            "type": "number"
+          },
+          "delta_keV": {
+            "maximum": 400,
+            "minimum": 0,
+            "title": "Delta Kev",
+            "type": "number"
+          },
+          "form": {
+            "enum": [
+              "polynomial",
+              "scalar_pole",
+              "scalar_loop"
+            ],
+            "title": "Form",
+            "type": "string"
+          },
+          "intermediate_GeV": {
+            "anyOf": [
+              {
+                "maximum": 10000,
+                "minimum": 0.05,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Intermediate Gev"
+          },
+          "kappa_GeV": {
+            "anyOf": [
+              {
+                "maximum": 1000,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kappa Gev"
+          },
+          "mass_GeV": {
+            "maximum": 5000,
+            "minimum": 500,
+            "title": "Mass Gev",
+            "type": "number"
+          },
+          "mediator_GeV": {
+            "anyOf": [
+              {
+                "maximum": 10000,
+                "minimum": 0.05,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mediator Gev"
+          },
+          "neutron_ratio": {
+            "maximum": 4,
+            "minimum": -4,
+            "title": "Neutron Ratio",
+            "type": "number"
+          }
+        },
+        "required": [
+          "form",
+          "mass_GeV",
+          "delta_keV",
+          "neutron_ratio",
+          "a0",
+          "a1",
+          "mediator_GeV",
+          "intermediate_GeV",
+          "kappa_GeV"
+        ],
+        "title": "AgentCard",
+        "type": "object"
+      },
+      "Candidate": {
+        "additionalProperties": false,
+        "properties": {
+          "card": {
+            "$ref": "#/$defs/AgentCard"
+          },
+          "id": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "rationale": {
+            "maxLength": 1200,
+            "minLength": 1,
+            "title": "Rationale",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "rationale",
+          "card"
+        ],
+        "title": "Candidate",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "candidates": {
+        "items": {
+          "$ref": "#/$defs/Candidate"
+        },
+        "maxItems": 4,
+        "minItems": 1,
+        "title": "Candidates",
+        "type": "array"
+      },
+      "memory_hash": {
+        "pattern": "^[0-9a-f]{64}$",
+        "title": "Memory Hash",
+        "type": "string"
+      },
+      "round": {
+        "maximum": 20,
+        "minimum": 1,
+        "title": "Round",
+        "type": "integer"
+      },
+      "strategy": {
+        "maxLength": 2400,
+        "minLength": 1,
+        "title": "Strategy",
+        "type": "string"
+      }
+    },
+    "required": [
+      "round",
+      "memory_hash",
+      "strategy",
+      "candidates"
+    ],
+    "title": "Proposal",
+    "type": "object"
+  },
+  "round": 2,
+  "scoring": {
+    "conditions": [
+      "public_rates",
+      "ER_broad_tail_1pct",
+      "rare_shapes_broad"
+    ],
+    "global_pvalue": null,
+    "local_pvalue": null,
+    "objective": "Inspect baseline improvement, stress sensitivity, signal outside the candidate cell and complementary response coverage. Do not call q0 significance.",
+    "official_reproduction": false
+  }
+}

@@ -1,0 +1,124 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=17mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[unicode,colorlinks=true,urlcolor=blue]{hyperref}
+\usepackage{enumitem}
+\usepackage{parskip}
+\pagestyle{empty}
+
+\definecolor{agentblue}{RGB}{30,73,165}
+\definecolor{physicsgreen}{RGB}{27,105,73}
+\definecolor{datared}{RGB}{167,58,50}
+\definecolor{ink}{RGB}{33,43,54}
+\definecolor{muted}{RGB}{91,103,116}
+
+\begin{document}
+\color{ink}
+\begin{center}
+{\Large\bfseries AImplitude: from on-shell amplitudes to testable dark-matter hypotheses}\\[3pt]
+{\small A one-page research question for discussion}
+\end{center}
+\vspace{-2mm}
+
+\noindent\textbf{Motivation and empirical target.}
+We want to move beyond AI demonstrations on known calculations and ask whether an
+agent can propose a \emph{new, falsifiable scattering mechanism}. LZ has reported
+one nuclear-recoil candidate at \(248\pm23_{\rm stat}\pm23_{\rm sys}\,\mathrm{keV}\);
+its global background-only tension is \(2.6\sigma\) for the collaboration's
+tested hypotheses. This is a timely test case, not an established dark-matter
+signal.
+
+\noindent\textbf{Starting theory space.}
+For massive spin-\(\tfrac12\) dark states and \(N=p,n\), let
+\(C=(\chi_iN\to\chi_jN)\). We write the spin-resolved \(2\to2\) amplitude as
+\[
+  \mathcal M_C(s,t)
+   =\sum_{a=1}^{16}F_a^C(s,t)\,\mathcal A_a^C.
+\]
+The generic spin structures \(\mathcal A_a\) specify kinematics; they do not
+determine the dynamical functions \(F_a\). An agent would propose a
+\emph{finite, correlated} \(F\)-vector rather than sixteen arbitrary functions
+or a fixed list of familiar interactions. The declared framework includes
+local contacts, physical exchange poles, and constrained loop cuts; a first
+search would use only a finite slice whose coverage and numerical behavior
+have been certified. Deterministic checks would test full-amplitude
+regularity, locality or factorization as appropriate, channel relations,
+and perturbative unitarity in a stated domain. None of this alone proves a
+UV-complete theory.
+
+\begin{center}
+\begin{tikzpicture}[
+  x=1cm,y=1cm,
+  >={Latex[length=2.1mm]},
+  every node/.style={font=\sffamily\scriptsize,align=center},
+  ai/.style={draw=agentblue,rounded corners=2mm,line width=.75pt,
+    minimum height=1.05cm,text width=3.55cm,inner sep=2.6mm},
+  phys/.style={draw=physicsgreen,rounded corners=2mm,line width=.75pt,
+    minimum height=1.05cm,text width=3.55cm,inner sep=2.6mm},
+  data/.style={draw=datared,rounded corners=2mm,line width=.75pt,
+    minimum height=1.05cm,text width=3.55cm,inner sep=2.6mm},
+  flow/.style={draw=ink,line width=.65pt,-{Latex[length=2.1mm]}}
+]
+  \node[anchor=west,font=\sffamily\bfseries\small,text=agentblue]
+    at (0,3.27) {AI proposal and feedback};
+  \node[anchor=west,font=\sffamily\bfseries\small,text=physicsgreen]
+    at (3.8,1.54) {Deterministic pipeline};
+
+  \node[ai] (proposal) at (1.90,2.56)
+    {\textbf{1. Candidate proposal}\\states, masses, correlated \(F_a^{p,n}\)};
+  \node[ai] (memory) at (8.15,2.56)
+    {\textbf{2. Search memory}\\amplitudes, failures, predictions};
+  \node[ai] (strategy) at (14.20,2.56)
+    {\textbf{3. Strategy update}\\choose the next candidate};
+
+  \node[phys] (checks) at (1.90,0.63)
+    {\textbf{4. On-shell checks}\\full \(\mathcal M\), poles, locality, unitarity};
+  \node[phys] (matching) at (6.00,0.63)
+    {\textbf{5. Observable map}\\NR matching, nucleus, halo};
+  \node[data] (data) at (10.10,0.63)
+    {\textbf{6. Data comparison}\\LZ spectrum and external tests};
+  \node[phys] (channels) at (14.20,0.63)
+    {\textbf{7. Physical interpretation}\\cross-channel implications};
+
+  \draw[flow] (proposal.south) -- (checks.north);
+  \draw[flow] (checks.east) -- (matching.west);
+  \draw[flow] (matching.east) -- (data.west);
+  \draw[flow] (data.east) -- (channels.west);
+  \draw[flow] (channels.north) -- ++(0,.30) -| (memory.south);
+  \draw[flow] (memory.east) -- (strategy.west);
+  \draw[flow] (strategy.north) -- ++(0,.31) -| (proposal.north);
+\end{tikzpicture}\\[-1mm]
+{\footnotesize\color{muted}Proposed workflow, not a claim that every module is implemented.}
+\end{center}
+\vspace{-2mm}
+
+\noindent\textbf{The unresolved physics question.}
+We can map a candidate amplitude through nonrelativistic matching, nuclear
+responses, the halo distribution, and detector response to an event spectrum.
+But at the low momentum transfers of direct detection, could this wash out the
+analytic and spin information that motivated an amplitude-first search? A
+single \(\chi N\) channel also cannot uniquely identify a mediator or an
+electroweak multiplet. We would therefore report a validated amplitude class
+and a discriminating prediction first, and claim a specific microscopic
+interpretation only after related channels pass independent checks.
+
+\noindent\textbf{Advice sought.}
+\begin{enumerate}[leftmargin=5mm,itemsep=0pt,topsep=1mm]
+\item Are \(2\to2\) on-shell consistency conditions enough to define a useful
+finite search, or should cross-channel and higher-point consistency enter at
+the outset?
+\item Is LZ nuclear recoil an informative observable for this purpose, or is
+there a collider, precision, or cosmological observable that retains more
+of the amplitude's physical structure?
+\end{enumerate}
+\vspace{-1mm}
+{\footnotesize\color{muted}
+Context: \href{https://arxiv.org/abs/1709.04891}{Arkani-Hamed--Huang--Huang};
+\href{https://arxiv.org/abs/2008.09652}{Durieux et al.};
+\href{https://arxiv.org/abs/2609.02823}{LZ extended-recoil search}.}
+\end{document}

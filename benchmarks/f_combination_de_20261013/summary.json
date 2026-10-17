@@ -1,0 +1,3999 @@
+{
+  "contract": {
+    "version": "f-combination-de-1.0.0",
+    "source_hash": "552db6dc3fccda93b67237021fad3c95cad8494193f462bf38cd23ef077a0645",
+    "evaluator_version": "deterministic-evaluator-0.9.1",
+    "likelihood": {
+      "version": "f-lz-measured-1.2.0",
+      "background": "activity_selection",
+      "background_inputs": {
+        "configs/lz_ec_measured_inputs_20261012.json": "8744721efa9d2140188c2ae8e162c8f439620423734f00eedb1ab2fe80bf4089",
+        "data/lz_ec_rare_sources_20261012/extracted_inputs.json": "1086988b0687fe0ad79d28d59fab737eb4a2a9793a226cf020cbb7eb64513b02",
+        "benchmarks/lz_ec_measured.py": "0baa3bbb0f3c2976bfbb75ec6e38d0d839689f1f323682565209288f281c6bdd",
+        "src/dm_discovery/lz_ec_measured.py": "7c6dd49e48b87b3be1e7f0b2a5a031a2e794d957e9886339b477fcd74df35525",
+        "benchmarks/lz_2d_response_v1_20261010/moments.csv": "7f4adbd15c54f90c5eef89835511de24a346a87f64dee8cafd2f241792c3e77d",
+        "data/lz_release_network_20260922T212400Z/HEPData_182472_v1_yaml.tar.gz": "c1191aea9ee7935ca1e7a13368227dea8710f5b3bb0433007f88f886073bc91c"
+      },
+      "background_bank_hash": "bd75c5955c60dd88396f02c56bc99796d818665c9963a9aaa6979fe0d4de2e3d",
+      "signal_kernel": "5d711ec334d58c3021a64e2b55bdf469a2c9bad2c2ada0b32c64cf8051bae77d",
+      "nuclear_bank": "fc571b9e1c5672f90c7b8e6dcc6bb27b6cd1f2244d80881728e290197db228d5",
+      "dataset_hash": "7a59d16e50a64c24278c0e408ab5174a55b9c7e81a5903e5ae9c1e4580b3685e",
+      "inference_tier": "approximate_recast",
+      "local_pvalue": null,
+      "global_pvalue": null,
+      "official_reproduction": false
+    },
+    "profile": "same nuisance profile, partial waves deferred to final verification",
+    "maximum_DE_evaluations": 1200,
+    "maximum_full_evaluator_calls": 40,
+    "external_api_calls": 0,
+    "toys": 0
+  },
+  "memory_hash": "73e0863b5d2b21a21844c99d4abf56bde11644213ff8e992b5bbeade72ca15c2",
+  "rounds": 3,
+  "DE_calls": 564,
+  "full_evaluator_calls": 22,
+  "finalists": [
+    {
+      "trial": 34,
+      "parameters": {
+        "log10_mass_GeV": 3.3459028284407015,
+        "delta_keV": 366.3245660553835,
+        "neutron_proton_ratio": 1.7302749130121322,
+        "relative_1": 1.881721584912948,
+        "relative_2": -1.9387011266100287,
+        "slope": 0.14315667171500612
+      },
+      "x": [
+        3.3459028284407015,
+        366.3245660553835,
+        1.7302749130121322,
+        1.881721584912948,
+        -1.9387011266100287,
+        0.14315667171500612
+      ],
+      "candidate": {
+        "name": "density_pseudoscalar_mix",
+        "mass_GeV": 2217.7001632231472,
+        "delta_keV": 366.3245660553835,
+        "species": "Dirac",
+        "reference_GeV": 0.25,
+        "coefficient_GeV_minus2": 1e-08,
+        "blocks": [
+          {
+            "direction": 0,
+            "contact": null,
+            "proton": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": 418.40411359938435,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "power",
+                  "value": null,
+                  "power": 0,
+                  "args": [
+                    {
+                      "op": "x",
+                      "value": null,
+                      "power": null,
+                      "args": []
+                    }
+                  ]
+                },
+                {
+                  "op": "add",
+                  "value": null,
+                  "power": null,
+                  "args": [
+                    {
+                      "op": "constant",
+                      "value": 1.0,
+                      "power": null,
+                      "args": []
+                    },
+                    {
+                      "op": "multiply",
+                      "value": null,
+                      "power": null,
+                      "args": [
+                        {
+                          "op": "constant",
+                          "value": 0.14315667171500612,
+                          "power": null,
+                          "args": []
+                        },
+                        {
+                          "op": "x",
+                          "value": null,
+                          "power": null,
+                          "args": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "neutron": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": 1.7302749130121322,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "multiply",
+                  "value": null,
+                  "power": null,
+                  "args": [
+                    {
+                      "op": "constant",
+                      "value": 418.40411359938435,
+                      "power": null,
+                      "args": []
+                    },
+                    {
+                      "op": "power",
+                      "value": null,
+                      "power": 0,
+                      "args": [
+                        {
+                          "op": "x",
+                          "value": null,
+                          "power": null,
+                          "args": []
+                        }
+                      ]
+                    },
+                    {
+                      "op": "add",
+                      "value": null,
+                      "power": null,
+                      "args": [
+                        {
+                          "op": "constant",
+                          "value": 1.0,
+                          "power": null,
+                          "args": []
+                        },
+                        {
+                          "op": "multiply",
+                          "value": null,
+                          "power": null,
+                          "args": [
+                            {
+                              "op": "constant",
+                              "value": 0.14315667171500612,
+                              "power": null,
+                              "args": []
+                            },
+                            {
+                              "op": "x",
+                              "value": null,
+                              "power": null,
+                              "args": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "direction": 1,
+            "contact": null,
+            "proton": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": 261925.91833592855,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "power",
+                  "value": null,
+                  "power": 0,
+                  "args": [
+                    {
+                      "op": "x",
+                      "value": null,
+                      "power": null,
+                      "args": []
+                    }
+                  ]
+                }
+              ]
+            },
+            "neutron": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": 1.7302749130121322,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "multiply",
+                  "value": null,
+                  "power": null,
+                  "args": [
+                    {
+                      "op": "constant",
+                      "value": 261925.91833592855,
+                      "power": null,
+                      "args": []
+                    },
+                    {
+                      "op": "power",
+                      "value": null,
+                      "power": 0,
+                      "args": [
+                        {
+                          "op": "x",
+                          "value": null,
+                          "power": null,
+                          "args": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "direction": 4,
+            "contact": null,
+            "proton": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": -7498459.064981513,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "power",
+                  "value": null,
+                  "power": 1,
+                  "args": [
+                    {
+                      "op": "x",
+                      "value": null,
+                      "power": null,
+                      "args": []
+                    }
+                  ]
+                }
+              ]
+            },
+            "neutron": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": 1.7302749130121322,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "multiply",
+                  "value": null,
+                  "power": null,
+                  "args": [
+                    {
+                      "op": "constant",
+                      "value": -7498459.064981513,
+                      "power": null,
+                      "args": []
+                    },
+                    {
+                      "op": "power",
+                      "value": null,
+                      "power": 1,
+                      "args": [
+                        {
+                          "op": "x",
+                          "value": null,
+                          "power": null,
+                          "args": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "exchanges": [],
+        "halo": {
+          "scenario": "SHM",
+          "rho_GeV_cm3": 0.3,
+          "v0_kms": 220.0,
+          "vesc_kms": 544.0,
+          "vlab_kms": 232.0
+        },
+        "max_degree": 8
+      },
+      "result": {
+        "status": "scored",
+        "reward": 6.853102873654779,
+        "likelihood_improvement": 8.05310287365478,
+        "complexity": {
+          "score": 8.0,
+          "regular_blocks": 3,
+          "coefficient_slots": 8,
+          "polynomial_degree_sum": 4,
+          "exchange_blocks": 0,
+          "basis_invariant": false,
+          "definition": "Canonical polynomial slots in declared regular/chart coordinates; not invariant under arbitrary basis changes"
+        },
+        "penalty_weight": 0.15,
+        "complexity_penalty": 1.2,
+        "fitted_signal_count": 0.9710032754211689,
+        "amplitude_scale": 0.3737742986797957,
+        "fitted_coefficient_GeV_minus2": 3.737742986797958e-09,
+        "fitted_max_partial_wave": 2.7990409986796135e-05,
+        "signal_upper_from_unitarity": 309843353.1415608,
+        "best_nll": 578.1842458297311,
+        "null_nll": 582.2107972665585,
+        "active_chart_directions": [
+          0,
+          1,
+          4
+        ],
+        "nr_operators": [
+          1,
+          10,
+          11
+        ],
+        "reference_selected_count": 6.950272371478761,
+        "matching_max_error": 0.0023079097513172874,
+        "optimizer_profiles": 1,
+        "optimizer_evaluations": 87,
+        "source_hash": "552db6dc3fccda93b67237021fad3c95cad8494193f462bf38cd23ef077a0645",
+        "evaluator_version": "deterministic-evaluator-0.9.1",
+        "version": "f-lz-measured-1.2.0",
+        "background": "activity_selection",
+        "background_inputs": {
+          "configs/lz_ec_measured_inputs_20261012.json": "8744721efa9d2140188c2ae8e162c8f439620423734f00eedb1ab2fe80bf4089",
+          "data/lz_ec_rare_sources_20261012/extracted_inputs.json": "1086988b0687fe0ad79d28d59fab737eb4a2a9793a226cf020cbb7eb64513b02",
+          "benchmarks/lz_ec_measured.py": "0baa3bbb0f3c2976bfbb75ec6e38d0d839689f1f323682565209288f281c6bdd",
+          "src/dm_discovery/lz_ec_measured.py": "7c6dd49e48b87b3be1e7f0b2a5a031a2e794d957e9886339b477fcd74df35525",
+          "benchmarks/lz_2d_response_v1_20261010/moments.csv": "7f4adbd15c54f90c5eef89835511de24a346a87f64dee8cafd2f241792c3e77d",
+          "data/lz_release_network_20260922T212400Z/HEPData_182472_v1_yaml.tar.gz": "c1191aea9ee7935ca1e7a13368227dea8710f5b3bb0433007f88f886073bc91c"
+        },
+        "background_bank_hash": "bd75c5955c60dd88396f02c56bc99796d818665c9963a9aaa6979fe0d4de2e3d",
+        "signal_kernel": "5d711ec334d58c3021a64e2b55bdf469a2c9bad2c2ada0b32c64cf8051bae77d",
+        "nuclear_bank": "fc571b9e1c5672f90c7b8e6dcc6bb27b6cd1f2244d80881728e290197db228d5",
+        "dataset_hash": "7a59d16e50a64c24278c0e408ab5174a55b9c7e81a5903e5ae9c1e4580b3685e",
+        "inference_tier": "approximate_recast",
+        "local_pvalue": null,
+        "global_pvalue": null,
+        "official_reproduction": false
+      }
+    },
+    {
+      "trial": 37,
+      "parameters": {
+        "log10_mass_GeV": 3.2492659336927594,
+        "delta_keV": 364.52571897259577,
+        "neutron_proton_ratio": -0.4788639883056339,
+        "relative_1": 1.0174502039348745,
+        "relative_2": -1.7779620303719759,
+        "slope": 0.11617643371790742
+      },
+      "x": [
+        3.2492659336927594,
+        364.52571897259577,
+        -0.4788639883056339,
+        1.0174502039348745,
+        -1.7779620303719759,
+        0.11617643371790742
+      ],
+      "candidate": {
+        "name": "velocity_longitudinal_mix",
+        "mass_GeV": 1775.276211816787,
+        "delta_keV": 364.52571897259577,
+        "species": "Dirac",
+        "reference_GeV": 0.25,
+        "coefficient_GeV_minus2": 1e-08,
+        "blocks": [
+          {
+            "direction": 3,
+            "contact": null,
+            "proton": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": 12990992.533693265,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "power",
+                  "value": null,
+                  "power": 0,
+                  "args": [
+                    {
+                      "op": "x",
+                      "value": null,
+                      "power": null,
+                      "args": []
+                    }
+                  ]
+                },
+                {
+                  "op": "add",
+                  "value": null,
+                  "power": null,
+                  "args": [
+                    {
+                      "op": "constant",
+                      "value": 1.0,
+                      "power": null,
+                      "args": []
+                    },
+                    {
+                      "op": "multiply",
+                      "value": null,
+                      "power": null,
+                      "args": [
+                        {
+                          "op": "constant",
+                          "value": 0.11617643371790742,
+                          "power": null,
+                          "args": []
+                        },
+                        {
+                          "op": "x",
+                          "value": null,
+                          "power": null,
+                          "args": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "neutron": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": -0.4788639883056339,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "multiply",
+                  "value": null,
+                  "power": null,
+                  "args": [
+                    {
+                      "op": "constant",
+                      "value": 12990992.533693265,
+                      "power": null,
+                      "args": []
+                    },
+                    {
+                      "op": "power",
+                      "value": null,
+                      "power": 0,
+                      "args": [
+                        {
+                          "op": "x",
+                          "value": null,
+                          "power": null,
+                          "args": []
+                        }
+                      ]
+                    },
+                    {
+                      "op": "add",
+                      "value": null,
+                      "power": null,
+                      "args": [
+                        {
+                          "op": "constant",
+                          "value": 1.0,
+                          "power": null,
+                          "args": []
+                        },
+                        {
+                          "op": "multiply",
+                          "value": null,
+                          "power": null,
+                          "args": [
+                            {
+                              "op": "constant",
+                              "value": 0.11617643371790742,
+                              "power": null,
+                              "args": []
+                            },
+                            {
+                              "op": "x",
+                              "value": null,
+                              "power": null,
+                              "args": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "direction": 5,
+            "contact": null,
+            "proton": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": 1144282002.0735168,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "power",
+                  "value": null,
+                  "power": 1,
+                  "args": [
+                    {
+                      "op": "x",
+                      "value": null,
+                      "power": null,
+                      "args": []
+                    }
+                  ]
+                }
+              ]
+            },
+            "neutron": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": -0.4788639883056339,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "multiply",
+                  "value": null,
+                  "power": null,
+                  "args": [
+                    {
+                      "op": "constant",
+                      "value": 1144282002.0735168,
+                      "power": null,
+                      "args": []
+                    },
+                    {
+                      "op": "power",
+                      "value": null,
+                      "power": 1,
+                      "args": [
+                        {
+                          "op": "x",
+                          "value": null,
+                          "power": null,
+                          "args": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "direction": 12,
+            "contact": null,
+            "proton": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": -185021.47662704985,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "power",
+                  "value": null,
+                  "power": 0,
+                  "args": [
+                    {
+                      "op": "x",
+                      "value": null,
+                      "power": null,
+                      "args": []
+                    }
+                  ]
+                }
+              ]
+            },
+            "neutron": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": -0.4788639883056339,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "multiply",
+                  "value": null,
+                  "power": null,
+                  "args": [
+                    {
+                      "op": "constant",
+                      "value": -185021.47662704985,
+                      "power": null,
+                      "args": []
+                    },
+                    {
+                      "op": "power",
+                      "value": null,
+                      "power": 0,
+                      "args": [
+                        {
+                          "op": "x",
+                          "value": null,
+                          "power": null,
+                          "args": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "exchanges": [],
+        "halo": {
+          "scenario": "SHM",
+          "rho_GeV_cm3": 0.3,
+          "v0_kms": 220.0,
+          "vesc_kms": 544.0,
+          "vlab_kms": 232.0
+        },
+        "max_degree": 8
+      },
+      "result": {
+        "status": "scored",
+        "reward": 7.082208181283067,
+        "likelihood_improvement": 8.282208181283067,
+        "complexity": {
+          "score": 8.0,
+          "regular_blocks": 3,
+          "coefficient_slots": 8,
+          "polynomial_degree_sum": 4,
+          "exchange_blocks": 0,
+          "basis_invariant": false,
+          "definition": "Canonical polynomial slots in declared regular/chart coordinates; not invariant under arbitrary basis changes"
+        },
+        "penalty_weight": 0.15,
+        "complexity_penalty": 1.2,
+        "fitted_signal_count": 0.9710301679054225,
+        "amplitude_scale": 1.5343261352062918,
+        "fitted_coefficient_GeV_minus2": 1.534326135206292e-08,
+        "fitted_max_partial_wave": 0.0047391891035751255,
+        "signal_upper_from_unitarity": 10808.480784912172,
+        "best_nll": 578.069693175917,
+        "null_nll": 582.2107972665585,
+        "active_chart_directions": [
+          3,
+          5,
+          12
+        ],
+        "nr_operators": [
+          6,
+          7,
+          8,
+          10,
+          11
+        ],
+        "reference_selected_count": 0.41247473983766897,
+        "matching_max_error": 0.0026591521607272424,
+        "optimizer_profiles": 1,
+        "optimizer_evaluations": 91,
+        "source_hash": "552db6dc3fccda93b67237021fad3c95cad8494193f462bf38cd23ef077a0645",
+        "evaluator_version": "deterministic-evaluator-0.9.1",
+        "version": "f-lz-measured-1.2.0",
+        "background": "activity_selection",
+        "background_inputs": {
+          "configs/lz_ec_measured_inputs_20261012.json": "8744721efa9d2140188c2ae8e162c8f439620423734f00eedb1ab2fe80bf4089",
+          "data/lz_ec_rare_sources_20261012/extracted_inputs.json": "1086988b0687fe0ad79d28d59fab737eb4a2a9793a226cf020cbb7eb64513b02",
+          "benchmarks/lz_ec_measured.py": "0baa3bbb0f3c2976bfbb75ec6e38d0d839689f1f323682565209288f281c6bdd",
+          "src/dm_discovery/lz_ec_measured.py": "7c6dd49e48b87b3be1e7f0b2a5a031a2e794d957e9886339b477fcd74df35525",
+          "benchmarks/lz_2d_response_v1_20261010/moments.csv": "7f4adbd15c54f90c5eef89835511de24a346a87f64dee8cafd2f241792c3e77d",
+          "data/lz_release_network_20260922T212400Z/HEPData_182472_v1_yaml.tar.gz": "c1191aea9ee7935ca1e7a13368227dea8710f5b3bb0433007f88f886073bc91c"
+        },
+        "background_bank_hash": "bd75c5955c60dd88396f02c56bc99796d818665c9963a9aaa6979fe0d4de2e3d",
+        "signal_kernel": "5d711ec334d58c3021a64e2b55bdf469a2c9bad2c2ada0b32c64cf8051bae77d",
+        "nuclear_bank": "fc571b9e1c5672f90c7b8e6dcc6bb27b6cd1f2244d80881728e290197db228d5",
+        "dataset_hash": "7a59d16e50a64c24278c0e408ab5174a55b9c7e81a5903e5ae9c1e4580b3685e",
+        "inference_tier": "approximate_recast",
+        "local_pvalue": null,
+        "global_pvalue": null,
+        "official_reproduction": false
+      }
+    },
+    {
+      "trial": 30,
+      "parameters": {
+        "log10_mass_GeV": 3.151099632647923,
+        "delta_keV": 363.3560623082498,
+        "neutron_proton_ratio": 0.1676166994192334,
+        "relative_1": -0.44317849276200016,
+        "relative_2": 1.0204246980967837,
+        "slope": -0.6160387411755189
+      },
+      "x": [
+        3.151099632647923,
+        363.3560623082498,
+        0.1676166994192334,
+        -0.44317849276200016,
+        1.0204246980967837,
+        -0.6160387411755189
+      ],
+      "candidate": {
+        "name": "mixed_spin_velocity",
+        "mass_GeV": 1416.1186182194074,
+        "delta_keV": 363.3560623082498,
+        "species": "Dirac",
+        "reference_GeV": 0.25,
+        "coefficient_GeV_minus2": 1e-08,
+        "blocks": [
+          {
+            "direction": 7,
+            "contact": null,
+            "proton": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": 104788737435.82329,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "power",
+                  "value": null,
+                  "power": 0,
+                  "args": [
+                    {
+                      "op": "x",
+                      "value": null,
+                      "power": null,
+                      "args": []
+                    }
+                  ]
+                },
+                {
+                  "op": "add",
+                  "value": null,
+                  "power": null,
+                  "args": [
+                    {
+                      "op": "constant",
+                      "value": 1.0,
+                      "power": null,
+                      "args": []
+                    },
+                    {
+                      "op": "multiply",
+                      "value": null,
+                      "power": null,
+                      "args": [
+                        {
+                          "op": "constant",
+                          "value": -0.6160387411755189,
+                          "power": null,
+                          "args": []
+                        },
+                        {
+                          "op": "x",
+                          "value": null,
+                          "power": null,
+                          "args": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "neutron": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": 0.1676166994192334,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "multiply",
+                  "value": null,
+                  "power": null,
+                  "args": [
+                    {
+                      "op": "constant",
+                      "value": 104788737435.82329,
+                      "power": null,
+                      "args": []
+                    },
+                    {
+                      "op": "power",
+                      "value": null,
+                      "power": 0,
+                      "args": [
+                        {
+                          "op": "x",
+                          "value": null,
+                          "power": null,
+                          "args": []
+                        }
+                      ]
+                    },
+                    {
+                      "op": "add",
+                      "value": null,
+                      "power": null,
+                      "args": [
+                        {
+                          "op": "constant",
+                          "value": 1.0,
+                          "power": null,
+                          "args": []
+                        },
+                        {
+                          "op": "multiply",
+                          "value": null,
+                          "power": null,
+                          "args": [
+                            {
+                              "op": "constant",
+                              "value": -0.6160387411755189,
+                              "power": null,
+                              "args": []
+                            },
+                            {
+                              "op": "x",
+                              "value": null,
+                              "power": null,
+                              "args": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "direction": 13,
+            "contact": null,
+            "proton": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": -3077780.9809423317,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "power",
+                  "value": null,
+                  "power": 0,
+                  "args": [
+                    {
+                      "op": "x",
+                      "value": null,
+                      "power": null,
+                      "args": []
+                    }
+                  ]
+                }
+              ]
+            },
+            "neutron": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": 0.1676166994192334,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "multiply",
+                  "value": null,
+                  "power": null,
+                  "args": [
+                    {
+                      "op": "constant",
+                      "value": -3077780.9809423317,
+                      "power": null,
+                      "args": []
+                    },
+                    {
+                      "op": "power",
+                      "value": null,
+                      "power": 0,
+                      "args": [
+                        {
+                          "op": "x",
+                          "value": null,
+                          "power": null,
+                          "args": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "direction": 1,
+            "contact": null,
+            "proton": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": 143212.50949452716,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "power",
+                  "value": null,
+                  "power": 1,
+                  "args": [
+                    {
+                      "op": "x",
+                      "value": null,
+                      "power": null,
+                      "args": []
+                    }
+                  ]
+                }
+              ]
+            },
+            "neutron": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": 0.1676166994192334,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "multiply",
+                  "value": null,
+                  "power": null,
+                  "args": [
+                    {
+                      "op": "constant",
+                      "value": 143212.50949452716,
+                      "power": null,
+                      "args": []
+                    },
+                    {
+                      "op": "power",
+                      "value": null,
+                      "power": 1,
+                      "args": [
+                        {
+                          "op": "x",
+                          "value": null,
+                          "power": null,
+                          "args": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "exchanges": [],
+        "halo": {
+          "scenario": "SHM",
+          "rho_GeV_cm3": 0.3,
+          "v0_kms": 220.0,
+          "vesc_kms": 544.0,
+          "vlab_kms": 232.0
+        },
+        "max_degree": 8
+      },
+      "result": {
+        "status": "scored",
+        "reward": 7.322722015652789,
+        "likelihood_improvement": 8.52272201565279,
+        "complexity": {
+          "score": 8.0,
+          "regular_blocks": 3,
+          "coefficient_slots": 8,
+          "polynomial_degree_sum": 4,
+          "exchange_blocks": 0,
+          "basis_invariant": false,
+          "definition": "Canonical polynomial slots in declared regular/chart coordinates; not invariant under arbitrary basis changes"
+        },
+        "penalty_weight": 0.15,
+        "complexity_penalty": 1.2,
+        "fitted_signal_count": 0.9710626366372487,
+        "amplitude_scale": 3.3765209003303576,
+        "fitted_coefficient_GeV_minus2": 3.3765209003303576e-08,
+        "fitted_max_partial_wave": 0.024568579730605614,
+        "signal_upper_from_unitarity": 402.18618643875186,
+        "best_nll": 577.9494362587321,
+        "null_nll": 582.2107972665585,
+        "active_chart_directions": [
+          1,
+          7,
+          13
+        ],
+        "nr_operators": [
+          6,
+          10,
+          13,
+          14
+        ],
+        "reference_selected_count": 0.08517425813819733,
+        "matching_max_error": 0.0027683195984987527,
+        "optimizer_profiles": 1,
+        "optimizer_evaluations": 97,
+        "source_hash": "552db6dc3fccda93b67237021fad3c95cad8494193f462bf38cd23ef077a0645",
+        "evaluator_version": "deterministic-evaluator-0.9.1",
+        "version": "f-lz-measured-1.2.0",
+        "background": "activity_selection",
+        "background_inputs": {
+          "configs/lz_ec_measured_inputs_20261012.json": "8744721efa9d2140188c2ae8e162c8f439620423734f00eedb1ab2fe80bf4089",
+          "data/lz_ec_rare_sources_20261012/extracted_inputs.json": "1086988b0687fe0ad79d28d59fab737eb4a2a9793a226cf020cbb7eb64513b02",
+          "benchmarks/lz_ec_measured.py": "0baa3bbb0f3c2976bfbb75ec6e38d0d839689f1f323682565209288f281c6bdd",
+          "src/dm_discovery/lz_ec_measured.py": "7c6dd49e48b87b3be1e7f0b2a5a031a2e794d957e9886339b477fcd74df35525",
+          "benchmarks/lz_2d_response_v1_20261010/moments.csv": "7f4adbd15c54f90c5eef89835511de24a346a87f64dee8cafd2f241792c3e77d",
+          "data/lz_release_network_20260922T212400Z/HEPData_182472_v1_yaml.tar.gz": "c1191aea9ee7935ca1e7a13368227dea8710f5b3bb0433007f88f886073bc91c"
+        },
+        "background_bank_hash": "bd75c5955c60dd88396f02c56bc99796d818665c9963a9aaa6979fe0d4de2e3d",
+        "signal_kernel": "5d711ec334d58c3021a64e2b55bdf469a2c9bad2c2ada0b32c64cf8051bae77d",
+        "nuclear_bank": "fc571b9e1c5672f90c7b8e6dcc6bb27b6cd1f2244d80881728e290197db228d5",
+        "dataset_hash": "7a59d16e50a64c24278c0e408ab5174a55b9c7e81a5903e5ae9c1e4580b3685e",
+        "inference_tier": "approximate_recast",
+        "local_pvalue": null,
+        "global_pvalue": null,
+        "official_reproduction": false
+      }
+    },
+    {
+      "trial": 40,
+      "parameters": {
+        "log10_mass_GeV": 3.1779064198230533,
+        "delta_keV": 363.37166177788185,
+        "neutron_proton_ratio": 0.658118795748172,
+        "relative_1": -0.17872014138326264,
+        "relative_2": -0.7255874990415665,
+        "slope": -0.035052186903885785
+      },
+      "x": [
+        3.1779064198230533,
+        363.37166177788185,
+        0.658118795748172,
+        -0.17872014138326264,
+        -0.7255874990415665,
+        -0.035052186903885785
+      ],
+      "candidate": {
+        "name": "tensor_pseudoscalar_mix",
+        "mass_GeV": 1506.2824630131802,
+        "delta_keV": 363.37166177788185,
+        "species": "Dirac",
+        "reference_GeV": 0.25,
+        "coefficient_GeV_minus2": 1e-08,
+        "blocks": [
+          {
+            "direction": null,
+            "contact": {
+              "left": "T",
+              "right": "T",
+              "momenta": [],
+              "pairs": [
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ]
+              ],
+              "epsilon": [],
+              "s_power": 0,
+              "t_power": 0,
+              "h": 1.0
+            },
+            "proton": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": 7038.153927063356,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "power",
+                  "value": null,
+                  "power": 0,
+                  "args": [
+                    {
+                      "op": "x",
+                      "value": null,
+                      "power": null,
+                      "args": []
+                    }
+                  ]
+                },
+                {
+                  "op": "add",
+                  "value": null,
+                  "power": null,
+                  "args": [
+                    {
+                      "op": "constant",
+                      "value": 1.0,
+                      "power": null,
+                      "args": []
+                    },
+                    {
+                      "op": "multiply",
+                      "value": null,
+                      "power": null,
+                      "args": [
+                        {
+                          "op": "constant",
+                          "value": -0.035052186903885785,
+                          "power": null,
+                          "args": []
+                        },
+                        {
+                          "op": "x",
+                          "value": null,
+                          "power": null,
+                          "args": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "neutron": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": 0.658118795748172,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "multiply",
+                  "value": null,
+                  "power": null,
+                  "args": [
+                    {
+                      "op": "constant",
+                      "value": 7038.153927063356,
+                      "power": null,
+                      "args": []
+                    },
+                    {
+                      "op": "power",
+                      "value": null,
+                      "power": 0,
+                      "args": [
+                        {
+                          "op": "x",
+                          "value": null,
+                          "power": null,
+                          "args": []
+                        }
+                      ]
+                    },
+                    {
+                      "op": "add",
+                      "value": null,
+                      "power": null,
+                      "args": [
+                        {
+                          "op": "constant",
+                          "value": 1.0,
+                          "power": null,
+                          "args": []
+                        },
+                        {
+                          "op": "multiply",
+                          "value": null,
+                          "power": null,
+                          "args": [
+                            {
+                              "op": "constant",
+                              "value": -0.035052186903885785,
+                              "power": null,
+                              "args": []
+                            },
+                            {
+                              "op": "x",
+                              "value": null,
+                              "power": null,
+                              "args": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "direction": 4,
+            "contact": null,
+            "proton": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": -629311.038084078,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "power",
+                  "value": null,
+                  "power": 0,
+                  "args": [
+                    {
+                      "op": "x",
+                      "value": null,
+                      "power": null,
+                      "args": []
+                    }
+                  ]
+                }
+              ]
+            },
+            "neutron": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": 0.658118795748172,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "multiply",
+                  "value": null,
+                  "power": null,
+                  "args": [
+                    {
+                      "op": "constant",
+                      "value": -629311.038084078,
+                      "power": null,
+                      "args": []
+                    },
+                    {
+                      "op": "power",
+                      "value": null,
+                      "power": 0,
+                      "args": [
+                        {
+                          "op": "x",
+                          "value": null,
+                          "power": null,
+                          "args": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "direction": 5,
+            "contact": null,
+            "proton": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": -816036709.090821,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "power",
+                  "value": null,
+                  "power": 1,
+                  "args": [
+                    {
+                      "op": "x",
+                      "value": null,
+                      "power": null,
+                      "args": []
+                    }
+                  ]
+                }
+              ]
+            },
+            "neutron": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": 0.658118795748172,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "multiply",
+                  "value": null,
+                  "power": null,
+                  "args": [
+                    {
+                      "op": "constant",
+                      "value": -816036709.090821,
+                      "power": null,
+                      "args": []
+                    },
+                    {
+                      "op": "power",
+                      "value": null,
+                      "power": 1,
+                      "args": [
+                        {
+                          "op": "x",
+                          "value": null,
+                          "power": null,
+                          "args": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "exchanges": [],
+        "halo": {
+          "scenario": "SHM",
+          "rho_GeV_cm3": 0.3,
+          "v0_kms": 220.0,
+          "vesc_kms": 544.0,
+          "vlab_kms": 232.0
+        },
+        "max_degree": 8
+      },
+      "result": {
+        "status": "scored",
+        "reward": 6.968128568431257,
+        "likelihood_improvement": 8.168128568431257,
+        "complexity": {
+          "score": 8.0,
+          "regular_blocks": 3,
+          "coefficient_slots": 8,
+          "polynomial_degree_sum": 4,
+          "exchange_blocks": 0,
+          "basis_invariant": false,
+          "definition": "Canonical polynomial slots in declared regular/chart coordinates; not invariant under arbitrary basis changes"
+        },
+        "penalty_weight": 0.15,
+        "complexity_penalty": 1.2,
+        "fitted_signal_count": 0.9710103969860188,
+        "amplitude_scale": 5.040571577151088,
+        "fitted_coefficient_GeV_minus2": 5.040571577151088e-08,
+        "fitted_max_partial_wave": 0.0016072612568273819,
+        "signal_upper_from_unitarity": 93970.36992585246,
+        "best_nll": 578.1267329823429,
+        "null_nll": 582.2107972665585,
+        "active_chart_directions": [
+          0,
+          2,
+          4,
+          5,
+          7,
+          8,
+          10,
+          13,
+          15
+        ],
+        "nr_operators": [
+          4,
+          6,
+          11
+        ],
+        "reference_selected_count": 0.038217678942728386,
+        "matching_max_error": 0.008654617900685281,
+        "optimizer_profiles": 1,
+        "optimizer_evaluations": 90,
+        "source_hash": "552db6dc3fccda93b67237021fad3c95cad8494193f462bf38cd23ef077a0645",
+        "evaluator_version": "deterministic-evaluator-0.9.1",
+        "version": "f-lz-measured-1.2.0",
+        "background": "activity_selection",
+        "background_inputs": {
+          "configs/lz_ec_measured_inputs_20261012.json": "8744721efa9d2140188c2ae8e162c8f439620423734f00eedb1ab2fe80bf4089",
+          "data/lz_ec_rare_sources_20261012/extracted_inputs.json": "1086988b0687fe0ad79d28d59fab737eb4a2a9793a226cf020cbb7eb64513b02",
+          "benchmarks/lz_ec_measured.py": "0baa3bbb0f3c2976bfbb75ec6e38d0d839689f1f323682565209288f281c6bdd",
+          "src/dm_discovery/lz_ec_measured.py": "7c6dd49e48b87b3be1e7f0b2a5a031a2e794d957e9886339b477fcd74df35525",
+          "benchmarks/lz_2d_response_v1_20261010/moments.csv": "7f4adbd15c54f90c5eef89835511de24a346a87f64dee8cafd2f241792c3e77d",
+          "data/lz_release_network_20260922T212400Z/HEPData_182472_v1_yaml.tar.gz": "c1191aea9ee7935ca1e7a13368227dea8710f5b3bb0433007f88f886073bc91c"
+        },
+        "background_bank_hash": "bd75c5955c60dd88396f02c56bc99796d818665c9963a9aaa6979fe0d4de2e3d",
+        "signal_kernel": "5d711ec334d58c3021a64e2b55bdf469a2c9bad2c2ada0b32c64cf8051bae77d",
+        "nuclear_bank": "fc571b9e1c5672f90c7b8e6dcc6bb27b6cd1f2244d80881728e290197db228d5",
+        "dataset_hash": "7a59d16e50a64c24278c0e408ab5174a55b9c7e81a5903e5ae9c1e4580b3685e",
+        "inference_tier": "approximate_recast",
+        "local_pvalue": null,
+        "global_pvalue": null,
+        "official_reproduction": false
+      }
+    },
+    {
+      "trial": 1,
+      "parameters": {
+        "log10_mass_GeV": 3.151099632647923,
+        "delta_keV": 363.3560623082498,
+        "neutron_proton_ratio": 0.1676166994192334,
+        "relative_1": -0.44317849276199994,
+        "relative_2": 1.0204246980967833,
+        "slope": -0.6160387411755188
+      },
+      "x": [
+        3.151099632647923,
+        363.3560623082498,
+        0.1676166994192334,
+        -0.44317849276199994,
+        1.0204246980967833,
+        -0.6160387411755188
+      ],
+      "candidate": {
+        "name": "mixed_spin_refinement",
+        "mass_GeV": 1416.1186182194074,
+        "delta_keV": 363.3560623082498,
+        "species": "Dirac",
+        "reference_GeV": 0.25,
+        "coefficient_GeV_minus2": 1e-08,
+        "blocks": [
+          {
+            "direction": 7,
+            "contact": null,
+            "proton": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": 104788737435.82329,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "power",
+                  "value": null,
+                  "power": 0,
+                  "args": [
+                    {
+                      "op": "x",
+                      "value": null,
+                      "power": null,
+                      "args": []
+                    }
+                  ]
+                },
+                {
+                  "op": "add",
+                  "value": null,
+                  "power": null,
+                  "args": [
+                    {
+                      "op": "constant",
+                      "value": 1.0,
+                      "power": null,
+                      "args": []
+                    },
+                    {
+                      "op": "multiply",
+                      "value": null,
+                      "power": null,
+                      "args": [
+                        {
+                          "op": "constant",
+                          "value": -0.6160387411755188,
+                          "power": null,
+                          "args": []
+                        },
+                        {
+                          "op": "x",
+                          "value": null,
+                          "power": null,
+                          "args": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "neutron": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": 0.1676166994192334,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "multiply",
+                  "value": null,
+                  "power": null,
+                  "args": [
+                    {
+                      "op": "constant",
+                      "value": 104788737435.82329,
+                      "power": null,
+                      "args": []
+                    },
+                    {
+                      "op": "power",
+                      "value": null,
+                      "power": 0,
+                      "args": [
+                        {
+                          "op": "x",
+                          "value": null,
+                          "power": null,
+                          "args": []
+                        }
+                      ]
+                    },
+                    {
+                      "op": "add",
+                      "value": null,
+                      "power": null,
+                      "args": [
+                        {
+                          "op": "constant",
+                          "value": 1.0,
+                          "power": null,
+                          "args": []
+                        },
+                        {
+                          "op": "multiply",
+                          "value": null,
+                          "power": null,
+                          "args": [
+                            {
+                              "op": "constant",
+                              "value": -0.6160387411755188,
+                              "power": null,
+                              "args": []
+                            },
+                            {
+                              "op": "x",
+                              "value": null,
+                              "power": null,
+                              "args": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "direction": 13,
+            "contact": null,
+            "proton": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": -3077780.9809423303,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "power",
+                  "value": null,
+                  "power": 0,
+                  "args": [
+                    {
+                      "op": "x",
+                      "value": null,
+                      "power": null,
+                      "args": []
+                    }
+                  ]
+                }
+              ]
+            },
+            "neutron": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": 0.1676166994192334,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "multiply",
+                  "value": null,
+                  "power": null,
+                  "args": [
+                    {
+                      "op": "constant",
+                      "value": -3077780.9809423303,
+                      "power": null,
+                      "args": []
+                    },
+                    {
+                      "op": "power",
+                      "value": null,
+                      "power": 0,
+                      "args": [
+                        {
+                          "op": "x",
+                          "value": null,
+                          "power": null,
+                          "args": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "direction": 1,
+            "contact": null,
+            "proton": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": 143212.5094945271,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "power",
+                  "value": null,
+                  "power": 1,
+                  "args": [
+                    {
+                      "op": "x",
+                      "value": null,
+                      "power": null,
+                      "args": []
+                    }
+                  ]
+                }
+              ]
+            },
+            "neutron": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": 0.1676166994192334,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "multiply",
+                  "value": null,
+                  "power": null,
+                  "args": [
+                    {
+                      "op": "constant",
+                      "value": 143212.5094945271,
+                      "power": null,
+                      "args": []
+                    },
+                    {
+                      "op": "power",
+                      "value": null,
+                      "power": 1,
+                      "args": [
+                        {
+                          "op": "x",
+                          "value": null,
+                          "power": null,
+                          "args": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "exchanges": [],
+        "halo": {
+          "scenario": "SHM",
+          "rho_GeV_cm3": 0.3,
+          "v0_kms": 220.0,
+          "vesc_kms": 544.0,
+          "vlab_kms": 232.0
+        },
+        "max_degree": 8
+      },
+      "result": {
+        "status": "scored",
+        "reward": 7.322722015656427,
+        "likelihood_improvement": 8.522722015656427,
+        "complexity": {
+          "score": 8.0,
+          "regular_blocks": 3,
+          "coefficient_slots": 8,
+          "polynomial_degree_sum": 4,
+          "exchange_blocks": 0,
+          "basis_invariant": false,
+          "definition": "Canonical polynomial slots in declared regular/chart coordinates; not invariant under arbitrary basis changes"
+        },
+        "penalty_weight": 0.15,
+        "complexity_penalty": 1.2,
+        "fitted_signal_count": 0.9710626366374135,
+        "amplitude_scale": 3.376520900330644,
+        "fitted_coefficient_GeV_minus2": 3.376520900330644e-08,
+        "fitted_max_partial_wave": 0.024568579730607693,
+        "signal_upper_from_unitarity": 402.1861864387522,
+        "best_nll": 577.9494362587303,
+        "null_nll": 582.2107972665585,
+        "active_chart_directions": [
+          1,
+          7,
+          13
+        ],
+        "nr_operators": [
+          6,
+          10,
+          13,
+          14
+        ],
+        "reference_selected_count": 0.08517425813819733,
+        "matching_max_error": 0.0027683195984987527,
+        "optimizer_profiles": 1,
+        "optimizer_evaluations": 97,
+        "source_hash": "552db6dc3fccda93b67237021fad3c95cad8494193f462bf38cd23ef077a0645",
+        "evaluator_version": "deterministic-evaluator-0.9.1",
+        "version": "f-lz-measured-1.2.0",
+        "background": "activity_selection",
+        "background_inputs": {
+          "configs/lz_ec_measured_inputs_20261012.json": "8744721efa9d2140188c2ae8e162c8f439620423734f00eedb1ab2fe80bf4089",
+          "data/lz_ec_rare_sources_20261012/extracted_inputs.json": "1086988b0687fe0ad79d28d59fab737eb4a2a9793a226cf020cbb7eb64513b02",
+          "benchmarks/lz_ec_measured.py": "0baa3bbb0f3c2976bfbb75ec6e38d0d839689f1f323682565209288f281c6bdd",
+          "src/dm_discovery/lz_ec_measured.py": "7c6dd49e48b87b3be1e7f0b2a5a031a2e794d957e9886339b477fcd74df35525",
+          "benchmarks/lz_2d_response_v1_20261010/moments.csv": "7f4adbd15c54f90c5eef89835511de24a346a87f64dee8cafd2f241792c3e77d",
+          "data/lz_release_network_20260922T212400Z/HEPData_182472_v1_yaml.tar.gz": "c1191aea9ee7935ca1e7a13368227dea8710f5b3bb0433007f88f886073bc91c"
+        },
+        "background_bank_hash": "bd75c5955c60dd88396f02c56bc99796d818665c9963a9aaa6979fe0d4de2e3d",
+        "signal_kernel": "5d711ec334d58c3021a64e2b55bdf469a2c9bad2c2ada0b32c64cf8051bae77d",
+        "nuclear_bank": "fc571b9e1c5672f90c7b8e6dcc6bb27b6cd1f2244d80881728e290197db228d5",
+        "dataset_hash": "7a59d16e50a64c24278c0e408ab5174a55b9c7e81a5903e5ae9c1e4580b3685e",
+        "inference_tier": "approximate_recast",
+        "local_pvalue": null,
+        "global_pvalue": null,
+        "official_reproduction": false
+      }
+    },
+    {
+      "trial": 48,
+      "parameters": {
+        "log10_mass_GeV": 2.8494265086514274,
+        "delta_keV": 344.3590139331709,
+        "neutron_proton_ratio": 0.7390419117191819,
+        "relative_1": -1.1261929770026582,
+        "relative_2": 1.754191640322996,
+        "slope": 0.4081942116297902
+      },
+      "x": [
+        2.8494265086514274,
+        344.3590139331709,
+        0.7390419117191819,
+        -1.1261929770026582,
+        1.754191640322996,
+        0.4081942116297902
+      ],
+      "candidate": {
+        "name": "tensor_derivative_interference",
+        "mass_GeV": 707.0115500042782,
+        "delta_keV": 344.3590139331709,
+        "species": "Dirac",
+        "reference_GeV": 0.25,
+        "coefficient_GeV_minus2": 1e-08,
+        "blocks": [
+          {
+            "direction": null,
+            "contact": {
+              "left": "T",
+              "right": "V",
+              "momenta": [
+                "q"
+              ],
+              "pairs": [
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ]
+              ],
+              "epsilon": [],
+              "s_power": 0,
+              "t_power": 0,
+              "h": 1.0
+            },
+            "proton": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": 84566.36622889897,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "power",
+                  "value": null,
+                  "power": 0,
+                  "args": [
+                    {
+                      "op": "x",
+                      "value": null,
+                      "power": null,
+                      "args": []
+                    }
+                  ]
+                },
+                {
+                  "op": "add",
+                  "value": null,
+                  "power": null,
+                  "args": [
+                    {
+                      "op": "constant",
+                      "value": 1.0,
+                      "power": null,
+                      "args": []
+                    },
+                    {
+                      "op": "multiply",
+                      "value": null,
+                      "power": null,
+                      "args": [
+                        {
+                          "op": "constant",
+                          "value": 0.4081942116297902,
+                          "power": null,
+                          "args": []
+                        },
+                        {
+                          "op": "x",
+                          "value": null,
+                          "power": null,
+                          "args": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "neutron": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": 0.7390419117191819,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "multiply",
+                  "value": null,
+                  "power": null,
+                  "args": [
+                    {
+                      "op": "constant",
+                      "value": 84566.36622889897,
+                      "power": null,
+                      "args": []
+                    },
+                    {
+                      "op": "power",
+                      "value": null,
+                      "power": 0,
+                      "args": [
+                        {
+                          "op": "x",
+                          "value": null,
+                          "power": null,
+                          "args": []
+                        }
+                      ]
+                    },
+                    {
+                      "op": "add",
+                      "value": null,
+                      "power": null,
+                      "args": [
+                        {
+                          "op": "constant",
+                          "value": 1.0,
+                          "power": null,
+                          "args": []
+                        },
+                        {
+                          "op": "multiply",
+                          "value": null,
+                          "power": null,
+                          "args": [
+                            {
+                              "op": "constant",
+                              "value": 0.4081942116297902,
+                              "power": null,
+                              "args": []
+                            },
+                            {
+                              "op": "x",
+                              "value": null,
+                              "power": null,
+                              "args": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "direction": null,
+            "contact": {
+              "left": "T",
+              "right": "T",
+              "momenta": [],
+              "pairs": [
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ]
+              ],
+              "epsilon": [],
+              "s_power": 0,
+              "t_power": 0,
+              "h": 1.0
+            },
+            "proton": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": -7926.31952372243,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "power",
+                  "value": null,
+                  "power": 0,
+                  "args": [
+                    {
+                      "op": "x",
+                      "value": null,
+                      "power": null,
+                      "args": []
+                    }
+                  ]
+                }
+              ]
+            },
+            "neutron": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": 0.7390419117191819,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "multiply",
+                  "value": null,
+                  "power": null,
+                  "args": [
+                    {
+                      "op": "constant",
+                      "value": -7926.31952372243,
+                      "power": null,
+                      "args": []
+                    },
+                    {
+                      "op": "power",
+                      "value": null,
+                      "power": 0,
+                      "args": [
+                        {
+                          "op": "x",
+                          "value": null,
+                          "power": null,
+                          "args": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "direction": null,
+            "contact": {
+              "left": "T",
+              "right": "A",
+              "momenta": [
+                "q"
+              ],
+              "pairs": [
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ]
+              ],
+              "epsilon": [],
+              "s_power": 0,
+              "t_power": 0,
+              "h": 1.0
+            },
+            "proton": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": 38518.23791429213,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "power",
+                  "value": null,
+                  "power": 0,
+                  "args": [
+                    {
+                      "op": "x",
+                      "value": null,
+                      "power": null,
+                      "args": []
+                    }
+                  ]
+                }
+              ]
+            },
+            "neutron": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": 0.7390419117191819,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "multiply",
+                  "value": null,
+                  "power": null,
+                  "args": [
+                    {
+                      "op": "constant",
+                      "value": 38518.23791429213,
+                      "power": null,
+                      "args": []
+                    },
+                    {
+                      "op": "power",
+                      "value": null,
+                      "power": 0,
+                      "args": [
+                        {
+                          "op": "x",
+                          "value": null,
+                          "power": null,
+                          "args": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "exchanges": [],
+        "halo": {
+          "scenario": "SHM",
+          "rho_GeV_cm3": 0.3,
+          "v0_kms": 220.0,
+          "vesc_kms": 544.0,
+          "vlab_kms": 232.0
+        },
+        "max_degree": 8
+      },
+      "result": {
+        "status": "scored",
+        "reward": 7.195626690808922,
+        "likelihood_improvement": 8.320626690808922,
+        "complexity": {
+          "score": 7.5,
+          "regular_blocks": 3,
+          "coefficient_slots": 8,
+          "polynomial_degree_sum": 2,
+          "exchange_blocks": 0,
+          "basis_invariant": false,
+          "definition": "Canonical polynomial slots in declared regular/chart coordinates; not invariant under arbitrary basis changes"
+        },
+        "penalty_weight": 0.15,
+        "complexity_penalty": 1.125,
+        "fitted_signal_count": 0.9710293240388572,
+        "amplitude_scale": 3.3472806426755066,
+        "fitted_coefficient_GeV_minus2": 3.347280642675507e-08,
+        "fitted_max_partial_wave": 0.0016973746221113448,
+        "signal_upper_from_unitarity": 84259.12498023671,
+        "best_nll": 578.0504839211541,
+        "null_nll": 582.2107972665585,
+        "active_chart_directions": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "nr_operators": [
+          1,
+          4,
+          5,
+          6,
+          9
+        ],
+        "reference_selected_count": 0.0866658684573863,
+        "matching_max_error": 0.019926643808146998,
+        "optimizer_profiles": 1,
+        "optimizer_evaluations": 96,
+        "source_hash": "552db6dc3fccda93b67237021fad3c95cad8494193f462bf38cd23ef077a0645",
+        "evaluator_version": "deterministic-evaluator-0.9.1",
+        "version": "f-lz-measured-1.2.0",
+        "background": "activity_selection",
+        "background_inputs": {
+          "configs/lz_ec_measured_inputs_20261012.json": "8744721efa9d2140188c2ae8e162c8f439620423734f00eedb1ab2fe80bf4089",
+          "data/lz_ec_rare_sources_20261012/extracted_inputs.json": "1086988b0687fe0ad79d28d59fab737eb4a2a9793a226cf020cbb7eb64513b02",
+          "benchmarks/lz_ec_measured.py": "0baa3bbb0f3c2976bfbb75ec6e38d0d839689f1f323682565209288f281c6bdd",
+          "src/dm_discovery/lz_ec_measured.py": "7c6dd49e48b87b3be1e7f0b2a5a031a2e794d957e9886339b477fcd74df35525",
+          "benchmarks/lz_2d_response_v1_20261010/moments.csv": "7f4adbd15c54f90c5eef89835511de24a346a87f64dee8cafd2f241792c3e77d",
+          "data/lz_release_network_20260922T212400Z/HEPData_182472_v1_yaml.tar.gz": "c1191aea9ee7935ca1e7a13368227dea8710f5b3bb0433007f88f886073bc91c"
+        },
+        "background_bank_hash": "bd75c5955c60dd88396f02c56bc99796d818665c9963a9aaa6979fe0d4de2e3d",
+        "signal_kernel": "5d711ec334d58c3021a64e2b55bdf469a2c9bad2c2ada0b32c64cf8051bae77d",
+        "nuclear_bank": "fc571b9e1c5672f90c7b8e6dcc6bb27b6cd1f2244d80881728e290197db228d5",
+        "dataset_hash": "7a59d16e50a64c24278c0e408ab5174a55b9c7e81a5903e5ae9c1e4580b3685e",
+        "inference_tier": "approximate_recast",
+        "local_pvalue": null,
+        "global_pvalue": null,
+        "official_reproduction": false
+      }
+    },
+    {
+      "trial": 39,
+      "parameters": {
+        "log10_mass_GeV": 3.0275797044109036,
+        "delta_keV": 358.776955548271,
+        "neutron_proton_ratio": -0.24692223604918773,
+        "relative_1": -1.2294236014609856,
+        "relative_2": 0.5076787349957765,
+        "slope": -0.13126962449190704
+      },
+      "x": [
+        3.0275797044109036,
+        358.776955548271,
+        -0.24692223604918773,
+        -1.2294236014609856,
+        0.5076787349957765,
+        -0.13126962449190704
+      ],
+      "candidate": {
+        "name": "current_interference",
+        "mass_GeV": 1065.5644046972454,
+        "delta_keV": 358.776955548271,
+        "species": "Dirac",
+        "reference_GeV": 0.25,
+        "coefficient_GeV_minus2": 1e-08,
+        "blocks": [
+          {
+            "direction": 12,
+            "contact": null,
+            "proton": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": 104063.795214086,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "power",
+                  "value": null,
+                  "power": 0,
+                  "args": [
+                    {
+                      "op": "x",
+                      "value": null,
+                      "power": null,
+                      "args": []
+                    }
+                  ]
+                },
+                {
+                  "op": "add",
+                  "value": null,
+                  "power": null,
+                  "args": [
+                    {
+                      "op": "constant",
+                      "value": 1.0,
+                      "power": null,
+                      "args": []
+                    },
+                    {
+                      "op": "multiply",
+                      "value": null,
+                      "power": null,
+                      "args": [
+                        {
+                          "op": "constant",
+                          "value": -0.13126962449190704,
+                          "power": null,
+                          "args": []
+                        },
+                        {
+                          "op": "x",
+                          "value": null,
+                          "power": null,
+                          "args": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "neutron": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": -0.24692223604918773,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "multiply",
+                  "value": null,
+                  "power": null,
+                  "args": [
+                    {
+                      "op": "constant",
+                      "value": 104063.795214086,
+                      "power": null,
+                      "args": []
+                    },
+                    {
+                      "op": "power",
+                      "value": null,
+                      "power": 0,
+                      "args": [
+                        {
+                          "op": "x",
+                          "value": null,
+                          "power": null,
+                          "args": []
+                        }
+                      ]
+                    },
+                    {
+                      "op": "add",
+                      "value": null,
+                      "power": null,
+                      "args": [
+                        {
+                          "op": "constant",
+                          "value": 1.0,
+                          "power": null,
+                          "args": []
+                        },
+                        {
+                          "op": "multiply",
+                          "value": null,
+                          "power": null,
+                          "args": [
+                            {
+                              "op": "constant",
+                              "value": -0.13126962449190704,
+                              "power": null,
+                              "args": []
+                            },
+                            {
+                              "op": "x",
+                              "value": null,
+                              "power": null,
+                              "args": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "direction": null,
+            "contact": {
+              "left": "T",
+              "right": "A",
+              "momenta": [
+                "q"
+              ],
+              "pairs": [
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ]
+              ],
+              "epsilon": [],
+              "s_power": 0,
+              "t_power": 0,
+              "h": 1.0
+            },
+            "proton": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": -26995.471697608067,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "power",
+                  "value": null,
+                  "power": 0,
+                  "args": [
+                    {
+                      "op": "x",
+                      "value": null,
+                      "power": null,
+                      "args": []
+                    }
+                  ]
+                }
+              ]
+            },
+            "neutron": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": -0.24692223604918773,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "multiply",
+                  "value": null,
+                  "power": null,
+                  "args": [
+                    {
+                      "op": "constant",
+                      "value": -26995.471697608067,
+                      "power": null,
+                      "args": []
+                    },
+                    {
+                      "op": "power",
+                      "value": null,
+                      "power": 0,
+                      "args": [
+                        {
+                          "op": "x",
+                          "value": null,
+                          "power": null,
+                          "args": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "direction": 13,
+            "contact": null,
+            "proton": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": 3525721.5332378154,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "power",
+                  "value": null,
+                  "power": 0,
+                  "args": [
+                    {
+                      "op": "x",
+                      "value": null,
+                      "power": null,
+                      "args": []
+                    }
+                  ]
+                }
+              ]
+            },
+            "neutron": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": -0.24692223604918773,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "multiply",
+                  "value": null,
+                  "power": null,
+                  "args": [
+                    {
+                      "op": "constant",
+                      "value": 3525721.5332378154,
+                      "power": null,
+                      "args": []
+                    },
+                    {
+                      "op": "power",
+                      "value": null,
+                      "power": 0,
+                      "args": [
+                        {
+                          "op": "x",
+                          "value": null,
+                          "power": null,
+                          "args": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "exchanges": [],
+        "halo": {
+          "scenario": "SHM",
+          "rho_GeV_cm3": 0.3,
+          "v0_kms": 220.0,
+          "vesc_kms": 544.0,
+          "vlab_kms": 232.0
+        },
+        "max_degree": 8
+      },
+      "result": {
+        "status": "scored",
+        "reward": 7.319363076181844,
+        "likelihood_improvement": 8.444363076181844,
+        "complexity": {
+          "score": 7.5,
+          "regular_blocks": 3,
+          "coefficient_slots": 8,
+          "polynomial_degree_sum": 2,
+          "exchange_blocks": 0,
+          "basis_invariant": false,
+          "definition": "Canonical polynomial slots in declared regular/chart coordinates; not invariant under arbitrary basis changes"
+        },
+        "penalty_weight": 0.15,
+        "complexity_penalty": 1.125,
+        "fitted_signal_count": 0.9710455203570355,
+        "amplitude_scale": 4.321296573248391,
+        "fitted_coefficient_GeV_minus2": 4.3212965732483914e-08,
+        "fitted_max_partial_wave": 0.0006187889393002341,
+        "signal_upper_from_unitarity": 634007.6722469847,
+        "best_nll": 577.9886157284676,
+        "null_nll": 582.2107972665585,
+        "active_chart_directions": [
+          1,
+          3,
+          4,
+          6,
+          9,
+          11,
+          12,
+          13,
+          14
+        ],
+        "nr_operators": [
+          6,
+          8,
+          9,
+          11,
+          13
+        ],
+        "reference_selected_count": 0.052000969738386485,
+        "matching_max_error": 0.02753248716402049,
+        "optimizer_profiles": 1,
+        "optimizer_evaluations": 95,
+        "source_hash": "552db6dc3fccda93b67237021fad3c95cad8494193f462bf38cd23ef077a0645",
+        "evaluator_version": "deterministic-evaluator-0.9.1",
+        "version": "f-lz-measured-1.2.0",
+        "background": "activity_selection",
+        "background_inputs": {
+          "configs/lz_ec_measured_inputs_20261012.json": "8744721efa9d2140188c2ae8e162c8f439620423734f00eedb1ab2fe80bf4089",
+          "data/lz_ec_rare_sources_20261012/extracted_inputs.json": "1086988b0687fe0ad79d28d59fab737eb4a2a9793a226cf020cbb7eb64513b02",
+          "benchmarks/lz_ec_measured.py": "0baa3bbb0f3c2976bfbb75ec6e38d0d839689f1f323682565209288f281c6bdd",
+          "src/dm_discovery/lz_ec_measured.py": "7c6dd49e48b87b3be1e7f0b2a5a031a2e794d957e9886339b477fcd74df35525",
+          "benchmarks/lz_2d_response_v1_20261010/moments.csv": "7f4adbd15c54f90c5eef89835511de24a346a87f64dee8cafd2f241792c3e77d",
+          "data/lz_release_network_20260922T212400Z/HEPData_182472_v1_yaml.tar.gz": "c1191aea9ee7935ca1e7a13368227dea8710f5b3bb0433007f88f886073bc91c"
+        },
+        "background_bank_hash": "bd75c5955c60dd88396f02c56bc99796d818665c9963a9aaa6979fe0d4de2e3d",
+        "signal_kernel": "5d711ec334d58c3021a64e2b55bdf469a2c9bad2c2ada0b32c64cf8051bae77d",
+        "nuclear_bank": "fc571b9e1c5672f90c7b8e6dcc6bb27b6cd1f2244d80881728e290197db228d5",
+        "dataset_hash": "7a59d16e50a64c24278c0e408ab5174a55b9c7e81a5903e5ae9c1e4580b3685e",
+        "inference_tier": "approximate_recast",
+        "local_pvalue": null,
+        "global_pvalue": null,
+        "official_reproduction": false
+      }
+    },
+    {
+      "trial": 34,
+      "parameters": {
+        "log10_mass_GeV": 3.149452253523598,
+        "delta_keV": -15.923803421857023,
+        "neutron_proton_ratio": -0.9996875701141893,
+        "relative_1": -1.2479576973312554,
+        "relative_2": -0.08829954946796592,
+        "slope": -0.573534029269529
+      },
+      "x": [
+        3.149452253523598,
+        -15.923803421857023,
+        -0.9996875701141893,
+        -1.2479576973312554,
+        -0.08829954946796592,
+        -0.573534029269529
+      ],
+      "candidate": {
+        "name": "low_split_momentum_mixture",
+        "mass_GeV": 1410.7571288349936,
+        "delta_keV": -15.923803421857023,
+        "species": "Dirac",
+        "reference_GeV": 0.25,
+        "coefficient_GeV_minus2": 1e-08,
+        "blocks": [
+          {
+            "direction": 4,
+            "contact": null,
+            "proton": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": 4205880.1608651485,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "power",
+                  "value": null,
+                  "power": 2,
+                  "args": [
+                    {
+                      "op": "x",
+                      "value": null,
+                      "power": null,
+                      "args": []
+                    }
+                  ]
+                },
+                {
+                  "op": "add",
+                  "value": null,
+                  "power": null,
+                  "args": [
+                    {
+                      "op": "constant",
+                      "value": 1.0,
+                      "power": null,
+                      "args": []
+                    },
+                    {
+                      "op": "multiply",
+                      "value": null,
+                      "power": null,
+                      "args": [
+                        {
+                          "op": "constant",
+                          "value": -0.573534029269529,
+                          "power": null,
+                          "args": []
+                        },
+                        {
+                          "op": "x",
+                          "value": null,
+                          "power": null,
+                          "args": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "neutron": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": -0.9996875701141893,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "multiply",
+                  "value": null,
+                  "power": null,
+                  "args": [
+                    {
+                      "op": "constant",
+                      "value": 4205880.1608651485,
+                      "power": null,
+                      "args": []
+                    },
+                    {
+                      "op": "power",
+                      "value": null,
+                      "power": 2,
+                      "args": [
+                        {
+                          "op": "x",
+                          "value": null,
+                          "power": null,
+                          "args": []
+                        }
+                      ]
+                    },
+                    {
+                      "op": "add",
+                      "value": null,
+                      "power": null,
+                      "args": [
+                        {
+                          "op": "constant",
+                          "value": 1.0,
+                          "power": null,
+                          "args": []
+                        },
+                        {
+                          "op": "multiply",
+                          "value": null,
+                          "power": null,
+                          "args": [
+                            {
+                              "op": "constant",
+                              "value": -0.573534029269529,
+                              "power": null,
+                              "args": []
+                            },
+                            {
+                              "op": "x",
+                              "value": null,
+                              "power": null,
+                              "args": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "direction": 1,
+            "contact": null,
+            "proton": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": -174680.85362972727,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "power",
+                  "value": null,
+                  "power": 3,
+                  "args": [
+                    {
+                      "op": "x",
+                      "value": null,
+                      "power": null,
+                      "args": []
+                    }
+                  ]
+                }
+              ]
+            },
+            "neutron": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": -0.9996875701141893,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "multiply",
+                  "value": null,
+                  "power": null,
+                  "args": [
+                    {
+                      "op": "constant",
+                      "value": -174680.85362972727,
+                      "power": null,
+                      "args": []
+                    },
+                    {
+                      "op": "power",
+                      "value": null,
+                      "power": 3,
+                      "args": [
+                        {
+                          "op": "x",
+                          "value": null,
+                          "power": null,
+                          "args": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "direction": null,
+            "contact": {
+              "left": "T",
+              "right": "A",
+              "momenta": [
+                "q"
+              ],
+              "pairs": [
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ]
+              ],
+              "epsilon": [],
+              "s_power": 0,
+              "t_power": 0,
+              "h": 1.0
+            },
+            "proton": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": -1952.7636010808621,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "power",
+                  "value": null,
+                  "power": 2,
+                  "args": [
+                    {
+                      "op": "x",
+                      "value": null,
+                      "power": null,
+                      "args": []
+                    }
+                  ]
+                }
+              ]
+            },
+            "neutron": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": -0.9996875701141893,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "multiply",
+                  "value": null,
+                  "power": null,
+                  "args": [
+                    {
+                      "op": "constant",
+                      "value": -1952.7636010808621,
+                      "power": null,
+                      "args": []
+                    },
+                    {
+                      "op": "power",
+                      "value": null,
+                      "power": 2,
+                      "args": [
+                        {
+                          "op": "x",
+                          "value": null,
+                          "power": null,
+                          "args": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "exchanges": [],
+        "halo": {
+          "scenario": "SHM",
+          "rho_GeV_cm3": 0.3,
+          "v0_kms": 220.0,
+          "vesc_kms": 544.0,
+          "vlab_kms": 232.0
+        },
+        "max_degree": 8
+      },
+      "result": {
+        "status": "scored",
+        "reward": 5.258615741955919,
+        "likelihood_improvement": 7.058615741955919,
+        "complexity": {
+          "score": 12.0,
+          "regular_blocks": 3,
+          "coefficient_slots": 8,
+          "polynomial_degree_sum": 20,
+          "exchange_blocks": 0,
+          "basis_invariant": false,
+          "definition": "Canonical polynomial slots in declared regular/chart coordinates; not invariant under arbitrary basis changes"
+        },
+        "penalty_weight": 0.15,
+        "complexity_penalty": 1.7999999999999998,
+        "fitted_signal_count": 0.9717952335290401,
+        "amplitude_scale": 0.0028730251066518327,
+        "fitted_coefficient_GeV_minus2": 2.8730251066518327e-11,
+        "fitted_max_partial_wave": 6.441695787524634e-05,
+        "signal_upper_from_unitarity": 58548308.28127683,
+        "best_nll": 578.6814893955806,
+        "null_nll": 582.2107972665585,
+        "active_chart_directions": [
+          1,
+          3,
+          4,
+          6,
+          9,
+          11,
+          12,
+          14
+        ],
+        "nr_operators": [
+          9,
+          10,
+          11
+        ],
+        "reference_selected_count": 117732.37964291169,
+        "matching_max_error": 0.0010439254034659133,
+        "optimizer_profiles": 1,
+        "optimizer_evaluations": 92,
+        "source_hash": "552db6dc3fccda93b67237021fad3c95cad8494193f462bf38cd23ef077a0645",
+        "evaluator_version": "deterministic-evaluator-0.9.1",
+        "version": "f-lz-measured-1.2.0",
+        "background": "activity_selection",
+        "background_inputs": {
+          "configs/lz_ec_measured_inputs_20261012.json": "8744721efa9d2140188c2ae8e162c8f439620423734f00eedb1ab2fe80bf4089",
+          "data/lz_ec_rare_sources_20261012/extracted_inputs.json": "1086988b0687fe0ad79d28d59fab737eb4a2a9793a226cf020cbb7eb64513b02",
+          "benchmarks/lz_ec_measured.py": "0baa3bbb0f3c2976bfbb75ec6e38d0d839689f1f323682565209288f281c6bdd",
+          "src/dm_discovery/lz_ec_measured.py": "7c6dd49e48b87b3be1e7f0b2a5a031a2e794d957e9886339b477fcd74df35525",
+          "benchmarks/lz_2d_response_v1_20261010/moments.csv": "7f4adbd15c54f90c5eef89835511de24a346a87f64dee8cafd2f241792c3e77d",
+          "data/lz_release_network_20260922T212400Z/HEPData_182472_v1_yaml.tar.gz": "c1191aea9ee7935ca1e7a13368227dea8710f5b3bb0433007f88f886073bc91c"
+        },
+        "background_bank_hash": "bd75c5955c60dd88396f02c56bc99796d818665c9963a9aaa6979fe0d4de2e3d",
+        "signal_kernel": "5d711ec334d58c3021a64e2b55bdf469a2c9bad2c2ada0b32c64cf8051bae77d",
+        "nuclear_bank": "fc571b9e1c5672f90c7b8e6dcc6bb27b6cd1f2244d80881728e290197db228d5",
+        "dataset_hash": "7a59d16e50a64c24278c0e408ab5174a55b9c7e81a5903e5ae9c1e4580b3685e",
+        "inference_tier": "approximate_recast",
+        "local_pvalue": null,
+        "global_pvalue": null,
+        "official_reproduction": false
+      }
+    },
+    {
+      "trial": 1,
+      "parameters": {
+        "log10_mass_GeV": 3.151099632647923,
+        "delta_keV": 363.3560623082498,
+        "neutron_proton_ratio": 0.1676166994192334,
+        "relative_1": 0.0,
+        "slope": 0.0
+      },
+      "x": [
+        3.151099632647923,
+        363.3560623082498,
+        0.1676166994192334,
+        0.0,
+        0.0
+      ],
+      "candidate": {
+        "name": "A14_A2_sparse_start",
+        "mass_GeV": 1416.1186182194074,
+        "delta_keV": 363.3560623082498,
+        "species": "Dirac",
+        "reference_GeV": 0.25,
+        "coefficient_GeV_minus2": 1e-08,
+        "blocks": [
+          {
+            "direction": 13,
+            "contact": null,
+            "proton": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": 6944788.682683639,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "power",
+                  "value": null,
+                  "power": 0,
+                  "args": [
+                    {
+                      "op": "x",
+                      "value": null,
+                      "power": null,
+                      "args": []
+                    }
+                  ]
+                },
+                {
+                  "op": "add",
+                  "value": null,
+                  "power": null,
+                  "args": [
+                    {
+                      "op": "constant",
+                      "value": 1.0,
+                      "power": null,
+                      "args": []
+                    },
+                    {
+                      "op": "multiply",
+                      "value": null,
+                      "power": null,
+                      "args": [
+                        {
+                          "op": "constant",
+                          "value": 0.0,
+                          "power": null,
+                          "args": []
+                        },
+                        {
+                          "op": "x",
+                          "value": null,
+                          "power": null,
+                          "args": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "neutron": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": 0.1676166994192334,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "multiply",
+                  "value": null,
+                  "power": null,
+                  "args": [
+                    {
+                      "op": "constant",
+                      "value": 6944788.682683639,
+                      "power": null,
+                      "args": []
+                    },
+                    {
+                      "op": "power",
+                      "value": null,
+                      "power": 0,
+                      "args": [
+                        {
+                          "op": "x",
+                          "value": null,
+                          "power": null,
+                          "args": []
+                        }
+                      ]
+                    },
+                    {
+                      "op": "add",
+                      "value": null,
+                      "power": null,
+                      "args": [
+                        {
+                          "op": "constant",
+                          "value": 1.0,
+                          "power": null,
+                          "args": []
+                        },
+                        {
+                          "op": "multiply",
+                          "value": null,
+                          "power": null,
+                          "args": [
+                            {
+                              "op": "constant",
+                              "value": 0.0,
+                              "power": null,
+                              "args": []
+                            },
+                            {
+                              "op": "x",
+                              "value": null,
+                              "power": null,
+                              "args": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "direction": 1,
+            "contact": null,
+            "proton": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": 0.0,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "power",
+                  "value": null,
+                  "power": 1,
+                  "args": [
+                    {
+                      "op": "x",
+                      "value": null,
+                      "power": null,
+                      "args": []
+                    }
+                  ]
+                }
+              ]
+            },
+            "neutron": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": 0.1676166994192334,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "multiply",
+                  "value": null,
+                  "power": null,
+                  "args": [
+                    {
+                      "op": "constant",
+                      "value": 0.0,
+                      "power": null,
+                      "args": []
+                    },
+                    {
+                      "op": "power",
+                      "value": null,
+                      "power": 1,
+                      "args": [
+                        {
+                          "op": "x",
+                          "value": null,
+                          "power": null,
+                          "args": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "exchanges": [],
+        "halo": {
+          "scenario": "SHM",
+          "rho_GeV_cm3": 0.3,
+          "v0_kms": 220.0,
+          "vesc_kms": 544.0,
+          "vlab_kms": 232.0
+        },
+        "max_degree": 8
+      },
+      "result": {
+        "status": "scored",
+        "reward": 8.24233720929642,
+        "likelihood_improvement": 8.54233720929642,
+        "complexity": {
+          "score": 2.0,
+          "regular_blocks": 1,
+          "coefficient_slots": 2,
+          "polynomial_degree_sum": 0,
+          "exchange_blocks": 0,
+          "basis_invariant": false,
+          "definition": "Canonical polynomial slots in declared regular/chart coordinates; not invariant under arbitrary basis changes"
+        },
+        "penalty_weight": 0.15,
+        "complexity_penalty": 0.3,
+        "fitted_signal_count": 0.971065392987483,
+        "amplitude_scale": 1.5443605495250705,
+        "fitted_coefficient_GeV_minus2": 1.5443605495250707e-08,
+        "fitted_max_partial_wave": 0.00037831037077755544,
+        "signal_upper_from_unitarity": 1696258.323333081,
+        "best_nll": 577.9396286619103,
+        "null_nll": 582.2107972665585,
+        "active_chart_directions": [
+          13
+        ],
+        "nr_operators": [
+          6,
+          13
+        ],
+        "reference_selected_count": 0.4071468496424115,
+        "matching_max_error": 0.02358650743457112,
+        "optimizer_profiles": 1,
+        "optimizer_evaluations": 97,
+        "source_hash": "552db6dc3fccda93b67237021fad3c95cad8494193f462bf38cd23ef077a0645",
+        "evaluator_version": "deterministic-evaluator-0.9.1",
+        "version": "f-lz-measured-1.2.0",
+        "background": "activity_selection",
+        "background_inputs": {
+          "configs/lz_ec_measured_inputs_20261012.json": "8744721efa9d2140188c2ae8e162c8f439620423734f00eedb1ab2fe80bf4089",
+          "data/lz_ec_rare_sources_20261012/extracted_inputs.json": "1086988b0687fe0ad79d28d59fab737eb4a2a9793a226cf020cbb7eb64513b02",
+          "benchmarks/lz_ec_measured.py": "0baa3bbb0f3c2976bfbb75ec6e38d0d839689f1f323682565209288f281c6bdd",
+          "src/dm_discovery/lz_ec_measured.py": "7c6dd49e48b87b3be1e7f0b2a5a031a2e794d957e9886339b477fcd74df35525",
+          "benchmarks/lz_2d_response_v1_20261010/moments.csv": "7f4adbd15c54f90c5eef89835511de24a346a87f64dee8cafd2f241792c3e77d",
+          "data/lz_release_network_20260922T212400Z/HEPData_182472_v1_yaml.tar.gz": "c1191aea9ee7935ca1e7a13368227dea8710f5b3bb0433007f88f886073bc91c"
+        },
+        "background_bank_hash": "bd75c5955c60dd88396f02c56bc99796d818665c9963a9aaa6979fe0d4de2e3d",
+        "signal_kernel": "5d711ec334d58c3021a64e2b55bdf469a2c9bad2c2ada0b32c64cf8051bae77d",
+        "nuclear_bank": "fc571b9e1c5672f90c7b8e6dcc6bb27b6cd1f2244d80881728e290197db228d5",
+        "dataset_hash": "7a59d16e50a64c24278c0e408ab5174a55b9c7e81a5903e5ae9c1e4580b3685e",
+        "inference_tier": "approximate_recast",
+        "local_pvalue": null,
+        "global_pvalue": null,
+        "official_reproduction": false
+      }
+    },
+    {
+      "trial": 1,
+      "parameters": {
+        "log10_mass_GeV": 3.151099632647923,
+        "delta_keV": 363.3560623082498,
+        "neutron_proton_ratio": 0.1676166994192334,
+        "relative_1": -2.302514031620171,
+        "slope": 0.0
+      },
+      "x": [
+        3.151099632647923,
+        363.3560623082498,
+        0.1676166994192334,
+        -2.302514031620171,
+        0.0
+      ],
+      "candidate": {
+        "name": "A14_A2_mixed_start",
+        "mass_GeV": 1416.1186182194074,
+        "delta_keV": 363.3560623082498,
+        "species": "Dirac",
+        "reference_GeV": 0.25,
+        "coefficient_GeV_minus2": 1e-08,
+        "blocks": [
+          {
+            "direction": 13,
+            "contact": null,
+            "proton": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": 6944788.682683639,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "power",
+                  "value": null,
+                  "power": 0,
+                  "args": [
+                    {
+                      "op": "x",
+                      "value": null,
+                      "power": null,
+                      "args": []
+                    }
+                  ]
+                },
+                {
+                  "op": "add",
+                  "value": null,
+                  "power": null,
+                  "args": [
+                    {
+                      "op": "constant",
+                      "value": 1.0,
+                      "power": null,
+                      "args": []
+                    },
+                    {
+                      "op": "multiply",
+                      "value": null,
+                      "power": null,
+                      "args": [
+                        {
+                          "op": "constant",
+                          "value": 0.0,
+                          "power": null,
+                          "args": []
+                        },
+                        {
+                          "op": "x",
+                          "value": null,
+                          "power": null,
+                          "args": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "neutron": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": 0.1676166994192334,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "multiply",
+                  "value": null,
+                  "power": null,
+                  "args": [
+                    {
+                      "op": "constant",
+                      "value": 6944788.682683639,
+                      "power": null,
+                      "args": []
+                    },
+                    {
+                      "op": "power",
+                      "value": null,
+                      "power": 0,
+                      "args": [
+                        {
+                          "op": "x",
+                          "value": null,
+                          "power": null,
+                          "args": []
+                        }
+                      ]
+                    },
+                    {
+                      "op": "add",
+                      "value": null,
+                      "power": null,
+                      "args": [
+                        {
+                          "op": "constant",
+                          "value": 1.0,
+                          "power": null,
+                          "args": []
+                        },
+                        {
+                          "op": "multiply",
+                          "value": null,
+                          "power": null,
+                          "args": [
+                            {
+                              "op": "constant",
+                              "value": 0.0,
+                              "power": null,
+                              "args": []
+                            },
+                            {
+                              "op": "x",
+                              "value": null,
+                              "power": null,
+                              "args": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "direction": 1,
+            "contact": null,
+            "proton": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": -323148.60001890134,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "power",
+                  "value": null,
+                  "power": 1,
+                  "args": [
+                    {
+                      "op": "x",
+                      "value": null,
+                      "power": null,
+                      "args": []
+                    }
+                  ]
+                }
+              ]
+            },
+            "neutron": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": 0.1676166994192334,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "multiply",
+                  "value": null,
+                  "power": null,
+                  "args": [
+                    {
+                      "op": "constant",
+                      "value": -323148.60001890134,
+                      "power": null,
+                      "args": []
+                    },
+                    {
+                      "op": "power",
+                      "value": null,
+                      "power": 1,
+                      "args": [
+                        {
+                          "op": "x",
+                          "value": null,
+                          "power": null,
+                          "args": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "exchanges": [],
+        "halo": {
+          "scenario": "SHM",
+          "rho_GeV_cm3": 0.3,
+          "v0_kms": 220.0,
+          "vesc_kms": 544.0,
+          "vlab_kms": 232.0
+        },
+        "max_degree": 8
+      },
+      "result": {
+        "status": "scored",
+        "reward": 7.848081885574129,
+        "likelihood_improvement": 8.523081885574129,
+        "complexity": {
+          "score": 4.5,
+          "regular_blocks": 2,
+          "coefficient_slots": 4,
+          "polynomial_degree_sum": 2,
+          "exchange_blocks": 0,
+          "basis_invariant": false,
+          "definition": "Canonical polynomial slots in declared regular/chart coordinates; not invariant under arbitrary basis changes"
+        },
+        "penalty_weight": 0.15,
+        "complexity_penalty": 0.6749999999999999,
+        "fitted_signal_count": 0.9710626869310112,
+        "amplitude_scale": 1.4985188115662813,
+        "fitted_coefficient_GeV_minus2": 1.4985188115662814e-08,
+        "fitted_max_partial_wave": 0.0007864349308838382,
+        "signal_upper_from_unitarity": 392519.9049005353,
+        "best_nll": 577.9492563237715,
+        "null_nll": 582.2107972665585,
+        "active_chart_directions": [
+          1,
+          13
+        ],
+        "nr_operators": [
+          6,
+          10,
+          13
+        ],
+        "reference_selected_count": 0.432437022376312,
+        "matching_max_error": 0.00045576594611401603,
+        "optimizer_profiles": 1,
+        "optimizer_evaluations": 97,
+        "source_hash": "552db6dc3fccda93b67237021fad3c95cad8494193f462bf38cd23ef077a0645",
+        "evaluator_version": "deterministic-evaluator-0.9.1",
+        "version": "f-lz-measured-1.2.0",
+        "background": "activity_selection",
+        "background_inputs": {
+          "configs/lz_ec_measured_inputs_20261012.json": "8744721efa9d2140188c2ae8e162c8f439620423734f00eedb1ab2fe80bf4089",
+          "data/lz_ec_rare_sources_20261012/extracted_inputs.json": "1086988b0687fe0ad79d28d59fab737eb4a2a9793a226cf020cbb7eb64513b02",
+          "benchmarks/lz_ec_measured.py": "0baa3bbb0f3c2976bfbb75ec6e38d0d839689f1f323682565209288f281c6bdd",
+          "src/dm_discovery/lz_ec_measured.py": "7c6dd49e48b87b3be1e7f0b2a5a031a2e794d957e9886339b477fcd74df35525",
+          "benchmarks/lz_2d_response_v1_20261010/moments.csv": "7f4adbd15c54f90c5eef89835511de24a346a87f64dee8cafd2f241792c3e77d",
+          "data/lz_release_network_20260922T212400Z/HEPData_182472_v1_yaml.tar.gz": "c1191aea9ee7935ca1e7a13368227dea8710f5b3bb0433007f88f886073bc91c"
+        },
+        "background_bank_hash": "bd75c5955c60dd88396f02c56bc99796d818665c9963a9aaa6979fe0d4de2e3d",
+        "signal_kernel": "5d711ec334d58c3021a64e2b55bdf469a2c9bad2c2ada0b32c64cf8051bae77d",
+        "nuclear_bank": "fc571b9e1c5672f90c7b8e6dcc6bb27b6cd1f2244d80881728e290197db228d5",
+        "dataset_hash": "7a59d16e50a64c24278c0e408ab5174a55b9c7e81a5903e5ae9c1e4580b3685e",
+        "inference_tier": "approximate_recast",
+        "local_pvalue": null,
+        "global_pvalue": null,
+        "official_reproduction": false
+      }
+    },
+    {
+      "trial": 45,
+      "parameters": {
+        "log10_mass_GeV": 3.4777251578211232,
+        "delta_keV": 374.7863469851296,
+        "neutron_proton_ratio": -1.0635263521006615,
+        "relative_1": 1.462211556513898,
+        "slope": 0.694945083887902
+      },
+      "x": [
+        3.4777251578211232,
+        374.7863469851296,
+        -1.0635263521006615,
+        1.462211556513898,
+        0.694945083887902
+      ],
+      "candidate": {
+        "name": "A14_A8_interference",
+        "mass_GeV": 3004.1745165770053,
+        "delta_keV": 374.7863469851296,
+        "species": "Dirac",
+        "reference_GeV": 0.25,
+        "coefficient_GeV_minus2": 1e-08,
+        "blocks": [
+          {
+            "direction": 13,
+            "contact": null,
+            "proton": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": 6944788.682683639,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "power",
+                  "value": null,
+                  "power": 0,
+                  "args": [
+                    {
+                      "op": "x",
+                      "value": null,
+                      "power": null,
+                      "args": []
+                    }
+                  ]
+                },
+                {
+                  "op": "add",
+                  "value": null,
+                  "power": null,
+                  "args": [
+                    {
+                      "op": "constant",
+                      "value": 1.0,
+                      "power": null,
+                      "args": []
+                    },
+                    {
+                      "op": "multiply",
+                      "value": null,
+                      "power": null,
+                      "args": [
+                        {
+                          "op": "constant",
+                          "value": 0.694945083887902,
+                          "power": null,
+                          "args": []
+                        },
+                        {
+                          "op": "x",
+                          "value": null,
+                          "power": null,
+                          "args": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "neutron": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": -1.0635263521006615,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "multiply",
+                  "value": null,
+                  "power": null,
+                  "args": [
+                    {
+                      "op": "constant",
+                      "value": 6944788.682683639,
+                      "power": null,
+                      "args": []
+                    },
+                    {
+                      "op": "power",
+                      "value": null,
+                      "power": 0,
+                      "args": [
+                        {
+                          "op": "x",
+                          "value": null,
+                          "power": null,
+                          "args": []
+                        }
+                      ]
+                    },
+                    {
+                      "op": "add",
+                      "value": null,
+                      "power": null,
+                      "args": [
+                        {
+                          "op": "constant",
+                          "value": 1.0,
+                          "power": null,
+                          "args": []
+                        },
+                        {
+                          "op": "multiply",
+                          "value": null,
+                          "power": null,
+                          "args": [
+                            {
+                              "op": "constant",
+                              "value": 0.694945083887902,
+                              "power": null,
+                              "args": []
+                            },
+                            {
+                              "op": "x",
+                              "value": null,
+                              "power": null,
+                              "args": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "direction": 7,
+            "contact": null,
+            "proton": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": 153223302871.16135,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "power",
+                  "value": null,
+                  "power": 0,
+                  "args": [
+                    {
+                      "op": "x",
+                      "value": null,
+                      "power": null,
+                      "args": []
+                    }
+                  ]
+                }
+              ]
+            },
+            "neutron": {
+              "op": "multiply",
+              "value": null,
+              "power": null,
+              "args": [
+                {
+                  "op": "constant",
+                  "value": -1.0635263521006615,
+                  "power": null,
+                  "args": []
+                },
+                {
+                  "op": "multiply",
+                  "value": null,
+                  "power": null,
+                  "args": [
+                    {
+                      "op": "constant",
+                      "value": 153223302871.16135,
+                      "power": null,
+                      "args": []
+                    },
+                    {
+                      "op": "power",
+                      "value": null,
+                      "power": 0,
+                      "args": [
+                        {
+                          "op": "x",
+                          "value": null,
+                          "power": null,
+                          "args": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "exchanges": [],
+        "halo": {
+          "scenario": "SHM",
+          "rho_GeV_cm3": 0.3,
+          "v0_kms": 220.0,
+          "vesc_kms": 544.0,
+          "vlab_kms": 232.0
+        },
+        "max_degree": 8
+      },
+      "result": {
+        "status": "scored",
+        "reward": 7.759714526202106,
+        "likelihood_improvement": 8.584714526202106,
+        "complexity": {
+          "score": 5.5,
+          "regular_blocks": 2,
+          "coefficient_slots": 6,
+          "polynomial_degree_sum": 2,
+          "exchange_blocks": 0,
+          "basis_invariant": false,
+          "definition": "Canonical polynomial slots in declared regular/chart coordinates; not invariant under arbitrary basis changes"
+        },
+        "penalty_weight": 0.15,
+        "complexity_penalty": 0.825,
+        "fitted_signal_count": 0.9710679652294958,
+        "amplitude_scale": 0.8145455949839453,
+        "fitted_coefficient_GeV_minus2": 8.145455949839453e-09,
+        "fitted_max_partial_wave": 0.0026123617728226987,
+        "signal_upper_from_unitarity": 35573.20506950226,
+        "best_nll": 577.9184400034575,
+        "null_nll": 582.2107972665585,
+        "active_chart_directions": [],
+        "nr_operators": [
+          6,
+          13,
+          14
+        ],
+        "reference_selected_count": 1.4635879613250806,
+        "matching_max_error": 0.00820846267565272,
+        "optimizer_profiles": 1,
+        "optimizer_evaluations": 96,
+        "source_hash": "552db6dc3fccda93b67237021fad3c95cad8494193f462bf38cd23ef077a0645",
+        "evaluator_version": "deterministic-evaluator-0.9.1",
+        "version": "f-lz-measured-1.2.0",
+        "background": "activity_selection",
+        "background_inputs": {
+          "configs/lz_ec_measured_inputs_20261012.json": "8744721efa9d2140188c2ae8e162c8f439620423734f00eedb1ab2fe80bf4089",
+          "data/lz_ec_rare_sources_20261012/extracted_inputs.json": "1086988b0687fe0ad79d28d59fab737eb4a2a9793a226cf020cbb7eb64513b02",
+          "benchmarks/lz_ec_measured.py": "0baa3bbb0f3c2976bfbb75ec6e38d0d839689f1f323682565209288f281c6bdd",
+          "src/dm_discovery/lz_ec_measured.py": "7c6dd49e48b87b3be1e7f0b2a5a031a2e794d957e9886339b477fcd74df35525",
+          "benchmarks/lz_2d_response_v1_20261010/moments.csv": "7f4adbd15c54f90c5eef89835511de24a346a87f64dee8cafd2f241792c3e77d",
+          "data/lz_release_network_20260922T212400Z/HEPData_182472_v1_yaml.tar.gz": "c1191aea9ee7935ca1e7a13368227dea8710f5b3bb0433007f88f886073bc91c"
+        },
+        "background_bank_hash": "bd75c5955c60dd88396f02c56bc99796d818665c9963a9aaa6979fe0d4de2e3d",
+        "signal_kernel": "5d711ec334d58c3021a64e2b55bdf469a2c9bad2c2ada0b32c64cf8051bae77d",
+        "nuclear_bank": "fc571b9e1c5672f90c7b8e6dcc6bb27b6cd1f2244d80881728e290197db228d5",
+        "dataset_hash": "7a59d16e50a64c24278c0e408ab5174a55b9c7e81a5903e5ae9c1e4580b3685e",
+        "inference_tier": "approximate_recast",
+        "local_pvalue": null,
+        "global_pvalue": null,
+        "official_reproduction": false
+      }
+    }
+  ],
+  "local_pvalue": null,
+  "global_pvalue": null
+}

@@ -1,0 +1,89 @@
+% Original vector artwork, editable in Overleaf. No external raster assets.
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,
+ card/.style={draw=#1,fill=white,rounded corners=2pt,line width=.8pt,
+ minimum width=4.12cm,minimum height=3.66cm,inner sep=0pt},
+ body/.style={font=\fontsize{8}{9.5}\selectfont,align=center,text width=3.86cm,inner sep=0pt},
+ flow/.style={-{Latex[length=2.4mm]},draw=muted,line width=.9pt}]
+\foreach \x/\name/\col in {0/n1/physics,4.65/n2/agent,9.3/n3/physics,13.95/n4/physics}{
+ \node[card=\col] (\name) at (\x,0) {};
+ \fill[\col!11] (\x-2.02,1.28) rectangle (\x+2.02,1.78);
+}
+\foreach \x/\name/\col in {4.65/n7/agent,9.3/n6/data,13.95/n5/physics}{
+ \node[card=\col] (\name) at (\x,-4.85) {};
+ \fill[\col!11] (\x-2.02,-3.57) rectangle (\x+2.02,-3.07);
+}
+\foreach \x/\y/\num/\title/\col in {
+ 0/0/1/Amplitude grammar/physics,
+ 4.65/0/2/Agent proposal/agent,
+ 9.3/0/3/Build and optimize/physics,
+ 13.95/0/4/Consistency gates/physics,
+ 13.95/-4.85/5/Forward physics/physics,
+ 9.3/-4.85/6/LZ likelihood/data,
+ 4.65/-4.85/7/Memory and reward/agent}{
+ \node[circle,fill=\col,text=white,font=\sffamily\bfseries\fontsize{9}{10}\selectfont,
+ inner sep=2.5pt] at (\x-1.76,\y+1.53) {\num};
+ \node[anchor=west,font=\sffamily\bfseries\fontsize{9}{10}\selectfont,text=\col]
+ at (\x-1.48,\y+1.53) {\title};
+}
+\node[body] at (0,-.22) {
+ $\{\A_1,\ldots,\A_{16}\}$\\[4pt]
+ \tikz[baseline]{\node[draw=physics!55,rounded corners=2pt,fill=physics!3,inner sep=4pt]
+ {$c\,,\ x\,,\ y\,,\ +\,,\ \times\,,\ (\cdot)^n$};}\\[5pt]
+ Regular covariant blocks\\[4pt]
+ Registered poles and cuts\\[4pt]
+ Finite expression budget};
+\node[body] at (4.65,-.22) {
+ Select active directions\\[4pt]
+ Compose $\bm F^{p,n}(s,t)$\\[5pt]
+ \tikz[baseline]{\node[draw=agent!65,rounded corners=2pt,fill=agent!4,
+ font=\sffamily\fontsize{7.5}{9}\selectfont,inner sep=4pt]
+ {support + functions + bounds};}\\[5pt]
+ Use verified feedback};
+\node[body] at (9.3,-.22) {
+ $\displaystyle\M_N=\sum_{a=1}^{16}F_a^N\A_a$\\[6pt]
+ $\theta=(m_a,\delta,r_{np},r_j,b)$\\[5pt]
+ Differential evolution\\[5pt]
+ Evaluate full spin matrices};
+\node[body] at (13.95,-.22) {
+ Dimensions + channel relations\\[4pt]
+ Locality / poles / cuts\\[4pt]
+ Spin-resolved NR checks\\[4pt]
+ Finalist partial-wave bounds\\[4pt]
+ \textcolor{muted}{Record failures explicitly}};
+\node[body] at (13.95,-5.07) {
+ $\M_N\ \longrightarrow\ c_i^N\mathcal O_i$\\[6pt]
+ $R_k^{\tau\tau'}W_{k,T}^{\tau\tau'}$\\[6pt]
+ $dR_T/dE_R\ \longrightarrow\ s_{rb}$\\[6pt]
+ Nucleus $\to$ halo $\to$ detector};
+\node[body] at (9.3,-5.07) {
+ $\Lik(D|\Theta,\eta)$\\[6pt]
+ Science + veto samples\\[4pt]
+ Shared nuisance profile\\[4pt]
+ Frozen measured-EC model\\[5pt]
+ \textcolor{data}{Conditional recast}};
+\node[body] at (4.65,-5.07) {
+ $q=2\Delta\log\Lik$\\[4pt]
+ $\mathcal R=q-0.15C$\\[6pt]
+ Fits + failures + provenance\\[5pt]
+ Refine / add / delete blocks};
+\draw[flow] (n1.east)--(n2.west);
+\draw[flow] (n2.east)--(n3.west);
+\draw[flow] (n3.east)--(n4.west);
+\draw[flow] (n4.south)--(n5.north);
+\draw[flow] (n5.west)--(n6.east);
+\draw[flow] (n6.west)--(n7.east);
+\draw[flow] (n7.north)--(n2.south)
+ node[midway,left,font=\fontsize{8.2}{10}\selectfont\itshape,text=agent] {next structure};
+\draw[flow,dashed] (n6.north)--(n3.south)
+ node[midway,right,font=\fontsize{8.2}{10}\selectfont\itshape] {DE updates $\theta$};
+\foreach \y/\col/\label in {-3.8/agent/Proposal and memory,-4.42/physics/Deterministic physics,-5.04/data/Experimental likelihood}{
+ \draw[draw=\col,fill=\col!11,rounded corners=1.5pt]
+ (-1.95,\y-.16) rectangle (-1.48,\y+.16);
+ \node[anchor=west,font=\fontsize{8.8}{10}\selectfont]
+ at (-1.33,\y) {\label};
+}
+\node[font=\fontsize{8.2}{10}\selectfont,align=left,text=muted,
+ text width=3.75cm,anchor=west] at (-1.95,-6.04)
+ {Executed pilot:\\3 feedback rounds + DE controls.};
+\end{tikzpicture}}

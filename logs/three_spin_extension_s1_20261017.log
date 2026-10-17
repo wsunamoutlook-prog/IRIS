@@ -1,0 +1,86 @@
+Traceback (most recent call last):
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/benchmarks/three_spin_extension_worker_20261017.py", line 69, in <module>
+    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--spin',type=float,required=True);p.add_argument('--parent',type=Path,required=True);a=p.parse_args();Worker(a.output,a.spin,a.parent).run()
+                                                                                                                                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/benchmarks/three_spin_extension_worker_20261017.py", line 35, in run
+    if not any(r['key']==key for r in self.results):self.cell(spin,branch,rnd)
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/benchmarks/three_spin_search_20261017.py", line 149, in cell
+    de=differential_evolution(objective,bb,init=pop,rng=rng,maxiter=1,polish=False,tol=0,atol=0,workers=1,updating='immediate')
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/.venv/lib/python3.12/site-packages/scipy/_lib/_util.py", line 306, in wrapper
+    return fun(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/.venv/lib/python3.12/site-packages/scipy/optimize/_differentialevolution.py", line 533, in differential_evolution
+    ret = solver.solve()
+          ^^^^^^^^^^^^^^
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/.venv/lib/python3.12/site-packages/scipy/optimize/_differentialevolution.py", line 1219, in solve
+    self._calculate_population_energies(
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/.venv/lib/python3.12/site-packages/scipy/optimize/_differentialevolution.py", line 1395, in _calculate_population_energies
+    calc_energies = list(
+                    ^^^^^
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/.venv/lib/python3.12/site-packages/scipy/_lib/_util.py", line 529, in __call__
+    return self.f(x, *self.args)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/benchmarks/three_spin_search_20261017.py", line 144, in objective
+    fit=self.alternative(self.engine,key+str(self.objectives),warm,self.null);warm=fit['evaluation']['parameters']
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/benchmarks/scalar_space_search_20261016.py", line 61, in alternative
+    fit=self.profile(e,key,warm=warm)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/benchmarks/three_spin_extension_worker_20261017.py", line 29, in profile
+    return super().profile(*args,**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/benchmarks/three_spin_profile_polish_20261017.py", line 12, in profile
+    try:return super().profile(e,key,fixed,warm)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/benchmarks/scalar_space_search_20261016.py", line 49, in profile
+    fit=e.profile(fixed,warm=start,max_evaluations=5000,tolerance=5e-5)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/src/dm_discovery/sm_alternatives.py", line 85, in profile
+    return super().profile(fixed,**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/src/dm_discovery/atmospheric_likelihood.py", line 91, in profile
+    return super().profile(fixed, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/src/dm_discovery/lz_ec_measured.py", line 321, in profile
+    r=minimize(fun,x0[free],jac=True,method='SLSQP',bounds=list(zip(self.lower[free],self.upper[free])),
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/.venv/lib/python3.12/site-packages/scipy/optimize/_minimize.py", line 796, in minimize
+    res = _minimize_slsqp(fun, x0, args, jac, bounds,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/.venv/lib/python3.12/site-packages/scipy/optimize/_slsqp_py.py", line 529, in _minimize_slsqp
+    fx = sf.fun(x)
+         ^^^^^^^^^
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/.venv/lib/python3.12/site-packages/scipy/optimize/_differentiable_functions.py", line 394, in fun
+    self._update_fun()
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/.venv/lib/python3.12/site-packages/scipy/optimize/_differentiable_functions.py", line 362, in _update_fun
+    fx = self._wrapped_fun(self.x)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/.venv/lib/python3.12/site-packages/scipy/_lib/_util.py", line 544, in __call__
+    fx = self.f(np.copy(x), *self.args)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/.venv/lib/python3.12/site-packages/scipy/optimize/_optimize.py", line 80, in __call__
+    self._compute_if_needed(x, *args)
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/.venv/lib/python3.12/site-packages/scipy/optimize/_optimize.py", line 74, in _compute_if_needed
+    fg = self.fun(x, *args)
+         ^^^^^^^^^^^^^^^^^^
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/src/dm_discovery/lz_ec_measured.py", line 314, in fun
+    val,grad,_,_=self._compute(x)
+                 ^^^^^^^^^^^^^^^^
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/src/dm_discovery/sm_alternatives.py", line 72, in _compute
+    nll,grad,mu,aux=super()._compute(x)
+                    ^^^^^^^^^^^^^^^^^^^
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/src/dm_discovery/lz_ec_measured.py", line 256, in _compute
+    mu,jac,_=self.prediction(x);b=self.base;z=x[self.cindices]
+             ^^^^^^^^^^^^^^^^^^
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/src/dm_discovery/sm_alternatives.py", line 48, in prediction
+    mu,jac,components=super().prediction(x)
+                      ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/src/dm_discovery/atmospheric_likelihood.py", line 42, in prediction
+    mu, jac, components = super().prediction(x)
+                          ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/src/dm_discovery/lz_ec_measured.py", line 251, in prediction
+    jac[sl]+=(x[j]*fraction*dv+x[j]*df[:,None]*v).T
+    ~~~^^^^
+KeyboardInterrupt

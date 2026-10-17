@@ -1,0 +1,24 @@
+128 max ratio error 1.191051739012595e-10
+129 max ratio error 3.3125852698799864e-11
+130 max ratio error 1.0415751221104718e-12
+Traceback (most recent call last):
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/benchmarks/complete_scalar_nuclear_20261016.py", line 86, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/benchmarks/complete_scalar_nuclear_20261016.py", line 51, in main
+    raw,meta=run_reference(out,f'{A}_bank','export17',density,'ws',54,A-54,np.r_[energy,checks]*n/(A*.938272),ctrl);ledger.append(meta);W=table(raw)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/benchmarks/nuclear_density_reference.py", line 66, in run_reference
+    result = subprocess.run([str(BINARIES[variant])], input=text, cwd=run,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.2/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.2/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.2/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 2114, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/opt/homebrew/Cellar/python@3.12/3.12.2/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 1253, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '['/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/.runtime/dmscatter-isospin-reference-20261016/bin/dmscatter']' timed out after 30 seconds

@@ -1,0 +1,66 @@
+/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/data/acquisition_round5_xenon/source/xenon1t_approximate_nuclear_recoil_likelihood-e4632582c5e17187c29f04f8bede7ed09c10c79d/xe_likelihood/binwise_inference.py:331: SyntaxWarning: invalid escape sequence '\m'
+  plt.plot(self.true_energy_bins, self.binned_signal_model, label="E$_\mathrm{true}$")
+/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/data/acquisition_round5_xenon/source/xenon1t_approximate_nuclear_recoil_likelihood-e4632582c5e17187c29f04f8bede7ed09c10c79d/xe_likelihood/binwise_inference.py:332: SyntaxWarning: invalid escape sequence '\m'
+  plt.plot(self.reconstructed_energy_bins, self.spectrum_in_reconstructed_bins, label="E$_\mathrm{rec}$")
+/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/.venv/lib/python3.12/site-packages/scipy/optimize/_optimize.py:2540: RuntimeWarning: invalid value encountered in scalar multiply
+  tmp2 = (x - v) * (fx - fw)
+/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/.venv/lib/python3.12/site-packages/scipy/optimize/_optimize.py:2541: RuntimeWarning: invalid value encountered in scalar subtract
+  p = (x - v) * tmp2 - (x - w) * tmp1
+{
+  "status": "completed_fixed_template_comparison",
+  "analysis_id": "round5-XENON1T-50GeV-SI-public-template",
+  "inference_tier": "approximate_recast",
+  "dataset_hash": "13850facdec61c3bd728db5b7108ba8a3625c6f39b96f3130c500bfa9a6ef2a6",
+  "evaluator_version": "xenon-binwise-independent-reference-v1",
+  "project_evaluator_version": "deterministic-evaluator-0.4.0",
+  "source_hash": "7fd6aa98e2378f671328454fd8450639a285e2ba46ac7bb3533cfb7642b387a7",
+  "upstream_commit": "e4632582c5e17187c29f04f8bede7ed09c10c79d",
+  "upstream_compatibility": "Runtime brentq scalar coercion only; unmodified source files. Initial failure retained in logs/round5/xenon_fixed_initial.log.",
+  "true_energy_support_keV": [
+    0.875,
+    70.125
+  ],
+  "response_includes_efficiency": true,
+  "counts_comparison_max_relative_error": 1.7271442356760267e-08,
+  "expected_events_at_1e_minus45": 173.56016484763217,
+  "observed_bins": 80,
+  "comparisons": [
+    {
+      "method": "asymptotic",
+      "independent_limit_cm2": 5.3674278233065785e-47,
+      "upstream_limit_cm2": 5.367427820655448e-47,
+      "relative_error": 4.939295639161401e-10,
+      "predeclared_tolerance": 0.005,
+      "published_full_analysis_limit_cm2": 5.26e-47,
+      "difference_from_full_analysis": 0.020423540552581443,
+      "within_declared_10pct": true
+    },
+    {
+      "method": "conservative_Neyman_envelope",
+      "independent_limit_cm2": 5.467636263430113e-47,
+      "upstream_limit_cm2": 5.467636261988535e-47,
+      "relative_error": 2.636566520664019e-10,
+      "predeclared_tolerance": 0.005,
+      "published_full_analysis_limit_cm2": 5.26e-47,
+      "difference_from_full_analysis": 0.03947457479659944,
+      "within_declared_10pct": true
+    }
+  ],
+  "best_cross_section_cm2": 0.0,
+  "global_pvalue": null,
+  "physics_calls": 1,
+  "statistics": "two finite fixed-model limit computations; no structure search or new toys",
+  "signal_source": "Unmodified official 50-GeV SI template over entire response support; project rate only compared on [1,38]keV",
+  "limitations": "Public binwise approximate likelihood and provided Neyman threshold. Not full event-level reconstruction; does not validate project nuclear/detector engine at high energy; no LZ data or joint combination.",
+  "preflight": {
+    "data": "official collaboration-linked versioned tables",
+    "signal": "official fixed SI50 template covers full migration input",
+    "detector": "official migration matrix includes efficiency",
+    "inference": "official approximate binwise statistical representation only"
+  },
+  "sources": [
+    "https://xenonexperiment.org/public-data/",
+    "https://arxiv.org/abs/2210.07231",
+    "https://arxiv.org/abs/1805.12562"
+  ]
+}

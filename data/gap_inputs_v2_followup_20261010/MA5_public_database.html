@@ -1,0 +1,976 @@
+
+<!DOCTYPE html>
+<html lang="en-US">   <head>
+    <!-- # block head (placeholder in theme.html) -->
+        <!-- # block head (content inherited from layout.html) -->
+    <title>
+      PublicAnalysisDatabase     – MadAnalysis5
+
+    </title>
+
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <!--[if IE]><script>
+        if (/^#__msie303:/.test(window.location.hash))
+        window.location.replace(window.location.hash.replace(/^#__msie303:/, '#'));
+        </script><![endif]-->
+
+    <link rel="start"  href="/projects/madanalysis/wiki" />
+    <link rel="search"  href="/projects/madanalysis/search" />
+    <link rel="help"  href="/projects/madanalysis/wiki/TracGuide" />
+    <link rel="stylesheet"  href="/projects/madanalysis/chrome/common/css/trac.css" type="text/css" />
+    <link rel="stylesheet"  href="/projects/madanalysis/chrome/common/css/wiki.css" type="text/css" />
+    <link rel="icon"  href="/projects/madanalysis/chrome/common/trac.ico" type="image/x-icon" />
+    <link rel="alternate"  href="/projects/madanalysis/wiki/PublicAnalysisDatabase?format=txt" title="Plain Text" type="text/x-trac-wiki" />
+    <noscript>
+      <style>
+        .trac-noscript { display: none !important }
+      </style>     </noscript>
+    <script src="/projects/madanalysis/chrome/common/js/jquery.js"></script>
+    <script src="/projects/madanalysis/chrome/common/js/babel.js"></script>
+    <script src="/projects/madanalysis/chrome/common/js/trac.js"></script>
+    <script src="/projects/madanalysis/chrome/common/js/search.js"></script>
+    <script src="/projects/madanalysis/chrome/common/js/folding.js"></script>
+    <script src="/projects/madanalysis/chrome/common/js/wiki.js"></script>
+    <script>
+      jQuery(function($) {
+        $(".trac-autofocus").focus();
+        $(".trac-target-new").attr("target", "_blank");
+        if ($.ui) { /* is jquery-ui added? */
+          $(".trac-datepicker:not([readonly])")
+            .prop("autocomplete", "off").datepicker();
+          // Input current date when today is pressed.
+          var _goToToday = $.datepicker._gotoToday;
+          $.datepicker._gotoToday = function(id) {
+            _goToToday.call(this, id);
+            this._selectDate(id)
+          };
+          $(".trac-datetimepicker:not([readonly])")
+            .prop("autocomplete", "off").datetimepicker();
+        }
+        $(".trac-disable").disableSubmit(".trac-disable-determinant");
+        setTimeout(function() { $(".trac-scroll").scrollToTop() }, 1);
+        $(".trac-disable-on-submit").disableOnSubmit();
+      });
+    </script>
+    <!--   # include 'site_head.html' (layout.html) -->
+    <!--   end of site_head.html -->
+    <!-- # endblock head (content inherited from layout.html) -->
+
+
+    <script>
+      jQuery(function($) {
+        wikiColumn($("#wikipage"));
+      });
+    </script>
+    <!-- # endblock head (placeholder in theme.html) -->
+  </head> 
+  <body>
+    <!-- # block body (content inherited from theme.html) -->
+    <!--   # include 'site_header.html' (theme.html) -->
+    <!--   end of site_header.html -->
+
+    <div id="banner">
+      <div id="header">
+        <a id="logo"
+           href="/projects/madanalysis">
+          <img  alt="MadAnalysis" height="53" src="/projects/madanalysis/chrome/site/MA5.jpg" width="182" /></a>
+
+
+      </div>
+      <form id="search" action="/projects/madanalysis/search" method="get">
+      </form>
+          <div id="metanav" class="nav">
+      <ul><li  class="first"><a href="/projects/madanalysis/login">Login</a></li><li ><a href="/projects/madanalysis/prefs">Preferences</a></li><li ><a href="/projects/madanalysis/wiki/TracGuide">Help/Guide</a></li><li  class="last"><a href="/projects/madanalysis/about">About Trac</a></li></ul>
+    </div>
+
+    </div>
+        <div id="mainnav" class="nav">
+      <ul><li  class="active first last"><a href="/projects/madanalysis/wiki">Wiki</a></li></ul>
+    </div>
+
+
+    <div id="main"
+         >
+
+<div id="pagepath" class="noprint">
+<a class="pathentry first" title="View WikiStart"
+   href="/projects/madanalysis/wiki">wiki:</a><a href="/projects/madanalysis/wiki/PublicAnalysisDatabase"
+     title="View PublicAnalysisDatabase"
+     class="pathentry">PublicAnalysisDatabase</a></div>      <div id="ctxtnav" class="nav">
+        <h2>Context Navigation</h2>
+        <ul>
+          <li  class="first"><a href="/projects/madanalysis/wiki/WikiStart">Start Page</a></li>
+          <li ><a href="/projects/madanalysis/wiki/TitleIndex">Index</a></li>
+          <li  class="last"><a href="/projects/madanalysis/wiki/PublicAnalysisDatabase?action=history">History</a></li>
+        </ul>
+        <hr />
+      </div>
+
+      
+
+      
+
+      <!-- # block content (placeholder in theme.html) -->
+    <div id="content" class="wiki narrow">
+
+      <div class="wikipage searchable">
+        <div id="wikipage" class="trac-content borderless"><h1 class="section" id="MadAnalysis5PublicAnalysisDatabasePADforrecastingLHCresults">MadAnalysis 5 Public Analysis Database (PAD) for recasting LHC results</h1>
+<div style="background: rgb(0,77,128); padding: 20px 20px; max-width: 425px; margin-left: 20px; margin-right: 30px; margin-bottom: 20px; float: right; border-radius: 20px">
+  <div style="border: 2px solid rgb(254,174,0); border-radius: 20px; padding: 40px; color: rgb(255,255,255)">
+    <h1 style="display: block; text-align: center; margin: 0; font-size: 25px"><span style="color: rgb(184,44,44)">WANTED:</span> Analysis codes</h1>
+    <p style="font-size: 13px; line-height:1.4; text-align: justify">
+Scientific reproducibility and data preservation solely depend on preserving analysis logic in a reinterpretable form. You can contribute to the HEP community by sharing the LHC recast you have implemented in the MadAnalysis 5 framework, through Public Analysis Database! Please send us your analysis code, detector card, info file and validation note to be included in PAD for public use.
+</p>
+<p style="font-size: 13px; line-height:1.4; text-align: justify; text-indent:20px">
+More information and examples can be found in the proceedings of <a href="https://doi.org/10.1142/S0217732321020016" style="color:white; font-weight:bold">the second MadAnalysis 5 Workshop on LHC recasting in Korea</a>. Analysis codes have been published, documented and got a DOI so that they can now be cited.
+</p>
+  </div>
+</div>
+<p>
+This page contains a collection of LHC analyses that have been implemented in the MadAnalysis 5 framework (in the expert mode) described in <a class="ext-link" href="http://arxiv.org/abs/1405.3982"><span class="icon">​</span>arXiv:1405.3982</a> and <a class="ext-link" href="http://arxiv.org/abs/1407.3278"><span class="icon">​</span>arXiv:1407.3278</a>. Extensive step-by-step lecture notes can be found in <a class="ext-link" href="http://arxiv.org/abs/1808.00480"><span class="icon">​</span>arXiv:1808.00480</a>, and documentation on the treatment of the theoretical uncertainties and high-luminosity extrapolations within the PAD can be found in <a class="ext-link" href="https://arxiv.org/abs/1910.11418"><span class="icon">​</span>arXiv:1910.11418</a>.
+</p>
+<p>
+The simulation of the response of the ATLAS and CMS detector can either be handled by Delphes 3, or through the new built-in SFS fast simulation relying on smearing and efficiency functions documented in <a class="ext-link" href="http://arxiv.org/abs/2006.09387"><span class="icon">​</span>arXiv:2006.09387</a> or <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/wiki/SFS"><span class="icon">​</span>here</a>.
+</p>
+<p>
+For each analysis, a commented C++ code is available for download, provided together with information on the analysis and references to relevant publications. Documentation on the careful validation associated with each implementation is also available. 
+</p>
+<hr />
+<p>
+Following the end of Inspire services for data storage, this framework has to be used with the future MadAnalysis 5 release, <em>i.e.</em> <a class="ext-link" href="https://github.com/MadAnalysis/madanalysis5/releases"><span class="icon">​</span>version 1.9.60</a>.
+</p>
+<p>
+In order to use the analyses implemented in the PAD, one needs to install a detector simulator and the corresponding library of recast analyses. Three options are available. 
+</p>
+<ul><li>The simulation of the detector response can be dealt with Delphes 3. The PAD installation can be achieved by typing <code>install delphes; install PAD</code> in the MadAnalysis 5 shell, and by then restarting the program. This setup concerns most run 2 analyses currently implemented.
+</li><li>The simulation of the detector response can be dealt with the SFS infrastructure relying on smearing and efficiency functions. The PAD installation can here be achieved by typing <code>install fastjet; install PADForSFS</code> in the MadAnalysis 5 shell, and by then restarting the program. For now, this alternative to Delphes 3 is rather new and only few analyses use it.
+</li><li>The simulation of the detector response can be dealt with the  MA5tune of Delphes 3 that is relevant for a good number of run 1 analyses. The PAD installation can be achieved by typing <code>install delphesMA5tune; install PADForMA5tune</code> in the MadAnalysis 5 shell, and by then restarting the program.
+</li></ul><p>
+Although we have various options for taking care of the detector simulation (SFS, Delphes and DelphesMA5tune), we recommend, when developing a new recasting code, to use the latest MA5 version linked to either the SFS framework, or the standard Delphes 3. The implementation of a new analysis is detailed in <a class="ext-link" href="http://arxiv.org/abs/1808.00480"><span class="icon">​</span>arXiv:1808.00480</a>, as well as <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/wiki/SFS"><span class="icon">​</span>here</a> for what concerns the SFS. In a nutshell, new analyses (within the PAD or separately) can be added by running the script <code>newAnalyzer.py</code> (located in <code>PAD/Build/SampleAnalyzer</code>), passing as an argument the name of the analysis of interest. For instance,
+</p>
+<pre class="wiki"> python newAnalyzer.py cms_sus_14_001 cms_sus_14_001
+</pre><p>
+will create and modify the necessary files for adding the analysis named cms_sus_14_001. In particular, a pair of header and source C++ files cms_sus_14_001.cpp and cms_sus_14_001.h is now available in the sub-directory <code>PAD/Build/SampleAnalyzer/User/Analyzer</code>. We can now either implement the analysis on our own, or replace the newly created files with those shared by somebody else (or downloaded from the list below in case the automatic PAD installation introduced above is not used).
+</p>
+<p>
+<em>We strongly encourage users to publish their implemented LHC analyses on the <a class="ext-link" href="https://dataverse.uclouvain.be/dataverse/madanalysis"><span class="icon">​</span>MadAnalysis 5 dataverse</a>.</em> This way they become individually citable. Please send us an email to get your recast code added to the dataverse and to the PAD. Recommendations regarding the proper validation are given in  <a class="ext-link" href="http://arxiv.org/abs/1407.3278"><span class="icon">​</span>arXiv:1407.3278</a> and <a class="ext-link" href="http://arxiv.org/abs/1808.00480"><span class="icon">​</span>arXiv:1808.00480</a>. Note that for every analysis that is part of the PAD, a detailed validation note is required. 
+</p>
+<p>
+For any information on the implementation of an analysis, on the database or on the expert mode of the program, please visit the 'Issues' section of our <a class="ext-link" href="https://github.com/MadAnalysis/madanalysis5"><span class="icon">​</span>GitHub page</a>.
+</p>
+<hr />
+<p>
+In order to test a new physics signal (corresponding to a Monte Carlo sample mysample.hep.gz or mysample.hepmc.gz), it is sufficient to start MadAnalysis 5 in the reco mode (<code>./bin/ma5 -R</code>) and type
+</p>
+<pre class="wiki">    set main.recast = on
+    set main.recast.store_root = False
+    import &lt;path-to-the-event-sample&gt;
+    submit
+</pre><p>
+The interpreter then asks to edit the recasting card where one can tick/un-tick the analyses that need to be recast. One can also use the command
+</p>
+<pre class="wiki">    set main.recast.card_path = &lt;path-to-a-recasting-card&gt;
+</pre><p>
+to provide the recasting card directly. The output directory contains event samples after detector simulation if the <code>store_root</code> option has been set to <code>True</code>, as well as exclusions (1-CLs) and efficiency information for each signal region of each of the selected analyses. The cross-section excluded at the 95% CL for each region is also provided as additional information.
+</p>
+<hr />
+<h2 class="section" id="AvailableAnalyses">Available Analyses</h2>
+<p>
+<strong><em> !! please properly cite all the re-implementation codes you are using; here are a <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/MA5SandBox/bib_pad.dat"><span class="icon">​</span>PAD BibTeX file</a> and a <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/MA5SandBox/bib_padma5tune.dat"><span class="icon">​</span>PADForMA5tune BibTex file</a> for this purpose !! </em></strong><em></em> 
+</p>
+<h3 class="section" id="ATLASanalyses13TeV">ATLAS analyses, 13 TeV</h3>
+<table class="wiki">
+<tr><td> <strong>Analysis</strong> </td><td> <strong> Short Description</strong> </td><td> <strong>Implemented by</strong> </td><td> <strong>Code</strong> </td><td> <strong>Validation note</strong> </td><td> <strong>Version</strong> 
+</td></tr><tr><td> <a class="ext-link" href="http://atlas.web.cern.ch/Atlas/GROUPS/PHYSICS/PAPERS/SUSY-2015-06/"><span class="icon">​</span>ATLAS-SUSY-2015-06</a>  </td><td> Multijet + missing transverse momentum (3.2 fb-1) </td><td> S. Banerjee, B. Fuks, B. Zaldivar </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/MHPXX4"><span class="icon">​</span>MA5 dataverse</a> </td><td> <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/multijet.pdf"><span class="icon">​</span>PDF</a> </td><td> v1.3/Delphes3 
+</td></tr><tr><td> <a class="ext-link" href="http://atlas.web.cern.ch/Atlas/GROUPS/PHYSICS/PAPERS/SUSY-2016-07/"><span class="icon">​</span>ATLAS-SUSY-2016-07</a>  </td><td> Multijet + missing transverse momentum (36.1 fb-1) </td><td> G. Chalons, H. Reyes-Gonzalez<br />J.Y. Araz </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/I5IFG8"><span class="icon">​</span>MA5 dataverse</a><br /><a class="ext-link" href="https://doi.org/10.14428/DVN/N47CFQ"><span class="icon">​</span>MA5 dataverse</a> </td><td> <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/validation_atlas_susy_16_07.pdf"><span class="icon">​</span>PDF</a> <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/pythia_sus_16_07.tgz"><span class="icon">​</span>Pythia files</a><br /><a class="ext-link" href="https://arxiv.org/abs/2002.12220"><span class="icon">​</span>Sec. 5.2 in 2006.09387</a>  </td><td> v1.7/Delphes3<br /> v1.8/SFS 
+</td></tr><tr><td> <a class="ext-link" href="http://atlas.web.cern.ch/Atlas/GROUPS/PHYSICS/PAPERS/SUSY-2017-04/"><span class="icon">​</span>ATLAS-SUSY-2017-04</a>  </td><td> Displaced vertices with opposite-charge lepton pairs (32.8 fb-1) </td><td> M. Utsch, M. Goodsell </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/31JVGJ"><span class="icon">​</span>MA5 dataverse</a>  </td><td> <a class="ext-link" href="https://arxiv.org/abs/2112.05163"><span class="icon">​</span>Sec. 4 in 2112.05163</a> </td><td> v1.9/SFS 
+</td></tr><tr><td> <a class="ext-link" href="http://atlas.web.cern.ch/Atlas/GROUPS/PHYSICS/PAPERS/SUSY-2018-04/"><span class="icon">​</span>ATLAS-SUSY-2018-04</a>  </td><td> Staus in the ditau + met channel (139 fb-1) </td><td> J. Lim, C.-T. Lu, J.-H. Park, J. Park </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/UN3NND"><span class="icon">​</span>MA5 dataverse</a>  </td><td> <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/validation_atlas_susy_2018_04.pdf"><span class="icon">​</span>PDF</a>  </td><td> v1.8/Delphes3 
+</td></tr><tr><td> <a class="ext-link" href="http://atlas.web.cern.ch/Atlas/GROUPS/PHYSICS/PAPERS/SUSY-2018-06/"><span class="icon">​</span>ATLAS-SUSY-2018-06</a>  </td><td> Electroweakinos with Jigsaw variables (139 fb-1) </td><td> J.H. Kim, T.G. Lee, J.W. Kim, H. Jang </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/LYQMUJ"><span class="icon">​</span>MA5 dataverse</a>  </td><td> <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/validation_atlas_susy_2018_06.pdf"><span class="icon">​</span>PDF</a>  </td><td> v1.8/Delphes3 
+</td></tr><tr><td> <a class="ext-link" href="http://atlas.web.cern.ch/Atlas/GROUPS/PHYSICS/PAPERS/SUSY-2018-16/"><span class="icon">​</span>ATLAS-SUSY-2018-16</a>  </td><td> Ewkinos with soft dileptons and jigsaw variables (139 fb-1) </td><td> B. Fuks and M. Goodsell </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/1CPXHX"><span class="icon">​</span>MA5 dataverse</a>  </td><td> <a class="ext-link" href="https://arxiv.org/abs/2507.08927"><span class="icon">​</span>Sec. 3.1 in 2507.08927</a>  </td><td> v1.11/SFS 
+</td></tr><tr><td> <a class="ext-link" href="http://atlas.web.cern.ch/Atlas/GROUPS/PHYSICS/PAPERS/SUSY-2018-17/"><span class="icon">​</span>ATLAS-SUSY-2018-17</a>  </td><td> At least 8 jets + met (139 fb-1) </td><td> T. Murphy </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/I2CZWU"><span class="icon">​</span>MA5 dataverse</a>  </td><td> <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/validation_atlas_susy_2018_17.pdf"><span class="icon">​</span>PDF</a>  </td><td> v1.9/Delphes3 
+</td></tr><tr><td> <a class="ext-link" href="http://atlas.web.cern.ch/Atlas/GROUPS/PHYSICS/PAPERS/SUSY-2018-22/"><span class="icon">​</span>ATLAS-SUSY-2018-22</a>  </td><td> Squarks and gluinos with jets + met (139 fb-1) </td><td> D. Agin </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/F65KMF"><span class="icon">​</span>MA5 dataverse</a>  </td><td> <a class="ext-link" href="https://arxiv.org/abs/2506.21676"><span class="icon">​</span>Sec. 3 in 2506.21676</a> </td><td> v1.11/SFS 
+</td></tr><tr><td> <a class="ext-link" href="http://atlas.web.cern.ch/Atlas/GROUPS/PHYSICS/PAPERS/SUSY-2018-31/"><span class="icon">​</span>ATLAS-SUSY-2018-31</a>  </td><td> Sbottoms in the multibottom (including Higgs decays) + met channel (139 fb-1) </td><td> J.Y. Araz, B. Fuks </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/IHALED"><span class="icon">​</span>MA5 dataverse</a>  </td><td> <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/validation_atlas_susy_2018_31.pdf"><span class="icon">​</span>PDF</a>  </td><td> v1.9/SFS 
+</td></tr><tr><td> <a class="ext-link" href="http://atlas.web.cern.ch/Atlas/GROUPS/PHYSICS/PAPERS/SUSY-2018-32/"><span class="icon">​</span>ATLAS-SUSY-2018-32</a>  </td><td> Electroweakinos/sleptons in the 2l + met channel (139 fb-1) </td><td> J.Y. Araz, B. Fuks </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/EA4S4D"><span class="icon">​</span>MA5 dataverse</a>  </td><td> <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/validation_atlas_susy_2018_32.pdf"><span class="icon">​</span>PDF</a>  </td><td> v1.8/Delphes3 
+</td></tr><tr><td> <a class="ext-link" href="http://atlas.web.cern.ch/Atlas/GROUPS/PHYSICS/PAPERS/SUSY-2019-08/"><span class="icon">​</span>ATLAS-SUSY-2019-08</a>  </td><td> H (into b bbar) + 1 lepton + missing transverse momentum (139 fb-1) </td><td> M. Goodsell </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/BUN2UX"><span class="icon">​</span>MA5 dataverse</a>  </td><td> <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/validation_atlas_susy_2019_08.pdf"><span class="icon">​</span>PDF</a>  </td><td> v1.8/Delphes3 
+</td></tr><tr><td> <a class="ext-link" href="http://atlas.web.cern.ch/Atlas/GROUPS/PHYSICS/PAPERS/SUSY-2019-09/"><span class="icon">​</span>ATLAS-SUSY-2019-09</a>  </td><td> Ewkinos with three leptons + met (139 fb-1) </td><td> B. Fuks and M. Goodsell </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/LRKDTQ"><span class="icon">​</span>MA5 dataverse</a>  </td><td> <a class="ext-link" href="https://arxiv.org/abs/2507.08927"><span class="icon">​</span>Sec. 3.2 in 2507.08927</a>  </td><td> v1.11/SFS 
+</td></tr><tr><td> <a class="ext-link" href="https://atlas.web.cern.ch/Atlas/GROUPS/PHYSICS/PAPERS/EXOT-2015-03/"><span class="icon">​</span>ATLAS-EXOT-2015-03</a>  </td><td> Monojet (3.2 fb-1) </td><td> D. Sengupta </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/3M87GD"><span class="icon">​</span>MA5 dataverse</a> </td><td> <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/ma5_validation_ATLAS_1604_07773.pdf"><span class="icon">​</span>PDF</a> </td><td> v1.3/Delphes3 
+</td></tr><tr><td> <a class="ext-link" href="https://atlas.web.cern.ch/Atlas/GROUPS/PHYSICS/PAPERS/EXOT-2016-25/"><span class="icon">​</span>ATLAS-EXOT-2016-25</a>  </td><td> Mono-Higgs (36.1 fb-1) </td><td> S. Jeon, Y. Kang, G. Lee, C. Yu </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/KAAYFM"><span class="icon">​</span>MA5 dataverse</a> </td><td> <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/validation_atlas_exot_2016_25.pdf"><span class="icon">​</span>PDF</a> </td><td> v1.6/Delphes3 
+</td></tr><tr><td> <a class="ext-link" href="https://atlas.web.cern.ch/Atlas/GROUPS/PHYSICS/PAPERS/EXOT-2016-27/"><span class="icon">​</span>ATLAS-EXOT-2016-27</a>  </td><td> Monojet (36.2 fb-1) </td><td> D. Sengupta </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/DFQPGU"><span class="icon">​</span>MA5 dataverse</a> </td><td> <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/validation_atlas_exot_2016_27.pdf"><span class="icon">​</span>PDF</a>  </td><td> v1.6/Delphes3 
+</td></tr><tr><td> <a class="ext-link" href="https://atlas.web.cern.ch/Atlas/GROUPS/PHYSICS/PAPERS/EXOT-2016-32/"><span class="icon">​</span>ATLAS-EXOT-2016-32</a>  </td><td> Monophoton (36.1 fb-1) </td><td> S. Baek, T.H. Jung </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/G8D0ED"><span class="icon">​</span>MA5 dataverse</a> </td><td> <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/validation_atlas_exot_2016_32.pdf"><span class="icon">​</span>PDF</a> </td><td> v1.6/Delphes3 
+</td></tr><tr><td> <a class="ext-link" href="https://atlas.web.cern.ch/Atlas/GROUPS/PHYSICS/PAPERS/EXOT-2018-05/"><span class="icon">​</span>ATLAS-EXOT-2018-05</a>  </td><td> Di-jet resonance in association with a photon  (78.6 fb-1) </td><td> H. Bahl </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/Q8UBJV"><span class="icon">​</span>MA5 dataverse</a> </td><td> <a class="ext-link" href="https://arxiv.org/abs/2109.10366"><span class="icon">​</span>App. A in 2109.10366</a> </td><td> v1.9/SFS 
+</td></tr><tr><td> <a class="ext-link" href="https://atlas.web.cern.ch/Atlas/GROUPS/PHYSICS/PAPERS/EXOT-2018-06/"><span class="icon">​</span>ATLAS-EXOT-2018-06</a>  </td><td> Small number of jets + missing transverse momentum  (139 fb-1) </td><td> D. Agin </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/REPAMM"><span class="icon">​</span>MA5 dataverse</a> </td><td> <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/validation_atlas_exot_2018_06.pdf"><span class="icon">​</span>PDF</a> </td><td> v1.10/SFS 
+</td></tr><tr><td> <a class="ext-link" href="https://atlas.web.cern.ch/Atlas/GROUPS/PHYSICS/PAPERS/EXOT-2018-30/"><span class="icon">​</span>ATLAS-EXOT-2018-30</a>  </td><td> W' into lepton+neutrino (139 fb-1) </td><td> K. Park, S. Lee, W. Jun, U. Min </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/GLWLTF"><span class="icon">​</span>MA5 dataverse</a> </td><td> <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/validation_atlas_exot_2018_030.pdf"><span class="icon">​</span>PDF</a> </td><td> v1.8/Delphes3 
+</td></tr><tr><td> <a class="ext-link" href="https://atlas.web.cern.ch/Atlas/GROUPS/PHYSICS/PAPERS/EXOT-2019-03/"><span class="icon">​</span>ATLAS-EXOT-2019-03</a>  </td><td> Di-jet resonances (139 fb-1) </td><td> T. Wojtkowski </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/KHJ1MW"><span class="icon">​</span>MA5 dataverse</a> </td><td> <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/validation_atlas_exot_2019_03.pdf"><span class="icon">​</span>PDF</a> </td><td> v2.x/SFS 
+</td></tr><tr><td> <a class="ext-link" href="https://atlas.web.cern.ch/Atlas/GROUPS/PHYSICS/PAPERS/EXOT-2022-37/"><span class="icon">​</span>ATLAS-EXOT-2022-37</a>  </td><td> Semi-visible jets (139 fb-1) </td><td> S. Sinha, T. Wojtkowski </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/AFYF5Y"><span class="icon">​</span>MA5 dataverse</a> </td><td> <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/validation_atlas_exot_2022_37.pdf"><span class="icon">​</span>PDF</a> </td><td> v2.x/SFS 
+</td></tr><tr><td> <a class="ext-link" href="https://atlas.web.cern.ch/Atlas/GROUPS/PHYSICS/CONFNOTES/ATLAS-CONF-2016-086/"><span class="icon">​</span>ATLAS-CONF-2016-086</a>  </td><td> b-pair + missing transverse momentum (13.3 fb-1) </td><td> B. Fuks &amp; M. Zumbihl </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/ZKIVFR"><span class="icon">​</span>MA5 dataverse</a> </td><td> <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/validation_atlas_conf_2016_086.pdf"><span class="icon">​</span>PDF</a> </td><td> v1.6/Delphes3 
+</td></tr><tr><td> <a class="ext-link" href="https://atlas.web.cern.ch/Atlas/GROUPS/PHYSICS/CONFNOTES/ATLAS-CONF-2019-040/"><span class="icon">​</span>ATLAS-CONF-2019-040</a>  </td><td> Jets + missing transverse momentum (139 fb-1) </td><td> F. Ambrogi<br />J.Y. Araz </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/NW3NPG"><span class="icon">​</span>MA5 dataverse</a><br /><a class="ext-link" href="https://doi.org/10.14428/DVN/4TGJAV"><span class="icon">​</span>MA5 dataverse</a> </td><td> <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/atlas_conf_2014_040_validation.pdf"><span class="icon">​</span>PDF</a><br />TBA </td><td> v1.8/Delphes3<br />v1.8/SFS 
+</td></tr><tr><td> <a class="ext-link" href="https://atlas.web.cern.ch/Atlas/GROUPS/PHYSICS/CONFNOTES/ATLAS-CONF-2020-002/"><span class="icon">​</span>ATLAS-CONF-2020-002</a>  </td><td> At least 8 jets + missing transverse momentum (139 fb-1) </td><td> T. Murphy </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/0UHTPC"><span class="icon">​</span>MA5 dataverse</a> </td><td> <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/ATLAS_CONF_2020_002_validation_note.pdf"><span class="icon">​</span>PDF</a> </td><td> v1.9/Delphes3 
+</td></tr></table>
+<p>
+All detector parametrisations can be obtained from the MA5 dataverse links, together with the corresponding analysis codes.
+</p>
+<h3 class="section" id="CMSanalyses13TeV">CMS analyses, 13 TeV</h3>
+<table class="wiki">
+<tr><td> <strong>Analysis</strong> </td><td> <strong> Short Description</strong> </td><td> <strong>Implemented by</strong> </td><td> <strong>Code</strong> </td><td> <strong>Validation note</strong> </td><td> <strong>Version</strong> 
+</td></tr><tr><td> <a class="ext-link" href="http://cms-results.web.cern.ch/cms-results/public-results/publications/SUS-16-033/index.html"><span class="icon">​</span>CMS-SUS-16-033</a> </td><td> Supersymmetry in the multijet plus missing energy channel (35.9 fb-1) </td><td> F. Ambrogi and J. Sonneveld </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/GBDC91"><span class="icon">​</span>MA5 dataverse</a> </td><td>  <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/ma5_validation_cms_sus_16_033.pdf"><span class="icon">​</span>PDF</a> </td><td>  v1.7/Delphes3 
+</td></tr><tr><td> <a class="ext-link" href="http://cms-results.web.cern.ch/cms-results/public-results/publications/SUS-16-039/index.html"><span class="icon">​</span>CMS-SUS-16-039</a> </td><td> Electroweakinos in the SS2L, 3L and 4L channels (35.9 fb-1) </td><td> B. Fuks and S. Mondal </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/E8WN3G"><span class="icon">​</span>MA5 dataverse</a> </td><td>  <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/ma5_validation_cms_sus_16_039.pdf"><span class="icon">​</span>PDF</a> </td><td>  v1.7/Delphes3 
+</td></tr><tr><td> <a class="ext-link" href="http://cms-results.web.cern.ch/cms-results/public-results/publications/SUS-16-048/index.html"><span class="icon">​</span>CMS-SUS-16-048</a> </td><td> Compressed electroweakinos with soft leptons (35.9 fb-1) </td><td> B. Fuks<br />J.Y. Araz </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/YA8E9V"><span class="icon">​</span>MA5 dataverse</a><br /><a class="ext-link" href="https://doi.org/10.14428/DVN/4WVPNQ"><span class="icon">​</span>MA5 dataverse</a> </td><td>  <a class="ext-link" href="https://arxiv.org/abs/2002.12220"><span class="icon">​</span>Sec. 19 in 2002.12220</a><br /><a class="ext-link" href="https://arxiv.org/abs/2006.09387"><span class="icon">​</span>Sec. 5.3 in 2006.09387</a> </td><td>  v1.8/Delphes3<br />v1.8/SFS 
+</td></tr><tr><td> <a class="ext-link" href="http://cms-results.web.cern.ch/cms-results/public-results/preliminary-results/SUS-16-052/index.html"><span class="icon">​</span>CMS-SUS-16-052</a> </td><td> SUSY in the 1l + jets channel (36 fb-1) </td><td> D. Sengupta </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/DCAKIY"><span class="icon">​</span>MA5 dataverse</a> </td><td>  <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/ma5_validation_CMS-SUS-16-052.pdf"><span class="icon">​</span>PDF</a> </td><td>  v1.6/Delphes3 
+</td></tr><tr><td> <a class="ext-link" href="http://cms-results.web.cern.ch/cms-results/public-results/preliminary-results/SUS-17-001/index.html"><span class="icon">​</span>CMS-SUS-17-001</a> </td><td> Stops in the OS dilepton mode (35.9 fb-1) </td><td> S.-M. Choi, S. Jeong, D.-W. Kang <em>et al.</em> </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/BQM0T3"><span class="icon">​</span>MA5 dataverse</a> </td><td>  <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/validation_cms_sus_17_001.pdf"><span class="icon">​</span>PDF</a> </td><td>  v1.6/Delphes3 
+</td></tr><tr><td> <a class="ext-link" href="http://cms-results.web.cern.ch/cms-results/public-results/publications/SUS-19-006/index.html"><span class="icon">​</span>CMS-SUS-19-006</a> </td><td> SUSY in the HT/missing HT channel (137 fb-1) </td><td> M. Mrowietz, S. Bein, J. Sonneveld </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/4DEJQM"><span class="icon">​</span>MA5 dataverse</a> </td><td> <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/cms_sus_19_006_validation.pdf"><span class="icon">​</span>PDF</a> </td><td> v1.8/Delphes3 
+</td></tr><tr><td> <a class="ext-link" href="http://cms-results.web.cern.ch/cms-results/public-results/publications/B2G-17-014/"><span class="icon">​</span>CMS-B2G-17-014</a>  </td><td> Vector-like quarks with charge 5/3 with same-sign dileptons (35.9/fb) </td><td> J. Salko, L. Panizzi </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/DQZWYL"><span class="icon">​</span>MA5 dataverse</a> </td><td> <a class="ext-link" href="https://arxiv.org/abs/2107.07426"><span class="icon">​</span>App. A in 2107.07426</a> </td><td> v1.9/Delphes3 
+</td></tr><tr><td> <a class="ext-link" href="http://cms-results.web.cern.ch/cms-results/public-results/publications/EXO-16-010"><span class="icon">​</span>CMS-EXO-16-010</a>  </td><td> Mono-Z-boson (2.3 fb-1) </td><td> B. Fuks </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/RSDO9W"><span class="icon">​</span>MA5 dataverse</a> </td><td> <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase//validation_cms_exo_16_010.pdf"><span class="icon">​</span>PDF</a> </td><td> v1.6/Delphes3 
+</td></tr><tr><td> <a class="ext-link" href="http://cms-results.web.cern.ch/cms-results/public-results/publications/EXO-16-012"><span class="icon">​</span>CMS-EXO-16-012</a>  </td><td> Mono-Higgs (2.3 fb-1) </td><td> S. Ahn, J. Park, W. Zhang </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/YSQVX6"><span class="icon">​</span>MA5 dataverse</a> </td><td> <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/validation_cms_exo_16_012.pdf"><span class="icon">​</span>PDF</a> </td><td> v1.6/Delphes3 
+</td></tr><tr><td> <a class="ext-link" href="http://cms-results.web.cern.ch/cms-results/public-results/preliminary-results/EXO-16-022/"><span class="icon">​</span>CMS-EXO-16-022</a>  </td><td> Long-lived leptons (2.6 fb-1) </td><td> J. Chang<br /> M. Ustch, M. Goodsell </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/C6B9V3"><span class="icon">​</span>MA5 dataverse</a><br /><a class="ext-link" href="https://doi.org/10.14428/DVN/SVILPJ"><span class="icon">​</span>MA5 dataverse</a> </td><td> <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase//validation_cms_exo_16_022.pdf"><span class="icon">​</span>PDF</a><br /><a class="ext-link" href="https://arxiv.org/abs/2112.05163"><span class="icon">​</span>Sec. 3 in 2112.05163</a> </td><td> v1.7/Delphes3<br />v1.9/SFS 
+</td></tr><tr><td> <a class="ext-link" href="http://cms-results.web.cern.ch/cms-results/public-results/publications/EXO-17-009"><span class="icon">​</span>CMS-EXO-17-009</a>  </td><td> Leptoquark pair production in the electron(s)+jets channel (35.9 fb-1) </td><td> T. Murphy </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/ZULXOQ"><span class="icon">​</span>MA5 dataverse</a> </td><td> <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase//validation_cms_exo_17_009.pdf"><span class="icon">​</span>PDF</a> </td><td> v1.10/Delphes3 
+</td></tr><tr><td> <a class="ext-link" href="http://cms-results.web.cern.ch/cms-results/public-results/publications/EXO-17-011"><span class="icon">​</span>CMS-EXO-17-011</a>  </td><td> WR and heavy neutrino in the 2l2j mode (35.9 fb-1) </td><td> A. Jueid, B. Fuks </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/SGOK0J"><span class="icon">​</span>MA5 dataverse</a> </td><td> <a class="ext-link" href="https://arxiv.org/abs/2312.08521"><span class="icon">​</span>App. A in 2312.08521</a> </td><td> v2.0.4/SFS 
+</td></tr><tr><td> <a class="ext-link" href="http://cms-results.web.cern.ch/cms-results/public-results/publications/EXO-17-015"><span class="icon">​</span>CMS-EXO-17-015</a>  </td><td> Leptoquarks + dark matter in the 1mu+1jet+met channel (77.4 fb-1) </td><td> A. Jueid and B. Fuks </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/ICOXG9"><span class="icon">​</span>MA5 dataverse</a> </td><td> <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase//validation_cms_exo_17_015.pdf"><span class="icon">​</span>PDF</a> </td><td> v1.8/Delphes3 
+</td></tr><tr><td> <a class="ext-link" href="http://cms-results.web.cern.ch/cms-results/public-results/publications/EXO-17-030"><span class="icon">​</span>CMS-EXO-17-030</a>  </td><td> Pairs of trijet resonances (35.9 fb-1) </td><td> Y. Kang, J. Kim, J. Choi, S. Yun </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/GAZACQ"><span class="icon">​</span>MA5 dataverse</a> </td><td> <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase//validation_cms_exo_17_030.pdf"><span class="icon">​</span>PDF</a> </td><td> v1.8/Delphes3 
+</td></tr><tr><td> <a class="ext-link" href="http://cms-results.web.cern.ch/cms-results/public-results/publications/EXO-19-002"><span class="icon">​</span>CMS-EXO-19-002</a>  </td><td> Type-III seesaw and top-philic scalars with multileptons (137/fb) </td><td> E. Conte, R. Ducrocq </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/DTYUUE"><span class="icon">​</span>MA5 dataverse</a> </td><td> <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase//validation_cms_exo_19_002.pdf"><span class="icon">​</span>PDF</a> </td><td> v1.9/Delphes3 
+</td></tr><tr><td> <a class="ext-link" href="http://cms-results.web.cern.ch/cms-results/public-results/publications/EXO-19-010"><span class="icon">​</span>CMS-EXO-19-010</a>  </td><td> CMS disappearing tracks (139/fb) </td><td> M. Goodsell </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/P82DKS"><span class="icon">​</span>MA5 dataverse</a> </td><td> <a class="ext-link" href="https://arxiv.org/abs/2112.05163"><span class="icon">​</span>Sec. 5 in 2112.05163</a> </td><td> v1.9/SFS 
+</td></tr><tr><td> <a class="ext-link" href="http://cms-results.web.cern.ch/cms-results/public-results/publications/EXO-20-002"><span class="icon">​</span>CMS-EXO-20-002</a>  </td><td> WR and heavy neutrino in the 2l2j mode (138 fb-1) </td><td> A. Jueid, B. Fuks </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/UMGIDL"><span class="icon">​</span>MA5 dataverse</a> </td><td> <a class="ext-link" href="https://arxiv.org/abs/2312.08521"><span class="icon">​</span>App. A in 2312.08521</a> </td><td> v2.0.4/SFS 
+</td></tr><tr><td> <a class="ext-link" href="http://cms-results.web.cern.ch/cms-results/public-results/preliminary-results/EXO-20-004/index.html"><span class="icon">​</span>CMS-EXO-20-004</a>  </td><td> Dark matter in the multi-jet+met channel (137 fb-1) </td><td> A. Albert </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/IRF7ZL"><span class="icon">​</span>MA5 dataverse</a> </td><td> <a class="ext-link" href="https://arxiv.org/abs/2107.13021"><span class="icon">​</span>App. B.5 in 2107.13021</a> </td><td> v1.9/Delphes3 
+</td></tr><tr><td> <a class="ext-link" href="http://cms-results.web.cern.ch/cms-results/public-results/publications/HIG-18-011/index.html"><span class="icon">​</span>CMS-HIG-18-011</a>  </td><td> Exotic Higgs decay in the 2 muons + 2 b-jet channel via 2 pseudoscalars (35.9 fb-1) </td><td> J.B. Lee and J. Lee </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/UOH6BF"><span class="icon">​</span>MA5 dataverse</a> </td><td> <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase//validation_cms_hig_18_011.pdf"><span class="icon">​</span>PDF</a> </td><td> v1.8/Delphes3 
+</td></tr><tr><td> <a class="ext-link" href="http://cms-results.web.cern.ch/cms-results/public-results/publications/TOP-17-009/index.html"><span class="icon">​</span>CMS-TOP-17-009</a>  </td><td> SM four-top analysis (35.9 fb-1) </td><td> L. Darmé and B. Fuks </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/N8LVAH"><span class="icon">​</span>MA5 dataverse</a> </td><td> <a class="ext-link" href="http://arxiv.org/pdf/1805.10835.pdf"><span class="icon">​</span>PDF</a> </td><td> v1.7/Delphes3 
+</td></tr><tr><td> <a class="ext-link" href="http://cms-results.web.cern.ch/cms-results/public-results/publications/TOP-18-003/index.html"><span class="icon">​</span>CMS-TOP-18-003</a>  </td><td> SM four-top analysis (137 fb-1) </td><td> L. Darmé and B. Fuks </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/OFAE1G"><span class="icon">​</span>MA5 dataverse</a> </td><td> <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase//validation_cms_top_18_003.pdf"><span class="icon">​</span>PDF</a> </td><td> v1.8/Delphes3 
+</td></tr></table>
+<p>
+All detector parametrisations can be obtained from the MA5 dataverse links, together with the corresponding analysis codes.
+</p>
+<p>
+<br />
+</p>
+<h3 class="section" id="ATLASanalyses8TeV">ATLAS analyses, 8 TeV</h3>
+<table class="wiki">
+<tr><td> <strong>Analysis</strong> </td><td> <strong> Short Description</strong> </td><td> <strong>Implemented by</strong> </td><td> <strong>Code</strong> </td><td> <strong>Validation note</strong> </td><td> <strong>Version</strong> 
+</td></tr><tr><td> <a class="ext-link" href="https://atlas.web.cern.ch/Atlas/GROUPS/PHYSICS/PAPERS/SUSY-2013-02/"><span class="icon">​</span>ATLAS-SUSY-2013-02</a> (published) </td><td> 0 leptons + 2-6 jets + MET </td><td> G. Chalons, D. Sengupta </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/AMR1G5"><span class="icon">​</span>MA5 dataverse</a> </td><td> <a class="ext-link" href="https://madanalysis.irmp.ucl.ac.be/attachment/wiki/PublicAnalysisDatabase/ma5_atlas_1405_7875.pdf"><span class="icon">​</span>PDF</a> </td><td> MA5tune 
+</td></tr><tr><td> <a class="ext-link" href="https://atlas.web.cern.ch/Atlas/GROUPS/PHYSICS/PAPERS/SUSY-2013-04/"><span class="icon">​</span>ATLAS-SUSY-2013-04</a> (published) </td><td> 0 leptons + &gt;6 jets + MET </td><td> B. Fuks, M. Blanke, I. Galon </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/QRG5AD"><span class="icon">​</span>MA5 dataverse</a> </td><td> <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/GFV.pdf"><span class="icon">​</span>PDF</a> </td><td> MA5tune 
+</td></tr><tr><td> <a class="ext-link" href="https://atlas.web.cern.ch/Atlas/GROUPS/PHYSICS/PAPERS/SUSY-2013-05/"><span class="icon">​</span>ATLAS-SUSY-2013-05</a> (published) </td><td> stop/sbottom search: 0 leptons + 2 b-jets </td><td> G. Chalons </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/BRLYWE"><span class="icon">​</span>MA5 dataverse</a> </td><td><a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/ma5_validation_ATLAS-SUSY-13-05.pdf"><span class="icon">​</span>PDF</a> <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/plots.tgz"><span class="icon">​</span>(figures)</a></td><td> MA5tune 
+</td></tr><tr><td> <a class="ext-link" href="https://atlas.web.cern.ch/Atlas/GROUPS/PHYSICS/PAPERS/SUSY-2013-11/"><span class="icon">​</span>ATLAS-SUSY-2013-11</a> (published) </td><td> EWK-inos, 2 leptons + MET </td><td> B. Dumont </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/QRG5AD"><span class="icon">​</span>MA5 dataverse</a> </td><td> <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/ma5_validation_ATLAS-SUSY-2013-11_v2.pdf"><span class="icon">​</span>PDF</a> <a class="ext-link" href="https://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/ma5_validation_ATLAS-SUSY-2013-11_v2.tar.gz"><span class="icon">​</span>(source)</a> </td><td> MA5tune 
+</td></tr><tr><td> <a class="ext-link" href="https://atlas.web.cern.ch/Atlas/GROUPS/PHYSICS/PAPERS/SUSY-2013-21/"><span class="icon">​</span>ATLAS-SUSY-2013-21</a> (published) </td><td> 0 leptons + mono-jet/c-jets + MET </td><td> G. Chalons, D. Sengupta </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/OMKDBI"><span class="icon">​</span>MA5 dataverse</a> </td><td> <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/ma5_validation_ATLAS-SUSY-2013-21.pdf"><span class="icon">​</span>PDF</a> <a class="ext-link" href="https://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/ma5_validation_ATLAS-SUSY-2013-21.tar.gz"><span class="icon">​</span>(source)</a> </td><td> MA5tune 
+</td></tr><tr><td> <a class="ext-link" href="https://atlas.web.cern.ch/Atlas/GROUPS/PHYSICS/PAPERS/SUSY-2014-10/"><span class="icon">​</span>ATLAS-SUSY-2014-10</a> (published) </td><td> 2 leptons + jets + MET </td><td> B. Dumont </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/QR1WHK"><span class="icon">​</span>MA5 dataverse</a> </td><td> <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/ma5_validation_ATLAS-SUSY-2014-10.pdf"><span class="icon">​</span>PDF</a> <a class="ext-link" href="https://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/ma5_validation_ATLAS-SUSY-2014-10.tar.gz"><span class="icon">​</span>(source)</a> </td><td> MA5tune 
+</td></tr><tr><td> <a class="ext-link" href="https://atlas.web.cern.ch/Atlas/GROUPS/PHYSICS/PAPERS/EXOT-2014-06/"><span class="icon">​</span>ATLAS-EXOT-2014-06</a> (published) </td><td> mono-photons + MET </td><td> D. Barducci </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/LVOXP5"><span class="icon">​</span>MA5 dataverse</a> </td><td> <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/ma5_validation_ATLAS-EXOT-2014-06.pdf"><span class="icon">​</span>PDF</a> <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/cards.tgz"><span class="icon">​</span>MadGraph cards</a> </td><td> MA5tune<br />v1.2/Delphes3 
+</td></tr><tr><td> <a class="ext-link" href="https://atlas.web.cern.ch/Atlas/GROUPS/PHYSICS/PAPERS/HIGG-2013-03/"><span class="icon">​</span>ATLAS-HIGG-2013-03</a> (published) </td><td> ZH-&gt;ll+invisible </td><td> B. Dumont </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/GTTIHS"><span class="icon">​</span>MA5 dataverse</a>  </td><td> <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/ma5_validation_ATLAS-HIGG-2013-03.pdf"><span class="icon">​</span>PDF</a> <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/ma5_validation_ATLAS-HIGG-2013-03.tar.gz"><span class="icon">​</span>(source)</a> </td><td> MA5tune 
+</td></tr></table>
+<p>
+All detector parametrisations can be obtained from the MA5 dataverse links, together with the corresponding analysis codes.
+</p>
+<h3 class="section" id="CMSanalyses8TeV">CMS analyses, 8 TeV</h3>
+<table class="wiki">
+<tr><td> <strong>Analysis</strong> </td><td> <strong> Short Description</strong> </td><td> <strong>Implemented by</strong> </td><td> <strong>Code</strong> </td><td> <strong>Validation note</strong> </td><td> <strong>Version</strong> 
+</td></tr><tr><td> <a class="ext-link" href="https://twiki.cern.ch/twiki/bin/view/CMSPublic/PhysicsResultsSUS13011"><span class="icon">​</span>CMS-SUS-13-011</a> (published) </td><td> stop search in the single lepton mode </td><td> B. Dumont, B. Fuks, C.  Wymant </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/NKNYCG"><span class="icon">​</span>MA5 dataverse</a> <a class="missing changeset" title="No default repository defined">[1]</a> <br /> </td><td> <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/ma5_validation_CMS-SUS-13-011.pdf"><span class="icon">​</span>PDF</a> <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/ma5_validation_CMS-SUS-13-011.tar.gz"><span class="icon">​</span>(source)</a> </td><td>  MA5tune 
+</td></tr><tr><td> <a class="ext-link" href="https://twiki.cern.ch/twiki/bin/view/CMSPublic/PhysicsResultsSUS13012"><span class="icon">​</span>CMS-SUS-13-012</a> (published) </td><td> gluino/squark search in jet multiplicity and missing energy </td><td> S. Bein, D. Sengupta </td><td>  <a class="ext-link" href="https://doi.org/10.14428/DVN/UDR1SA"><span class="icon">​</span>MA5 dataverse</a> <br /> </td><td> <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/ma5_validation_CMS-SUS-13-012.pdf"><span class="icon">​</span>PDF</a> <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/cms_sus_13_012_note.zip"><span class="icon">​</span>(source)</a> </td><td> MA5tune 
+</td></tr><tr><td> <a class="ext-link" href="https://twiki.cern.ch/twiki/bin/view/CMSPublic/PhysicsResultsSUS13016"><span class="icon">​</span>CMS-SUS-13-016</a>  (PAS) </td><td> search for gluinos using OS dileptons and b-jets </td><td> D. Sengupta, S. Kulkarni </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/ZCJO8J"><span class="icon">​</span>MA5 dataverse</a> </td><td> <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/ma5_validation_CMS-SUS-13-016.pdf"><span class="icon">​</span>PDF</a>​ <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/cms_sus_13_016_note.tar.gz"><span class="icon">​</span>(source)</a> </td><td> MA5tune 
+</td></tr><tr><td> <a class="ext-link" href="https://twiki.cern.ch/twiki/bin/view/CMSPublic/PhysicsResultsSUS14001"><span class="icon">​</span>CMS-SUS-14-001</a> (published) </td><td> Third-generation squarks in fully hadronic final states (monojet analysis) </td><td> S. Sharma, S. Pandey </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/TPJGG7"><span class="icon">​</span>MA5 dataverse</a> </td><td> <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/ma5_validation_CMS-SUS-14-001-monojet.pdf"><span class="icon">​</span>PDF</a>​ </td><td> MA5tune 
+</td></tr><tr><td> <a class="ext-link" href="https://twiki.cern.ch/twiki/bin/view/CMSPublic/PhysicsResultsSUS14001"><span class="icon">​</span>CMS-SUS-14-001</a> (published) </td><td> Third-generation squarks in fully hadronic final states (top-tag analysis) </td><td> S. Bein, P. Atmasiddha, S. Sharma </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/4VKF2Z"><span class="icon">​</span>MA5 dataverse</a> </td><td> <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/ma5_validation_CMS-SUS-14-001-toptag.pdf"><span class="icon">​</span>PDF</a>​ </td><td> MA5tune 
+</td></tr><tr><td> <a class="ext-link" href="https://twiki.cern.ch/twiki/bin/view/CMSPublic/PhysicsResultsB2G12012"><span class="icon">​</span>CMS-B2G-12-012</a> (published) </td><td>  T5/3 top partners in same-sign dilepton channel </td><td> D. Barducci, C. Delaunay </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/738G7F"><span class="icon">​</span>MA5 dataverse</a> </td><td> <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/attachment/wiki/PublicAnalysisDatabase/CMS_SS2L_v1.pdf"><span class="icon">​</span>PDF</a>  <a class="ext-link" href="https://madanalysis.irmp.ucl.ac.be/attachment/wiki/PublicAnalysisDatabase/CMS_B2G_12_012_note.tar.gz"><span class="icon">​</span>(source)</a>,  <a class="ext-link" href="https://madanalysis.irmp.ucl.ac.be/attachment/wiki/PublicAnalysisDatabase/CMS_B2G_12_012_cards.tar.gz"><span class="icon">​</span>cards</a> </td><td> v1.2/Delphes3 
+</td></tr><tr><td> <a class="ext-link" href="https://twiki.cern.ch/twiki/bin/view/CMSPublic/PhysicsResultsB2G12022"><span class="icon">​</span>CMS-B2G-12-022</a> (published) </td><td>  Monotops </td><td> J. Guo, E. Conte, B. Fuks </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/DZYE3D"><span class="icon">​</span>MA5 dataverse</a> </td><td> <a class="ext-link" href="https://arxiv.org/abs/1811.03626"><span class="icon">​</span>arXiv</a> </td><td> v1.2/Delphes3 
+</td></tr><tr><td> <a class="ext-link" href="https://twiki.cern.ch/twiki/bin/view/CMSPublic/PhysicsResultsB2G14004"><span class="icon">​</span>CMS-B2G-14-004</a> (published) </td><td> Dark matter with top quark pairs (single lepton) </td><td> B. Fuks and A. Martini </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/XCEOYB"><span class="icon">​</span>MA5 dataverse</a> </td><td> <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/ttmet.pdf"><span class="icon">​</span>PDF</a>  <a class="ext-link" href="https://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/ttmet.tgz"><span class="icon">​</span>MadGraph cards</a> </td><td> v1.2/Delphes3 
+</td></tr><tr><td> <a class="ext-link" href="https://twiki.cern.ch/twiki/bin/view/CMSPublic/PhysicsResultsEXO12047"><span class="icon">​</span>CMS-EXO-12-047</a> (published) </td><td>  Monophoton </td><td>  J. Guo, E. Conte, B. Fuks </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/UQOBWZ"><span class="icon">​</span>MA5 dataverse</a> </td><td> <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/monophoton.pdf"><span class="icon">​</span>PDF</a>  <a class="ext-link" href="https://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/script.pythia"><span class="icon">​</span>Pythia script</a> </td><td> v1.2/Delphes3 
+</td></tr><tr><td> <a class="ext-link" href="https://twiki.cern.ch/twiki/bin/view/CMSPublic/PhysicsResultsEXO12048"><span class="icon">​</span>CMS-EXO-12-048</a> (published) </td><td>  Monojet </td><td> J. Guo, E. Conte, B. Fuks </td><td> <a class="ext-link" href="https://doi.org/10.14428/DVN/Y63IQ5"><span class="icon">​</span>MA5 dataverse</a> </td><td> <a class="ext-link" href="http://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/monojet.pdf"><span class="icon">​</span>PDF</a>  <a class="ext-link" href="https://madanalysis.irmp.ucl.ac.be/raw-attachment/wiki/PublicAnalysisDatabase/mjcards.tgz"><span class="icon">​</span>MadGraph cards</a> </td><td> v1.2/Delphes3 
+</td></tr></table>
+<p>
+All detector parametrisations can be obtained from the MA5 dataverse links, together with the corresponding analysis codes.
+</p>
+<p>
+<a class="missing changeset" title="No default repository defined">[1]</a> This analysis requires MINUIT libraries.
+</p>
+</div>
+        <div class="trac-modifiedby">
+          <span>
+            <a href="/projects/madanalysis/wiki/PublicAnalysisDatabase?action=diff&amp;version=326" title="Version 326 by Benjamin Fuks">Last modified</a>
+ <a class="timeline" href="/projects/madanalysis/timeline?from=2026-09-22T15%3A23%3A29%2B02%3A00&amp;precision=second" title="See timeline at Sep 22, 2026, 3:23:29 PM">3 weeks ago</a>          </span>
+          <span class="trac-print">
+            Last modified on Sep 22, 2026, 3:23:29 PM
+          </span>
+        </div>
+      </div>
+
+
+
+
+
+<div id="attachments">
+  <h3  class="foldable">
+    Attachments
+    <span class="trac-count">(99)</span></h3>
+  <div>
+    <ul>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/ma5_validation_ATLAS-SUS-13-05.pdf" title="View attachment">ma5_validation_ATLAS-SUS-13-05.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/ma5_validation_ATLAS-SUS-13-05.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="257824 bytes">251.8 KB</span>
+) - added by <span class="trac-author">Chalons</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2014-06-19T11%3A19%3A20%2B02%3A00&amp;precision=second" title="See timeline at Jun 19, 2014, 11:19:20 AM">12 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/ma5_validation_ATLAS-SUS-13-05.2.pdf" title="View attachment">ma5_validation_ATLAS-SUS-13-05.2.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/ma5_validation_ATLAS-SUS-13-05.2.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="257951 bytes">251.9 KB</span>
+) - added by <span class="trac-author">Chalons</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2014-06-23T16%3A08%3A41%2B02%3A00&amp;precision=second" title="See timeline at Jun 23, 2014, 4:08:41 PM">12 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/delphesMA5tune_card_CMS_SUSY.tcl" title="View attachment">delphesMA5tune_card_CMS_SUSY.tcl</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/delphesMA5tune_card_CMS_SUSY.tcl"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="19415 bytes">19.0 KB</span>
+) - added by <span class="trac-author">bdumont</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2014-06-24T03%3A09%3A30%2B02%3A00&amp;precision=second" title="See timeline at Jun 24, 2014, 3:09:30 AM">12 years ago</a>.
+        <q>Delphes-MA5tune detector card for the CMS SUSY analyses</q>
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/ma5_validation_CMS-SUS-13-016.pdf" title="View attachment">ma5_validation_CMS-SUS-13-016.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/ma5_validation_CMS-SUS-13-016.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="126861 bytes">123.9 KB</span>
+) - added by <span class="trac-author">Dipan Sengupta</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2014-06-24T10%3A31%3A39%2B02%3A00&amp;precision=second" title="See timeline at Jun 24, 2014, 10:31:39 AM">12 years ago</a>.
+        <q>pdf</q>
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/delphesMA5tune_card_ATLAS_dileptonSUSY.tcl" title="View attachment">delphesMA5tune_card_ATLAS_dileptonSUSY.tcl</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/delphesMA5tune_card_ATLAS_dileptonSUSY.tcl"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="19025 bytes">18.6 KB</span>
+) - added by <span class="trac-author">bdumont</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2014-07-03T19%3A47%3A36%2B02%3A00&amp;precision=second" title="See timeline at Jul 3, 2014, 7:47:36 PM">12 years ago</a>.
+        <q>Delphes-MA5tune detector card for the ATLAS SUSY di-lepton analysis, ATLAS-SUSY-2013-11</q>
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/ma5_validation_CMS-SUS-13-011.pdf" title="View attachment">ma5_validation_CMS-SUS-13-011.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/ma5_validation_CMS-SUS-13-011.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="272362 bytes">266.0 KB</span>
+) - added by <span class="trac-author">Sabine Kraml</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2014-07-03T20%3A17%3A28%2B02%3A00&amp;precision=second" title="See timeline at Jul 3, 2014, 8:17:28 PM">12 years ago</a>.
+        <q>Validation note for MA5 implementation of CMS-SUS-13-011</q>
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/ma5_validation_ATLAS-SUSY-13-11.tar.gz" title="View attachment">ma5_validation_ATLAS-SUSY-13-11.tar.gz</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/ma5_validation_ATLAS-SUSY-13-11.tar.gz"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="788739 bytes">770.3 KB</span>
+) - added by <span class="trac-author">bdumont</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2014-07-09T16%3A59%3A31%2B02%3A00&amp;precision=second" title="See timeline at Jul 9, 2014, 4:59:31 PM">12 years ago</a>.
+        <q>Source of the validation note for the MA5 implementation of ATLAS-SUSY-2013-11</q>
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/ma5_validation_CMS-SUS-13-011.tar.gz" title="View attachment">ma5_validation_CMS-SUS-13-011.tar.gz</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/ma5_validation_CMS-SUS-13-011.tar.gz"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="1776283 bytes">1.7 MB</span>
+) - added by <span class="trac-author">bdumont</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2014-07-09T16%3A59%3A51%2B02%3A00&amp;precision=second" title="See timeline at Jul 9, 2014, 4:59:51 PM">12 years ago</a>.
+        <q>Source of the validation note for the MA5 implementation of CMS-SUS-13-011</q>
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/ma5_validation_ATLAS-SUSY-2013-11.pdf" title="View attachment">ma5_validation_ATLAS-SUSY-2013-11.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/ma5_validation_ATLAS-SUSY-2013-11.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="279087 bytes">272.5 KB</span>
+) - added by <span class="trac-author">bdumont</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2014-07-10T03%3A24%3A07%2B02%3A00&amp;precision=second" title="See timeline at Jul 10, 2014, 3:24:07 AM">12 years ago</a>.
+        <q>Validation note for the MA5 implementation of ATLAS-SUSY-2013-11</q>
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/ma5_validation_ATLAS-SUSY-2013-11.tar.gz" title="View attachment">ma5_validation_ATLAS-SUSY-2013-11.tar.gz</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/ma5_validation_ATLAS-SUSY-2013-11.tar.gz"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="788753 bytes">770.3 KB</span>
+) - added by <span class="trac-author">bdumont</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2014-07-10T03%3A24%3A27%2B02%3A00&amp;precision=second" title="See timeline at Jul 10, 2014, 3:24:27 AM">12 years ago</a>.
+        <q>Source of the validation note for the MA5 implementation of ATLAS-SUSY-2013-11</q>
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/cms_sus_13_016_note.tar.gz" title="View attachment">cms_sus_13_016_note.tar.gz</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/cms_sus_13_016_note.tar.gz"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="554446 bytes">541.5 KB</span>
+) - added by <span class="trac-author">Dipan Sengupta</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2014-07-11T15%3A43%3A08%2B02%3A00&amp;precision=second" title="See timeline at Jul 11, 2014, 3:43:08 PM">12 years ago</a>.
+        <q>"Source of the Validation Note for CMS_SUS_13_016"</q>
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/ma5_validation_ATLAS-SUSY-13-05.pdf" title="View attachment">ma5_validation_ATLAS-SUSY-13-05.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/ma5_validation_ATLAS-SUSY-13-05.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="199606 bytes">194.9 KB</span>
+) - added by <span class="trac-author">Chalons</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2014-10-29T17%3A49%3A29%2B01%3A00&amp;precision=second" title="See timeline at Oct 29, 2014, 5:49:29 PM">12 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/delphesMA5tune_card_ATLAS_05.tcl" title="View attachment">delphesMA5tune_card_ATLAS_05.tcl</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/delphesMA5tune_card_ATLAS_05.tcl"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="21224 bytes">20.7 KB</span>
+) - added by <span class="trac-author">Chalons</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2014-10-29T17%3A54%3A35%2B01%3A00&amp;precision=second" title="See timeline at Oct 29, 2014, 5:54:35 PM">12 years ago</a>.
+        <q>Delphes-MA5tune detector card for the ATLAS SUSY 13 05 analyses</q>
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/ma5_validation_CMS-SUS-13-012.pdf" title="View attachment">ma5_validation_CMS-SUS-13-012.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/ma5_validation_CMS-SUS-13-012.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="712735 bytes">696.0 KB</span>
+) - added by <span class="trac-author">Sabine Kraml</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2014-11-06T21%3A09%3A03%2B01%3A00&amp;precision=second" title="See timeline at Nov 6, 2014, 9:09:03 PM">12 years ago</a>.
+        <q>Validation note for MA5 implementation of CMS-SUS-13-012</q>
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/cms_sus_13_012_note.zip" title="View attachment">cms_sus_13_012_note.zip</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/cms_sus_13_012_note.zip"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="1013742 bytes">990.0 KB</span>
+) - added by <span class="trac-author">Dipan Sengupta</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2014-11-07T11%3A39%3A30%2B01%3A00&amp;precision=second" title="See timeline at Nov 7, 2014, 11:39:30 AM">12 years ago</a>.
+        <q>Source for the validation note of cms_sus_13_012</q>
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/plots.tgz" title="View attachment">plots.tgz</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/plots.tgz"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="23315 bytes">22.8 KB</span>
+) - added by <span class="trac-author">Chalons</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2014-11-07T14%3A41%3A06%2B01%3A00&amp;precision=second" title="See timeline at Nov 7, 2014, 2:41:06 PM">12 years ago</a>.
+        <q>PDF version of the plots in ma5_validation_ATLAS-SUSY-13-05</q>
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/ma5_validation_ATLAS-SUSY-2013-11_v2.pdf" title="View attachment">ma5_validation_ATLAS-SUSY-2013-11_v2.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/ma5_validation_ATLAS-SUSY-2013-11_v2.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="302338 bytes">295.3 KB</span>
+) - added by <span class="trac-author">bdumont</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2014-12-03T06%3A13%3A25%2B01%3A00&amp;precision=second" title="See timeline at Dec 3, 2014, 6:13:25 AM">12 years ago</a>.
+        <q>"Validation note for version 2 of the MA5 implementation of ATLAS-SUSY-2013-11"</q>
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/ma5_validation_ATLAS-SUSY-2013-11_v2.tar.gz" title="View attachment">ma5_validation_ATLAS-SUSY-2013-11_v2.tar.gz</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/ma5_validation_ATLAS-SUSY-2013-11_v2.tar.gz"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="1215464 bytes">1.2 MB</span>
+) - added by <span class="trac-author">bdumont</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2014-12-03T06%3A16%3A36%2B01%3A00&amp;precision=second" title="See timeline at Dec 3, 2014, 6:16:36 AM">12 years ago</a>.
+        <q>Source of the validation note for version 2 of the MA5 implementation of ATLAS-SUSY-2013-11</q>
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/cms_sus_13_012.info" title="View attachment">cms_sus_13_012.info</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/cms_sus_13_012.info"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="5721 bytes">5.6 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2015-02-27T17%3A47%3A15%2B01%3A00&amp;precision=second" title="See timeline at Feb 27, 2015, 5:47:15 PM">12 years ago</a>.
+        <q>cms-sus-13-012 info file</q>
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/ma5_validation_ATLAS-HIGG-2013-03.pdf" title="View attachment">ma5_validation_ATLAS-HIGG-2013-03.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/ma5_validation_ATLAS-HIGG-2013-03.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="161152 bytes">157.4 KB</span>
+) - added by <span class="trac-author">bdumont</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2015-03-04T12%3A05%3A26%2B01%3A00&amp;precision=second" title="See timeline at Mar 4, 2015, 12:05:26 PM">12 years ago</a>.
+        <q>Validation note for MA5 implementation of ATLAS-HIGG-2013-03</q>
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/ma5_validation_ATLAS-HIGG-2013-03.tar.gz" title="View attachment">ma5_validation_ATLAS-HIGG-2013-03.tar.gz</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/ma5_validation_ATLAS-HIGG-2013-03.tar.gz"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="969320 bytes">946.6 KB</span>
+) - added by <span class="trac-author">bdumont</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2015-03-04T12%3A07%3A27%2B01%3A00&amp;precision=second" title="See timeline at Mar 4, 2015, 12:07:27 PM">12 years ago</a>.
+        <q>Source of the validation note for the MA5 implementation of ATLAS-HIGG-2013-03</q>
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/delphesMA5tune_card_ATLAS.tcl" title="View attachment">delphesMA5tune_card_ATLAS.tcl</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/delphesMA5tune_card_ATLAS.tcl"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="18621 bytes">18.2 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2015-03-04T18%3A06%3A55%2B01%3A00&amp;precision=second" title="See timeline at Mar 4, 2015, 6:06:55 PM">12 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/ma5_validation_ATLAS-EXOT-2014-06.pdf" title="View attachment">ma5_validation_ATLAS-EXOT-2014-06.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/ma5_validation_ATLAS-EXOT-2014-06.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="329206 bytes">321.5 KB</span>
+) - added by <span class="trac-author">Sabine Kraml</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2015-03-19T17%3A01%3A22%2B01%3A00&amp;precision=second" title="See timeline at Mar 19, 2015, 5:01:22 PM">12 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/getmaps.py" title="View attachment">getmaps.py</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/getmaps.py"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="1864 bytes">1.8 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2015-05-14T18%3A33%3A47%2B02%3A00&amp;precision=second" title="See timeline at May 14, 2015, 6:33:47 PM">11 years ago</a>.
+        <q>Efficiency maps</q>
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/cards.tgz" title="View attachment">cards.tgz</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/cards.tgz"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="10976 bytes">10.7 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2015-05-18T12%3A51%3A21%2B02%3A00&amp;precision=second" title="See timeline at May 18, 2015, 12:51:21 PM">11 years ago</a>.
+        <q>cards for the ATLAS monophoton analysis</q>
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/MadAnalysis5_v1.2beta.tgz" title="View attachment">MadAnalysis5_v1.2beta.tgz</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/MadAnalysis5_v1.2beta.tgz"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="637011 bytes">622.1 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2015-05-26T07%3A37%3A36%2B02%3A00&amp;precision=second" title="See timeline at May 26, 2015, 7:37:36 AM">11 years ago</a>.
+        <q>MadAnalysis5 v1.2 beta</q>
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/ma5_v1.1.12beta.tgz" title="View attachment">ma5_v1.1.12beta.tgz</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/ma5_v1.1.12beta.tgz"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="647127 bytes">632.0 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2015-06-18T14%3A19%3A21%2B02%3A00&amp;precision=second" title="See timeline at Jun 18, 2015, 2:19:21 PM">11 years ago</a>.
+        <q>MadAnalysis5 v1.1.12 beta</q>
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/exclusion_CLs.py" title="View attachment">exclusion_CLs.py</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/exclusion_CLs.py"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="16859 bytes">16.5 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2015-06-22T11%3A03%3A48%2B02%3A00&amp;precision=second" title="See timeline at Jun 22, 2015, 11:03:48 AM">11 years ago</a>.
+        <q>Statistics module for testing exclusion</q>
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/delphesMA5tune_card_ATLAS_2014_10.tcl" title="View attachment">delphesMA5tune_card_ATLAS_2014_10.tcl</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/delphesMA5tune_card_ATLAS_2014_10.tcl"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="19066 bytes">18.6 KB</span>
+) - added by <span class="trac-author">bdumont</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2015-08-12T16%3A00%3A58%2B02%3A00&amp;precision=second" title="See timeline at Aug 12, 2015, 4:00:58 PM">11 years ago</a>.
+        <q>Delphes-MA5tune detector card for the ATLAS SUSY dilepton+jets+MET analysis, ATLAS-SUSY-2014-10</q>
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/ma5_validation_ATLAS-SUSY-2014-10.tar.gz" title="View attachment">ma5_validation_ATLAS-SUSY-2014-10.tar.gz</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/ma5_validation_ATLAS-SUSY-2014-10.tar.gz"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="1270534 bytes">1.2 MB</span>
+) - added by <span class="trac-author">bdumont</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2015-08-12T16%3A13%3A55%2B02%3A00&amp;precision=second" title="See timeline at Aug 12, 2015, 4:13:55 PM">11 years ago</a>.
+        <q>Source of the validation note for the MA5 implementation of ATLAS-SUSY-2014-10</q>
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/ma5_validation_ATLAS-SUSY-2014-10.pdf" title="View attachment">ma5_validation_ATLAS-SUSY-2014-10.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/ma5_validation_ATLAS-SUSY-2014-10.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="308186 bytes">301.0 KB</span>
+) - added by <span class="trac-author">bdumont</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2015-08-12T16%3A14%3A57%2B02%3A00&amp;precision=second" title="See timeline at Aug 12, 2015, 4:14:57 PM">11 years ago</a>.
+        <q>Validation note for the MA5 implementation of ATLAS-SUSY-2014-10</q>
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/atlas_1405_7875.pdf" title="View attachment">atlas_1405_7875.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/atlas_1405_7875.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="72367 bytes">70.7 KB</span>
+) - added by <span class="trac-author">Dipan Sengupta</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2015-08-26T09%3A54%3A23%2B02%3A00&amp;precision=second" title="See timeline at Aug 26, 2015, 9:54:23 AM">11 years ago</a>.
+        <q>Validation note for the recast of the ATLAS multijet analysis <a class="ext-link" href="http://arxiv.org/abs/1405.7875" title="1405.7875 in arxiv"><span class="icon">​</span>arXiv:1405.7875</a></q>
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/ma5_validation_ATLAS-SUSY-2013-21.pdf" title="View attachment">ma5_validation_ATLAS-SUSY-2013-21.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/ma5_validation_ATLAS-SUSY-2013-21.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="237068 bytes">231.5 KB</span>
+) - added by <span class="trac-author">Chalons</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2015-08-26T10%3A24%3A19%2B02%3A00&amp;precision=second" title="See timeline at Aug 26, 2015, 10:24:19 AM">11 years ago</a>.
+        <q>Validation note for MA5 implementation of ATLAS-SUSY-2013-21</q>
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/ma5_validation_ATLAS-SUSY-2013-21.tar.gz" title="View attachment">ma5_validation_ATLAS-SUSY-2013-21.tar.gz</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/ma5_validation_ATLAS-SUSY-2013-21.tar.gz"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="50684 bytes">49.5 KB</span>
+) - added by <span class="trac-author">Chalons</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2015-08-26T10%3A25%3A01%2B02%3A00&amp;precision=second" title="See timeline at Aug 26, 2015, 10:25:01 AM">11 years ago</a>.
+        <q>Source of the validation note for the MA5 implementation of ATLAS-SUSY-2013-21</q>
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/ma5_atlas_1405_7875.pdf" title="View attachment">ma5_atlas_1405_7875.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/ma5_atlas_1405_7875.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="72367 bytes">70.7 KB</span>
+) - added by <span class="trac-author">Dipan Sengupta</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2015-08-26T11%3A11%3A04%2B02%3A00&amp;precision=second" title="See timeline at Aug 26, 2015, 11:11:04 AM">11 years ago</a>.
+        <q>The validation note for the ATLAS multijet analysis <a class="ext-link" href="http://arxiv.org/abs/1405.7875" title="1405.7875 in arxiv"><span class="icon">​</span>arXiv:1405.7875</a></q>
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/MA5-1.2.pdf" title="View attachment">MA5-1.2.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/MA5-1.2.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="518258 bytes">506.1 KB</span>
+) - added by <span class="trac-author">Sabine Kraml</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2015-10-21T18%3A01%3A40%2B02%3A00&amp;precision=second" title="See timeline at Oct 21, 2015, 6:01:40 PM">11 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/ma5_validation_CMS-SUS-14-001-monojet.pdf" title="View attachment">ma5_validation_CMS-SUS-14-001-monojet.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/ma5_validation_CMS-SUS-14-001-monojet.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="450493 bytes">439.9 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2015-10-31T08%3A53%3A12%2B01%3A00&amp;precision=second" title="See timeline at Oct 31, 2015, 8:53:12 AM">11 years ago</a>.
+        <q>CMS-SUS-14-001 validation</q>
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/CMS_B2G_12_012_cards.tar.gz" title="View attachment">CMS_B2G_12_012_cards.tar.gz</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/CMS_B2G_12_012_cards.tar.gz"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="9355 bytes">9.1 KB</span>
+) - added by <span class="trac-author">Sabine Kraml</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2015-11-20T17%3A16%3A56%2B01%3A00&amp;precision=second" title="See timeline at Nov 20, 2015, 5:16:56 PM">11 years ago</a>.
+        <q>Cards for B2G-12-012 analysis</q>
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/CMS_B2G_12_012_note.tar.gz" title="View attachment">CMS_B2G_12_012_note.tar.gz</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/CMS_B2G_12_012_note.tar.gz"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="366754 bytes">358.2 KB</span>
+) - added by <span class="trac-author">Sabine Kraml</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2015-11-20T17%3A30%3A29%2B01%3A00&amp;precision=second" title="See timeline at Nov 20, 2015, 5:30:29 PM">11 years ago</a>.
+        <q>Source files of validation note for CMS-B2G-12-012</q>
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/CMS_SS2L_v1.pdf" title="View attachment">CMS_SS2L_v1.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/CMS_SS2L_v1.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="338451 bytes">330.5 KB</span>
+) - added by <span class="trac-author">Sabine Kraml</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2015-11-20T17%3A35%3A01%2B01%3A00&amp;precision=second" title="See timeline at Nov 20, 2015, 5:35:01 PM">11 years ago</a>.
+        <q>Validation note for MA5 implementation of CMS-B2G-12-012</q>
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/cms_b2g_12_012.tcl" title="View attachment">cms_b2g_12_012.tcl</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/cms_b2g_12_012.tcl"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="18267 bytes">17.8 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2015-11-24T10%3A24%3A47%2B01%3A00&amp;precision=second" title="See timeline at Nov 24, 2015, 10:24:47 AM">11 years ago</a>.
+        <q>CMS detector card for CMS_B2G_12_012</q>
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/ATLAS_EXOT_2014_06.zip" title="View attachment">ATLAS_EXOT_2014_06.zip</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/ATLAS_EXOT_2014_06.zip"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="4953 bytes">4.8 KB</span>
+) - added by <span class="trac-author">Sabine Kraml</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2015-11-25T16%3A53%3A59%2B01%3A00&amp;precision=second" title="See timeline at Nov 25, 2015, 4:53:59 PM">11 years ago</a>.
+        <q>Code for ATLAS_EXOT_2014_06 v1.2/no MA5tune</q>
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/ma5_validation_CMS-SUS-14-001-toptag.pdf" title="View attachment">ma5_validation_CMS-SUS-14-001-toptag.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/ma5_validation_CMS-SUS-14-001-toptag.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="431181 bytes">421.1 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2015-12-16T18%3A30%3A54%2B01%3A00&amp;precision=second" title="See timeline at Dec 16, 2015, 6:30:54 PM">11 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/delphesMA5tune_card_CMS_sus14004.tcl" title="View attachment">delphesMA5tune_card_CMS_sus14004.tcl</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/delphesMA5tune_card_CMS_sus14004.tcl"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="20471 bytes">20.0 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2015-12-16T18%3A34%3A01%2B01%3A00&amp;precision=second" title="See timeline at Dec 16, 2015, 6:34:01 PM">11 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/GFV.pdf" title="View attachment">GFV.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/GFV.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="254892 bytes">248.9 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2015-12-16T19%3A29%3A29%2B01%3A00&amp;precision=second" title="See timeline at Dec 16, 2015, 7:29:29 PM">11 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/monojet.pdf" title="View attachment">monojet.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/monojet.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="94129 bytes">91.9 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2015-12-21T23%3A11%3A50%2B01%3A00&amp;precision=second" title="See timeline at Dec 21, 2015, 11:11:50 PM">11 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/monophoton.pdf" title="View attachment">monophoton.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/monophoton.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="92312 bytes">90.1 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2015-12-21T23%3A12%3A02%2B01%3A00&amp;precision=second" title="See timeline at Dec 21, 2015, 11:12:02 PM">11 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/script.pythia" title="View attachment">script.pythia</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/script.pythia"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="437 bytes">437 bytes</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2015-12-21T23%3A14%3A46%2B01%3A00&amp;precision=second" title="See timeline at Dec 21, 2015, 11:14:46 PM">11 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/mjcards.tgz" title="View attachment">mjcards.tgz</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/mjcards.tgz"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="71030 bytes">69.4 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2015-12-21T23%3A21%3A37%2B01%3A00&amp;precision=second" title="See timeline at Dec 21, 2015, 11:21:37 PM">11 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/delphes_card_cms_b2g_14_004.tcl" title="View attachment">delphes_card_cms_b2g_14_004.tcl</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/delphes_card_cms_b2g_14_004.tcl"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="18129 bytes">17.7 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2016-04-12T11%3A44%3A51%2B02%3A00&amp;precision=second" title="See timeline at Apr 12, 2016, 11:44:51 AM">11 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/ttmet.tgz" title="View attachment">ttmet.tgz</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/ttmet.tgz"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="94592 bytes">92.4 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2016-04-12T11%3A45%3A35%2B02%3A00&amp;precision=second" title="See timeline at Apr 12, 2016, 11:45:35 AM">11 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/ttmet.pdf" title="View attachment">ttmet.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/ttmet.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="267808 bytes">261.5 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2016-04-13T13%3A32%3A05%2B02%3A00&amp;precision=second" title="See timeline at Apr 13, 2016, 1:32:05 PM">10 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/MA5PADreferences.bib" title="View attachment">MA5PADreferences.bib</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/MA5PADreferences.bib"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="8106 bytes">7.9 KB</span>
+) - added by <span class="trac-author">Sabine Kraml</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2016-07-12T13%3A09%3A08%2B02%3A00&amp;precision=second" title="See timeline at Jul 12, 2016, 1:09:08 PM">10 years ago</a>.
+        <q>bibtex file with PAD references</q>
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/MA5PADreferences.tex" title="View attachment">MA5PADreferences.tex</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/MA5PADreferences.tex"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="5048 bytes">4.9 KB</span>
+) - added by <span class="trac-author">Sabine Kraml</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2016-07-12T13%3A26%3A00%2B02%3A00&amp;precision=second" title="See timeline at Jul 12, 2016, 1:26:00 PM">10 years ago</a>.
+        <q>LaTeX file with MA5 PAD references</q>
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/ma5_validation_ATLAS_1604_07773.pdf" title="View attachment">ma5_validation_ATLAS_1604_07773.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/ma5_validation_ATLAS_1604_07773.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="190665 bytes">186.2 KB</span>
+) - added by <span class="trac-author">Dipan Sengupta</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2016-07-18T14%3A50%3A54%2B02%3A00&amp;precision=second" title="See timeline at Jul 18, 2016, 2:50:54 PM">10 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/delphes_card_ATLAS.tcl" title="View attachment">delphes_card_ATLAS.tcl</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/delphes_card_ATLAS.tcl"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="17860 bytes">17.4 KB</span>
+) - added by <span class="trac-author">Dipan Sengupta</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2016-07-18T16%3A03%3A24%2B02%3A00&amp;precision=second" title="See timeline at Jul 18, 2016, 4:03:24 PM">10 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/delphes_card_ATLAS_1604_07773.tcl" title="View attachment">delphes_card_ATLAS_1604_07773.tcl</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/delphes_card_ATLAS_1604_07773.tcl"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="17860 bytes">17.4 KB</span>
+) - added by <span class="trac-author">Dipan Sengupta</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2016-07-18T16%3A07%3A01%2B02%3A00&amp;precision=second" title="See timeline at Jul 18, 2016, 4:07:01 PM">10 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/multijet.pdf" title="View attachment">multijet.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/multijet.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="211395 bytes">206.4 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2017-06-25T22%3A20%3A24%2B02%3A00&amp;precision=second" title="See timeline at Jun 25, 2017, 10:20:24 PM">9 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/delphes_card_ATLAS_CONF_2016_086.tcl" title="View attachment">delphes_card_ATLAS_CONF_2016_086.tcl</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/delphes_card_ATLAS_CONF_2016_086.tcl"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="22273 bytes">21.8 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2017-11-03T16%3A40%3A39%2B01%3A00&amp;precision=second" title="See timeline at Nov 3, 2017, 4:40:39 PM">9 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/delphes_card_cms_exo_16_010.tcl" title="View attachment">delphes_card_cms_exo_16_010.tcl</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/delphes_card_cms_exo_16_010.tcl"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="25239 bytes">24.6 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2017-11-27T11%3A18%3A32%2B01%3A00&amp;precision=second" title="See timeline at Nov 27, 2017, 11:18:32 AM">9 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/ma5_validation_CMS-SUS-16-052.pdf" title="View attachment">ma5_validation_CMS-SUS-16-052.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/ma5_validation_CMS-SUS-16-052.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="333287 bytes">325.5 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2017-12-19T18%3A09%3A02%2B01%3A00&amp;precision=second" title="See timeline at Dec 19, 2017, 6:09:02 PM">9 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/delphes_card_cms_sus_16_052.tcl" title="View attachment">delphes_card_cms_sus_16_052.tcl</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/delphes_card_cms_sus_16_052.tcl"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="25652 bytes">25.1 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2017-12-19T18%3A13%3A56%2B01%3A00&amp;precision=second" title="See timeline at Dec 19, 2017, 6:13:56 PM">9 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/validation_atlas_conf_2016_086.pdf" title="View attachment">validation_atlas_conf_2016_086.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/validation_atlas_conf_2016_086.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="358963 bytes">350.5 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2018-05-02T22%3A10%3A59%2B02%3A00&amp;precision=second" title="See timeline at May 2, 2018, 10:10:59 PM">8 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/validation_atlas_exot_2016_25.pdf" title="View attachment">validation_atlas_exot_2016_25.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/validation_atlas_exot_2016_25.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="596353 bytes">582.4 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2018-05-02T23%3A00%3A47%2B02%3A00&amp;precision=second" title="See timeline at May 2, 2018, 11:00:47 PM">8 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/validation_atlas_exot_2016_32.pdf" title="View attachment">validation_atlas_exot_2016_32.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/validation_atlas_exot_2016_32.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="273272 bytes">266.9 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2018-05-03T21%3A58%3A52%2B02%3A00&amp;precision=second" title="See timeline at May 3, 2018, 9:58:52 PM">8 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/validation_cms_exo_16_012.pdf" title="View attachment">validation_cms_exo_16_012.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/validation_cms_exo_16_012.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="843653 bytes">823.9 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2018-05-03T22%3A33%3A52%2B02%3A00&amp;precision=second" title="See timeline at May 3, 2018, 10:33:52 PM">8 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/validation_cms_exo_16_022.pdf" title="View attachment">validation_cms_exo_16_022.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/validation_cms_exo_16_022.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="416886 bytes">407.1 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2018-05-03T23%3A39%3A13%2B02%3A00&amp;precision=second" title="See timeline at May 3, 2018, 11:39:13 PM">8 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/validation_cms_sus_17_001.pdf" title="View attachment">validation_cms_sus_17_001.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/validation_cms_sus_17_001.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="701978 bytes">685.5 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2018-05-04T10%3A31%3A53%2B02%3A00&amp;precision=second" title="See timeline at May 4, 2018, 10:31:53 AM">8 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/validation_cms_exo_16_010.pdf" title="View attachment">validation_cms_exo_16_010.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/validation_cms_exo_16_010.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="767552 bytes">749.6 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2018-05-04T11%3A19%3A30%2B02%3A00&amp;precision=second" title="See timeline at May 4, 2018, 11:19:30 AM">8 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/ma5_validation_cms_sus_16_039.pdf" title="View attachment">ma5_validation_cms_sus_16_039.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/ma5_validation_cms_sus_16_039.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="333452 bytes">325.6 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2018-05-29T22%3A29%3A04%2B02%3A00&amp;precision=second" title="See timeline at May 29, 2018, 10:29:04 PM">8 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/validation_atlas_exot_2016_27.pdf" title="View attachment">validation_atlas_exot_2016_27.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/validation_atlas_exot_2016_27.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="403421 bytes">394.0 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2018-05-31T17%3A43%3A06%2B02%3A00&amp;precision=second" title="See timeline at May 31, 2018, 5:43:06 PM">8 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/ma5_validation_cms_sus_16_033.pdf" title="View attachment">ma5_validation_cms_sus_16_033.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/ma5_validation_cms_sus_16_033.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="985296 bytes">962.2 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2018-08-28T10%3A48%3A24%2B02%3A00&amp;precision=second" title="See timeline at Aug 28, 2018, 10:48:24 AM">8 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/validation_atlas_susy_16_07.pdf" title="View attachment">validation_atlas_susy_16_07.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/validation_atlas_susy_16_07.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="278236 bytes">271.7 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2018-09-04T10%3A49%3A47%2B02%3A00&amp;precision=second" title="See timeline at Sep 4, 2018, 10:49:47 AM">8 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/pythia_sus_16_07.tgz" title="View attachment">pythia_sus_16_07.tgz</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/pythia_sus_16_07.tgz"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="2586 bytes">2.5 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2018-09-04T15%3A09%3A46%2B02%3A00&amp;precision=second" title="See timeline at Sep 4, 2018, 3:09:46 PM">8 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/delphes_card_cms_top_17_009.tcl" title="View attachment">delphes_card_cms_top_17_009.tcl</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/delphes_card_cms_top_17_009.tcl"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="29350 bytes">28.7 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2019-11-14T10%3A34%3A55%2B01%3A00&amp;precision=second" title="See timeline at Nov 14, 2019, 10:34:55 AM">7 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/atlas_conf_2014_040_validation.pdf" title="View attachment">atlas_conf_2014_040_validation.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/atlas_conf_2014_040_validation.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="409027 bytes">399.4 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2019-11-27T18%3A03%3A42%2B01%3A00&amp;precision=second" title="See timeline at Nov 27, 2019, 6:03:42 PM">7 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/delphes_card_cms_exo_16_022.tcl" title="View attachment">delphes_card_cms_exo_16_022.tcl</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/delphes_card_cms_exo_16_022.tcl"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="21693 bytes">21.2 KB</span>
+) - added by <span class="trac-author">Eric CONTE</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2019-12-16T12%3A16%3A44%2B01%3A00&amp;precision=second" title="See timeline at Dec 16, 2019, 12:16:44 PM">7 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/ma5_validation_atlas_susy_2018_06.pdf" title="View attachment">ma5_validation_atlas_susy_2018_06.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/ma5_validation_atlas_susy_2018_06.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="689803 bytes">673.6 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2020-11-17T00%3A02%3A14%2B01%3A00&amp;precision=second" title="See timeline at Nov 17, 2020, 12:02:14 AM">6 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/validation_atlas_susy_2018_06.pdf" title="View attachment">validation_atlas_susy_2018_06.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/validation_atlas_susy_2018_06.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="689795 bytes">673.6 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2020-11-17T10%3A33%3A51%2B01%3A00&amp;precision=second" title="See timeline at Nov 17, 2020, 10:33:51 AM">6 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/validation_cms_top_18_003.pdf" title="View attachment">validation_cms_top_18_003.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/validation_cms_top_18_003.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="429082 bytes">419.0 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2020-11-19T00%3A14%3A17%2B01%3A00&amp;precision=second" title="See timeline at Nov 19, 2020, 12:14:17 AM">6 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/validation_atlas_susy_2019_08.pdf" title="View attachment">validation_atlas_susy_2019_08.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/validation_atlas_susy_2019_08.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="619991 bytes">605.5 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2020-11-19T12%3A33%3A43%2B01%3A00&amp;precision=second" title="See timeline at Nov 19, 2020, 12:33:43 PM">6 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/validation_cms_exo_17_015.pdf" title="View attachment">validation_cms_exo_17_015.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/validation_cms_exo_17_015.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="462931 bytes">452.1 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2020-11-19T14%3A20%3A30%2B01%3A00&amp;precision=second" title="See timeline at Nov 19, 2020, 2:20:30 PM">6 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/validation_atlas_susy_2018_32.pdf" title="View attachment">validation_atlas_susy_2018_32.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/validation_atlas_susy_2018_32.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="468930 bytes">457.9 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2020-11-19T21%3A51%3A28%2B01%3A00&amp;precision=second" title="See timeline at Nov 19, 2020, 9:51:28 PM">6 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/validation_cms_hig_18_011.pdf" title="View attachment">validation_cms_hig_18_011.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/validation_cms_hig_18_011.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="529748 bytes">517.3 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2020-11-20T18%3A20%3A14%2B01%3A00&amp;precision=second" title="See timeline at Nov 20, 2020, 6:20:14 PM">6 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/cms_sus_19_006_validation.pdf" title="View attachment">cms_sus_19_006_validation.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/cms_sus_19_006_validation.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="1043271 bytes">1018.8 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2020-11-23T21%3A06%3A32%2B01%3A00&amp;precision=second" title="See timeline at Nov 23, 2020, 9:06:32 PM">6 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/validation_atlas_exot_2018_030.pdf" title="View attachment">validation_atlas_exot_2018_030.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/validation_atlas_exot_2018_030.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="425389 bytes">415.4 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2020-11-23T21%3A11%3A33%2B01%3A00&amp;precision=second" title="See timeline at Nov 23, 2020, 9:11:33 PM">6 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/validation_atlas_susy_2018_04.pdf" title="View attachment">validation_atlas_susy_2018_04.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/validation_atlas_susy_2018_04.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="469542 bytes">458.5 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2020-11-30T10%3A18%3A20%2B01%3A00&amp;precision=second" title="See timeline at Nov 30, 2020, 10:18:20 AM">6 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/validation_atlas_susy_2018_31.pdf" title="View attachment">validation_atlas_susy_2018_31.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/validation_atlas_susy_2018_31.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="567995 bytes">554.7 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2020-11-30T16%3A13%3A51%2B01%3A00&amp;precision=second" title="See timeline at Nov 30, 2020, 4:13:51 PM">6 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/validation_cms_exo_17_030.pdf" title="View attachment">validation_cms_exo_17_030.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/validation_cms_exo_17_030.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="319265 bytes">311.8 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2020-12-03T22%3A22%3A01%2B01%3A00&amp;precision=second" title="See timeline at Dec 3, 2020, 10:22:01 PM">6 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/wanted.jpeg" title="View attachment">wanted.jpeg</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/wanted.jpeg"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="1318016 bytes">1.3 MB</span>
+) - added by <span class="trac-author">jackaraz</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2021-02-19T10%3A49%3A43%2B01%3A00&amp;precision=second" title="See timeline at Feb 19, 2021, 10:49:43 AM">6 years ago</a>.
+        <q>wanted</q>
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/ATLAS_CONF_2020_002_validation_note.pdf" title="View attachment">ATLAS_CONF_2020_002_validation_note.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/ATLAS_CONF_2020_002_validation_note.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="805494 bytes">786.6 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2021-09-07T10%3A01%3A35%2B02%3A00&amp;precision=second" title="See timeline at Sep 7, 2021, 10:01:35 AM">5 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/validation_atlas_susy_2018_17.pdf" title="View attachment">validation_atlas_susy_2018_17.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/validation_atlas_susy_2018_17.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="520232 bytes">508.0 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2021-10-25T16%3A45%3A16%2B02%3A00&amp;precision=second" title="See timeline at Oct 25, 2021, 4:45:16 PM">5 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/validation_cms_exo_19_002.pdf" title="View attachment">validation_cms_exo_19_002.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/validation_cms_exo_19_002.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="2243951 bytes">2.1 MB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2021-11-22T21%3A47%3A33%2B01%3A00&amp;precision=second" title="See timeline at Nov 22, 2021, 9:47:33 PM">5 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/test_ttbar10.hepmc.gz" title="View attachment">test_ttbar10.hepmc.gz</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/test_ttbar10.hepmc.gz"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="1027251 bytes">1003.2 KB</span>
+) - added by <span class="trac-author">jackaraz</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2022-01-20T16%3A00%3A59%2B01%3A00&amp;precision=second" title="See timeline at Jan 20, 2022, 4:00:59 PM">5 years ago</a>.
+        <q>10 ttbar HEPMC sample for test interface.</q>
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/validation_cms_exo_17_009.pdf" title="View attachment">validation_cms_exo_17_009.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/validation_cms_exo_17_009.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="987642 bytes">964.5 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2022-09-27T15%3A11%3A15%2B02%3A00&amp;precision=second" title="See timeline at Sep 27, 2022, 3:11:15 PM">4 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/validation_atlas_exot_2018_06.pdf" title="View attachment">validation_atlas_exot_2018_06.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/validation_atlas_exot_2018_06.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="945734 bytes">923.6 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2023-05-09T21%3A20%3A50%2B02%3A00&amp;precision=second" title="See timeline at May 9, 2023, 9:20:50 PM">3 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/validation_atlas_exot_2019_03.pdf" title="View attachment">validation_atlas_exot_2019_03.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/validation_atlas_exot_2019_03.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="1046321 bytes">1021.8 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2023-09-12T18%3A52%3A07%2B02%3A00&amp;precision=second" title="See timeline at Sep 12, 2023, 6:52:07 PM">3 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/bib_pad3.dat" title="View attachment">bib_pad3.dat</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/bib_pad3.dat"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="40217 bytes">39.3 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2024-03-13T18%3A51%3A34%2B01%3A00&amp;precision=second" title="See timeline at Mar 13, 2024, 6:51:34 PM">3 years ago</a>.
+      </li>
+      <li>
+        <a href="/projects/madanalysis/attachment/wiki/PublicAnalysisDatabase/validation_atlas_exot_2022_37.pdf" title="View attachment">validation_atlas_exot_2022_37.pdf</a><a href="/projects/madanalysis/raw-attachment/wiki/PublicAnalysisDatabase/validation_atlas_exot_2022_37.pdf"
+          class="trac-rawlink" title="Download">&#8203;</a>
+ (<span title="351103 bytes">342.9 KB</span>
+) - added by <span class="trac-author">Benjamin Fuks</span> <a class="timeline" href="/projects/madanalysis/timeline?from=2024-03-15T18%3A00%3A38%2B01%3A00&amp;precision=second" title="See timeline at Mar 15, 2024, 6:00:38 PM">3 years ago</a>.
+      </li>
+    </ul>
+  </div>
+</div>
+<div class="trac-help">
+  <strong>Note:</strong>
+ See   <a href="/projects/madanalysis/wiki/TracWiki">TracWiki</a>
+ for help on using the wiki.
+</div>
+    </div>
+        <!-- # block content (content inherited from layout.html) -->
+    <script type="text/javascript">
+      jQuery("body").addClass("trac-has-js");
+    </script>
+    <div id="altlinks">
+      <h3>Download in other formats:</h3>
+      <ul>
+        <li class="first last">
+          <a rel="nofollow" href="/projects/madanalysis/wiki/PublicAnalysisDatabase?format=txt"
+              class="">
+            Plain Text</a>
+        </li>
+      </ul>
+    </div>
+    <!-- # endblock content (content inherited from layout.html) -->
+
+      <!-- # endblock content (placeholder in theme.html) -->
+    </div>
+
+    <div id="footer"><hr/>
+      <a id="tracpowered" href="https://trac.edgewall.org/"
+         ><img src="/projects/madanalysis/chrome/common/trac_logo_mini.png" height="30"
+               width="107" alt="Trac Powered"/></a>
+      <p class="left">
+Powered by         <a href="/projects/madanalysis/about"><strong>Trac 1.6</strong></a>
+        <br />
+ By         <a href="http://www.edgewall.org/">Edgewall Software</a>
+.      </p>
+      <p class="right">Visit the Trac open source project at<br /><a href="http://trac.edgewall.org/">http://trac.edgewall.org/</a></p>
+    </div>
+    <!--   # include 'site_footer.html' (theme.html) -->
+    <!--   end of site_footer.html -->
+    <!-- # endblock body (content inherited from theme.html) -->
+  </body> </html>

@@ -1,0 +1,201 @@
+{
+  "analysis_id": "dm-pipeline-status-diagram-en-20260915",
+  "language": "en",
+  "kind": "documentation_not_new_physics_result",
+  "as_of": "2026-09-15",
+  "inference_scope": "synthetic_test; real LZ pipeline incomplete",
+  "evaluator_version": "deterministic-evaluator-0.4.0",
+  "source_hash": "7fd6aa98e2378f671328454fd8450639a285e2ba46ac7bb3533cfb7642b387a7",
+  "dataset_hash": "20b1c2dc2c6c171fffcf455c7bf821ee99a58f9ebc76d7c805a66dec931376ca",
+  "global_pvalue": null,
+  "modules": [
+    {
+      "id": 1,
+      "title": "Candidate model proposals",
+      "color": "#244ac8",
+      "done": [
+        "Finite grammar; random proposals",
+        "Controlled JSON / operator templates"
+      ],
+      "todo": [
+        "LLM proposals; general theory generation"
+      ],
+      "note": "",
+      "sources": [
+        "src/dm_discovery/grammar.py",
+        "src/dm_discovery/schemas.py"
+      ]
+    },
+    {
+      "id": 2,
+      "title": "LangGraph workflow",
+      "color": "#244ac8",
+      "done": [
+        "Synthetic-search stage orchestration",
+        "Budgets, caching and resume"
+      ],
+      "todo": [
+        "SM / high-E integration into main search"
+      ],
+      "note": "",
+      "sources": [
+        "src/dm_discovery/search.py",
+        "docs/DETERMINISTIC_PIPELINE.md"
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Current-run memory",
+      "color": "#244ac8",
+      "done": [
+        "Successes, failures and scores logged",
+        "Model, data, source and stage hashes"
+      ],
+      "todo": [],
+      "note": "Logging is done; strategy learning: box 4",
+      "sources": [
+        "src/dm_discovery/search.py",
+        "src/dm_discovery/storage.py"
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Strategy update & loop",
+      "color": "#244ac8",
+      "done": [],
+      "todo": [
+        "Update proposals using evaluation results",
+        "Use memory to guide the next proposal"
+      ],
+      "note": "Actual LLM calls: 0",
+      "sources": [
+        "src/dm_discovery/search.py",
+        "src/dm_discovery/schemas.py"
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Grammar & symmetries",
+      "color": "#22643d",
+      "done": [
+        "Schema / fixed-template checks",
+        "d5 Higgs-portal representation checks*"
+      ],
+      "todo": [
+        "General fields / invariant enumeration",
+        "General d ≤ 7 generation / checks"
+      ],
+      "note": "A fixed-template compiler is implemented",
+      "sources": [
+        "src/dm_discovery/schemas.py",
+        "src/dm_discovery/sm_portal.py",
+        "tests/test_round5_connections.py"
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Amplitudes & matching",
+      "color": "#22643d",
+      "done": [
+        "Six Dirac nucleon templates",
+        "Fixed portal: tree level + LO*"
+      ],
+      "todo": [
+        "General symbolic amplitudes / models",
+        "Broader matching, NLO / RG"
+      ],
+      "note": "Analytic templates numerically cross-checked",
+      "sources": [
+        "src/dm_discovery/matching.py",
+        "src/dm_discovery/sm_portal.py",
+        "tests/test_pipeline.py"
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Nuclear response / recoil",
+      "color": "#22643d",
+      "done": [
+        "Low-E rates; fixed high-E O1/O4*",
+        "Nuclear / halo numerical checks"
+      ],
+      "todo": [
+        "LZ nuclear inputs; high-q accuracy",
+        "High-E O1: all natural-Xe isotopes"
+      ],
+      "note": "High-E O1/O4 are NR EFT benchmarks",
+      "sources": [
+        "src/dm_discovery/physics.py",
+        "src/dm_discovery/nuclear_backend.py",
+        "benchmarks/lz_round10_fixed_forward_verified_20260914/summary.json"
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Detector response",
+      "color": "#22643d",
+      "done": [
+        "Synthetic response and counts",
+        "Mean NEST S1/S2*"
+      ],
+      "todo": [
+        "Full LZ PDFs, efficiency, calibration",
+        "Validation against measured NR PDFs"
+      ],
+      "note": "Mean curves are not full response PDFs",
+      "sources": [
+        "src/dm_discovery/detector.py",
+        "benchmarks/lz_round9_nest_means_verified_20260914/summary.json"
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Fitting & data scoring",
+      "color": "#bc353c",
+      "done": [
+        "Synthetic fits, optimization and scores",
+        "Shared-nuisance components*"
+      ],
+      "todo": [
+        "Real LZ three-sample joint fit",
+        "External bounds / global significance"
+      ],
+      "note": "global_pvalue = null",
+      "sources": [
+        "src/dm_discovery/likelihoods.py",
+        "src/dm_discovery/joint_likelihood.py",
+        "src/dm_discovery/constraints.py",
+        "benchmarks/lz_round11_readiness_20260914/summary.json"
+      ]
+    }
+  ],
+  "source_files": {
+    "benchmarks/lz_round10_fixed_forward_verified_20260914/summary.json": "e648457c3c105b20a1720f33f779042406e00898950b06bb8bb33d92222db08d",
+    "benchmarks/lz_round11_readiness_20260914/summary.json": "cff92080d497ec5332b9336cf2259d8805128b097e1a9f60f37ee9443e4ebbe8",
+    "benchmarks/lz_round9_nest_means_verified_20260914/summary.json": "11aa9b1f39e99c3a8a709baa5ab601ef0cad004d1bb12ec36ac95625b93706a5",
+    "docs/DETERMINISTIC_PIPELINE.md": "29f58a3012d7be707cc73140cb3782c05000bea439a86e6956938668d127cc0d",
+    "src/dm_discovery/constraints.py": "8a7b8cdcb66a06653156c84728b48f21590734850eae5d8a28192348a2711322",
+    "src/dm_discovery/detector.py": "0b92018cf42e568647c09fcf6e62fd959fd156e72189e58eda27258f8838afe3",
+    "src/dm_discovery/grammar.py": "8ab98fda466ead3bf8919bae8f1fc2c89726c4da1f1f4a4d6c337306434a49ab",
+    "src/dm_discovery/joint_likelihood.py": "8f754517502263e84543ef711ee16a7e740a51ec375a686b3fb05367da739ce6",
+    "src/dm_discovery/likelihoods.py": "441dc16af47bb40deafc56a97b52b066ad0ce55589a6f51ef5e36f09558c5a47",
+    "src/dm_discovery/matching.py": "8dca44bcc416834f834b6600a2557f54e376c0b54dd49fcde1e17790f24d0673",
+    "src/dm_discovery/nuclear_backend.py": "06cec696bde3e65bdbb16c7fc8b893207958d81d82d82ff2dcc4ae3ac975fbcb",
+    "src/dm_discovery/physics.py": "1de87bb22dcf22d397d040536eb3d193d974d98d172ec592efbe5f549183a312",
+    "src/dm_discovery/schemas.py": "b5e4c7977ed85c74b60632b169689cc2dbf29fc4723d7750cc581704d36fc3ec",
+    "src/dm_discovery/search.py": "d852e280c135b7d7b0963a35ea098823df62a93015af83065b1a56029ea42c29",
+    "src/dm_discovery/sm_portal.py": "9bf1f4b22bd6403b7925395dfd0e45abada92bbb839ab33c2ba5522bbdc5d4c1",
+    "src/dm_discovery/storage.py": "d31c5369915690fee2b8d06eb3e62609a959933c694f237fea0612d8dc79c274",
+    "tests/test_pipeline.py": "203090228052a068d75daf74e6af7545c02cb7bba59a301591b83601c5d1d9a3",
+    "tests/test_round5_connections.py": "5b12263dd10cf6fa93508f6671940cbdeeb3bbdcc663f0d856fde2125d111cc8"
+  },
+  "layout_checks": {
+    "card_text_overflow": []
+  },
+  "authoring_source": "benchmarks/draw_dm_pipeline_status_en.py",
+  "authoring_source_sha256": "80de0dcfd4fcd0abd4c7322855e66849cd63620bf8e4056881371f3cbad3109c",
+  "figure_files": {
+    "dm_pipeline_status_en.png": "907c0b4e9c95697d16cdff646d70bda27ecc29c63eb7c412bd85edc2b1d48e90",
+    "dm_pipeline_status_en.svg": "5695e916d226c84d4b17e9815fea61378b82b60f132f0f4f7c099a4588b758aa"
+  }
+}

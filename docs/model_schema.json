@@ -1,0 +1,228 @@
+{
+  "$defs": {
+    "Halo": {
+      "additionalProperties": false,
+      "properties": {
+        "scenario": {
+          "const": "SHM",
+          "default": "SHM",
+          "title": "Scenario",
+          "type": "string"
+        },
+        "rho_GeV_cm3": {
+          "default": 0.3,
+          "exclusiveMinimum": 0,
+          "title": "Rho Gev Cm3",
+          "type": "number"
+        },
+        "v0_kms": {
+          "default": 220.0,
+          "exclusiveMinimum": 0,
+          "title": "V0 Kms",
+          "type": "number"
+        },
+        "vesc_kms": {
+          "default": 544.0,
+          "exclusiveMinimum": 0,
+          "title": "Vesc Kms",
+          "type": "number"
+        },
+        "vlab_kms": {
+          "default": 232.0,
+          "exclusiveMinimum": 0,
+          "title": "Vlab Kms",
+          "type": "number"
+        }
+      },
+      "title": "Halo",
+      "type": "object"
+    },
+    "Term": {
+      "additionalProperties": false,
+      "properties": {
+        "operator": {
+          "enum": [
+            "O1",
+            "O4",
+            "O6",
+            "O10",
+            "O11",
+            "SS",
+            "VV",
+            "AA",
+            "SP",
+            "PS",
+            "PP"
+          ],
+          "title": "Operator",
+          "type": "string"
+        },
+        "proton": {
+          "title": "Proton",
+          "type": "number"
+        },
+        "neutron": {
+          "title": "Neutron",
+          "type": "number"
+        }
+      },
+      "required": [
+        "operator",
+        "proton",
+        "neutron"
+      ],
+      "title": "Term",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1",
+      "default": "1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "model_level": {
+      "default": "NR_EFT",
+      "enum": [
+        "NR_EFT",
+        "relativistic_EFT",
+        "simplified_model",
+        "UV_complete"
+      ],
+      "title": "Model Level",
+      "type": "string"
+    },
+    "field_content": {
+      "default": [
+        "chi",
+        "proton",
+        "neutron"
+      ],
+      "items": {
+        "type": "string"
+      },
+      "title": "Field Content",
+      "type": "array"
+    },
+    "dm_spin": {
+      "const": 0.5,
+      "default": 0.5,
+      "title": "Dm Spin",
+      "type": "number"
+    },
+    "dm_nature": {
+      "default": "Dirac",
+      "enum": [
+        "Dirac",
+        "Majorana"
+      ],
+      "title": "Dm Nature",
+      "type": "string"
+    },
+    "symmetry": {
+      "const": "U1_EM_x_Z2_DM",
+      "default": "U1_EM_x_Z2_DM",
+      "title": "Symmetry",
+      "type": "string"
+    },
+    "terms": {
+      "items": {
+        "$ref": "#/$defs/Term"
+      },
+      "maxItems": 2,
+      "minItems": 1,
+      "title": "Terms",
+      "type": "array"
+    },
+    "basis": {
+      "const": "pn_GeV^-2_q_to_target",
+      "default": "pn_GeV^-2_q_to_target",
+      "title": "Basis",
+      "type": "string"
+    },
+    "matching_scale_GeV": {
+      "default": 1.0,
+      "exclusiveMinimum": 0,
+      "maximum": 2.0,
+      "title": "Matching Scale Gev",
+      "type": "number"
+    },
+    "mass_GeV": {
+      "default": 50.0,
+      "maximum": 1000,
+      "minimum": 10,
+      "title": "Mass Gev",
+      "type": "number"
+    },
+    "splitting_keV": {
+      "default": 0,
+      "maximum": 100,
+      "minimum": -100,
+      "title": "Splitting Kev",
+      "type": "number"
+    },
+    "initial_state_fraction": {
+      "default": 1.0,
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Initial State Fraction",
+      "type": "number"
+    },
+    "abundance_assumption": {
+      "const": "conditional_local_fraction_no_relic_prediction",
+      "default": "conditional_local_fraction_no_relic_prediction",
+      "title": "Abundance Assumption",
+      "type": "string"
+    },
+    "halo": {
+      "$ref": "#/$defs/Halo",
+      "default": {
+        "scenario": "SHM",
+        "rho_GeV_cm3": 0.3,
+        "v0_kms": 220.0,
+        "vesc_kms": 544.0,
+        "vlab_kms": 232.0
+      }
+    },
+    "cutoff_GeV": {
+      "default": 1.0,
+      "minimum": 0.1,
+      "title": "Cutoff Gev",
+      "type": "number"
+    },
+    "q_max_GeV": {
+      "default": 0.12,
+      "exclusiveMinimum": 0,
+      "maximum": 0.12,
+      "title": "Q Max Gev",
+      "type": "number"
+    },
+    "applicability": {
+      "default": "ground_state_nuclei_one_body_coherent_Helm",
+      "enum": [
+        "ground_state_nuclei_one_body_coherent_Helm",
+        "archived_one_body_elastic_low_energy"
+      ],
+      "title": "Applicability",
+      "type": "string"
+    },
+    "provenance": {
+      "default": "grammar-v1",
+      "title": "Provenance",
+      "type": "string"
+    },
+    "priors": {
+      "const": "bounded_frequentist_fit_no_Bayesian_prior",
+      "default": "bounded_frequentist_fit_no_Bayesian_prior",
+      "title": "Priors",
+      "type": "string"
+    }
+  },
+  "required": [
+    "terms"
+  ],
+  "title": "ModelSpec",
+  "type": "object"
+}

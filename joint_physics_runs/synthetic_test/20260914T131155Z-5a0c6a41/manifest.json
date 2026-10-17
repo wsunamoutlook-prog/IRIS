@@ -1,0 +1,146 @@
+{
+  "analysis_id": "round5-higgs-portal-two-exclusive-samples",
+  "api_cost_usd": 0,
+  "calibration_protocol": {
+    "calibration_status": "not_calibrated",
+    "config": {
+      "analysis_id": "round5-higgs-portal-two-exclusive-samples",
+      "bounds": [
+        0.0,
+        0.8
+      ],
+      "derivative_step": 0.0001,
+      "derivative_tolerance": 0.01,
+      "exposure_kg_day": 50000.0,
+      "fit_parameter": "wilson",
+      "inference_tier": "synthetic_test",
+      "max_physics_calls": 60,
+      "model": {
+        "applicability": "ground_state_nuclei_one_body_coherent_Helm",
+        "bare_mass_GeV": 50.0,
+        "contraction": "(chi_bar chi)(H_dagger_i H_i)",
+        "cp": "even",
+        "cutoff_GeV": 1000.0,
+        "fields": [
+          {
+            "hypercharge": 0.0,
+            "lorentz": "Dirac",
+            "name": "chi",
+            "su2_dimension": 1,
+            "su3_dimension": 1,
+            "z2": -1
+          },
+          {
+            "hypercharge": 0.5,
+            "lorentz": "complex_scalar",
+            "name": "H",
+            "su2_dimension": 2,
+            "su3_dimension": 1,
+            "z2": 1
+          }
+        ],
+        "gauge_group": "SU3c_x_SU2L_x_U1Y",
+        "hadronic": {
+          "convention": "isospin_symmetric_one_body_LO",
+          "fs": 0.043,
+          "fud": 0.052,
+          "source": "arXiv:1708.02245v2 below Table 1; fixed central inputs, no uncertainty fit"
+        },
+        "halo": {
+          "rho_GeV_cm3": 0.3,
+          "scenario": "SHM",
+          "v0_kms": 220.0,
+          "vesc_kms": 544.0,
+          "vlab_kms": 232.0
+        },
+        "higgs_mass_GeV": 125.1,
+        "stability": "conserved_dark_U1_and_Z2_no_relic_prediction",
+        "template": "sm_singlet_dirac_higgs_portal_cp_even_d5",
+        "vev_GeV": 246.0,
+        "wilson": 0.2
+      },
+      "optimizer_x_tolerance": 1e-05,
+      "profile_max_evaluations": 300,
+      "seed": 20260914
+    },
+    "evaluator": "deterministic-evaluator-0.4.0",
+    "generator": "portal-physical-joint-fit-v1",
+    "likelihood": "synthetic-joint-poisson-gaussian-v1",
+    "model": "one d5 scalar Higgs portal",
+    "nuisance": "correlated Gaussian generated independently; jointly profiled",
+    "optimizer": "bounded scalar + endpoints + derivative + fresh recheck",
+    "resume": "best_point_resume",
+    "seed_protocol": "PCG64(config.seed), no cross-dataset memory"
+  },
+  "calibration_protocol_hash": "7b5ec9bdbf23b568a7b63db40daa780262109d7ff465e291d386db72a6a4a4c6",
+  "config": {
+    "analysis_id": "round5-higgs-portal-two-exclusive-samples",
+    "bounds": [
+      0.0,
+      0.8
+    ],
+    "derivative_step": 0.0001,
+    "derivative_tolerance": 0.01,
+    "exposure_kg_day": 50000.0,
+    "fit_parameter": "wilson",
+    "inference_tier": "synthetic_test",
+    "max_physics_calls": 60,
+    "model": {
+      "applicability": "ground_state_nuclei_one_body_coherent_Helm",
+      "bare_mass_GeV": 50.0,
+      "contraction": "(chi_bar chi)(H_dagger_i H_i)",
+      "cp": "even",
+      "cutoff_GeV": 1000.0,
+      "fields": [
+        {
+          "hypercharge": 0.0,
+          "lorentz": "Dirac",
+          "name": "chi",
+          "su2_dimension": 1,
+          "su3_dimension": 1,
+          "z2": -1
+        },
+        {
+          "hypercharge": 0.5,
+          "lorentz": "complex_scalar",
+          "name": "H",
+          "su2_dimension": 2,
+          "su3_dimension": 1,
+          "z2": 1
+        }
+      ],
+      "gauge_group": "SU3c_x_SU2L_x_U1Y",
+      "hadronic": {
+        "convention": "isospin_symmetric_one_body_LO",
+        "fs": 0.043,
+        "fud": 0.052,
+        "source": "arXiv:1708.02245v2 below Table 1; fixed central inputs, no uncertainty fit"
+      },
+      "halo": {
+        "rho_GeV_cm3": 0.3,
+        "scenario": "SHM",
+        "v0_kms": 220.0,
+        "vesc_kms": 544.0,
+        "vlab_kms": 232.0
+      },
+      "higgs_mass_GeV": 125.1,
+      "stability": "conserved_dark_U1_and_Z2_no_relic_prediction",
+      "template": "sm_singlet_dirac_higgs_portal_cp_even_d5",
+      "vev_GeV": 246.0,
+      "wilson": 0.2
+    },
+    "optimizer_x_tolerance": 1e-05,
+    "profile_max_evaluations": 300,
+    "seed": 20260914
+  },
+  "data_generation_physics_calls": 1,
+  "dataset_hash": "cc883575f96993898196a1219544e5c9b2ed95c907df0926fb93ccfef2ec196e",
+  "evaluator_version": "deterministic-evaluator-0.4.0",
+  "inference_tier": "synthetic_test",
+  "joint_physics_version": "portal-physical-joint-fit-v1",
+  "llm_calls": 0,
+  "physics_calls": 17,
+  "source_hash": "7fd6aa98e2378f671328454fd8450639a285e2ba46ac7bb3533cfb7642b387a7",
+  "statistics_evaluations": 251,
+  "status": "completed"
+}

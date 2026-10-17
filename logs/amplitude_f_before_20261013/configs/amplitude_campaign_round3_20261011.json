@@ -1,0 +1,54 @@
+{
+  "round": 3,
+  "proposal_source": "assistant_in_current_conversation",
+  "parent_memory_sha256": "5f046e27b7f0b2a3ece1f15d9a433b74fa48b98019648025ed4d7d661eab6271",
+  "feedback_basis": "Round 2: the scout contact at delta364.994 improves only the moment background, while q^2 elastic improves both global fits. Larger conditional q0 is not anomaly confirmation. Compare a physical scalar pole and its declared one-loop contribution at delta350 with the round1 contact. Complete one shared elementary-amplitude external prediction, and contrast two mediator masses with the same leading nucleon coupling.",
+  "candidates": [
+    {
+      "id": "r3_scalar_pole",
+      "rationale": "Physical factorized scalar exchange, M=0.3 GeV, at the previously fitted delta350. Test momentum dependence beyond a local polynomial.",
+      "card": {
+        "form": "scalar_pole",
+        "delta_keV": 350,
+        "mediator_GeV": 0.3
+      }
+    },
+    {
+      "id": "r3_scalar_loop",
+      "rationale": "Same scalar pole plus the specific X X self-energy contribution at order g_chi g_N kappa^2, with subtraction at t=0 and a checked two-body cut. Other one-loop orders are not claimed.",
+      "card": {
+        "form": "scalar_loop",
+        "delta_keV": 350,
+        "mediator_GeV": 0.3,
+        "intermediate_GeV": 0.2,
+        "kappa_GeV": 0.1
+      }
+    },
+    {
+      "id": "r3_vector_3TeV",
+      "rationale": "A shared elastic Dirac chi-quark vector amplitude. Its common parameters fix the leading nucleon coupling, annihilation rate, and Draco/Sculptor signal. This is a cross-scale reference and is not assumed to explain the high-energy event.",
+      "card": {
+        "form": "vector_quark",
+        "elementary": {
+          "m_chi_GeV": 1000,
+          "mediator_GeV": 3000,
+          "g_chi": 0.2,
+          "g_quark": 0.05
+        }
+      }
+    },
+    {
+      "id": "r3_vector_6TeV",
+      "rationale": "Same leading nucleon coefficient as the 3 TeV pole, but different timelike propagator and width. Test whether real dwarf data distinguish the two at the same LZ fitted strength, rather than asserting that a nucleon amplitude fixes high-energy physics.",
+      "card": {
+        "form": "vector_quark",
+        "elementary": {
+          "m_chi_GeV": 1000,
+          "mediator_GeV": 6000,
+          "g_chi": 0.4,
+          "g_quark": 0.1
+        }
+      }
+    }
+  ]
+}

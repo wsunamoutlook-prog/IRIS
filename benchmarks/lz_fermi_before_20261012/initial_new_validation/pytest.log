@@ -1,0 +1,51 @@
+........................................................................ [ 13%]
+........................................................................ [ 27%]
+........................................................................ [ 40%]
+........................................................................ [ 54%]
+........................................................................ [ 67%]
+.....FF................................................................. [ 81%]
+........................................................................ [ 95%]
+..........................                                               [100%]
+=================================== FAILURES ===================================
+_____________ test_continuous_joint_fit_against_analytic_MLE[1.0] ______________
+
+k = 1.0
+
+    @pytest.mark.parametrize('k',[0.,.1,1.,4.])
+    def test_continuous_joint_fit_against_analytic_MLE(k):
+        engine=LZFermiJoint(simple_spec(),AnalyticGamma(k))
+        fit=engine.profile()
+        assert fit['converged'],fit
+        mu=max(0,20/(1+k)-5)
+        assert fit['evaluation']['parameter_values']['signal_strength'] == pytest.approx(mu,abs=3e-5)
+>       assert fit['evaluation']['nll'] == pytest.approx(-poisson.logpmf(20,mu+5)+k*mu,abs=1e-9)
+E       assert 11.283914590873259 == 11.283914600872563 ± 1.0e-09
+E         
+E         comparison failed
+E         Obtained: 11.283914590873259
+E         Expected: 11.283914600872563 ± 1.0e-09
+
+tests/test_lz_fermi_joint.py:113: AssertionError
+_____________ test_continuous_joint_fit_against_analytic_MLE[4.0] ______________
+
+k = 4.0
+
+    @pytest.mark.parametrize('k',[0.,.1,1.,4.])
+    def test_continuous_joint_fit_against_analytic_MLE(k):
+        engine=LZFermiJoint(simple_spec(),AnalyticGamma(k))
+        fit=engine.profile()
+        assert fit['converged'],fit
+        mu=max(0,20/(1+k)-5)
+        assert fit['evaluation']['parameter_values']['signal_strength'] == pytest.approx(mu,abs=3e-5)
+>       assert fit['evaluation']['nll'] == pytest.approx(-poisson.logpmf(20,mu+5)+k*mu,abs=1e-9)
+E       assert 15.146858182071481 == 15.146858212071479 ± 1.0e-09
+E         
+E         comparison failed
+E         Obtained: 15.146858182071481
+E         Expected: 15.146858212071479 ± 1.0e-09
+
+tests/test_lz_fermi_joint.py:113: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_lz_fermi_joint.py::test_continuous_joint_fit_against_analytic_MLE[1.0]
+FAILED tests/test_lz_fermi_joint.py::test_continuous_joint_fit_against_analytic_MLE[4.0]
+2 failed, 528 passed in 32.21s

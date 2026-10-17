@@ -1,0 +1,192 @@
+spin-1/2 DM、LZ 高能反冲候选：数据优先级分析
+本地日期：2026-10-10
+读取的详细 proposal：docs/proposal_prd_20261010_v3/Proposal.tex、coverage.tex、highenergy.tex、implementation.tex。
+本轮只分析、重跑验证及执行有限固定点计算；未修改 proposal、理论源码、实验原始数据或旧产物。
+
+结论
+====
+第一篇研究应围绕“哪些自洽振幅能解释 LZ 候选，并产生可检验的伴随信号”组织。
+不能用数据集数量替代可判别能力，也不能由 spin-1/2 标签直接决定要用哪些实验。
+建议：LZ 本身及控制样本为核心；XENON1T 作为已有可用的低能伴随谱检验；
+高能 Xe/W/I 数据作为最有价值的新增直接探测输入；高能约束按候选的基本粒子通道启用。
+核子振幅本身不唯一确定太阳湮灭、银河伽马射线或 LHC 产生信号。
+
+四级优先级（指当前论文，不是对实验一般价值的评价）
+=================================================
+
+最有用 / 核心
+1. LZ science + prompt/delayed veto，连同 ER 尾部、高能 NR 响应和背景辅助约束。
+   直接决定候选的信号/背景相容性以及可允许的整体信号谱。
+   真实三样本事件已取得，但官方固定模型的二维 likelihood 仍未复现。
+   不能只拟合 248 keV 附近；低能伴随事件、同一模型的高能尾部同样重要。
+   真能量诊断窗口不是官方 S1/S2 选择；高能控制区不能直接转成一个零计数约束。
+2. XENON1T 已发布的近似 NR likelihood：立即保留为弹性/小劈裂候选的低能检验。
+   响应真能量轴约 0.875--70.125 keV；对大劈裂高能反冲并不充分。
+   表外贡献未知须报告“不覆盖”，不能返回 pass。
+3. 能覆盖高反冲能量的独立 Xe 数据、W/I 重靶数据：科学上非常优先，现成可用性较低。
+   同 Xe 可检验是否为 LZ 特有背景；W/I 改变阈值和核响应，可区分不同候选。
+   本地 PandaX 只有候选事件包，缺完整高能信号/背景响应；
+   本地 CRESST 正式 acceptance-region 数据到 40 keV，不能当成高能 W 数据；
+   旧高能“四点”材料仅支持条件情景，不能替代新验证的实验 likelihood。
+
+相对有用 / 按候选启用
+4. IceCube 太阳中微子：若认真保留 Higgsino/电弱双态解释，升为必做的物理检验。
+   俘获可涉及与直接探测相同的跃迁，但湮灭信号还依赖冷却、空间分布、平衡与湮灭通道。
+   不能将旧的某个质量点 delta 下限当作任意 F-vector 的硬 cut。
+   目前只有文献条件结果，没有通用的独立 capture-to-likelihood 计算。
+5. H.E.S.S. 银河中心谱线：TeV 电弱湮灭/有谱线预测时很有用。
+   与低能核散射不同的通道能破除一些简并，但必须有同一套基本振幅和粒子态预测。
+   本地有论文，没有已验证数值 likelihood。不同银河密度假设必须保留。
+6. Fermi-LAT 矮星系：数据可用性较好，适合作为首先落地的条件性湮灭检验。
+   55 套 SED 已取得；目前只验证/运行少数目标的有限 vector benchmark。
+   不对任意核子接触振幅施加通用限制；不能把有现成 likelihood 等同于对候选必有灵敏度。
+7. CMS EXO-20-004 普通 monojet：对有已声明夸克/胶子产生通道的 mediator 候选很有用。
+   66-bin 观测/背景协方差及 recast 代码已取得，但信号产生、选择接受率尚未验证。
+   不能从 chi-N 振幅直接 crossing 成 pp->chi chi+j；必须提供基本粒子振幅与辐射通道。
+8. PICO：弹性/小劈裂且对质子自旋敏感的候选，优先级可很高。
+   对数百 keV 向上跃迁，氟靶往往运动学关闭；含碘分析还受 <=100 keV 窗口限制。
+   因此不能笼统因“spin-1/2”就把 PICO 提到最高级，也不能对所有候选删除它。
+
+可有可无 / 保留为专题或后续
+9. Fermi 银河中心 Higgsino 连续谱：值得作为第二个异常线索的探索性研究。
+   2207.10090 的约 2 sigma 偏好是作者在特定银河密度/背景条件下得到的结果；
+   它不同于本地矮星系数据，不是独立确认。其公开 likelihood 尚未接入本项目。
+   若候选同时预言可观测湮灭谱，提升优先级；不要为了叠加异常而强迫所有候选解释它。
+10. ATLAS disappearing tracks：仅在候选包含合适质量和寿命的带电伴态时启用。
+    相关分支进入灵敏域时不能忽略；泛化到所有 spin-1/2 DM 没有意义。
+11. 现有 CRESST <=40 keV 数据、更多重叠能区的 Xe 低能资料：
+    对低能伴随谱可以有用，但在高劈裂无低能响应的子空间不优先重建多个 likelihood。
+    更多 Xe 曝光能提高统计精度，却不自动提供新靶核的耦合方向信息。
+12. relic density、CMB 等：若给出热历史或复合的粒子-反粒子假设，可检验；
+    不能未经声明默认要求候选是标准热冻出、对称、构成全部 DM。
+
+当前完全没必要做的事情
+13. 为 TeV/高劈裂 NR 候选重做极低阈值 S2-only、ER、axion/dark-photon 吸收链。
+    这只是当前目标外，并不代表 spin-1/2 DM 永远不能产生 ER。
+14. 未声明轻暗矢量辐射/衰变的候选，却强接 CMS 特殊 low-multiplicity jet 分析。
+    2610.00995 与本地 EXO-20-004 是两项分析；前者需要额外暗扇区信号结构。
+15. 为了增加“anomaly 数量”统一拟合 DAMA、银河中心、LZ 等没有共同预测的异常；
+    或为每个实验加一个可独立调节的任意信号强度，冒充跨实验检验。
+16. 同一批 LZ 事件与由它导出的官方上限/显著性表相乘；把 XENONnT projection 当实测；
+    把响应未覆盖的窗口当零信号，或把任意背景/响应假设输出当发现统计量。
+
+本轮有限计算：先看覆盖，而不是先多做拟合
+=====================================
+命令：
+ .venv/bin/python -m dm_discovery validate --config configs/validation.yaml
+ .venv/bin/python benchmarks/data_priority_diagnostic.py --output benchmarks/data_priority_20261010
+
+第一条：436 passed，23.80 s。历史验证已存 logs/before_data_priority_20261010/。
+第二条：9 个 (m_chi,delta) 点 x 3 个固定 SHM 速度情景，共 27 场景。
+使用已有 constant isoscalar O1 + natural isotopes + Helm/SHM 研究分支；
+c_p=c_n=1e-8 GeV^-2，比较归一化无关的谱比；不是新的拟合。
+四种靶材 Xe、CaWO4、CF3I、C3F8；32/64 阶分段 Gauss 积分对比。
+先声明容差 0.003 relative + 1e-12 events/kg/day absolute；351 项积分比较均通过。
+最大非零积分相对差 6.8121e-11。这只是积分收敛，不是独立核物理或实验验证。
+独立结构 1；216 次靶材谱求值；拟合、统计 toys、LLM 调用均为 0。
+
+固定 m_chi=1000 GeV、v0=220、vesc=544、vlab=232 km/s：
+真能量窗口 low=[14,225)，ref=[225,271]，high=(271,800] keV。
+边界参照 2609.26698，只用于理论谱比较；未采纳该论文的计数似然或显著性。
+
+ delta/keV    Xe low/ref    Xe high/ref    Xe 全谱落在 X1T 真能量网格的比例
+       0      2518.999       1.06247         94.0201%
+     200        43.0607      1.24523         24.4716%
+     250        22.0320      1.42355          0.179976%
+     300        11.4565      1.74640          0
+     350         0.851398    6.10813          0
+
+这些是未乘效率、未卷积能量迁移的真实反冲理论积分，不是选后事件比。
+不能从表直接得到排除、统计张力或“预言了几个被探测到的事件”。
+elastic O1 给出强烈低能伴随谱；增大劈裂可以消除低能反冲，却可能留下更高能伴随谱。
+动量依赖、干涉、不同核响应可改变这些比值；该结果不能代表完整 spin-1/2 F-space。
+
+独立基本运动学：向上跃迁阈值 delta_max = mu_chi,T * vmax^2 / 2。
+m_chi=1000 GeV，vmax=776 km/s，采用本地核质量：
+ Xe-131: 364.026 keV；W-184: 489.966 keV；I-127: 354.076 keV；F-19: 58.240 keV。
+这解释了为什么相同 DM 的不同靶材实验可能根本不测同一片运动学范围。
+这是特定质量/最大速度的运动学上限，不是各实验的统计灵敏度。
+
+钨的潜力不等于已有排除：
+ delta=350、m=1000、vlab=232 时，CaWO4[120,300] 的未选后每 kg-day 率
+ 与 Xe[225,271] 的比约 1010；vlab=250/276 时变为约 169/64。
+ 实验实际事件比还要乘曝光、效率及迁移，公开 CRESST AR 并不覆盖该高能区。
+ 很大的比值可以来自 Xe 参考窗口靠近阈值/衍射抑制，不能把它当任意模型的普适结论。
+ 不将三个 vlab 情景解释为完整年调制或 LMC 分布计算。
+
+复查既有证据（不是本轮新拟合）
+==============================
+1. benchmarks/lz_response_delivery_final_20261010/effective_summary.json：
+   同一 O1 m=1000、delta=300 下，moment baseline q0=1.987624；仅改 NR q0=2.032845；
+   latent ER 或 ER+NR q0=0。ER 修改后整个数据集的最佳 NLL 约575.25，而旧近似约561.67。
+   因此不能说新的 ER 模型更正确、或 q0=0 证明没有 DM。
+   它说明背景/响应选择足以改变结论，LZ 的辅助约束比再叠加一条弱外部曲线更关键。
+   这些 q0 都没有本项目的统计校准；local/global pvalue=null。
+2. benchmarks/gap_closure_v2_final_20261010/conditional_two_dwarf_results.json：
+   两个 vector mediator 固定点均给 sigma_p=1.2101064e-45 cm2，
+   但 annihilation rate=2.67513e-28 与 1.04488e-28 cm3/s，确有跨尺度差异。
+   现有 Draco+Sculptor 条件计算 delta NLL=0.00041008 与0.00008467，差别太小，
+   不能声称这组现有数据已经区分二者。两个点不是 LZ 最佳拟合，也不代表所有矮星系。
+
+对详细 proposal 的判断与建议（未修改正文）
+=========================================
+方向是合理的：它明确把“振幅不同”“NR 后不同”“数据能区分”分开，允许完整的受约束 F-vector，
+也没有承诺从一个反冲事件唯一反演 UV。但第一篇交付范围仍偏大：
+它同时要求一般 contact grammar、两态 matching、mediator 与电弱参考的跨尺度验证、
+多实验 likelihood、AI 搜索方法比较。当前主要阻塞是理论候选到高 q 核响应/高能探测器的可靠映射，
+以及 LZ 背景，而非实验名字列得不够多。
+
+建议第一篇把可判别问题固定为：
+“在声明的自洽 spin-1/2 振幅空间中，哪些候选能解释高反冲事件而不产生过多伴随信号？
+ 哪些预测在背景、halo 和核响应变动下仍保留，可以被其他实验检验？”
+保留宽的正式 F-space。实际搜索范围按已验证的 forward map 声明，不把四个 seeds 变成最终菜单，
+也不把因目前缺少核/实验响应而暂时不可评估的候选误标为物理排除。
+不要假定只有 inelastic 或 Higgsino 可研究；先由低能伴随谱检验弹性/动量依赖/干涉候选。
+
+一个有限的推进顺序：
+1. 固定少量已验证候选及 LZ 响应/背景情景，完成全谱预测和条件兼容区，保持发现显著性为空。
+   用已有 X1T 适用域约束低能伴随谱；未覆盖高能域明确保留。
+2. 对通过该关卡的候选计算“其他可测能区/靶材 vs LZ 参考信号”的预测区间；
+   为必要的高能 W/Xe 核及实验响应争取输入。不要把简单 Helm 高 q 结果当全部核算符验证。
+3. 从留下的候选里选有明确基本粒子通道、又有可观测跨尺度信号的一族，做一个高能闭环：
+   电弱双态优先太阳中微子与 TeV gamma；quark mediator 优先普通 monojet，湮灭谱按预测启用。
+   第一篇不必把所有这些频道同时实现为任意振幅的统一 likelihood。
+4. 在这些物理评分足够可靠后再比较 AI 与同预算基线，衡量新增的不同可检验候选族，
+   不以模型个数、测试个数或 best-fit 提升冒充新物理发现。
+
+后续可用的定量选数据方法（本轮尚未实现）
+=========================================
+对固定质量、劈裂、pole/cut 卡、halo/response nuisance，并在振幅对系数 h 线性的层中，
+每个实验 bin 的信号期望可写成 mu_ei = h^dagger K_ei h。
+K 是核、自旋、速度积分及选后探测器响应共同形成的半正定矩阵。
+对 LZ 相容的 h 集合，比较外部实验的预测区间与其真实响应/背景灵敏度；
+新实验是否覆盖 LZ 退化方向，比“又多一套 likelihood”更能体现数据价值。
+Nuisance profile、宽度/质量依赖或非线性参数需在外层处理，不能一概当固定二次型。
+现有 proposal 的 free-spin Taylor ranks 并不是这个实验信息矩阵的秩。
+
+可追溯性
+========
+evaluator_version: deterministic-evaluator-0.6.2
+source_hash: 57d2d015d3b430713ccdc5529015fce66d4f89564a6becfee689d9af326f037b
+新计算 grid/dataset hash: 4fc06d6cc9250cd8630b1fae9d27b5394d57226a222ec2f4f3dfd471a5ce2f5d
+新结果 tier: approximate_recast；prediction_level: unselected theoretical true-recoil-energy rates only。
+这里只是借用工程分级，未使用新的实验 likelihood 或声称任何 official reproduction。
+protocol、源快照、脚本副本、完整结果、积分误差：benchmarks/data_priority_20261010/。
+先前取得实验数据的 hash ledger：docs/CURRENT_DATA_INVENTORY_20261010_checks.json。
+
+本轮核验/使用的原文与公开入口
+============================
+LZ：https://arxiv.org/html/2609.02823v1；尤其是 Supplemental Material 的 MSSI 控制区定义和 Table S6。
+LZ release：https://www.hepdata.net/record/ins3199115?version=1
+XENON1T：https://github.com/XENON1T/xenon1t_approximate_nuclear_recoil_likelihood
+Sideband 理论窗口参考：https://arxiv.org/abs/2609.26698
+最新 Higgsino/IceCube 条件分析：https://arxiv.org/abs/2610.03692
+另一套 Higgsino 高能/太阳讨论：https://arxiv.org/abs/2609.09385
+Fermi GC 原分析：https://arxiv.org/abs/2207.10090
+Fermi dwarf 数据说明：https://arxiv.org/abs/2311.04982
+HESS 谱线：https://arxiv.org/abs/2608.07234
+CMS low-multiplicity jet：https://arxiv.org/html/2610.00995v1（该论文报告无显著 excess）
+PICO 非弹性分析：https://arxiv.org/abs/2301.08993
+
+外部论文结论不等于本项目已复现的 likelihood。若文献给出不同排除结论，需比较假设，
+尤其是太阳冷却/平衡、halo 高速尾、银河密度轮廓和所称“sideband”是否有相同选择与响应。

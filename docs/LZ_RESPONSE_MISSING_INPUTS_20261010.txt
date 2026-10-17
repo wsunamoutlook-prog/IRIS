@@ -1,0 +1,133 @@
+LZ high-energy response: concrete missing inputs (2026-10-10)
+
+Scope: detector/likelihood only. No change to the amplitude/theory program.
+The executable model is an approximate_recast. Missing data do not imply an
+excluded DM model, and do not license tuning a response to the candidate event.
+
+WHAT WE ALREADY HAVE
+- HEPData 182472 v1 (ins3199115): science 1710, prompt 66, delayed 55 event
+  coordinates; 46 tables including published fixed-model result tables.
+- Collaboration paper, supplemental equations (4)/(5), 33 published ER/NR
+  yield/fluctuation parameters, g1/g2, exposure and prefit background totals.
+- Pinned unmodified NEST v2.4.5beta, commit 19bc9bc, public WS2024 detector.
+- Code that executes the published mean yields and ER sigma_p modification.
+These are useful inputs, but they are not the complete tuned detector model or
+component PDFs. Do not describe all NEST parameters as missing.
+
+SHORTEST SUFFICIENT REQUEST TO THE COLLABORATION
+A. To finish ONE fixed O1 benchmark, provide selected 2-D templates per science,
+   prompt and delayed sample, for m_chi=1000 GeV and delta=300 keV:
+   - S1c edges [phd], log10(S2c/phd) edges;
+   - signal counts per bin at a stated c1p,c1n (GeV^-2), exposure and halo;
+   - background counts per component/bin and the normalization convention;
+   - nuisance response variations, correlations/covariance and veto transfers;
+   - the profile/statistical construction used for the published interval.
+   Selected signal/background templates can replace the need to reconstruct
+   every detector map. They must include the final cuts and exact ROI.
+   Published upper/lower limits alone cannot replace these templates and are
+   not independent data to multiply by the likelihood of the same events.
+
+B. To support recoil spectra beyond that single model, the minimal reusable
+   response is K_sample[i,j,k] = probability for a recoil in true-energy bin k
+   to land in selected S1c/logS2c bin (i,j), INCLUDING losses/selection once.
+   Required axes: true E_NR [keV], S1c [phd], log10(S2c/phd); sample labels;
+   energy interpolation rule and valid/calibrated energy range; normalization
+   per incident recoil (sum_ij K<=1); calibration covariance/eigenvariations.
+   If only conditional shapes are given, provide epsilon_sample(E) separately
+   and explicitly state whether efficiency includes ROI, FV, SS, trigger and
+   veto. Never apply ROI/veto efficiency twice. Include overflow treatment and
+   sufficient E support for the chosen fixed spectra, or a bound on omitted
+   selected contributions. A 1--330 keV calibrated range does not certify the
+   model above 330 keV.
+
+DETAIL FOR DIAGNOSIS / IF TEMPLATES ARE NOT AVAILABLE
+1. ER extreme tail (highest priority for the signal interpretation)
+   - Numeric beta/gamma band mean or median, q10/q90, binning, true-energy prior
+     and range, and the precise definition of the quoted 6.7 sigma separation.
+   - Selected ER calibration counts/exposure, S1c/S2c plus position/time or
+     their integrated response; exclusions/cuts and wall-background treatment.
+   - Full skewness/recombination settings, work-function conventions, parameter
+     covariance and provenance of the 2026 calibration. The published sigma_p
+     and mean-yield tables do NOT fix all of these.
+   - Separate Xe124 (double electron capture), I125, Kr83m and other EC/Auger
+     response/PDFs and rates/covariances. A beta-band shape cannot stand in for
+     every ER source. The paper itself discusses EC-tail extrapolation.
+   Why needed: our independent NEST-proxy calculation validates numerical
+   mechanics, not the experimental probability of rare ER leakage.
+   Calibration points outside 4 sigma were excluded in the paper's model fit;
+   the displayed calibration scatter cannot by itself validate a 6-sigma tail.
+
+2. High-energy NR response / acceptance
+   - Full tuned 2026 NEST detector card, including NR F_i/F_ex and possible
+     energy dependence, recombination/skewness, gains and their covariance.
+   - DD/AmBe response validation: numeric NR band quantiles and light/charge
+     yield data, uncertainties/correlations, calibration selection/geometry.
+   - Numeric total NR efficiency vs true energy and uncertainty, specifically
+     200--330 keV; definition of the 269.9 keV half-efficiency point.
+   - Position/time maps, electron lifetime/extraction and raw-to-corrected S2
+     relationship if constructing K ourselves. The ROI includes raw S2>645;
+     a corrected S2c cut does not implement this raw cut.
+   Why needed: the current published-mean/WS2024-width proxy plus constant
+   survival does not recover the high-energy acceptance. The paper's 96% is
+   an average total efficiency over 14--250 keV, not a certified constant
+   outside that interval; missing selection can cause the discrepancy without
+   implying that the NEST mean yields alone are wrong. Textual 50% anchors can set a surrogate total
+   acceptance, but do not supply the conditional 2-D migration or covariance.
+
+3. Rare backgrounds / joint samples
+   - Selected AC, MSSI, detector-neutron and neutrino 2-D PDFs per sample;
+     normalization priors, correlated auxiliary likelihood and veto tagging
+     efficiencies/covariances. Current shapes are declared scenarios.
+   - Common versus separate shape variations between disjoint samples.
+   Why needed: released event locations plus total expected counts do not
+   determine the probability density at the candidate location.
+
+4. Benchmark convention / remaining non-detector mismatch
+   - Expected selected O1 count at a specified coupling, true-recoil spectrum,
+     exact isotope response/DMFormFactor version and exposure-weighted halo.
+   - Explicit statement of the HEPData coupling-axis power/convention and the
+     confidence interval construction / calibration. Current c1s*vH^2 reading
+     is cross-checked to the figure but not explicitly labeled in the table.
+   Why needed: our frozen natural-Xe Helm/static-SHM calculation is not the
+   collaboration's nuclear response/halo; changing detector response alone
+   cannot establish agreement of the final coupling limits. Theory is frozen
+   for this task; this limitation is recorded rather than silently retuned.
+
+PUBLIC ACCESS AUDIT
+- Local verified HEPData v1 metadata has no attached response/background
+  resources; archive SHA256:
+  c1191aea9ee7935ca1e7a13368227dea8710f5b3bb0433007f88f886073bc91c.
+- Fresh HEPData requests returned HTTP 403. This does NOT establish that no
+  newer release exists. It limits what this session could verify.
+- Public NEST v2.4.5beta exists and matches our pinned commit. The GitHub
+  /releases/latest endpoint omits prereleases; its v2.4.0 answer is NOT evidence
+  that v2.4.5 is unavailable. Public default detector inventory lists WS2024,
+  not a complete high-energy 2026 analysis configuration.
+- Paper v1's 'Data Release' text has no hyperlink in the inspected HTML.
+- A relevant LZ detector-response presentation is scheduled for CPAD on
+  20 October 2026 (Kaiyuan Shi, University of Michigan); the indexed primary
+  page currently says no presentation materials. This is a potential source,
+  not a downloaded calibration or a promise of release. No email was sent.
+
+Primary sources:
+https://www.hepdata.net/record/ins3199115?version=1
+https://arxiv.org/html/2609.02823v1
+https://github.com/NESTCollaboration/nest/releases/tag/v2.4.5beta
+https://api.github.com/repos/NESTCollaboration/nest/contents/include/Detectors
+https://lz.lbl.gov/
+https://indico.global/event/17230/contributions/169990/
+
+Local evidence:
+data/lz_response_refinement_sources_20261010/manifest.json
+data/lz_release_network_20260922T212400Z/record.response
+benchmarks/lz_response_refinement_20261010/response_audit.json
+
+LIKELIHOOD IDENTIFIABILITY DIAGNOSIS
+Even an accurate conditional ER band is insufficient without its component
+spectra/rate constraints. The present surrogate floats selected ER yields in
+17 S1 regions. For the paired legacy-response, delta=300 benchmark, the null
+fit assigns about 0.949 ER events to the 500--550 phd region; the signal fit
+assigns effectively zero there. This is a fitted nuisance absorbing the event,
+not an independently measured ER count. An aggregate ER total prior alone
+would not fix this missing spectral information. Do not freeze the fitted
+nuisance or turn postfit results into a prior to force the official significance.

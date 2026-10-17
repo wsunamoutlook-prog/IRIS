@@ -1,0 +1,94 @@
+................................................F....F.............      [100%]
+=================================== FAILURES ===================================
+___________ test_full_chain_is_repeatable_and_target_checked[Xe129] ____________
+
+archive = <dm_discovery.nuclear_backend.ArchivedResponse object at 0x1485addc0>
+
+    def test_full_chain_is_repeatable_and_target_checked(archive):
+        d=synthetic_dataset(59,10000,10,archive)
+        m=next(m for m in proposals(1,'expanded_elastic') if m.terms[0].operator=='AA' and len(m.terms)==1)
+        a=evaluate_fixed(m,d,archive);b=evaluate_fixed(m,d,archive)
+        assert a==b
+        assert verify_stages(a['stages'],m.model_hash)==a['result_hash']
+        tampered=copy.deepcopy(a['stages']);tampered[2]['payload']['rate_events_kg_day_keV_nr'][0]+=1
+        with pytest.raises(ValueError,match='hash'):verify_stages(tampered,m.model_hash)
+        bad=dict(d);bad['target']='natural_xenon';bad.pop('dataset_hash');bad['dataset_hash']=digest(bad)
+>       with pytest.raises(PhysicsError,match='target'):evaluate_fixed(m,bad,archive)
+                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_pipeline.py:90: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/dm_discovery/pipeline.py:41: in evaluate_fixed
+    e,edges,n,b=validate_dataset(dataset)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/dm_discovery/pipeline.py:33: in validate_dataset
+    d=validate_synthetic_dataset(dataset)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+dataset = {'inference_tier': 'synthetic_test', 'source': 'project-generated Poisson sample; NOT LZ', 'seed': 59, 'exposure_kg_day': 10000, ...}
+
+    def validate_synthetic_dataset(dataset):
+        if not isinstance(dataset,dict):raise ValueError('Dataset must be a JSON object')
+        d=dict(dataset);h=d.pop('dataset_hash',None)
+        if h!=digest(d):raise ValueError('Dataset content hash mismatch')
+>       return SyntheticDataset.model_validate(dataset)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       pydantic_core._pydantic_core.ValidationError: 1 validation error for SyntheticDataset
+E         Value error, Archive dataset requires declared pure target and response hash [type=value_error, input_value={'inference_tier': 'synth...c889618bd728196b854a83'}, input_type=dict]
+E           For further information visit https://errors.pydantic.dev/2.13/v/value_error
+
+src/dm_discovery/data_contract.py:67: ValidationError
+___________ test_full_chain_is_repeatable_and_target_checked[Xe131] ____________
+
+archive = <dm_discovery.nuclear_backend.ArchivedResponse object at 0x117eea750>
+
+    def test_full_chain_is_repeatable_and_target_checked(archive):
+        d=synthetic_dataset(59,10000,10,archive)
+        m=next(m for m in proposals(1,'expanded_elastic') if m.terms[0].operator=='AA' and len(m.terms)==1)
+        a=evaluate_fixed(m,d,archive);b=evaluate_fixed(m,d,archive)
+        assert a==b
+        assert verify_stages(a['stages'],m.model_hash)==a['result_hash']
+        tampered=copy.deepcopy(a['stages']);tampered[2]['payload']['rate_events_kg_day_keV_nr'][0]+=1
+        with pytest.raises(ValueError,match='hash'):verify_stages(tampered,m.model_hash)
+        bad=dict(d);bad['target']='natural_xenon';bad.pop('dataset_hash');bad['dataset_hash']=digest(bad)
+>       with pytest.raises(PhysicsError,match='target'):evaluate_fixed(m,bad,archive)
+                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_pipeline.py:90: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/dm_discovery/pipeline.py:41: in evaluate_fixed
+    e,edges,n,b=validate_dataset(dataset)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/dm_discovery/pipeline.py:33: in validate_dataset
+    d=validate_synthetic_dataset(dataset)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+dataset = {'inference_tier': 'synthetic_test', 'source': 'project-generated Poisson sample; NOT LZ', 'seed': 59, 'exposure_kg_day': 10000, ...}
+
+    def validate_synthetic_dataset(dataset):
+        if not isinstance(dataset,dict):raise ValueError('Dataset must be a JSON object')
+        d=dict(dataset);h=d.pop('dataset_hash',None)
+        if h!=digest(d):raise ValueError('Dataset content hash mismatch')
+>       return SyntheticDataset.model_validate(dataset)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       pydantic_core._pydantic_core.ValidationError: 1 validation error for SyntheticDataset
+E         Value error, Archive dataset requires declared pure target and response hash [type=value_error, input_value={'inference_tier': 'synth...a26bb4ab0ff256cf007486'}, input_type=dict]
+E           For further information visit https://errors.pydantic.dev/2.13/v/value_error
+
+src/dm_discovery/data_contract.py:67: ValidationError
+=============================== warnings summary ===============================
+tests/test_contract_round4.py::test_dataset_missing_required_field_and_zero_likelihood_are_explicit
+  /Users/sunwenrong/Desktop/AI WIMP/dm_discovery/.venv/lib/python3.12/site-packages/scipy/optimize/_optimize.py:2356: RuntimeWarning: invalid value encountered in scalar subtract
+    r = (xf - nfc) * (fx - ffulc)
+
+tests/test_contract_round4.py::test_dataset_missing_required_field_and_zero_likelihood_are_explicit
+  /Users/sunwenrong/Desktop/AI WIMP/dm_discovery/.venv/lib/python3.12/site-packages/scipy/optimize/_optimize.py:2357: RuntimeWarning: invalid value encountered in scalar subtract
+    q = (xf - fulc) * (fx - fnfc)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_pipeline.py::test_full_chain_is_repeatable_and_target_checked[Xe129]
+FAILED tests/test_pipeline.py::test_full_chain_is_repeatable_and_target_checked[Xe131]
+2 failed, 65 passed, 2 warnings in 4.72s

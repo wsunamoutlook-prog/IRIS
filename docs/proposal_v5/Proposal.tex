@@ -1,0 +1,1971 @@
+\documentclass[aps,prl,twocolumn,nofootinbib]{revtex4-2}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs}
+\usepackage[bookmarks=false,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newcommand{\M}{\mathcal M}
+\newcommand{\A}{\mathcal A}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Sp}{\mathrm S}
+\newcommand{\Ps}{\mathrm P}
+\newcommand{\Ve}{\mathrm V}
+\newcommand{\Ax}{\mathrm A}
+\newcommand{\gdot}[1]{\gamma\!\cdot\!#1}
+
+\begin{document}
+\title{AImplitude for Dark Matter Search}
+\date{28 September 2026}
+\begin{abstract}
+We propose to search spin-$\tfrac12$ dark matter--nucleon scattering theories
+by specifying physical external particle states and constructing their
+allowed on-shell $2\to2$ amplitudes. The central object is a spin-covariant
+reduced amplitude, $\M_C=\sum_a F_a(s,t)\A_a^{(C)}$. This document derives
+the expansion from Poincar\'e invariance and massive-little-group
+representation theory, gives explicit covariant choices for the sixteen
+generic four-fermion spin structures, and separates generic amplitudes from
+local contact amplitudes. It then defines a controlled hierarchy of
+coefficient functions: local contact amplitudes, factorized exchange poles,
+and constrained loop form factors. The search object is a correlated
+sixteen-component coefficient vector, not sixteen independently chosen
+polynomials. A proposed finite contact grammar and an exact axial--axial
+counterexample distinguish physical coverage from coordinate singularities.
+Four familiar local structures are validation examples, not the final
+interaction menu. We then specify the
+necessary path from a nucleon amplitude through nonrelativistic matching,
+nuclear responses, a halo-integrated recoil spectrum, experiment-specific
+observables, and a conditional joint likelihood. An explicit scalar-contact
+example carries one amplitude to selected counts; separate LZ, XENON1T,
+XENONnT, PandaX-4T, and PICO-60 constructions identify the published data
+and the response needed for each factor. The final section assigns every
+free theory coordinate, fixed input, and nuisance parameter. A
+fixed-model benchmark must validate each
+physical interface before an adaptive proposal loop can use experimental
+scores. This is an end-to-end research design, not a claim that the
+general amplitude search or the full LZ event likelihood has been implemented.
+\end{abstract}
+\maketitle
+
+\section{Question, scope, and guiding distinction}
+
+Our question is: \emph{what on-shell scattering amplitudes are allowed for a
+massive spin-$\tfrac12$ dark particle scattering from a massive
+spin-$\tfrac12$ nucleon?} An off-shell Lagrangian is one possible later
+interpretation of such an amplitude. We instead use the amplitude as the
+initial coordinate system for the search.
+
+This is a deliberate search boundary, not a claim that spin-0 or spin-1
+dark matter cannot produce nuclear recoils. Light axion or dark-photon
+absorption and electron-recoil searches require different external states,
+target physics, and detector responses. Neither those processes nor
+spin-0 or spin-1 incoming dark matter belong to the theory space defined
+in this note. A spin-0 or spin-1 \emph{mediator} of a fermionic dark-matter
+scattering amplitude is a different role and may enter the later pole class.
+
+This choice makes the physical content of each proposal easier to identify.
+We specify external masses, spins, and massive-little-group covariance before
+writing interactions, so independent on-shell tensors label distinct
+scattering structures. In a Lagrangian scan, integration by parts, equations
+of motion, Fierz identities, and field redefinitions can make different
+operators yield the same amplitude; a short operator menu may also omit
+allowed spin or momentum dependence. An amplitude basis avoids such
+duplication and displays interference and candidate factorization channels.
+Following Arkani-Hamed, Huang, and Huang, we organize couplings by
+particle-state covariance and use locality and unitarity to test their
+consistent assembly \cite{AHH,Durieux,ShadmiWeiss}. This yields a more
+transparent \emph{search space}, not information beyond a complete
+Lagrangian theory. The coefficient functions and any Standard Model or
+ultraviolet embedding still require dynamical input.
+
+There are two logically distinct tasks:
+\begin{enumerate}
+\item Determine the finite set of independent \emph{spin structures} allowed
+by the external states and Poincar\'e covariance.
+\item Specify the scalar \emph{dynamical functions} multiplying those
+structures. Poincar\'e symmetry does not determine these functions.
+\end{enumerate}
+This distinction is what we mean by an \emph{amplitude-first theory space}.
+The agent may select active generic spin directions and a constrained
+coefficient vector; an equivalent local representation may be used to
+evaluate its amplitude stably without changing that search choice.
+The amplitude construction is restricted to four-dimensional approximately
+Minkowski scattering and massive external states. It does not assert that every
+Poincar\'e-covariant expression has a consistent ultraviolet completion.
+
+\section{External states and Poincar\'e invariance}
+
+\subsection{The channel and its kinematics}
+
+Label a channel by $C=(\chi_a,N\to\chi_b,N)$ and write
+\begin{equation}
+ \chi_a(p_1)+N(p_2)\longrightarrow\chi_b(p_3)+N(p_4),
+ \qquad N\in\{p,n\}.
+ \label{eq:channel}
+\end{equation}
+The nucleon has mass $m_N>0$ and spin $\tfrac12$. Both dark states have
+spin $s_\chi=\tfrac12$, with positive masses $m_a,m_b$.
+Elastic scattering has $a=b$ and $m_a=m_b$; an inelastic transition has
+$a\ne b$ and $\delta=m_b-m_a$, of either sign. Proton and neutron are
+separate channels and may have separate dynamics. Species identity,
+self-conjugacy, and dark-sector charges are additional labels; mass and spin
+alone do not encode them.
+
+The external states obey
+\begin{equation}
+ \begin{aligned}
+ p_1^2&=m_a^2,\quad p_3^2=m_b^2,\quad
+ p_2^2=p_4^2=m_N^2,\\
+ p_i^0&>0,\qquad p_1+p_2=p_3+p_4 .
+ \end{aligned}\label{eq:onshell}
+\end{equation}
+With metric $(+,-,-,-)$, define
+\begin{equation}
+ \begin{aligned}
+ s&=(p_1+p_2)^2,\quad t=(p_1-p_3)^2,\\
+ u&=(p_1-p_4)^2,\\
+ s+t+u&=m_a^2+m_b^2+2m_N^2 .
+ \end{aligned}\label{eq:stu}
+\end{equation}
+For fixed masses, only two of $s,t,u$ are independent. The physical
+two-body region requires $s\geq\max\{(m_a+m_N)^2,(m_b+m_N)^2\}$ and the
+usual angle-dependent bounds on $t$. The expansion below is understood on
+the generic, non-collinear interior of that region and by continuation where
+needed. Special points can have an accidentally lower rank.
+
+\subsection{What Poincar\'e invariance actually says}
+
+Normalize one-particle states by
+\begin{equation}
+ \langle p',\sigma'|p,\sigma\rangle
+ =2E_{\boldsymbol p}(2\pi)^3\delta^{(3)}(\boldsymbol p'-\boldsymbol p)
+ \delta_{\sigma'\sigma}.
+\end{equation}
+The S-matrix operator must obey
+\begin{equation}
+ U(a,\Lambda)S U(a,\Lambda)^{-1}=S,
+ \qquad [S,P^\mu]=[S,J^{\mu\nu}]=0. \label{eq:poincare}
+\end{equation}
+Translation invariance gives the momentum-conservation delta function.
+Writing $S=1+iT$, define the \emph{reduced} amplitude by
+\begin{equation}
+ \langle f|iT|i\rangle
+ =i(2\pi)^4\delta^{(4)}(p_1+p_2-p_3-p_4)
+ \M^{\sigma_3\sigma_4}{}_{\sigma_1\sigma_2}(p_i). \label{eq:reduced}
+\end{equation}
+In four spacetime dimensions, $\M$ has mass dimension zero with these
+relativistic external-state conventions.
+
+The operator $S$ is invariant, but a particular spin-resolved number
+$\M^{\sigma_3\sigma_4}{}_{\sigma_1\sigma_2}$ is \emph{not} separately a
+Lorentz scalar. A massive one-particle state transforms through its Wigner
+rotation,
+\begin{equation}
+ U(\Lambda)|p,\sigma\rangle
+ =\sum_{\sigma'}D^{(s)}_{\sigma'\sigma}
+ \bigl(W(\Lambda,p)\bigr)|\Lambda p,\sigma'\rangle.
+ \label{eq:wigner}
+\end{equation}
+Consequently the outgoing spin indices of $\M$ transform with their
+little-group matrices, and the incoming indices with the corresponding dual
+matrices. We call this \emph{covariance of the reduced amplitude}. The
+scalar coefficients in a covariant tensor decomposition may depend only on
+Lorentz invariants, masses, and specified internal labels.
+
+\section{The massive little group and the number of structures}
+
+\subsection{One leg: why spin enters as an $SU(2)$ representation}
+
+For a positive-energy massive momentum, choose a rest momentum
+$k^\mu=(m,0,0,0)$. Its stabilizer under proper Lorentz transformations is
+$SO(3)$, whose double cover is $SU(2)$. A spin-$j$ state therefore belongs
+to a representation $V_j$ of dimension $2j+1$. In massive spinor-helicity
+notation one may write, schematically,
+\begin{equation}
+ p_{\alpha\dot\alpha}
+ =\lambda_\alpha^{I}\tilde\lambda_{\dot\alpha I},
+ \qquad I=1,2, \label{eq:massivespinor}
+\end{equation}
+where $I$ transforms under the massive little group. An external spin-$j$
+amplitude carries $2j$ symmetrized fundamental indices on that leg
+\cite{AHH}. Each of the four external spin-$\tfrac12$ legs in our
+channel carries one such index.
+
+\subsection{Four legs: the sixteen-structure count}
+
+For four distinguishable massive legs at generic kinematics, the number
+of independent \emph{generic spinor structures over the field of scalar
+rational functions} is \cite[Sec.~4.2.1]{Durieux}
+\begin{equation}
+ N_{\mathrm{generic}}(C)=\prod_{i=1}^{4}(2s_i+1).
+ \label{eq:count}
+\end{equation}
+The little-group tensor-product dimension gives the count; the nontrivial
+claim that it can be attained by independent covariant structures is
+established by the explicit four-point construction in Ref.~\cite{Durieux}.
+For our four-fermion external channel,
+\begin{equation}
+ N_{\frac12N}=(2)(2)(2)(2)=\boxed{16}.
+ \label{eq:fermioncount}
+\end{equation}
+The $ffff$ spin assignment does not by itself fix particle identities,
+couplings, or an operator dimension.
+
+There is also a useful elementary spin-space interpretation. After choosing
+a common center-of-mass spin frame, a fermion transition acts on a
+two-dimensional spin space. Its $2\times2$ matrix has four components,
+\begin{equation}
+ \operatorname{End}(V_{1/2})\cong V_0\oplus V_1,
+ \qquad \dim\operatorname{End}(V_{1/2})=1+3=4.
+ \label{eq:paulidecomp}
+\end{equation}
+In an ordinary Pauli basis these are $\mathbf1,\sigma_x,\sigma_y,\sigma_z$.
+Two fermion transitions give $4\times4=16$. This is a count
+of spin-tensor components, not permission to insert fixed spatial axes into
+a supposedly Lorentz-invariant amplitude: a covariant basis must build the
+spin dependence from the external momenta and spinors.
+
+\section{Deriving the expansion $\M=\sum_a F_a\A_a$}
+
+Fix a channel $C$ and generic $s,t$. Let $\mathcal V_C$ denote the finite
+vector space of little-group-covariant spin tensors with the required
+external indices, over the field of scalar functions of the invariants.
+Choose a basis $\{\A_a^{(C)}\}_{a=1}^{N_{\mathrm{generic}}}$ of this space.
+The spin-resolved amplitude is another element of $\mathcal V_C$. Ordinary
+linear algebra therefore gives a unique decomposition at a generic point:
+\begin{equation}
+ \boxed{\displaystyle
+ \M_C^{\{I\}}(s,t)
+ =\sum_{a=1}^{N_{\mathrm{generic}}(C)}
+ F_a^{(C)}(s,t)\A_a^{(C),\{I\}}(p_i).}
+ \label{eq:master}
+\end{equation}
+Because both sides transform with the same external little-group matrices,
+the coordinates $F_a$ are little-group scalars. At four points their
+independent kinematic arguments can be taken to be $s,t$; masses and
+species labels are fixed by $C$.
+
+For an explicit independence test, define a spin-summed Gram or $P$ matrix,
+\begin{equation}
+ P_{ab}(s,t)=\sum_{\{I\}}
+ \bigl(\A_a^{\{I\}}\bigr)^*\A_b^{\{I\}}.
+ \label{eq:pmatrix}
+\end{equation}
+Its nonzero determinant at one ordinary, nonexceptional kinematic point
+shows that the chosen analytic structures are generically independent.
+Repeated tests over masses and scattering angles catch accidental rank loss
+at thresholds, forward scattering, or a poor basis choice. Equation
+\eqref{eq:pmatrix} also makes clear that different basis terms can interfere;
+one cannot assign independent probabilities to them.
+
+\section{Explicit generic covariant structures}
+
+\subsection{Conventions and on-shell reductions}
+
+The following is a concrete \emph{covariant Dirac-bilinear realization} of
+the generic basis. It is convenient for calculation and is not claimed to
+be the unique massive-spinor-helicity basis of Ref.~\cite{Durieux}. The
+massive little-group indices remain present in the incoming and outgoing
+spinors. Define
+\begin{align}
+ k^\mu&=p_1^\mu+p_3^\mu,\quad
+ \ell^\mu=p_2^\mu+p_4^\mu,\nonumber\\
+ \gdot{v}&=\gamma_\mu v^\mu,\quad
+ \{\gamma^\mu,\gamma^\nu\}=2g^{\mu\nu}.
+ \label{eq:kl}
+\end{align}
+Spinors obey $(\gdot{p}-m)u(p)=0$, $\bar u(p)(\gdot{p}-m)=0$, and
+$\bar u(p)u(p)=2m$. We write $i\gamma_5$ for a pseudoscalar Dirac matrix.
+
+The Dirac equation removes many tempting but redundant insertions. On
+the dark-fermion line, for example,
+\begin{align}
+ \bar u_b(p_3)\gdot{k}\,u_a(p_1)
+ &=(m_a+m_b)\bar u_b(p_3)u_a(p_1),\\
+ \bar u_b(p_3)\gdot{k}\gamma_5u_a(p_1)
+ &=(m_b-m_a)\bar u_b(p_3)\gamma_5u_a(p_1).
+ \label{eq:ownmomentum}
+\end{align}
+Thus the \emph{dark line's own} momentum sum $k$ does not add new
+spin structures. The \emph{other line's} sum $\ell$ can. The analogous
+statement holds with the lines exchanged. This is why the bases below
+use opposite-line momentum sums.
+
+\subsection{Nucleon transition tensors}
+
+Define four nucleon transition tensors (their incoming/outgoing spin
+labels are suppressed):
+\begin{align}
+ N_{\Sp}&=\bar u_N(p_4)u_N(p_2),\nonumber\\
+ N_{\Ps}&=\bar u_N(p_4)i\gamma_5u_N(p_2),\nonumber\\
+ N_{\Ve}&=\bar u_N(p_4)\frac{\gdot{k}}{m_a+m_b}u_N(p_2),\nonumber\\
+ N_{\Ax}&=\bar u_N(p_4)\frac{(\gdot{k})\gamma_5}{m_a+m_b}u_N(p_2).
+ \label{eq:nbasis}
+\end{align}
+All denominators in Eq.~\eqref{eq:nbasis} are fixed positive masses,
+not kinematic poles. At generic nonforward momenta these four
+$2\times2$ spin matrices span the nucleon transition space. They are
+building blocks for the four-fermion basis below, not a separate
+spin-0 dark-matter channel in this note.
+
+\subsection{Spin-$\frac12$ dark matter: an explicit sixteen-structure basis}
+
+For the dark-fermion transition introduce, alongside the nucleon
+tensors in Eq.~\eqref{eq:nbasis},
+\begin{align}
+ X_{\Sp}&=\bar u_b(p_3)u_a(p_1),\nonumber\\
+ X_{\Ps}&=\bar u_b(p_3)i\gamma_5u_a(p_1),\nonumber\\
+ X_{\Ve}&=\bar u_b(p_3)\frac{\gdot{\ell}}{2m_N}u_a(p_1),\nonumber\\
+ X_{\Ax}&=\bar u_b(p_3)\frac{(\gdot{\ell})\gamma_5}{2m_N}u_a(p_1).
+ \label{eq:xbasis}
+\end{align}
+Each $X_i$ and $N_j$ is a matrix between the respective two-dimensional
+spin spaces. Their tensor products give the following explicit list;
+$\A_{4(i-1)+j}=X_iN_j$ for $i,j=1,\ldots,4$:
+\begin{widetext}
+\begin{equation}
+\renewcommand{\arraystretch}{1.16}
+\begin{array}{c|cccc}
+ &N_{\Sp}&N_{\Ps}&N_{\Ve}&N_{\Ax}\\ \hline
+ X_{\Sp}&\A_1=X_{\Sp}N_{\Sp}&\A_2=X_{\Sp}N_{\Ps}&
+             \A_3=X_{\Sp}N_{\Ve}&\A_4=X_{\Sp}N_{\Ax}\\
+ X_{\Ps}&\A_5=X_{\Ps}N_{\Sp}&\A_6=X_{\Ps}N_{\Ps}&
+             \A_7=X_{\Ps}N_{\Ve}&\A_8=X_{\Ps}N_{\Ax}\\
+ X_{\Ve}&\A_9=X_{\Ve}N_{\Sp}&\A_{10}=X_{\Ve}N_{\Ps}&
+             \A_{11}=X_{\Ve}N_{\Ve}&\A_{12}=X_{\Ve}N_{\Ax}\\
+ X_{\Ax}&\A_{13}=X_{\Ax}N_{\Sp}&\A_{14}=X_{\Ax}N_{\Ps}&
+             \A_{15}=X_{\Ax}N_{\Ve}&\A_{16}=X_{\Ax}N_{\Ax}
+\end{array}
+\label{eq:sixteenA}
+\end{equation}
+\end{widetext}
+The notation $X_iN_j$ means the product of two spinor bilinears, with
+all Lorentz indices contracted inside their definitions. These objects
+are covariant spin tensors, not sixteen Lorentz-invariant numerical
+values for individually fixed spin labels.
+
+For generic kinematics the four $X_i$ and four $N_j$ separately have
+rank four as $2\times2$ spin matrices. Their products then have rank
+$4\times4=16$. More formally, if $B_X$ and $B_N$ are the matrices whose
+columns are the vectorized $X_i$ and $N_j$, the columns of the product
+basis form $B_X\otimes B_N$; hence
+\begin{equation}
+ \det(B_X\otimes B_N)=\det(B_X)^4\det(B_N)^4\ne0
+ \label{eq:kronecker}
+\end{equation}
+away from exceptional points. This gives an explicit realization of the
+representation-theory count. A chosen basis can become ill-conditioned
+or singular at special kinematics without the physical amplitude becoming
+singular; calculations there require a regular alternative basis or a
+continuous limit.
+
+\subsection{What the sixteen structures do not mean}
+
+These sixteen form a \emph{generic spinor-structure basis}: arbitrary
+generic amplitudes can be represented if scalar coefficients are permitted
+to be rational functions of invariants. They are not automatically a
+\emph{complete polynomial module for local contact interactions}.
+Ref.~\cite[Table~1 and Sec.~4.2]{Durieux} finds, for four distinguishable
+fermion legs, sixteen generic structures but eighteen stripped contact
+structures (SCTs). Ten SCTs first occur at operator dimension six and
+eight at dimension seven; polynomial dressing produces local relations
+already at dimension eight. These are generators with syzygies, not
+eighteen independent couplings at every order. The classification treats
+external legs as distinguishable; the $\chi N$ species and mass assignments,
+crossed channels, and any self-conjugacy must be handled separately.
+The eighteen have the following published helicity-family
+counting, with parity conjugates and leg permutations included:
+\begin{center}
+\begin{tabular}{@{}p{0.37\columnwidth}p{0.34\columnwidth}r@{}}
+\toprule
+Representative family & Representative spinor product & SCT count\\
+\midrule
+All like-helicity and conjugate & $[12][34],\ [13][24]$ & $4$\\
+Two of each helicity & $[12]\langle34\rangle$ & $6$\\
+Three of one helicity and conjugate & $[12][324\rangle$ & $8$\\
+\midrule
+Total & & $18$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Square/angle bracket products in this table use the all-outgoing
+massive-spinor notation of Ref.~\cite{Durieux}; they are not a claim that
+the products in Eq.~\eqref{eq:sixteenA} are its canonical SCT basis.
+At a fixed contact order, polynomially dressed SCTs must still be reduced
+by their local relations. Consequently our theory generator must label
+which notion of basis it uses and must never identify ``sixteen'' with
+``all possible local four-fermion contact terms.''
+
+\subsection{A contact counterexample and validation amplitudes}
+
+The distinction has a direct physical consequence. For an elastic
+Dirac channel in a smooth common spin frame, take
+$|\boldsymbol p_{\rm CM}|\to0$. Equations~\eqref{eq:nbasis} and
+\eqref{eq:xbasis} then give
+\begin{align}
+ X_{\Sp},X_{\Ve}&\longrightarrow 2m_\chi\mathbf1_\chi,
+ &X_{\Ps},X_{\Ax}&\longrightarrow0,\nonumber\\
+ N_{\Sp},N_{\Ve}&\longrightarrow 2m_N\mathbf1_N,
+ &N_{\Ps},N_{\Ax}&\longrightarrow0.
+ \label{eq:thresholdbasis}
+\end{align}
+If every coefficient on the sixteen-product basis is finite at
+threshold, as in a polynomial ansatz imposed directly on each $F_a$,
+its amplitude can
+approach only $C\,\mathbf1_\chi\otimes\mathbf1_N$. By contrast,
+the local axial--axial contact amplitude obeys
+\begin{equation}
+ g_{\rm AA}^N
+ (\bar u_\chi'\gamma^\mu\gamma_5u_\chi)
+ (\bar u_N'\gamma_\mu\gamma_5u_N)
+ \longrightarrow
+ -4g_{\rm AA}^Nm_\chi m_N
+ \boldsymbol\sigma_\chi\!\cdot\!\boldsymbol\sigma_N .
+ \label{eq:aacounterexample}
+\end{equation}
+Thus generic rank sixteen does not prove polynomial contact
+completeness. Exact generic coordinates for this regular amplitude
+cannot all remain finite at threshold; their coordinate
+singularities must cancel in the sum. They are not physical poles.
+
+For diagnostic calculations we retain four directly evaluable
+covariant on-shell contact amplitudes. They are validation cases,
+not the exhaustive interaction menu.
+Write $J_{\Sp}^f=\bar u_f'u_f$,
+$J_{\Ps}^f=\bar u_f'i\gamma_5u_f$,
+$J_{\Ve}^{f,\mu}=\bar u_f'\gamma^\mu u_f$, and
+$J_{\Ax}^{f,\mu}=\bar u_f'\gamma^\mu\gamma_5u_f$. Then
+\begin{align}
+ \mathcal C_{\rm SS}^N&=J_{\Sp}^\chi J_{\Sp}^N,&
+ \mathcal C_{\rm PP}^N&=J_{\Ps}^\chi J_{\Ps}^N,\nonumber\\
+ \mathcal C_{\rm VV}^N&=J_{\Ve}^{\chi,\mu}J^N_{\Ve,\mu},&
+ \mathcal C_{\rm AA}^N&=J_{\Ax}^{\chi,\mu}J^N_{\Ax,\mu}.
+ \label{eq:localseeds}
+\end{align}
+For $N=p,n$, one benchmark family is
+$\M_{\rm seed}^N=\sum_{\alpha\in\{\rm SS,VV,AA,PP\}}
+g_\alpha^N(s,t)\mathcal C_\alpha^N$.
+The coefficients have dimension $-2$. These are on-shell
+amplitudes, not an assumed Standard Model gauge-invariant
+Lagrangian. SS is exactly $\A_1$ and PP exactly $\A_6$;
+VV and AA are evaluated as local seeds. At a generic nonsingular
+point all four generic-basis coefficient sets can be specified
+without guessing a singularity-canceling rational formula.
+Let $G^\chi_{ik}=\operatorname{tr}(X_i^\dagger X_k)$ and
+$D_i^\chi=\sum_kX_k[(G^\chi)^{-1}]_{ki}$, and define
+$G^N,D_j^N$ analogously. With $J_{\Gamma}^{f,\mu}$ from
+Eq.~\eqref{eq:localseeds}, define
+$Q_{i,\Gamma}^{f,\mu}=\operatorname{tr}[(D_i^f)^\dagger
+J_{\Gamma}^{f,\mu}]$ for $\Gamma=\Ve,\Ax$. Then the exact
+generic-point coefficients are
+\begin{align}
+ F_{ij}^{\rm SS}&=\delta_{i\Sp}\delta_{j\Sp},&
+ F_{ij}^{\rm PP}&=\delta_{i\Ps}\delta_{j\Ps},\nonumber\\
+ F_{ij}^{\Gamma\Gamma}
+ &=Q_{i,\Gamma}^{\chi,\mu}Q^N_{j,\Gamma,\mu},
+ \qquad \Gamma=\Ve,\Ax.
+ \label{eq:seedcoordinates}
+\end{align}
+Here $F_{ij}$ multiplies $X_iN_j$, so the first two
+rows identify precisely $\A_1$ and $\A_6$. The final row
+is a finite-dimensional exact projection at generic kinematics;
+it is not a finite-polynomial contact parametrization or a
+stable threshold algorithm. In particular its AA coordinates
+must develop compensating singularities as the generic chart
+collapses, while the local AA amplitude stays finite.
+The four examples omit
+scalar--pseudoscalar, vector--axial, tensor, and other local
+structures; they are neither a complete dimension-six nucleon
+contact basis nor the eighteen-SCT module of Ref.~\cite{Durieux}.
+
+\subsection{Exact axial--axial coordinates and their cancellation}
+
+For an elastic Dirac channel, set $M=m_\chi$, $n=m_N$,
+$g=g_{\rm AA}^N$, $U=s-M^2-n^2$, and
+$D=\lambda(s,M^2,n^2)+st$. On the generic patch with nonzero
+center-of-mass momentum and nonforward, nonbackward angle, the
+\emph{unique} coefficients of the local amplitude in
+Eq.~\eqref{eq:aacounterexample} in our chosen $\A_a$ chart are
+\begin{widetext}
+\begin{align}
+ F_1&=-g\frac{Mn(2U+t)^2}{tD}, &
+ F_3&=g\frac{M^2(2U+t)(4n^2-t)}{tD}, &
+ F_9&=g\frac{n^2(4M^2-t)(2U+t)}{tD},\nonumber\\
+ F_{11}&=-g\frac{Mn(4M^2-t)(4n^2-t)}{tD}, &
+ F_6&=\frac{4gMn}{t}, &
+ F_{16}&=g\frac{Mn(2U+t)}{D}.
+ \label{eq:aaFexact}
+\end{align}
+\end{widetext}
+All other ten $F_a$ vanish on that patch. In particular,
+$F_1F_{11}=F_3F_9$; all six displayed functions are tied to
+the \emph{one} coupling $g$ for this nucleon channel. The
+denominators are determined by the basis conversion, not proposed
+mediator masses. In a symmetric center-of-mass frame set
+$\boldsymbol p_1=(P,0,Q)$, $\boldsymbol p_3=(P,0,-Q)$,
+$\boldsymbol p_2=-\boldsymbol p_1$,
+$\boldsymbol p_4=-\boldsymbol p_3$, with
+$P=p\cos(\theta/2)$ and $Q=p\sin(\theta/2)$. Then
+$t=-4Q^2$ and $D=4sP^2$; the two single-line $S/V$
+change-of-coordinate determinants are proportional to $PQ$.
+Thus the $t=0$ and $D=0$ loci are singularities of this chart.
+
+The cancellation is an identity of the full \emph{spin-resolved}
+matrix. In the same frame,
+$X_{\Ps}N_{\Ps}=4Q^2\sigma_z\otimes\sigma_z$ and
+$X_{\Ax}N_{\Ax}=-4P^2s/(Mn)\,\sigma_x\otimes\sigma_x$.
+Consequently
+\begin{align}
+ F_6\A_6&=-4gMn\,\sigma_z\otimes\sigma_z,\nonumber\\
+ F_{16}\A_{16}&=-g(2U+t)\,\sigma_x\otimes\sigma_x,\nonumber\\
+ \sum_{a\in\{1,3,9,11\}}F_a\A_a
+ &=-gJ_{\Ax}^{\chi,y}J_{\Ax}^{N,y}.
+ \label{eq:aacancellation}
+\end{align}
+The three lines reassemble the original covariant AA current
+contraction for every spin entry. Substituting the explicit Pauli
+bilinears, their difference from the AA contraction reduces
+symbolically to zero using the two on-shell energy identities
+$E^2=M^2+P^2+Q^2$ and $e^2=n^2+P^2+Q^2$; the check covers all
+sixteen spin-matrix entries on the generic patch (the companion
+\texttt{verify\_aa\_symbolic.py} reproduces the reduction).
+As $p\to0$ the complete
+amplitude tends to Eq.~\eqref{eq:aacounterexample}, independent
+of the approach angle, although individual coefficients in
+Eq.~\eqref{eq:aaFexact} diverge. At $t=0$, $D=0$, or threshold,
+the evaluator must use the regular current contraction or another
+regular chart rather than sum these singular coordinates in
+ordinary precision. This algebraic identity is separate from a
+high-precision spot check: at $M=500$ GeV, $n=0.939$ GeV,
+$\theta=1.1$, and $p=(0.1,10^{-3},10^{-5})$ GeV, an 80-digit
+Dirac-spinor calculation found maximum spin-matrix relative
+residuals $(8.6\times10^{-75},2.3\times10^{-66},
+1.6\times10^{-58})$, respectively. These points do not prove
+coverage of other contact amplitudes.
+
+Other regression cases expose the scope of the four examples.
+SS and PP are exactly $\A_1$ and $\A_6$; the parity-odd
+scalar--pseudoscalar contact $J_{\Sp}^\chi J_{\Ps}^N$
+is exactly $\A_2$. On the same generic elastic patch a
+direct spinor projection gives VV support
+$\{\A_1,\A_3,\A_9,\A_{11},\A_{16}\}$, while the
+parity-odd $J_{\Ve}^{\chi,\mu}J^N_{\Ax,\mu}$ has support
+$\{\A_4,\A_{12},\A_{13},\A_{15}\}$.
+These are coverage tests, not a proposed final menu or a
+completeness proof. Parity, C, and CP are not imposed.
+
+\subsection{Numerical representation near direct-detection speeds}
+
+For $m_\chi=500$ GeV, $m_N=0.939$ GeV,
+$p_{\rm CM}=10^{-3}$ GeV, and scattering angle $1.1$ radians,
+an 80-digit Dirac-spinor evaluation of the column-normalized
+sixteen-product matrix gives
+$\kappa_2(B)=8.3081\times10^{15}$ and
+$\kappa_2(B^\dagger B)\simeq6.90\times10^{31}$.
+This is a diagnostic for the stated chart and point, not a loss
+of physical spin amplitudes. The generic Gram determinant in
+Eq.~\eqref{eq:pmatrix} is used only for nonexceptional algebraic
+checks, never as a double-precision low-speed rank test.
+
+The proposed search selects active $\A_a$ directions and an exact,
+correlated coefficient vector. Its evaluator would compute the
+complete amplitude through a regular local representative or a
+regular alternate chart and cross-checks analytic NR limits; a
+search coordinate need not be a stable evaluation coordinate. If
+conversion to the generic chart is needed, it scales
+columns, estimates $\kappa_2(B)$ by an SVD without forming
+$B^\dagger B$, and increases precision or switches to an analytic
+limit whenever $\kappa_2(B)\epsilon_{\rm mach}$ exceeds one tenth
+of the predeclared numerical tolerance. It records the
+reconstruction residual and precision; an unresolved conversion
+is a numerical failure, never a zero rate or physical exclusion.
+The record reports generic support, independent physical parameter
+count, and construction-block count separately. A computational
+change of basis does not silently change a declared sparsity prior.
+
+\section{Dynamical coefficient functions}
+
+The finite alphabet $\{\A_a\}$ does not make the full dynamical space
+finite. We therefore define a hierarchy of coefficient-function classes.
+Since each bilinear in Eqs.~\eqref{eq:nbasis} and \eqref{eq:xbasis}
+has mass dimension one, the $F_a$ multiplying the products in
+Eq.~\eqref{eq:sixteenA} have mass dimension $-2$. This is the dimension
+of our chosen amplitude coordinates, not by itself an EFT operator
+dimension.
+
+\subsection{Class C0: lowest-order local contact amplitudes}
+
+``C0'' means lowest-order coefficients in a specified \emph{local}
+contact generating set, not constant $F_a$ in a possibly singular
+generic chart. For the four-case validation benchmark only, the
+simplest ansatz is
+\begin{equation}
+ g_\alpha^{N}(s,t)=c_\alpha^{N},
+ \quad \alpha\in\{\mathrm{SS,VV,AA,PP}\},\quad N=p,n.
+ \label{eq:constant}
+\end{equation}
+$[c_\alpha^N]=-2$ in mass dimension. This produces four example local
+contact directions without asserting completeness at any operator
+dimension. As Eq.~\eqref{eq:aaFexact} shows, a constant local AA
+coupling becomes a correlated rational generic $F$-vector.
+Inelastic transition coefficients may be complex;
+Hermitian conjugate channels are correlated rather than assigned
+independent arbitrary values. Coefficients, basis phases, and masses
+must use a fixed convention before sparsity is meaningful.
+
+\subsection{Class CD: finite local derivative expansion}
+
+For a controlled local contact expansion, choose a positive reference
+scale $\Lambda_*\equiv\Lambda_{\rm ref}$ and a fixed reference
+value $s_0$ (for example the
+incoming threshold). Define dimensionless variables
+\begin{equation}
+ x=\frac{s-s_0}{\Lambda_*^2},\qquad y=\frac{t}{\Lambda_*^2}.
+ \label{eq:xy}
+\end{equation}
+A finite derivative dressing of the four-case validation alphabet is
+\begin{equation}
+ g_\alpha^{N}(s,t)=\Lambda_*^{-2}
+ \sum_{r+n\le D}c_{\alpha,rn}^{N}x^r y^n,
+ \label{eq:polynomial}
+\end{equation}
+where each $c_{\alpha,rn}^{N}$ is dimensionless. This example dressing
+remains a restricted slice of local contact amplitudes; polynomial
+degree $D$ alone is not an operator mass dimension. Any
+dimension grading must also include momentum factors inside the
+chosen contact generator. If completeness of the
+\emph{local} contact space is intended, the expansion must use a
+dimension-graded SCT/contact basis and quotient local relations, rather
+than merely dress the four seeds or all sixteen generic products;
+algorithmic EFT-basis methods are discussed in
+Ref.~\cite{DeAngelis}. The use of $x,y$ also keeps the truncation and
+coefficient normalization explicit. For a C0 seed written in the CD
+normalization, $c_{\alpha,00}^N=\Lambda_*^2c_\alpha^N$; no
+independent constant coefficient is introduced twice.
+
+\subsection{A finite, correlated $F$-vector grammar}
+
+Our first \emph{proposed} grammar is an elastic Dirac $\chi N$ contact
+pilot, separately for $N=p,n$, with a declared operator grading
+$d_{\rm op}\leq8$. This cap is a construction and validation target,
+not a claim that the channel-specific basis has already been fully
+built; it grades nucleon-level contacts, not electroweak
+gauge-invariant dark-matter EFT operators. At fixed positive masses
+and with no P, C, or CP selection,
+let $\mathcal C_{\leq8}^N$ denote the space of spin-resolved,
+polynomial local on-shell amplitudes through this grading, modulo
+on-shell identities and the Hermitian and channel relations that
+actually apply to an elastic Dirac $\chi N$ amplitude. Crossed
+processes must be checked with their own external-state assignments;
+they are not automatically linear identities within one channel.
+A dimension-graded complete spinning-contact-term (SCT)
+generating set with its finite Mandelstam dressings and syzygies
+would give one certificate of this space. For four \emph{distinguishable}
+fermion legs, Ref.~\cite{Durieux} gives ten generators beginning at
+$d_{\rm op}=6$ and eight at $d_{\rm op}=7$, and identifies relations
+among dressings at $d_{\rm op}=8$. Those eighteen generators are
+\emph{not} eighteen independent couplings at every order or a proved
+count for the $\chi p$ and $\chi n$ channels.
+Concretely, after projecting the distinguishable-leg generators to
+the declared channel, the pilot targets the finite quotient
+\begin{equation}
+ \mathcal C_{\leq8}^N=
+ \frac{\operatorname{span}\{x^r y^q C_\alpha^N:
+ d_\alpha+2(r+q)\leq8\}}{\mathcal R_{\rm local}^N},
+ \label{eq:contactquotient}
+\end{equation}
+where $d_\alpha$ is the generator's minimum operator grading and
+$\mathcal R_{\rm local}^N$ contains every on-shell, dressing, and
+channel relation. Thus a $d_\alpha=6$ generator has at most one
+Mandelstam dressing and a $d_\alpha=7$ generator is undressed in
+this pilot. The quotient, rather than a numerical fit to a few
+kinematic points, fixes the independent local parameters.
+
+Here is a finite direct-$\A$ construction. On a generic kinematic
+patch, let $B_\A$ map sixteen generic coordinates to all sixteen
+spin amplitudes in a fixed spin frame. Choose an exact basis
+$\{C_\beta^N\}_{\beta=1}^{B_N}$ of the finite quotient in
+Eq.~\eqref{eq:contactquotient} and project each one,
+$C_\beta^N=\sum_aR_{a\beta}^N\A_a$. The covariant rationalized
+projection (with a spin-frame determinant and adjugate as one
+computational starting point) yields an invariant common
+denominator $Q_\A^N(s,t)$ for these $R_{a\beta}^N$, with no residual
+frame dependence. This denominator is fixed by the chart, mass
+stratum, and declared truncation, never invented by the agent. Set
+$V_{a\beta}^N=Q_\A^NR_{a\beta}^N$; the finitely many
+$V_{a\beta}^N$ are the \emph{entire} allowed numerator pool. For
+each nucleon channel the agent first selects support
+$S_N=\{a:F_a^N\not\equiv0\}$ as analytic functions on the generic
+patch, rather than testing for zeros at one point, and proposes
+\begin{equation}
+ F_a^N=\frac{N_a^N}{Q_\A^N},\quad
+ N_a^N=\sum_{\beta=1}^{B_N}V_{a\beta}^Nh_\beta^N,\quad
+ N_a^N=0\ (a\notin S_N).
+ \label{eq:finiteFgrammar}
+\end{equation}
+For fixed masses and exact projection, this finite polynomial pool
+enforces $B_\A\boldsymbol N^N/Q_\A^N\in\mathcal C_{\leq8}^N$;
+the degree and mass dimensions follow from
+Eq.~\eqref{eq:contactquotient}. Support requires the exact
+polynomial identities
+$\sum_\beta V_{a\beta}^Nh_\beta^N\equiv0$ for every
+$a\notin S_N$. Their coefficient equations, with applicable
+Hermitian and channel relations, form a finite linear system
+$H_{S_N}^N\boldsymbol h^N=0$. The independent coordinates of
+$\ker H_{S_N}^N$, with any imposed channel relations, are the
+continuous couplings that the agent selects or fits. Exact support
+also requires $N_a^N\not\equiv0$ for each $a\in S_N$; a special
+parameter point that drops a direction is relabeled with its actual
+support. A separate
+symbolic mass dependence and exceptional-mass-stratum analysis is
+required before treating masses as variable; arbitrary functions of
+mass are not admitted. Couplings are chosen in an explicitly
+Hermitian local convention, so real Born couplings need not make
+individual chart coordinates real. The physical EFT energy domain
+and cutoff are declared independently of the reference scale.
+
+An alternative route proposes the local quotient coordinates
+$\boldsymbol h^N$ or its primitive SCT construction blocks first,
+then converts $\boldsymbol F^N=R^N\boldsymbol h^N$. This guarantees
+the requisite correlations but is, honestly, a search in local
+contact coordinates if those are what the agent selects. We propose
+using this route to certify and stably evaluate the direct-$\A$
+candidates. The two routes cover the same truncated
+physical contact space \emph{only if} they use a proven complete
+$\mathcal C_{\leq8}^N$, exact conversion, and identical channel
+constraints; they induce different support priors. Building the
+channel quotient, denominator, exact constraint matrix, and rank
+checks at special masses remains work to be done. Passing a finite
+set of numerical regularity tests cannot substitute for that proof.
+
+\subsection{Class P: factorized exchange poles}
+
+For a proposed mediator $X$ of mass $M_X$, an exchange contribution
+may have a pole in $P^2=t,s$, or $u$. Define its residue $R_X$.
+Factorization into legal three-point amplitudes requires
+\begin{align}
+ R_X&=\sum_{\lambda_X}
+    \M_3^L(\lambda_X)\M_3^R(\lambda_X),\nonumber\\
+ \M_4&\underset{P^2\to M_X^2}{\sim}
+ \frac{R_X}{P^2-M_X^2}+\M_{\rm regular}.
+ \label{eq:factorization}
+\end{align}
+The internal sum uses physical spin states. We would generate this
+residue by gluing admissible three-point amplitudes, not choose an
+arbitrary numerator independently. Factorization constrains the pole
+part but leaves contact-term ambiguities. A $t$-channel pole may lie
+outside the physical scattering region and is then tested by analytic
+continuation; this does not weaken the factorization requirement.
+
+\subsection{Class L: constrained loop form factors}
+
+Class L denotes one-loop amplitudes within the declared perturbative
+theory space, although it is outside the first implementation and search.
+At fixed four-dimensional
+external states and generic kinematics, a renormalized one-loop correction
+has the same physical spin alphabet as Eq.~\eqref{eq:master}:
+\begin{equation}
+ \M_C^{(1)}=\sum_a F_{a,C}^{(1)}(s,t;\mu)\A_a^{(C)}.
+ \label{eq:oneloop}
+\end{equation}
+Thus loops change the allowed analytic structure of $F_a$, not the
+generic count of sixteen external-spin tensors. Intermediate
+regularization may require evanescent structures, and a chosen physical
+basis may need replacement at exceptional kinematics. The functions
+can have logarithms, threshold cuts, and absorptive parts; a loop
+contribution can also be purely rational in a particular channel.
+
+The class is \emph{constructive}: a candidate declares its loop and
+coupling order, allowed intermediate on-shell species and masses,
+lower-order amplitudes needed by the cuts, cut channels and thresholds,
+power counting, validity domain, and an infrared and subtraction
+prescription. With normalization-dependent factors suppressed,
+perturbative unitarity requires in every relevant channel
+\begin{equation}
+ \operatorname{Disc}_s\M_C^{(1)}\sim
+ i\sum_X\int d\Phi_X\,
+ \M_L^{(0)}\M_R^{(0)*},
+ \label{eq:loopcut}
+\end{equation}
+with corresponding crossed-channel relations. The sum runs over
+allowed physical intermediate states, including spin and species.
+These cuts constrain the nonlocal part but do not alone specify the
+full amplitude. Four-dimensional cuts can miss rational terms;
+physical factorization, absence of spurious singularities, and, where
+needed, $D$-dimensional cuts constrain them further
+\cite{AHH,Brandhuber,Anastasiou}.
+
+A useful computational representation is
+\begin{equation}
+ F_{a,C}^{(1)}=\sum_\alpha c_{a\alpha,C} I_\alpha
+ +R_{a,C}+P_{a,C}^{\rm loc},
+ \label{eq:loopmasters}
+\end{equation}
+where $I_\alpha$ are declared master integrals (bubbles, triangles,
+boxes, and, where required by masses or the chosen reduction, tadpoles),
+$R_{a,C}$ is the rational remainder, and $P_{a,C}^{\rm loc}$ is a
+local subtraction term. Their coefficients are constrained by the
+on-shell construction, not freely sampled functions. The allowed
+local terms and number of subtractions follow a stated power counting
+or growth assumption and a dimension-graded contact basis. A scheme
+and reference conditions fix their finite parts; scale dependence of
+the loop contribution is compensated by the running of the
+renormalized contact coefficients \cite{JiangMaShu}. If massless
+intermediate states make an exclusive amplitude infrared singular,
+the candidate must instead declare an infrared regulator and an
+appropriate hard or inclusive observable. No unrestricted complex
+$F_a(s,t)$ belongs to Class L.
+
+\section{Consistency conditions beyond the kinematic basis}
+
+The checks below play different roles and should not be collapsed into
+one vague label of ``physical.''
+
+\paragraph{Poincar\'e covariance.}
+Equations \eqref{eq:onshell}--\eqref{eq:master} define the kinematically
+legal external-spin form and invariant scalar arguments.
+
+\paragraph{Species, statistics, and stability labels.}
+The generic count assumes distinguishable legs. A Majorana fermion
+or a particular pair of dark states may obey
+additional crossing and self-conjugacy relations. The lightest dark
+state can be required to carry a conserved dark parity or charge;
+that stability condition is metadata about the allowed collection
+of channels and interactions, not a consequence of Poincar\'e symmetry.
+
+\paragraph{Hermitian channel relations.}
+At Born order, inverse $aN\to bN$ and $bN\to aN$ channels share
+conjugate couplings after exchanging external states in one fixed
+spin convention. With absorptive cuts, the full physical-edge
+amplitudes are \emph{not} generally same-edge complex conjugates.
+In a specified analytic domain, write $\M^\pm$ for the two boundary
+values across a cut. Hermitian analyticity gives
+\begin{equation}
+ \M^+_{fi}(s,t)=\bigl[\M^-_{if}(s,t)\bigr]^*,
+ \label{eq:hermitiananalyticity}
+\end{equation}
+with the appropriate external-state exchange and spin phases
+\cite{AokiHermitian}. Setting $\M^+_{fi}=[\M^+_{if}]^*$
+instead would in general remove the absorptive part required by
+unitarity. Inverse transitions are compared at equal invariants
+$s,t$, not equal laboratory speed or recoil energy. Crossing
+relates analytically continued processes with crossed external
+states; time reversal is a separate optional antiunitary symmetry
+and is not imposed here. This distinction constrains loop
+coefficients without treating them as arbitrary complex functions.
+
+\paragraph{Locality and analytic structure.}
+Contact classes have a bounded-degree polynomial on-shell
+representative in the declared local module, even when their generic
+$F_a$ contain chart denominators. A chart divisor is recorded with
+its basis-conversion origin and an exact removable-limit certificate
+for the complete spin-resolved amplitude; it is never labeled a
+mediator merely because $F_a$ contains it. Pole classes have only
+declared physical poles with factorized residues of legal
+intermediate states. A physical pole that happens to occupy a chart
+divisor is distinguished by a nonzero residue of the \emph{full}
+amplitude. Loop classes have cuts tied to declared lower-order
+amplitudes and separately controlled rational and subtraction terms.
+Finiteness on a real kinematic interval, including finiteness of
+every spin amplitude, does not establish finite-order contact
+locality; the polynomial-module and degree test is additional.
+
+\subsection{An operational partial-wave unitarity check}
+
+For the state normalization in Eq.~\eqref{eq:reduced}, let $i$ and $f$
+label two-body species and helicity channels at fixed $s$. In their
+center-of-mass frames define
+\begin{align}
+ \rho_i(s)&=\frac{2|\boldsymbol p_i|}{\sqrt{s}}
+ =\frac{\lambda^{1/2}(s,m_{i1}^2,m_{i2}^2)}{s},\nonumber\\
+ \lambda(x,y,z)&=x^2+y^2+z^2-2(xy+xz+yz).
+ \label{eq:unirho}
+\end{align}
+Only open channels, $s>(m_{i1}+m_{i2})^2$, enter the corresponding
+on-shell matrix. For a fixed helicity phase convention set
+$\mu_i=\lambda_{i1}-\lambda_{i2}$ and
+$\mu_f=\lambda_{f1}-\lambda_{f2}$. Strip the conventional azimuthal
+phase from the helicity amplitude and project it as
+\begin{equation}
+ a^J_{fi}(s)=\frac{\sqrt{\rho_f(s)\rho_i(s)}}{32\pi}
+ \int_{-1}^{1}d\cos\theta\,
+ d^J_{\mu_i\mu_f}(\theta)\,
+ \M_{fi}(s,\theta).
+ \label{eq:unitprojection}
+\end{equation}
+Here $d^J$ is a Wigner small-$d$ matrix. The factor in
+Eq.~\eqref{eq:unitprojection} reduces to the familiar
+$1/(32\pi)$ projection at high energy. Our dark particle and nucleon
+are distinct, so no identical-two-particle normalization factor is
+needed for these external channels. The same convention must be used
+for every matrix entry and for inverse transitions.
+
+At each $s$ and $J$, assemble $a^J$ over all declared open channels
+connected by the interaction, including both directions of an
+inelastic transition and its elastic diagonal channels. Normalize
+$S^J=\mathbf 1+2i a^J$. If this is the complete open-channel matrix,
+exact unitarity gives
+\begin{equation}
+ \frac{a^J-a^{J\dagger}}{2i}=a^{J\dagger}a^J.
+ \label{eq:unitmatrix}
+\end{equation}
+If other open final states have been omitted, their positive
+contribution belongs on the right-hand side; equality cannot be
+claimed for the truncated matrix. The eigenamplitudes of a complete
+unitary $S^J$ lie on the Argand circle
+$|a^J_{\rm eig}-i/2|=1/2$; with omitted inelastic states, the
+corresponding two-body eigenamplitudes lie inside it.
+
+For a Hermitian Born amplitude, diagonalize the full coupled-channel
+$a^J_{\rm Born}(s)$ and report
+\begin{equation}
+ U_{\rm Born}=\max_{s\in\mathcal R,\,J,\,r}
+ \left|\operatorname{Re}a^J_{{\rm Born},r}(s)\right|,
+ \qquad U_{\rm Born}<\frac12
+ \label{eq:bornunit}
+\end{equation}
+as a \emph{perturbative-validity screen}, not a proof of exact
+unitarity. A transition-only off-diagonal entry must therefore be
+tested through the eigenvalues of the coupled matrix, not just through
+its vanishing diagonal elements. The record must specify the energy
+interval $\mathcal R$ below the declared EFT cutoff, open channels,
+helicity conventions, angular integration and energy-enclosure errors,
+and the tested $J$ range with a controlled high-$J$ remainder. A finite
+energy grid alone establishes only a sampled check, unless the gaps
+are bounded. Thresholds and poles
+require separate checks; a bare tree pole near an on-shell resonance
+cannot be certified without its width or a suitable resummation.
+
+For a contact amplitude linear in independent constrained real
+parameters $\boldsymbol c$,
+$a^J_{\rm Born}=\sum_\alpha c_\alpha a^J_\alpha$; complex
+coefficients are split into real and imaginary parts. The allowed
+region is
+\begin{equation}
+ \mathcal C_{\rm Born}(\mathcal R)
+ =\{\boldsymbol c:U_{\rm Born}(\boldsymbol c;\mathcal R)<1/2\}.
+ \label{eq:coefficientregion}
+\end{equation}
+Coefficients are constrained jointly; cancellations do not establish
+higher-order convergence. ``Non-normalizable structure'' is not a
+generic rejection rule: an amplitude is not a Hilbert-space state.
+Remove on-shell-zero or redundant tensors from the \emph{basis}, but
+retain the tensor when only a coefficient point fails
+Eq.~\eqref{eq:bornunit}. An undeclared or nonfactorizing pole fails
+its analytic class; a divergent Born projection from massless exchange
+requires infrared treatment or resummation. None is an experimental
+exclusion. Pole and loop classes require their declared energy
+dependence and perturbative order.
+
+For a one-loop candidate, the additional order-by-order test is the
+absorptive relation
+\begin{equation}
+ \frac{a^{J(1)}-a^{J(1)\dagger}}{2i}
+ =a^{J(0)\dagger}a^{J(0)}
+ \label{eq:loopoptical}
+\end{equation}
+when all states contributing at that order are included, alongside
+the cuts in Eq.~\eqref{eq:loopcut}. Missing channels or a missing
+infrared prescription make that equality untested rather than passed. Passing
+these finite-order checks within $\mathcal R$ does not establish
+all-energy unitarity or a consistent ultraviolet completion.
+
+\paragraph{Optional discrete and ultraviolet symmetries.}
+Parity, charge conjugation, and CP are not imposed on the generic
+alphabet. Imposing any of them defines a smaller named theory
+subspace. Electroweak gauge invariance is likewise not implied by a
+nucleon-level on-shell amplitude and is not claimed at this stage.
+
+\section{Full perturbative theory space and first search stage}
+
+We declare four admissible construction classes,
+\begin{equation}
+ \T_{\rm declared}=\T_{\rm C0}\cup\T_{\rm CD}
+ \cup\T_{\rm P}\cup\T_{\rm L}.
+ \label{eq:fullspace}
+\end{equation}
+This union is a catalogue of allowed candidate constructions, not a
+partition into mutually exclusive physical amplitudes. A candidate
+may combine contact, pole, and loop contributions at a stated order,
+$\M_C=\M_C^{(0)}+\hbar\M_C^{(1)}+\cdots$; a Class L candidate includes
+the tree inputs and local terms required for its consistency. The
+word ``full'' here means the declared perturbative search language,
+not all possible quantum field theories or a proof of ultraviolet
+completion.
+
+One candidate must specify the \emph{paired} nucleon channels
+$\mathcal C_{ab}=\{\chi_a p\to\chi_b p,\,
+\chi_a n\to\chi_b n\}$ with common dark-state masses and identities.
+Its proton and neutron coefficient vectors may be independent only
+when that is the declared low-energy hypothesis; any model-imposed
+relation, including that of inverse transitions, is enforced before
+counting free parameters. We write a candidate and a fixed analysis
+protocol separately:
+\begin{equation}
+ \Theta=(d,\boldsymbol\theta_d),\qquad
+ \mathfrak P=(\mathcal B,\Lambda_{\rm ref},s_0,
+ \mathcal Q_{\rm test},n_{\rm NR},\mathcal I).
+ \label{eq:tuple}
+\end{equation}
+Here $d$ specifies the channel family, dark-state and self-conjugacy
+labels, active generic $\A$ supports $S_p,S_n$, the
+coefficient-vector construction class, finite contact grading, and
+any declared coefficient relations. The real coordinates
+$\boldsymbol\theta_d$ specify positive masses, a possible splitting,
+and independent parameters spanning the exact constrained $F$-vector
+space. The entire $F$-vector is derived from these coordinates;
+its sixteen entries are not sixteen arbitrary free functions.
+Future P and L classes add their declared mediator or loop data.
+The protocol $\mathfrak P$ fixes the versioned $\A$ chart,
+locality certificate or SCT compiler, spinor and operator
+conventions, reference scale and expansion point, matching order,
+the common speed/momentum test rule, input versions, and parameter
+bounds. $\Lambda_{\rm ref}$ only defines coefficient coordinates;
+a physical cutoff or mediator mass, when present, is a distinct
+model parameter. The test region $\mathcal R_{\rm test}(\Theta)$ is
+derived from the fixed rule $\mathcal Q_{\rm test}$ and the candidate
+masses, not freely narrowed to evade a consistency check. A
+candidate unable to cover it is marked unsupported. The validation
+record $\mathcal V(\Theta;\mathfrak P)$ is an \emph{output}, not an
+agent-selected label.
+
+The first \emph{theory-grammar gate} is to construct and certify the
+finite elastic Dirac contact module in the declared grading,
+derive $Q_\A^N$ and $H_{S_N}^N$ exactly, and verify support and full
+spin-matrix identities against independent local constructions.
+SS, VV, AA, PP, and a mixed or tensor case are regression examples,
+not the search menu. In particular AA must pass as a one-coupling
+local amplitude despite its six-coordinate support. A fixed-model
+forward benchmark then checks matching, nuclear response, and
+detector support before any data-driven structure search. The first
+searchable contact class can be the verified C0/CD subspace of this
+module; its exact coverage and truncation must be stated. A
+four-example pilot may be used for validation, but cannot be
+advertised as the completed grammar. Majorana and two-state
+inelastic channels require their own self-conjugacy,
+inverse-channel, matching, population, and nuclear-response
+checks before admission; the Dirac VV seed, for example, does
+not become a Majorana diagonal vector current. The sixteen
+generic directions and eighteen-SCT framework do not by themselves
+prove completeness of the channel-specific finite grammar.
+Factorized poles and loops are later implementations within
+Eq.~\eqref{eq:fullspace}.
+
+Sparsity is a separate, versioned search prior. Define
+$K_\A=|S_p\cup S_n|$ for nonzero generic directions, $K_{\rm free}$
+for independent real physical parameters after all exact relations,
+and $K_{\rm block}$ for primitive, separately declared SCT/contact,
+factorization, or cut construction blocks. They are not interchangeable:
+one AA contact has $K_\A=6$ but one real coupling per independent
+nucleon channel; generic VV and VA examples have five and four
+directions. Thus a hard $K_\A\leq3$ prior excludes ordinary local
+contacts even after rational $F$-functions are allowed. It may be
+reported as a deliberately incomplete sparse slice, never as the
+full contact search. A block budget must use canonical primitive
+generators and charge for every independent dressing or local
+counterterm; arbitrary packaging cannot turn a long amplitude into
+one block. Required pole residues or loop-cut correlations are kept
+whole rather than deleted for sparsity. The finite grading, mass and coefficient
+bounds, NR order, domain, tolerance, and total fit/proposal
+budget must be frozen in a versioned campaign manifest before
+the first data-driven proposal. They are \emph{not} fixed by this
+general note, so no fully specified search campaign is claimed.
+
+The construction of $\M_C(s,t)$ is the \emph{beginning} of a dark-matter
+search, not its experimental prediction. The downstream map is
+\begin{widetext}
+\begin{equation}
+ \begin{aligned}
+ (\Theta;\mathfrak P)&\longrightarrow\{\M_{\chi p},\M_{\chi n}\}
+ \longrightarrow\{c_i^p,c_i^n\}
+ \longrightarrow\left\{\overline{|\M_{\chi T}|^2},
+ \frac{d\sigma_T}{dE_R}\right\}\\
+ &\longrightarrow\left\{\frac{dR_T}{dE_R}\right\}
+ \longrightarrow\{s_{e,k}\}_e
+ \longrightarrow\operatorname{Lik}_{\rm joint}
+ (\{D_e\}\mid\Theta,\psi,\{\eta_e\})
+ \longrightarrow\text{validated search feedback}.
+ \end{aligned}
+ \label{eq:searchchain}
+\end{equation}
+\end{widetext}
+Each arrow has its own assumptions, domain, and validation status.
+In particular, a nucleon amplitude is neither a nuclear amplitude
+nor a detector event template.
+
+\section{From a nucleon amplitude to nuclear recoils}
+
+\subsection{Free-particle prediction and interference}
+
+The generated object must specify the channel masses and populations,
+the phases and normalization of its spin basis, the proton and neutron
+coefficient functions, and its valid $(s,t)$ region. For one free
+spin-$\tfrac12$ dark particle--nucleon channel, the initial-spin
+average is
+\begin{equation}
+ \overline{|\M_C|^2}=\frac14\sum_{\mathrm{spins}}
+ \left|\sum_a F_a^{(C)}(s,t)\A_a^{(C)}\right|^2.
+ \label{eq:spinsquare}
+\end{equation}
+The sum is taken \emph{before} squaring; complex phases and interference
+between structures survive. For a four-case validation benchmark the
+inner sum is $\sum_\alpha g_\alpha^N\mathcal C_\alpha^N$,
+evaluated directly rather than through a low-speed inversion of
+Eq.~\eqref{eq:pmatrix}.
+
+The perturbative order is fixed before computing a rate. When
+$\M=\M^{(0)}+\hbar\M^{(1)}+O(\hbar^2)$ and the Born
+amplitude is nonzero,
+\begin{align}
+ \overline{|\M|^2}_{\rm NLO}
+ &=\frac14\sum_{\rm spins}\Bigl[
+ |\M^{(0)}|^2\nonumber\\[-2pt]
+ &\quad+2\hbar\operatorname{Re}
+ (\M^{(0)*}\M^{(1)})\Bigr]+O(\hbar^2).
+ \label{eq:nlorate}
+\end{align}
+The $|\M^{(1)}|^2$ term alone is not a complete generic NLO
+prediction: at the same order it can accompany unknown
+tree--two-loop interference. If the Born amplitude vanishes
+identically, $|\M^{(1)}|^2$ may instead be the leading
+\emph{loop-induced} two-body prediction and is labeled
+accordingly. Infrared-degenerate real-emission processes must
+be included for an infrared-safe inclusive observable.
+With the state normalization of
+Eq.~\eqref{eq:reduced}, the free two-body cross section obeys
+\begin{equation}
+ \frac{d\sigma_C}{d\Omega}
+ =\frac{1}{64\pi^2s}\frac{|\boldsymbol p_f|}{|\boldsymbol p_i|}
+ \overline{|\M_C|^2}.
+ \label{eq:freecross}
+\end{equation}
+This free-nucleon expression is a convention check and a matching
+benchmark; replacing the nucleon mass by a nuclear mass in
+Eq.~\eqref{eq:freecross} would not construct a nuclear prediction.
+
+\subsection{Nonrelativistic matching and nuclear response}
+
+At direct-detection momentum and velocity, project the same on-shell
+amplitude onto a declared Galilean-invariant basis. We define the
+reduced NR coefficients by the explicit external-spinor convention
+\begin{align}
+ \M_{\chi N}^{\rm rel}
+ &=4m_N\sqrt{m_a m_b}\,\widehat\M_{\rm NR}^N
+ +\Delta_{\rm trunc},\nonumber\\
+ \widehat\M_{\rm NR}^N
+ &=\sum_i c_i^N(q^2,v_\perp^2,\delta)\mathcal O_i,
+ \quad N=p,n.
+ \label{eq:nrmatch}
+\end{align}
+For elastic scattering this prefactor is $4m_\chi m_N$; the
+symmetrized inelastic prefactor is our declared leading-order
+convention, not an extra fit parameter. The remainder
+$\Delta_{\rm trunc}$ records the omitted orders. With
+$\boldsymbol q$ delivered to the target and $q=|\boldsymbol q|$,
+$t\simeq-q^2$; $\boldsymbol v_\perp$ is orthogonal to
+$\boldsymbol q$ on shell, including the transition energy for
+$\delta\ne0$. Matching equates spin-resolved matrices at fixed
+kinematics and solves for $c_i^N$ through the retained order in
+$q/m_{\chi,N}$ and $v$. It does not reselect the $\mathcal O_i$ or
+refit their coefficients independently. A light pole or loop cut
+retains its nonanalytic $q$ dependence where a local expansion fails.
+Dirac/Majorana and inverse-transition relations are applied before
+assigning independent parameters.
+
+For the elastic Dirac seed benchmark, define
+$\mathcal O_1=\mathbf1_\chi\mathbf1_N$,
+$\mathcal O_4=\boldsymbol S_\chi\cdot\boldsymbol S_N$, and
+$\mathcal O_6=(\boldsymbol S_\chi\cdot\boldsymbol q/m_N)
+(\boldsymbol S_N\cdot\boldsymbol q/m_N)$, with
+$\boldsymbol S=\boldsymbol\sigma/2$. The first nonzero
+matching terms in our prefactor convention are
+\begin{table}[t]
+\caption{\label{tab:seednr}First nonzero elastic Dirac
+matching targets. Entries are not complete subleading maps
+or claims of current high-$q$ nuclear validation.}
+\begin{ruledtabular}
+\begin{tabular}{lll}
+Seed & $\widehat\M_{\rm NR}^N$ term & Response\\
+\hline
+SS & $g_{\rm SS}^N\mathcal O_1$ & $M$\\
+VV & $g_{\rm VV}^N\mathcal O_1$ & $M$\\
+AA & $-4g_{\rm AA}^N\mathcal O_4$ & $\Sigma',\Sigma''$\\
+PP & $g_{\rm PP}^N(m_N/m_\chi)\mathcal O_6$ & $\Sigma''$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+These signs and factors follow from the explicit $i\gamma_5$
+and $\boldsymbol q$ conventions; they can be checked against
+Ref.~\cite{DelNobile}. PP starts at quadratic order in transfer,
+while the displayed SS, VV, and AA entries are only their
+zeroth-order terms. The table defines a fixed benchmark
+truncation, not a general matching closure. A data-driven
+search must version a complete retained-order map and its
+remainder bound for every admitted seed. In particular the
+AA--PP interference contributes to the longitudinal spin
+response $\Sigma''$ and cannot be discarded by fitting the
+terms separately.
+
+Embedding the resulting nucleon interactions in a nuclear isotope
+$T$ requires an appropriate many-body response. Schematically,
+\begin{equation}
+ \overline{|\M_{\chi T}|^2}
+ =\sum_{k,\tau,\tau'}
+ R_k^{\tau\tau'}(q,v,\delta)W_{k,T}^{\tau\tau'}(q).
+ \label{eq:nucresponse}
+\end{equation}
+The $R_k$ contain dark-sector coefficients and their interference;
+the $W_{k,T}$ are nuclear matrix elements. Their isospin, spin-average,
+and overall normalization conventions must be fixed together before
+evaluating a rate. Proton and neutron
+couplings interfere inside a nucleus, and isotopes are summed with
+their actual abundances only after each isotope's response and
+kinematics are evaluated. This is the standard NR response
+construction of \href{https://arxiv.org/abs/1203.3542}{Fitzpatrick et al.}
+and \href{https://doi.org/10.1103/PhysRevC.89.065501}{Anand et al.}
+Coherent Helm response can benchmark a
+limited density channel; it cannot stand in for all spin, momentum,
+or high-$q$ responses. Nuclear excitations and two-body currents
+require separate declared inputs rather than implicit reuse of an
+elastic one-body table.
+The $\chi N$ amplitude is derived for on-shell free particles,
+whereas bound-nucleon nuclear embedding samples different
+kinematics. The implementation must state its analytic
+continuation, one-body-current convention, and validity domain;
+at halo speed $10^{-3}$ a free elastic $\chi N$ collision has
+$q\lesssim2m_N10^{-3}\simeq0.002$ GeV, while a
+$248$-keV xenon recoil has $q\simeq0.247$ GeV.
+This difference is not by itself a failure of amplitude-first
+matching, but a free-nucleon physical-region check cannot
+validate the nuclear high-$q$ prediction. A scalar function of
+$q^2$ can dress a matched one-body operator under a stated
+impulse approximation; a nucleon-level $v_\perp^2$ factor
+also probes internal nucleon motion and cannot generically be
+pulled outside an existing nuclear response as a nuclear
+center-of-mass velocity factor \cite{DelNobile}.
+
+For a ground-state nuclear recoil from an initially stationary
+target, let $E_R$ be the \emph{true} recoil energy. Exactly,
+$-t=2m_T E_R$; hence the spatial transfer obeys
+$q^2=2m_T E_R+E_R^2\simeq2m_T E_R$. With the same relativistic
+state normalization as Eq.~\eqref{eq:reduced}, the nuclear
+spin-averaged amplitude gives
+\begin{equation}
+ \frac{d\sigma_{aT\to bT}}{dE_R}
+ =\frac{m_T}{8\pi\lambda(s,m_a^2,m_T^2)}
+ \overline{|\M_{\chi T}^{\rm rel}|^2}
+ \quad (\text{accessible }E_R),
+ \label{eq:nucleardiff}
+\end{equation}
+where $p_{i,{\rm cm}}^2=\lambda(s,m_a^2,m_T^2)/(4s)$.
+The cross section is zero outside its kinematically accessible
+recoil interval; a nuclear-response failure inside it is not zero.
+Define
+$\mu_{aT}=m_a m_T/(m_a+m_T)$. At leading nonrelativistic order, a
+transition with $\delta=m_b-m_a$ requires
+\begin{equation}
+ v_{\min}(E_R,\delta)=
+ \frac{|m_T E_R/\mu_{aT}+\delta|}{\sqrt{2m_T E_R}}.
+ \label{eq:proposalvmin}
+\end{equation}
+Positive and negative $\delta$ describe endothermic and exothermic
+transitions. The accessible recoil endpoints, threshold behavior,
+and any excited initial-state population must be checked explicitly;
+an elastic-only nuclear response does not become an arbitrary
+inelastic implementation merely by changing $v_{\min}$.
+
+Write $N_T$ for nuclei of isotope $T$ per unit detector mass and
+$\rho_\chi$ for the total local density of the modeled dark states,
+$\xi_a\ge0$ for the fraction of local dark-matter \emph{mass
+density} in incoming state $a$, with $\sum_a\xi_a=1$, and $f_a$
+for its normalized laboratory velocity distribution. Define the
+per-isotope true-recoil spectrum by
+\begin{align}
+ \frac{dR_T}{dE_R}
+ &=N_T\sum_{a,b}\frac{\rho_\chi\xi_a}{m_a}
+ \int_{v\ge v_{\min}}d^3v\,f_a(\boldsymbol v)
+ \nonumber\\[-2pt]
+ &\hspace{2em}\times v\,
+ \frac{d\sigma_{aT\to bT}}{dE_R}(v,E_R).
+ \label{eq:rate}
+\end{align}
+The total spectrum is $dR/dE_R=\sum_TdR_T/dE_R$; this avoids
+counting an isotope twice in the detector integral below. In
+physical units, $N_T$ is in nuclei/kg, $\rho_\chi\xi_a/m_a$ in
+particles/cm$^3$, $v$ in cm/day, and $d\sigma/dE_R$ in
+cm$^2$/keV, giving events/(kg day keV). The isotope masses,
+fractions, velocity units, exposure units, and
+halo parameters must be explicit. A negative or nonfinite rate is a
+failed calculation, not a physical exclusion and not a number to
+replace by its absolute value. The rate outside any detector response
+grid must also be accounted for.
+
+\section{From true recoils to experiment data}
+
+The amplitude, state populations, proton/neutron couplings, and halo model
+are common to every experiment. An experiment index $e$ changes the target
+isotopes, exposure, accepted recoil domain, detector coordinates, and
+background model; it does not introduce a new dark-matter coupling. Write
+$\psi$ for shared halo and nuclear nuisance inputs and $\eta_e$ for
+experiment-specific calibration and background nuisances. When the response
+is a dimensionless conditional selection probability, the prediction in an
+observable bin or sample $k$ is
+\begin{equation}
+ s_{e,k}=\mathcal E_e\sum_{T\in e}\int dE_R\,
+ \frac{dR_{e,T}}{dE_R}(\Theta,\psi)
+ K^{\rm prob}_{e,k,T}(E_R;\eta_e).
+ \label{eq:generalexperiment}
+\end{equation}
+Here the isotope abundance is already in $dR_{e,T}/dE_R$, and
+$\mathcal E_e$ is detector mass times live time. If a collaboration
+publishes a rate-normalized response rather than a probability kernel,
+we instead apply that operator with its documented units: multiplying
+the exposure or efficiency a second time would be incorrect. Every
+response convolution must cover, or bound to a predeclared tolerance,
+the model's selected recoil support. A missing response outside the
+released grid is not a zero predicted rate.
+
+\subsection{LZ high-energy: selected S1/S2 events}
+
+An experiment observes detector coordinates, not $E_R$ directly.
+For LZ, let $r$ denote a mutually exclusive science, prompt-veto,
+or delayed-veto sample and $b$ a bin in corrected S1 and S2
+coordinates. A response kernel
+$K_{rb,T}(E_R;\eta_{\rm LZ})$ is the probability for a true recoil of
+isotope $T$ to be selected in $(r,b)$, conditional on detector
+nuisance parameters $\eta_{\rm LZ}$. In the published coordinate
+$x=(\mathrm{S1c},\log_{10}(\mathrm{S2c}/\mathrm{phd}))$,
+one explicit construction is
+\begin{equation}
+ \begin{aligned}
+ K_{rb,T}(E_R;\eta_{\rm LZ})
+ &=\int_{x\in B_{rb}}d^2x\,
+ p_T(x,r\mid E_R;\eta_{\rm LZ})\\
+ &\quad\times\epsilon_r(x,E_R;\eta_{\rm LZ}),
+ \end{aligned}
+ \label{eq:responsekernel}
+\end{equation}
+where $p_T$ is the preselection response density including sample
+assignment and $\epsilon_r$ applies the remaining selection once.
+Its sample/bin probabilities sum to at most one at each true energy.
+If $\mathcal E_{\rm LZ}$ is the exposure and
+$dR_T/dE_R$ the rate per detector mass, the selected signal is
+\begin{equation}
+ \begin{aligned}
+ s_{rb}(\Theta,\psi,\eta_{\rm LZ})
+ &=\mathcal E_{\rm LZ}\sum_T\int dE_R\,\\
+ &\quad\times\frac{dR_T}{dE_R}(\Theta,\psi)
+ K_{rb,T}(E_R;\eta_{\rm LZ}).
+ \end{aligned}
+ \label{eq:selectedcounts}
+\end{equation}
+Acceptance, migration, and selection enter this integral once.
+Unknown response outside its calibrated energy support is not zero
+efficiency. The signal template must share the data's target,
+selection, reconstructed binning, and sample identities.
+
+\subsection{A complete elastic $O_1$ forward example}
+
+Take one Dirac state and the real C0 scalar contact amplitudes
+\begin{equation}
+ \M_{\chi N}=g_N(\bar u_\chi u_\chi)(\bar u_Nu_N),
+ \qquad N=p,n.
+ \label{eq:ssworked}
+\end{equation}
+Here $[g_N]={\rm GeV}^{-2}$.
+The leading spinor reductions give
+$\bar u(p')u(p)=2m\,\zeta'^\dagger\zeta+O(p^2/m)$;
+therefore Eq.~\eqref{eq:nrmatch} gives $c_1^N=g_N$ for
+$\mathcal O_1=\mathbf1_\chi\mathbf1_N$. Independently,
+$\overline{|\M_{\chi N}|^2}=16m_\chi^2m_N^2|g_N|^2+\cdots$ and
+$\sigma_{\chi N}^{0}=\mu_{\chi N}^2|g_N|^2/\pi$.
+
+In the leading elastic one-body coherent approximation, define
+$F_{p,T}(0)=F_{n,T}(0)=1$ and
+\begin{equation}
+ G_T(q)=Z_Tg_pF_{p,T}(q)
+ +(A_T-Z_T)g_nF_{n,T}(q).
+ \label{eq:workedG}
+\end{equation}
+The spin-averaged nuclear amplitude is then
+$\overline{|\M_{\chi T}^{\rm rel}|^2}
+\simeq16m_\chi^2m_T^2|G_T(q)|^2$. Applying
+Eq.~\eqref{eq:nucleardiff} at leading NR order yields
+\begin{align}
+ \frac{d\sigma_T}{dE_R}
+ &=\frac{m_T}{2\pi v^2}|G_T(q)|^2,\nonumber\\
+ v_{\min}&=\sqrt{\frac{m_T E_R}{2\mu_{\chi T}^2}},\qquad
+ \eta_{\rm halo}(v_{\min})=\int_{v\ge v_{\min}}d^3v\,
+ \frac{f_{\rm lab}(\boldsymbol v)}{v}.
+ \label{eq:workedcross}
+\end{align}
+For $\xi_\chi=1$, Eq.~\eqref{eq:rate} becomes, in natural units,
+\begin{align}
+ \frac{dR_T}{dE_R}
+ &=N_T\frac{\rho_\chi}{m_\chi}
+ \frac{m_T}{2\pi}|G_T(q)|^2\eta_{\rm halo}(v_{\min}),\nonumber\\
+ s_{rb}&=\mathcal E\sum_T\int dE_R\,
+ \frac{dR_T}{dE_R}K_{rb,T}.
+ \label{eq:workedrate}
+\end{align}
+The preceding physical-unit rule converts this to counts.
+For $^{132}$Xe at $E_R=248$ keV,
+$m_T\simeq123$ GeV gives $q\simeq0.247$ GeV; if
+$m_\chi=500$ GeV, $v_{\min}\simeq375$ km/s. These are kinematic
+illustrations, not fitted signal counts. At $q=0$ the coherent
+combination is $54g_p+78g_n$; at finite $q$ the two form factors and
+other isotope abundances must be retained. The calculation ends at
+$s_{rb}$ only after a calibrated $K_{rb,T}$ is supplied. This example
+does not replace the general $R_kW_{k,T}$ response of
+Eq.~\eqref{eq:nucresponse}.
+
+\subsection{LZ: released observations and likelihood boundary}
+
+Write $b_{jrb}(\eta_{\rm LZ})$ for selected counts from background component
+$j$. To distinguish notation, $\mathcal L_{\rm int}$ is an
+interaction Lagrangian density, whereas $\operatorname{Lik}$ is a
+statistical likelihood. With validated signal and background templates,
+a binned three-sample likelihood would be
+\begin{equation}
+ \operatorname{Lik}^{\rm bin}_{\rm LZ}
+ =\prod_{r,b}\operatorname{Pois}
+ \left(n_{rb}\mid s_{rb}+\sum_j b_{jrb}\right)
+ C_{\rm LZ}(\eta_{\rm LZ}).
+ \label{eq:lzlik}
+\end{equation}
+The corresponding unbinned target uses expected-count densities in
+the actual two-dimensional coordinate $x$:
+\begin{align}
+ \operatorname{Lik}^{2D}_{\rm LZ}
+ &=C_{\rm LZ}(\eta_{\rm LZ})
+ \prod_r e^{-\nu_r}
+ \prod_{i\in D_r}
+ \left[s_r(x_i)+\sum_j\beta_{jr}(x_i)\right],
+ \nonumber\\
+ \nu_r&=\int d^2x\,
+ \left[s_r(x)+\sum_j\beta_{jr}(x)\right].
+ \label{eq:lzunbinned}
+\end{align}
+Here $s_r(x)=\mathcal E_{\rm LZ}\sum_T\int dE_R\,
+(dR_T/dE_R)p_T(x,r\mid E_R)\epsilon_r$ integrates to the
+selected signal $S_r$, and $\beta_{jr}$ integrates to background
+count $B_{jr}$. Factorials independent of the parameters are
+suppressed. An auxiliary constraint enters once; a published limit
+from these events is a validation benchmark, never another factor.
+
+The public LZ high-energy analysis reports a nuclear-recoil candidate
+near $248$ keV and releases event coordinates for three samples
+(\href{https://arxiv.org/abs/2609.02823}{LZ Collaboration};
+\href{https://doi.org/10.17182/hepdata.182472.v1}{HEPData v1}).
+The release contains $1710$ science, $66$ prompt-veto, and $55$
+delayed-veto event-coordinate pairs, plus result tables computed
+from the same search. The current project reads these observations
+and has a shared-nuisance Poisson engine and response-to-counts
+interface. Its count-only recast replaces the products over $i$
+in Eq.~\eqref{eq:lzunbinned} by three total-count terms. That
+approximate recast integrates away event position; any free
+phenomenological signal strength used in it is a different
+hypothesis from an amplitude with fixed physical couplings.
+The released package does not provide a calibrated arbitrary-signal
+two-dimensional response, all background-component densities, and
+the complete auxiliary-correlation model required to execute
+Eq.~\eqref{eq:lzunbinned}. Thus it cannot yet score whether a
+candidate predicts the observed high-energy location. The current
+low-energy one-body nuclear backend also stops below this recoil;
+the separate high-energy O1/Helm branch is a conditional
+phenomenological approximation, not a validated response for all
+sixteen amplitude structures. A three-count recast, the earlier
+single-candidate proxy, and a future two-dimensional shape analysis
+reuse these events and must not be multiplied together.
+
+\subsection{XENON1T: released approximate recoil likelihood}
+
+The \href{https://arxiv.org/abs/2210.07231}{XENON1T method}
+and its \href{https://github.com/XENON1T/xenon1t_approximate_nuclear_recoil_likelihood}{public code and data}
+compress the one-tonne-year nuclear-recoil search into a
+true-energy to reconstructed-energy migration and one profiled
+likelihood function per reconstructed bin. For its xenon target,
+first integrate the \emph{same} physical recoil spectrum into true
+bins $t$, then migrate it into reconstructed bins $j$:
+\begin{equation}
+ u_t=\mathcal E_{\rm X1T}\sum_T
+ \int_{\Delta E_t}dE_R\,\frac{dR_T}{dE_R},
+ \qquad s_j=\sum_t P_{jt}u_t .
+ \label{eq:x1tmigration}
+\end{equation}
+The dimensionless $P_{jt}$ includes the released energy migration
+and selection convention. If $q_j(s)=-2\log[
+\operatorname{Lik}^{\rm prof}_j(s)/
+\operatorname{Lik}^{\rm prof}_j(\widehat s_j)]$, the model's
+contribution on a fixed zero-signal reference is
+\begin{equation}
+ -2\log\frac{\operatorname{Lik}_{\rm X1T}(\Theta)}
+ {\operatorname{Lik}_{\rm X1T}(0)}
+ =\sum_j\left[q_j(s_j)-q_j(0)\right].
+ \label{eq:x1tlik}
+\end{equation}
+The released functions already profile experimental backgrounds
+and some detector nuisance parameters; no second Poisson term or
+background constraint for those same events may be added. The
+project's present adapter implements this approximate factor for
+the published true-recoil grid, approximately $0.875$--$70.125$
+keV, and its tabulated signal-count domain. It is an
+\texttt{approximate\_recast}, not the original event-level
+XENON1T likelihood. A model with appreciable selected signal
+outside a released grid is \texttt{response\_unsupported}
+unless the omitted contribution is independently bounded under
+a rule fixed before the search. The XENONnT \emph{projection toys}
+in this older XENON1T software package are not observations from
+the distinct real XENONnT release below.
+
+\subsection{XENONnT: released S2-only data and response}
+
+The \href{https://github.com/XENONnT/s2_only_data_release}{XENONnT
+ionization-only release} supplies separate SR0, SR1, and SR2
+observations, background templates, monoenergetic nuclear-recoil
+responses in the observed cS2 coordinate, and an Alea statistical
+model. The associated \href{https://arxiv.org/abs/2601.11296}{search}
+targets light dark matter and low nuclear recoil energies, roughly
+$0.5$--$5$ keV$_{\rm nr}$; this is not a surrogate response for
+the LZ $248$-keV feature. Define the true-energy rate in
+events/(tonne year) by
+$u_{rt}=C_{\rm unit}\sum_T\int_{\Delta E_t}
+dE_R\,dR_{r,T}/dE_R$, where $C_{\rm unit}$ converts the
+rate convention in Eq.~\eqref{eq:rate}. For its stated units of
+events/(kg day keV), $C_{\rm unit}=10^3\times365.25$ converts
+to events/(tonne year). Following the release's
+template-building notebook, let the public monoenergetic-response
+convolution act on $\{u_{rt}\}$ and return the \emph{rate}
+template $\widetilde s_{rj}$ in events/(cS2 bin tonne year):
+\begin{align}
+ \widetilde{\boldsymbol s}_{r}^{\rm S2}
+ &=\mathcal R_{r}^{\rm pub}
+ [\{u_{rt}\}_t;t_{\rm qy},\eta_r],\nonumber\\
+ s_{rj}^{\rm S2}
+ &=\mathcal E_r\widetilde s_{rj}^{\rm S2},
+ \quad r\in\{\mathrm{SR0,SR1,SR2}\}.
+ \label{eq:xntresponse}
+\end{align}
+The release quotes response/template units of events/(bin
+tonne year), not a generic dimensionless acceptance matrix.
+In the published Alea configuration the run livetimes
+$\mathcal E_r=(1.50,2.44,3.89)$ tonne years multiply these
+rate templates \emph{once}. A user supplying already-exposed
+counts must not let Alea multiply by livetime again. The
+intended factor uses the model-specific \emph{rate} templates:
+\begin{equation}
+ \operatorname{Lik}_{\rm XnT}
+ =\operatorname{Lik}^{\rm pub}_{\rm Alea}
+ \bigl(\{D_r^{\rm cS2}\}\mid
+ \{\widetilde{\boldsymbol s}_r^{\rm S2}\},
+ \{\mathcal E_r\},\eta_{\rm XnT}\bigr).
+ \label{eq:xntlik}
+\end{equation}
+The official YAML's \texttt{wimp\_rate\_multiplier} is
+fittable by default. For an amplitude whose physical
+$\Theta$ determines an absolute rate, replace the standard
+SI-WIMP templates with the candidate's templates at each
+retained charge-yield anchor and fix this multiplier to one;
+equivalently bind it deterministically to $\Theta$ if using a
+unit-coupling template. Do not profile it as an additional free
+signal strength. The charge-yield, cathode-background, and
+signal-efficiency nuisance terms retain their released
+auxiliary constraints, with each efficiency applied once.
+The example notebook alone does not demonstrate all
+systematics. A fixed published SI benchmark must first
+reproduce the release's normalization and likelihood behavior.
+This factor is not yet integrated and validated in the
+current project's joint scorer.
+
+\subsection{PandaX-4T: event coordinates without a general response}
+
+The \href{https://pandax.sjtu.edu.cn/node/500}{PandaX-4T
+1.54-tonne-year release} contains $1117$ Run-0 and $1373$
+Run-1 candidate-event rows. Each row has corrected charge/light
+coordinates $q{\rm S1},q{\rm S2B},q{\rm S2}$, reconstructed
+position, time, and a set label. A fit must choose a declared
+joint observable vector $\boldsymbol y$, not treat correlated
+S2 coordinates as independent counts. With a calibrated
+run-specific response, the amplitude prediction and a future
+extended likelihood would be
+\begin{align}
+ h_r(\boldsymbol y)&=\mathcal E_r\sum_T\int dE_R\,
+ \frac{dR_{r,T}}{dE_R}
+ K_{r,T}(\boldsymbol y\mid E_R,\eta_r),\nonumber\\
+ \operatorname{Lik}_{\rm PX}^{\rm future}
+ &=C_{\rm PX}(\eta_{\rm PX})\prod_{r=0,1}
+ e^{-\nu_r}\prod_{i\in D_r}
+ [h_r(\boldsymbol y_i)+\beta_r(\boldsymbol y_i)] .
+ \label{eq:pandaxfuture}
+\end{align}
+Here $\nu_r=\int d\boldsymbol y\,[h_r+\beta_r]$ and all
+densities are expected counts per observable volume. The
+published CSV and plotting script do not by themselves give a
+general $\chi N$-signal response, background-component densities,
+or an auxiliary covariance sufficient to evaluate this equation.
+The present project can inspect these events, but it cannot put
+PandaX-4T into an arbitrary-amplitude joint likelihood yet.
+Its limit curve derives from those events and is not another
+independent factor.
+
+\subsection{PICO-60: thresholded bubble counts}
+
+The \href{https://arxiv.org/abs/1902.04031}{PICO-60
+C$_3$F$_8$ full-exposure analysis} uses a $2.45$-keV threshold
+run with $1404$ kg day and the earlier $3.29$-keV run with
+$1167$ kg day. The lower-threshold run observed \emph{three}
+single-bubble candidates; its reported background expectation
+is $1.0\pm0.4$. These are run summaries, not a generic
+amplitude likelihood. For each nonoverlapping run $h$, the
+appropriate forward count is
+\begin{equation}
+ \begin{aligned}
+ S_h&=\mathcal E_h\sum_{T\in\{^{12}{\rm C},^{19}{\rm F}\}}
+ \int dE_R\,\frac{dR_{h,T}}{dE_R}\\
+ &\quad\times\epsilon^{\rm nuc}_{h,T}(E_R;\eta_h)
+ A^{\rm rem}_{h,T}(E_R;\eta_h).
+ \end{aligned}
+ \label{eq:picocount}
+\end{equation}
+The nucleation efficiency $\epsilon^{\rm nuc}$ is a calibrated
+energy- and nucleus-dependent function, not a step function at
+the Seitz threshold. The published $1404$ kg day is an
+\emph{efficiency-corrected} singles exposure
+(approximately $48.9$ kg $\times29.95$ day $\times0.959$)
+\href{https://arxiv.org/abs/1902.04031}{[PICO-60]}.
+When $\mathcal E_h$ is such an effective exposure,
+$A^{\rm rem}_{h,T}$ excludes the selection already folded into it;
+for that same selection $A^{\rm rem}_{h,T}=1$.
+An alternative raw mass--livetime convention would include that
+selection in $A^{\rm rem}$ instead, never both ways. The
+illustrative count factor
+\begin{equation}
+ \operatorname{Lik}_{\rm PICO}^{\rm count}
+ =C_{\rm PICO}(\eta_{\rm PICO})
+ \prod_h\operatorname{Pois}(n_h\mid S_h+b_h)
+ \label{eq:picolik}
+\end{equation}
+would need the run-wise observed counts, backgrounds, and
+correlated efficiency information in numerical form. The
+collaboration's published profile-likelihood construction
+includes correlated efficiency surfaces and profiles nonnegative
+backgrounds; substituting a Gaussian constraint based only on
+$1.0\pm0.4$ would be an approximate recast, not that
+construction. This project has no validated generic PICO
+factor. The 2019 analysis already incorporates the older run,
+so adding its earlier paper as a separate data factor would
+double count. Fluorine can test a proton-spin response
+complementary to xenon only after the relevant recoil window
+and efficiency are validated.
+
+\begin{table*}[t]
+\caption{\label{tab:experimentinputs}Data-to-observable map and
+current status. A released observation is distinct from a
+validated arbitrary-amplitude likelihood.}
+\footnotesize
+\begin{ruledtabular}
+\begin{tabular}{p{0.12\textwidth}p{0.27\textwidth}p{0.25\textwidth}p{0.30\textwidth}}
+Experiment & Released measured input & Predicted detector observable & Current project status\\
+\hline
+{\raggedright LZ high energy\par} &
+{\raggedright Three samples of $(\mathrm{S1c},\log_{10}(\mathrm{S2c}/\mathrm{phd}))$ event pairs; published result tables.\par} &
+{\raggedright Full Xe recoil spectrum $\to$ three two-dimensional count densities.\par} &
+{\raggedright Counts/proxy: approximate only; arbitrary-signal 2D response and background model missing.\par}\\
+{\raggedright XENON1T NR\par} &
+{\raggedright True-to-reconstructed migration and per-bin profiled functions from the one-tonne-year search.\par} &
+{\raggedright Xe recoil spectrum $\to$ reconstructed-energy bin counts $s_j$.\par} &
+{\raggedright Released approximate likelihood adapter runs within its response and $q_j$ domains.\par}\\
+{\raggedright XENONnT S2-only\par} &
+{\raggedright SR0/1/2 observed data, background templates, NR-to-cS2 responses, statistical YAML.\par} &
+{\raggedright Low-energy Xe recoil spectrum $\to$ run-wise cS2 templates.\par} &
+{\raggedright Public reconstruction possible; fixed-model validation and local integration pending.\par}\\
+{\raggedright PandaX-4T\par} &
+{\raggedright Run-0/1 event CSVs and plotting script, $1.54$ tonne year.\par} &
+{\raggedright Xe recoil spectrum $\to$ run-wise light/charge/position densities.\par} &
+{\raggedright Generic signal response and background likelihood absent; coordinates only.\par}\\
+{\raggedright PICO-60\par} &
+{\raggedright Two C$_3$F$_8$ threshold runs, count/background summaries and efficiency analysis.\par} &
+{\raggedright C/F recoil spectra $\to$ selected single-bubble counts.\par} &
+{\raggedright No validated numerical generic-amplitude likelihood; run and efficiency inputs remain a gate.\par}\\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\subsection{Conditional joint likelihood and scientific claims}
+
+Let $\mathcal I_{\rm fit}$ be a \emph{predeclared} set of eligible,
+nonoverlapping event samples. The same theory coordinates $\Theta$
+enter every forward spectrum; shared halo and nuclear uncertainty
+is represented by $\psi$, and detector/background nuisances by
+$\eta_e$. Conditional on these variables, the proposed
+cross-experiment likelihood is
+\begin{align}
+ \operatorname{Lik}_{\rm joint}
+ &=C_{\rm shared}(\psi)
+ \prod_{e\in\mathcal I_{\rm fit}}
+ \operatorname{Lik}_e(D_e\mid\boldsymbol s_e,\eta_e),
+ \nonumber\\
+ \ell_{\rm prof}(\Theta)
+ &=\min_{\psi,\{\eta_e\}}
+ [-\log\operatorname{Lik}_{\rm joint}].
+ \label{eq:jointlik}
+\end{align}
+Here $\boldsymbol s_e=\boldsymbol s_e(\Theta,\psi,\eta_e)$
+is the complete predicted observable template of experiment $e$.
+Each $\operatorname{Lik}_e$ includes its own auxiliary
+information at most once; $C_{\rm shared}$ is included only
+when an actual independent shared constraint exists. Otherwise
+shared halo or nuclear inputs are fixed in declared scenarios or
+profiled over predeclared physical bounds. In particular, a
+product of factors conditioned on one $\psi$ is generally
+\emph{not} the product of factors each separately profiled
+over its own copy of $\psi$. The XENON1T compressed factor
+already profiles its released experimental nuisances internally.
+Distinct XENON1T and XENONnT runs can be separate factors;
+other XENONnT results require an explicit event-overlap audit.
+No experiment receives its own free signal strength if $\Theta$
+already fixes the amplitude.
+
+The project currently has two distinct approximate branches:
+a three-sample LZ count-only recast, and an older
+single-candidate LZ proxy joined to the released XENON1T
+approximate factor for a restricted O1/Helm signal model.
+The count-only term has \emph{not} replaced the candidate
+proxy in that existing joint command. The proxy assumes an
+approximate $248$-keV signal shape; neither branch supplies
+a calibrated LZ two-dimensional likelihood for arbitrary
+amplitudes. Where the XENON1T response tail cannot be
+bounded, its full-response joint NLL is null. The XENONnT,
+PandaX, and PICO terms in Table~\ref{tab:experimentinputs}
+are future or conditional factors, not presently validated
+inputs to this joint score. All comparisons use the same data-version,
+selection, target, and nuisance convention. A candidate cannot
+gain a better score by dropping an experiment whose response
+does not cover its signal: it is marked
+\texttt{response\_unsupported} or \emph{undetermined},
+subject to a predeclared negligible-tail bound. Published
+limits from any included events are benchmark curves, not
+additional data. Collider, relic-density, and
+indirect-detection predictions require additional particle
+content or processes and do not follow from a low-energy
+$\chi N$ amplitude alone.
+
+We use three evidence labels. \texttt{synthetic\_test} tests code on
+declared artificial inputs; \texttt{approximate\_recast} uses real
+observations with explicit response or background approximations;
+\texttt{official\_reproduction} requires a fixed-model comparison
+within independently validated experimental and nuclear inputs.
+Publishing more observed coordinates or a limit curve alone does not
+promote a calculation between these levels.
+
+\section{AImplitude search, validation, and stopping rules}
+
+\subsection{A deterministic scorer with an adaptive proposer}
+
+One proposal is a typed $\Theta$ from Eq.~\eqref{eq:tuple}; its
+coefficient functions are generated by a constrained grammar, not by
+evaluating free-form code. The deterministic path validates channel
+identities, kinematics, locality or factorization, the partial-wave
+screen of Eqs.~\eqref{eq:unitprojection}--\eqref{eq:bornunit}, the
+matching and nuclear domains, and the response support before
+returning a score. A failure is recorded with its reason rather than
+assigned a likelihood advantage or called experimentally excluded.
+
+Within a predeclared finite stage, bounded continuous parameters may
+be fitted by differential evolution, with independent seeds and
+convergence checks; nuisance parameters are profiled consistently
+inside the chosen likelihood. Numerical optimizer success is not
+physical validation. We compare a genuine AI proposal policy against
+the same-budget random grammar baseline. Only a real sequence
+\begin{align}
+ \Theta_n&\longrightarrow(\text{score},\text{failure})_n
+ \nonumber\\
+ &\longrightarrow\mathcal H_n
+ \longrightarrow\pi(\Theta_{n+1}\mid\mathcal H_n)
+ \label{eq:adaptive}
+\end{align}
+in which memory $\mathcal H_n$ changes the next proposal distribution
+counts as an adaptive discovery loop. Mock calls, random proposals,
+and paid provider calls are logged separately; no paid calls are
+assumed by this proposal.
+
+For a prespecified finite search policy $\pi$, let
+$\mathcal D=\{D_e\}_{e\in\mathcal I_{\rm fit}}$,
+$\omega=(\psi,\{\eta_e\})$, and $\mathcal C_\pi(\mathcal D)$
+be the candidates it actually evaluates, including their
+bounded physical-parameter fits. A
+policy-specific discovery statistic is
+\begin{align}
+ q_{\rm search}=2\bigl[&
+ \max_{\Theta\in\mathcal C_\pi(\mathcal D),\omega}
+ \log\operatorname{Lik}_{\rm joint}(\mathcal D\mid\Theta,\omega)
+ \nonumber\\
+ &-\max_{\omega}\log\operatorname{Lik}_{\rm joint}
+ (\mathcal D\mid H_0,\omega)
+ \bigr]_+.
+ \label{eq:searchstat}
+\end{align}
+Its null distribution must repeat the \emph{same} proposal,
+optimization, stopping, and nuisance-profiling policy on
+background-only pseudoexperiments. The old random-search calibration
+cannot be borrowed for an adaptive AI search. Until that test and
+the experimental response are adequate, the global discovery
+$p$-value is null; a best-fit score or a single interesting event
+is not a discovery claim.
+
+The observed-data XENON1T binwise profile functions do not themselves
+define a background-only pseudo-data generator. The XENONnT
+\emph{projection} toys supplied in the older XENON1T package are
+not XENON1T pseudo-observations. A joint null calibration must
+declare a generative model for every fluctuating experiment,
+including its auxiliary data and shared nuisance correlations.
+If a validated generator for a compressed external factor is
+unavailable, one may instead predeclare a \emph{conditional}
+calibration that holds that factor fixed while resampling only
+the designated experiment. Such a result has a different reference
+ensemble and cannot be advertised as the full joint global
+$p$-value. A toy generated with an approximation must also be
+validated against fixed-model coverage and the relevant tails.
+
+Recovery of unique coefficients is not the blind-test target:
+even the common transformation $\M^p,\M^n\mapsto
+-\M^p,-\M^n$ leaves unpolarized recoil rates unchanged.
+The fixed protocol therefore defines recovery in the space of
+distinguishable predicted observables, with a stated tolerance and
+experiment set. It separately records parameter degeneracies and
+whether any recovered coefficient claim requires additional
+measurements or assumptions.
+
+\subsection{Validation ladder and deliverables}
+
+The theory-grammar gate first derives a channel-specific finite
+contact module, its generic-chart conversion and exact locality
+constraints, and verifies rank and symbolic spin identities at
+generic and exceptional kinematics. SS, VV, AA, PP, and a mixed or
+tensor contact provide regression cases; passing those examples
+alone does not prove finite-space coverage. The physical-forward
+gate then selects one fixed spin-$\tfrac12$ contact amplitude and
+one independent spin/momentum-dependent benchmark, checking the
+free-spin sums, nonrelativistic coefficients, and recoil spectrum
+against independently implemented references with predeclared
+tolerances. The next gate is a nuclear response validated over the
+\emph{entire} recoil and momentum range used by LZ, including
+proton/neutron cancellation directions and isotope mixtures. A
+fixed model then tests detector folding and background profiling
+against a public experimental benchmark before any structure search.
+Only after these gates pass do we compare bounded random and adaptive
+proposal policies, and only after policy-matched null calibration do
+we quote a global search significance.
+
+Each candidate's record must retain the active $\A$ support,
+independent-parameter and block counts, amplitude basis and units,
+exact coefficient-vector constraints and chart-limit status,
+matching order, nuclear and detector domains, data/source hashes,
+evaluator version, inference tier, optimizer diagnostics, and every
+failed or untested consistency condition. The first concrete
+deliverables beyond this note are the finite contact grammar
+certificate and an amplitude-to-recoil adapter for a
+\emph{fixed} Dirac contact benchmark with an independently checked
+high-energy nuclear response. A search over new structures comes
+after those gates, rather than substituting many proposals for
+one validated forward calculation.
+
+\section{Exactly which quantities are free in the search}
+
+For clarity, the proposed agent searches the \emph{theory
+coordinates} in $\Theta=(d,\boldsymbol\theta_d)$, subject to the
+fixed protocol $\mathfrak P$ of Eq.~\eqref{eq:tuple}. It never edits
+observations or detector tables. The deterministic forward map is
+\begin{align}
+ \Phi(d,\boldsymbol\theta_d,\psi,\{\eta_e\};\mathfrak P)
+ &=\bigl(\mathcal V,\{\M^p,\M^n\},\{c_i^p,c_i^n\},
+ \nonumber\\
+ &\qquad\{dR_{e,T}/dE_R\},\{s_{e,k}\}\bigr).
+ \label{eq:parameterownership}
+\end{align}
+The following separation applies to the \emph{entire} proposal.
+
+\paragraph{Agent-selectable discrete theory choices $d$.}
+The full declared catalogue includes one- or two-state channel
+families, Dirac/Majorana and elastic/transition identities, active
+generic $\A$ directions in both nucleon channels, the constrained
+$F$-vector construction class, contact grading within a fixed cap,
+and allowed symmetry or proton/neutron coefficient relations. The
+first proposed contact campaign fixes elastic Dirac identity and
+uses only the part of the finite correlated grammar whose completeness,
+locality constraints, evaluation, matching, and response have passed
+their separate gates. The agent chooses supports $S_p,S_n$ and
+permitted relations; the exact constraints determine whether that
+support admits any nonzero local amplitude. The four named contacts
+are validation cases, not the allowed-ID list.
+Spin-$\tfrac12$ incoming dark matter and both $p,n$ channels are
+fixed scope. A further catalogue choice becomes agent-selectable only
+after its matching and nuclear response are implemented and validated.
+P and L
+remain in the formal theory space but are \emph{not} first-stage
+search options; their future discrete choices include mediator
+species or declared loop intermediate states and cuts.
+
+\paragraph{Continuous physical coordinates $\boldsymbol\theta_d$.}
+They are the independent positive dark masses (equivalently $m_a$
+and $\delta=m_b-m_a$), and the bounded real and imaginary components
+of the independent parameters in $\ker H_{S_p}^p$ and
+$\ker H_{S_n}^n$ after common channel constraints. Each component
+of $F_a^{p,n}$ is then a determined function of those parameters;
+an apparently complex or divergent chart component is not an
+additional physical coupling. Hermiticity,
+self-conjugacy and inverse-channel relations remove dependent
+components. In the scalar example they reduce to
+$(m_\chi,g_p,g_n)$, with $g_p,g_n$ real; any imposed isospin relation
+reduces this set further. A later P candidate may add physical
+mediator masses and allowed three-point couplings; a later L
+candidate may add permitted local subtraction coefficients, but not
+an arbitrary complex function. The agent may propose bounded values
+or starting points. Conditional on $d$, differential evolution may
+optimize these same continuous coordinates inside predeclared
+bounds; it does not introduce new parameters. For the four-case
+benchmark, one may instead use the local $c_\alpha^N$ and
+$c_{\alpha,rn}^N$ of Eqs.~\eqref{eq:constant} and
+\eqref{eq:polynomial}; these are example coordinates, not a
+second set of independent parameters in the correlated grammar.
+The former have mass dimension $-2$; the latter are dimensionless
+after the reference-scale factor.
+
+\paragraph{Population, nuisance, and fixed inputs.}
+The local state fractions $\xi_a$ in Eq.~\eqref{eq:rate} are not
+predicted by a $\chi N$ amplitude. A one-state benchmark fixes
+$\xi_a=1$; a two-state analysis must fix them from an external
+model or declare constrained population nuisance parameters with
+$\sum_a\xi_a=1$. Halo density and speed parameters and correlated
+nuclear-response uncertainties belong to shared scenario inputs or
+constrained nuisances $\psi$; detector calibration/efficiency and
+background rates and shapes belong to experiment-specific $\eta_e$.
+They are profiled jointly only with declared bounds or genuine
+auxiliary information and are never unconstrained agent-selected
+couplings. Observed data $\{D_e\}$, isotope
+abundances, response/data versions, basis convention,
+$\Lambda_{\rm ref}$, $s_0$, matching truncation, the common test
+window rule, parameter bounds, and search budget belong to the
+fixed protocol $\mathfrak P$. A genuine physical cutoff may enter
+$\boldsymbol\theta_d$ only with a predeclared validity condition;
+the agent cannot shrink the test region to make a candidate pass.
+
+\paragraph{Derived quantities and no hidden signal strength.}
+The amplitudes, NR coefficients, nuclear cross sections, recoil
+spectra, detector signal counts $s_{e,k}$, and validation statuses
+are calculated outputs, not additional fit coordinates. In
+particular,
+\begin{equation}
+ \lambda_{rb}(\Theta,\psi,\eta_{\rm LZ})
+ =s_{rb}(\Theta,\psi,\eta_{\rm LZ})
+ +\sum_j b_{jrb}(\eta_{\rm LZ})
+ \label{eq:nosignalmultiplier}
+\end{equation}
+contains no independent signal multiplier. A count-only
+phenomenological strength fit is a different hypothesis; multiplying
+it into an amplitude-specified $s_{rb}$ would double-count the
+normalization freedom. The agent and differential-evolution fit
+must be logged separately from nuisance profiling and from any
+background-only toys used to calibrate the search.
+
+\bibliography{AMPLITUDE_FIRST_DM_THEORY_SPACE_PROPOSAL_PRL_v3}
+
+\end{document}

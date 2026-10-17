@@ -1,0 +1,22 @@
+...............................................F                         [100%]
+=================================== FAILURES ===================================
+__________ test_null_toy_identity_does_not_relabel_real_observations ___________
+
+    def test_null_toy_identity_does_not_relabel_real_observations():
+        from dm_discovery.spin_comparison import FrozenExperiment
+        from dm_discovery.lz_ec_measured import LogTensor
+        with np.load(ROOT/'benchmarks/f_de_metadata_verified_20261013/candidate_01/signal.npz') as z:t=LogTensor.from_coefficients(z['coefficients'],2)
+        f=FrozenExperiment(ROOT);e=f.make(t);toy=f.make(t,counts=np.zeros_like(e.counts))
+        assert toy.spec.inference_tier=='synthetic_test' and toy.spec.observations_kind=='synthetic'
+        assert e.spec.observations_kind=='real' and e.dataset_hash!=toy.dataset_hash
+        assert all(s.event_sample_id.startswith('synthetic-spin-pilot/') for s in toy.spec.samples)
+        assert f.spec.samples[0].counts==e.spec.samples[0].counts
+>       assert sum(e.counts)==1859 and sum(toy.counts)==0
+E       assert (np.float64(1859.0) == 1889)
+E        +  where np.float64(1859.0) = sum(array([ 0.,  0.,  0., ...,  0., 18.,  3.], shape=(2869,)))
+E        +    where array([ 0.,  0.,  0., ...,  0., 18.,  3.], shape=(2869,)) = <dm_discovery.sm_alternatives.SMAlternativesLikelihood object at 0x119a50aa0>.counts
+
+tests/test_spin_zero.py:110: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_spin_zero.py::test_null_toy_identity_does_not_relabel_real_observations
+1 failed, 47 passed in 6.08s

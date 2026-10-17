@@ -1,0 +1,33 @@
+--- spin_zero_comparison_original_20261015.py
++++ spin_zero_comparison_20261015.py
+@@ -21,7 +21,7 @@
+ from dm_discovery.lz_ec_measured import LogTensor
+ 
+ ROOT=Path(__file__).resolve().parents[1]
+-VERSION='spin-zero-study-1.0.0'
++VERSION='spin-zero-study-1.0.1'
+ 
+ def append(path,row):
+     with Path(path).open('a') as f:f.write(json.dumps(row,allow_nan=False)+'\n');f.flush()
+@@ -77,7 +77,20 @@
+             historical_selection='families/ranges informed by prior real data; pilot does not calibrate historical/adaptive selection',
+             reused_banks='every old source/test dependency preserved except version; input and output hashes checked; no old scores reused')
+         if existing:
+-            if json.loads((self.out/'contract.json').read_text())!=contract:raise ValueError('Study contract changed; do not reset budgets')
++            # JSON normalizes tuples to lists. Compare serialized contracts,
++            # keeping every scientific input and budget check intact.
++            saved=json.loads((self.out/'contract.json').read_text())
++            expected=json.loads(json.dumps(contract))
++            original_sha='b6b59d9f072e9952c82084ffa81b6c67cbbdd5705d505dc026ec290420dc926b'
++            if saved.get('version')=='spin-zero-study-1.0.0' and saved.get('runner_sha256')==original_sha:
++                original=ROOT/'benchmarks/spin_zero_comparison_original_20261015.py'
++                if sha(original)!=original_sha:raise ValueError('Original runner archive changed')
++                expected['version']=saved['version'];expected['runner_sha256']=original_sha
++            if saved!=expected:raise ValueError('Study contract changed; do not reset budgets')
++            append(self.out/'resume_contract_checks.jsonl',dict(original_runner=saved['runner_sha256'],
++                current_runner=contract['runner_sha256'],source_hash=self.source,scientific_contract_unchanged=True,
++                preserved_DE_calls=self.de_calls,preserved_profile_starts=len(self.profiles),
++                reason='JSON list/tuple comparison repair; old contract and runner retained'))
+         else:
+             write(self.out/'contract.json',contract);snapshot_sources(ROOT,self.out)
+             write(self.out/'validation.json',validation);write(self.out/'dependency_revalidation.json',previous)

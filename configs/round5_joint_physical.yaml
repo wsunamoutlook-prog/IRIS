@@ -1,0 +1,50 @@
+analysis_id: round5-higgs-portal-two-exclusive-samples
+inference_tier: synthetic_test
+model:
+  template: sm_singlet_dirac_higgs_portal_cp_even_d5
+  fields:
+  - name: chi
+    lorentz: Dirac
+    su3_dimension: 1
+    su2_dimension: 1
+    hypercharge: 0.0
+    z2: -1
+  - name: H
+    lorentz: complex_scalar
+    su3_dimension: 1
+    su2_dimension: 2
+    hypercharge: 0.5
+    z2: 1
+  contraction: (chi_bar chi)(H_dagger_i H_i)
+  gauge_group: SU3c_x_SU2L_x_U1Y
+  cp: even
+  bare_mass_GeV: 50.0
+  wilson: 0.2
+  cutoff_GeV: 1000.0
+  higgs_mass_GeV: 125.1
+  vev_GeV: 246.0
+  hadronic:
+    convention: isospin_symmetric_one_body_LO
+    fud: 0.052
+    fs: 0.043
+    source: arXiv:1708.02245v2 below Table 1; fixed central inputs, no uncertainty
+      fit
+  halo:
+    scenario: SHM
+    rho_GeV_cm3: 0.3
+    v0_kms: 220.0
+    vesc_kms: 544.0
+    vlab_kms: 232.0
+  applicability: ground_state_nuclei_one_body_coherent_Helm
+  stability: conserved_dark_U1_and_Z2_no_relic_prediction
+fit_parameter: wilson
+bounds:
+- 0.0
+- 0.8
+seed: 20260914
+exposure_kg_day: 50000.0
+max_physics_calls: 60
+profile_max_evaluations: 300
+optimizer_x_tolerance: 1.0e-05
+derivative_step: 0.0001
+derivative_tolerance: 0.01

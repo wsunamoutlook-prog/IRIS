@@ -1,0 +1,93 @@
+{
+  "active_bounds": [],
+  "converged": false,
+  "evaluation": {
+    "assumptions": [
+      "Only the three full-sample totals are used; S1/S2 information and the high-energy candidate shape are integrated out.",
+      "Published rounded PREFIT yields from Table 1/S1/S2 are used as fixed cross-sample transfer templates for non-neutron backgrounds.",
+      "Each background has one shared normalization and one Gaussian auxiliary based on Table 1; cross-background auxiliary covariance is assumed diagonal.",
+      "Prompt-gamma and MSSI tagging efficiencies are held fixed through their tabulated central yield ratios; their uncertainties are not profiled in this baseline.",
+      "Neutron yields use the explicit exclusive partition (1-lambda_PN-lambda_DN,lambda_PN,lambda_DN), with independent Gaussian tag auxiliaries. This transfer interpretation is an approximation, not an official detector implementation.",
+      "Neutron total normalization has no Gaussian rate constraint; it is fitted to the three event counts. Bounds are numerical and are reported.",
+      "Signal strength is the selected science-sample yield, with unrelated veto probabilities 0.0001 and 0.0286 treated as exclusive; it is not a DM coupling or raw spectrum normalization.",
+      "No post-fit yields, post-fit uncertainty, local significance or published limit are reused as independent data.",
+      "No p-value, confidence interval or official LZ reproduction is claimed. In particular this reduced likelihood cannot validate a 248 keV signal explanation."
+    ],
+    "auxiliary_nll": -16.00655772039617,
+    "dataset_hash": "07e4fa8393ed9e3a0f123a5fe34afe0f661d6bf7dca7558373f509bb3eb6b286",
+    "evaluator_version": "experiment-poisson-shared-transfer-1.0.0",
+    "full_LZ_likelihood": false,
+    "global_pvalue": null,
+    "inference_tier": "approximate_recast",
+    "likelihood_hash": "29dcd114f45c7ba70e5a29e12f857d349700cab4c4371144c1ab40f834f7707a",
+    "nll": -5.421861745905783,
+    "parameter_values": {
+      "beta_I125": 1.0001120994287431,
+      "beta_Kr83m": 1.000208199273779,
+      "beta_MSSI": 0.9991171751772308,
+      "beta_Xe124": 1.000259033008005,
+      "beta_Xe127_Xe125": 0.9948678574645269,
+      "beta_Xe136": 1.0003384528175894,
+      "beta_accidentals": 1.0000182552936818,
+      "beta_atmospheric_NR": 1.0000005106606087,
+      "beta_detector_ER": 0.8859971036418869,
+      "beta_internal_beta": 1.0026161429750864,
+      "beta_neutrino_ER": 1.0000686575028117,
+      "beta_solar_NR": 1.0000000906700244,
+      "beta_tritium_C14": 1.0000237481862528,
+      "lambda_DN": 0.8700011486468437,
+      "lambda_PN": 0.04999369689303694,
+      "neutron_total": 5.4343799610905155,
+      "signal_strength": 0.0
+    },
+    "representation": "sample_totals",
+    "samples": {
+      "delayed": {
+        "expected": 54.96436051184092,
+        "expected_bins": [
+          54.96436051184092
+        ],
+        "observed": 55,
+        "poisson_nll": 2.9241318126607894
+      },
+      "prompt": {
+        "expected": 66.76607924005826,
+        "expected_bins": [
+          66.76607924005826
+        ],
+        "observed": 66,
+        "poisson_nll": 3.0194404542546067
+      },
+      "science": {
+        "expected": 1709.7964422449136,
+        "expected_bins": [
+          1709.7964422449136
+        ],
+        "observed": 1710,
+        "poisson_nll": 4.641123707575389
+      }
+    },
+    "status": "finite"
+  },
+  "global_pvalue": null,
+  "gradient_tolerance": 2e-05,
+  "kkt_residual": 2.958333490919729e-05,
+  "max_evaluations": 1600,
+  "optimizer_evaluations": 106,
+  "optimizer_records": [
+    {
+      "iterations": 22,
+      "message": "Optimization terminated successfully",
+      "status": 0,
+      "success": true
+    },
+    {
+      "iterations": 26,
+      "message": "Optimization terminated successfully",
+      "status": 0,
+      "success": true
+    }
+  ],
+  "result_evaluations": 1,
+  "status": "optimizer_not_converged"
+}

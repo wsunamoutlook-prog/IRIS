@@ -1,0 +1,87 @@
+................................F....................................... [ 11%]
+........................................................................ [ 22%]
+........................................................................ [ 33%]
+........................................................................ [ 44%]
+........................................................................ [ 55%]
+........................................................................ [ 66%]
+................................................F....................... [ 77%]
+........................................................................ [ 88%]
+........................................................................ [100%]
+=================================== FAILURES ===================================
+____________________ test_cached_input_corruption_detected _____________________
+
+    def test_cached_input_corruption_detected():
+        from dm_discovery.amplitude_lz_evaluator import verified_inputs
+        root=Path(__file__).resolve().parents[1]
+>       contract=verified_inputs(root)
+                 ^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_amplitude_agent.py:243: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/Users/sunwenrong/Desktop/AI WIMP/dm_discovery')
+
+    def verified_inputs(root):
+        campaign=root/CAMPAIGN
+        old=json.loads((campaign/'input_contract.json').read_text())
+        for name,h in old['files'].items():
+            if sha(root/name)!=h:raise ValueError('Historical data changed: '+name)
+        for name,h in old['response_products'].items():
+            if sha(campaign/name)!=h:raise ValueError('Historical response changed: '+name)
+        if sha(root/'benchmarks/amplitude_lz_campaign.py')!=HELPER_SHA:
+            raise ValueError('Preserved forward helper changed')
+        manifest=json.loads((campaign/'source_snapshot_manifest.json').read_text())['files']
+        dependencies=['amplitude_observables.py','amplitude_space.py','amplitude_extensions.py',
+                      'partial_waves.py','external_o1.py','lz_2d_approx.py','lz_response_latent.py','physics.py','lz_recast.py']
+        for name in dependencies:
+            relative='src/dm_discovery/'+name
+>           if sha(root/relative)!=manifest[relative]:raise ValueError('Response/amplitude dependency changed: '+name)
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           ValueError: Response/amplitude dependency changed: partial_waves.py
+
+src/dm_discovery/amplitude_lz_evaluator.py:132: ValueError
+_ test_real_forward_can_be_reserved_and_reloaded_without_numpy_or_config_loss __
+
+tmp_path = PosixPath('/private/var/folders/kd/45zs93s16ms778dxf8805w2w0000gn/T/pytest-of-sunwenrong/pytest-7/test_real_forward_can_be_reser0')
+released = (<dm_discovery.cross_scale.DwarfJointSED object at 0x1185a69f0>, <dm_discovery.cross_scale.PhotonYields object at 0x118576060>)
+
+    def test_real_forward_can_be_reserved_and_reloaded_without_numpy_or_config_loss(tmp_path,released):
+        from dm_discovery.amplitude_agent import Ledger
+        from dm_discovery.amplitude_lz_evaluator import ConditionalLZEvaluator
+        config=FermiComparisonConfig.model_validate_json((ROOT/'configs/lz_fermi_joint_20261012.json').read_text())
+        budget=work_budget(config);assert budget.analysis_id==config.analysis_id
+>       helper=ConditionalLZEvaluator(ROOT,budget);ledger=Ledger(tmp_path,budget)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_lz_fermi_joint.py:90: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/dm_discovery/amplitude_lz_evaluator.py:182: in __init__
+    self.root=Path(root);self.config=config;self.contract=verified_inputs(self.root)
+                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/Users/sunwenrong/Desktop/AI WIMP/dm_discovery')
+
+    def verified_inputs(root):
+        campaign=root/CAMPAIGN
+        old=json.loads((campaign/'input_contract.json').read_text())
+        for name,h in old['files'].items():
+            if sha(root/name)!=h:raise ValueError('Historical data changed: '+name)
+        for name,h in old['response_products'].items():
+            if sha(campaign/name)!=h:raise ValueError('Historical response changed: '+name)
+        if sha(root/'benchmarks/amplitude_lz_campaign.py')!=HELPER_SHA:
+            raise ValueError('Preserved forward helper changed')
+        manifest=json.loads((campaign/'source_snapshot_manifest.json').read_text())['files']
+        dependencies=['amplitude_observables.py','amplitude_space.py','amplitude_extensions.py',
+                      'partial_waves.py','external_o1.py','lz_2d_approx.py','lz_response_latent.py','physics.py','lz_recast.py']
+        for name in dependencies:
+            relative='src/dm_discovery/'+name
+>           if sha(root/relative)!=manifest[relative]:raise ValueError('Response/amplitude dependency changed: '+name)
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           ValueError: Response/amplitude dependency changed: partial_waves.py
+
+src/dm_discovery/amplitude_lz_evaluator.py:132: ValueError
+=========================== short test summary info ============================
+FAILED tests/test_amplitude_agent.py::test_cached_input_corruption_detected
+FAILED tests/test_lz_fermi_joint.py::test_real_forward_can_be_reserved_and_reloaded_without_numpy_or_config_loss
+2 failed, 646 passed in 74.66s (0:01:14)

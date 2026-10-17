@@ -1,0 +1,264 @@
+Amplitude-first bounded execution and feedback report — 2026-10-11
+
+结论
+本轮把已有的幅层、核子密度响应、LZ 三样本条件二维似然、XENON1T
+响应表和适用的 Fermi-LAT 预测接成了实际可运行的链，并完成三轮反馈。
+先写了根目录 AMPLITUDE_FIRST_EXECUTION_GOALS_20261011.md，再实现和运行。
+没有先构建 Lagrangian，没有更改 modified-gravity，没有付费 provider 调用。
+
+完成的是明确子空间的研究闭环；不是任意 spin-1/2 振幅的实验评分器，
+不是 LZ 官方 likelihood 的重建，也不是新物理发现。结果表明：F 的改变
+确实改变了可观测谱，但当前高能候选解释对 ER 背景/响应假设非常敏感。
+下一步最重要的工作是获得或约束高能区域的 selected ER/NR/background
+模板及其不确定性，不能靠继续增加 F 的复杂度来代替。
+
+一、实际调用链和实现范围
+
+1. 有限 F-card 与外态声明
+   DensityAmplitude -> 完整逐自旋 4x4 M -> F-vector 表示/稳定的等价坐标。
+   本轮 m_chi 全部固定为 1000 GeV，Dirac 自旋 1/2；弹性或正质量分裂。
+   固定 SHM：rho=0.3 GeV/cm^3, v0=220, vesc=544, vlab=232 km/s。
+   所有本轮卡的 p/n 比为 1。没有声称扫描了质量、halo、Majorana、exo
+   或全部自旋方向。程序声明的更大参数范围不等于本轮搜索范围。
+
+   实际跑的 F：
+   contact: F_N(t)=c_ref r_N [a0+a1(-t)/q_ref^2], q_ref=0.25 GeV；
+            d=6 与 d=8 的有限局域组合，正负项先相干相加。
+   pole:    F_N(t)=c_ref r_N M^2/(M^2-t)，M=0.3 GeV；
+            声明物理交换态和实三点残数乘积，不把 chart 分母当 mediator。
+   loop:    在该 pole 上加入 Pi_R(t)/(M^2-t)，中间态为两个相同实标量 X；
+            m_X=0.2 GeV，kappa=0.1 GeV，Pi_R(0)=Pi_R'(0)=0。
+            M 是该减除规范的零动量质量参数，不声称等于重求和后的极点质量。
+            检查 2 Im Pi_R = kappa^2 beta/(16 pi)，只含明确指定的
+            g_chi*g_N*kappa^2 阶自能贡献，非全部 one-loop amplitude。
+   vector:  声明 chi-q 的守恒矢量流振幅，共用 m_chi,M,g_chi,g_q；
+            LO 核子矢量电荷给 c_p=c_n=3 g_chi g_q/M^2。
+            直接探测保留 spacelike propagator；湮灭用 timelike propagator
+            和该卡导出的窄宽度。没有从任意核子幅擅自 crossing 到夸克。
+
+   contact/pole/loop 用 SS 自旋张量；vector 用 VV，DM 都是 spin 1/2。
+   “scalar”描述双线性/交换态，不表示把 DM 换成了 spin 0。
+   在上述规范化下 [F]=-2、[A]=2、[M]=0，有整体质量缩放回归测试。
+   q_ref 是系数的参考尺度，不被解释为物理 mediator 或已经证明的 EFT cutoff。
+
+2. 物理检查 -> matching -> 核/探测器响应
+   正反通道逐自旋 Hermiticity；scalar Lorentz trace；chart 重构；
+   特殊角度/低速有限性；声明范围内的 partial-wave/范数微扰性检查。
+   generic chart 病态时保留完整的 regular matrix，不正则化掉自旋结构，
+   不把坐标病态当成物理排除。
+
+   matching 在本轮评分器中限于 leading O1 密度系数 c1^N(t)=F_N(t)。
+   自然 Xe 每个同位素使用自己的 t=-2m_T E_R，再计算
+   [Z F_p(t)+(A-Z) F_n(t)]^2 * Helm^2 * eta(v_min)。
+   不用平均核质量代入 F，不对负的振幅项取绝对值后相加，不裁零核响应。
+   保留 elastic/endo 的运动学与所有声明的 t 依赖。
+
+   这仍是核子层 leading NR matching，省略有限 q 核子 form factors、
+   次领头自旋/速度项及核多体误差。自由核子 SS trace 的一个已知修正，
+   在 Xe131 的 E_R=248 keV 对应 q=0.2460 GeV 处约 1.716%；
+   该数字不是完整核/探测器误差预算，也不认证所有 NR 近似。
+
+3. LZ 真实坐标 -> 条件评分 -> memory -> 改变下一轮提案
+   K_NR(E,S1c,log10 S2c) 折叠 -> science/prompt/delayed 联合拟合。
+   沿用已有 42 参数背景/共享 nuisance 构造及公开效率锚点的近似。
+   分别使用 moment_baseline、latent_both；同一情景内比较同一批数据。
+   两情景不是独立数据，不能把两个 likelihood 相乘。
+   所有轮次固定使用相同输入合约和 evaluator；保存 proposal、card、
+   每次拟合尝试、参数、失败、memory_before/after 和精确 parent hash。
+   本会话助手读前轮结果后产生后续提案，属于真实的交互式助手反馈；
+   没有运行外部 LLM API 自动搜索，不能声称做了 LLM-vs-random 的性能评测。
+
+4. 外部数据
+   XENON1T 使用真实发布的 277x80 响应矩阵和 80x101 分箱 likelihood 表；
+   true recoil 支持约 0.875--70.125 keV。另算物理全谱的表外贡献。
+   表外贡献不能忽略时 full_response_nll=null；表内 NLL 仅是组件。
+   共用强度的有限网格给出 LZ+X1T(table only) 条件分数，不能写成完整联合
+   likelihood 的最优值。网格为 0,0.25,1,4 个预期 selected LZ signal
+   加上 LZ 最优点，LZ nuisances 每点 profile。它不是连续全局联合优化。
+
+   仅对声明的 elementary vector 卡计算 Draco+Sculptor 发布 SED：
+   相同参数 -> chi anti-chi -> q anti-q -> PPPC photons -> SED likelihood，
+   symmetric Dirac 密度规范为 J/(16*pi*m_chi^2)，每个 J auxiliary 仅一次。
+   使用明确接受的条件独立近似，省略 diffuse/instrument/J 交叉相关；
+   没有另乘同数据产生的 published combined limit。
+
+二、三轮真实执行结果
+
+q0=2(NLL_null-NLL_best) 均未校准；不得把 sqrt(q0) 直接报成显著性。
+表中两列是两个不同近似背景/响应情景，不是置信区间。
+
+候选                              q0(moment)   q0(latent)
+R1 常数 F，elastic                 1.6873       6.1260
+R1 常数 F，delta=300 keV           1.9881       约0
+R1 常数 F，delta=350 keV           6.1605       约0
+R2 F proportional to q^2，elastic  6.4938       9.0541
+R2 F proportional to q^2，d=300    3.1066       0
+R2 两项相关 contact，DE 提案       7.7228       0
+R3 scalar pole，delta=350          6.0399       0
+R3 该 pole + 指定 loop             6.0399       0
+R3 elementary vector，M=3 TeV      1.6873       6.1260
+R3 elementary vector，M=6 TeV      1.6873       6.1260
+
+第一轮改变了后续提案的原因：elastic 常数 F 虽然改善了总似然，但候选
+所在固定二维 bin 的每个 selected signal 占比仅约 3.5e-6；最佳拟合在
+该 bin 只有约 1.7e-5--3.0e-5 个预期 signal。总拟合改善主要不是来自
+给高能候选提供信号，因此不能把总 q0 排名当作高能异常解释排名。
+
+第二轮先做了 180 次廉价的谱计算（两种 seed 的 differential evolution），
+只在一个 family 内探索 delta in [200,365] keV、a1 in [-4,4]，a0=1。
+目标是两 NR 近似中候选 bin 占比的较小者；它只是 data-guided 提案目标，
+没有代替 likelihood，也没有把同一事件变成独立验证集。
+两 seed 均达到迭代预算而停止；没有全局最优性证明。
+正式复验的点为 delta=364.994140865 keV、a1=-0.544489867286。
+其 moment 情景最优 selected signal=0.9711，c_ref=2.1011e-4 GeV^-2，
+候选 bin 占比约 0.02213；latent 情景最优信号仍为零。
+这提示背景敏感性，不是该候选已被确认或排除。
+pure-q^2 elastic 的候选 bin 占比约 2.5e-4，仍须区别全谱拟合与异常解释。
+这些 bin 占比不是“事件属于 DM 的概率”，也不是与数据独立的统计量。
+
+第三轮的 loop 例子在此参数点给出很小的修正，q0 改变量约 2.8e-6。
+production rate 平方了 tree+retained-loop amplitude，因而保留 |M_1|^2；
+在检查的 q^2 in [0,0.2] GeV^2 内该高阶残项占总 rate 最大约 7.50e-10。
+不称为完整 NLO/两圈计算，也不由这个小修正推断所有 loop 都不重要。
+
+跨尺度例子：令两个 vector 卡都产生 1 个预期 selected LZ signal，
+均得到 c_N≈3.9050e-10 GeV^-2，但总湮灭率分别为
+3.6715e-30 与 1.4341e-30 cm^3/s（M=3、6 TeV）。
+这具体展示了相同低能耦合仍可有不同高能预测。
+在本轮拟合耦合附近，两个 dwarf 的 delta NLL 变化仅约 1e-4 或更小；
+没有明显区分能力。小变化可来自发布扫描近零通量 knot 的插值，已经检查
+精确零通量归零和趋零行为，不能把细小数值排名包装成外部实验偏好。
+
+三、F-space 覆盖与未完成的理论部分
+
+没有把正式理论空间缩成 SS/VV 或四个 seeds。保留现有 d<=8 elastic
+contact grammar、exact certificates、物理 poles 和受约束 loop 框架。
+现有 Dirac elastic quotient 的维数在 d<=6,7,8 分别为 10,18,36。
+这是既有声明范围内的局域空间计数，不是本轮搜索到 36 个模型，更不是
+任意 UV/所有 F(s,t) 的完备性。Majorana/transition 的其他能力也未因
+本轮只跑 Dirac 密度子空间而删除。
+
+本轮新增评分桥实际访问 SS、VV 两种自旋张量与四种 F-form 标签；
+10 张参数卡不是 10 个独立自旋结构。Contact 中的 constant、q^2 和
+两项组合也不是三个互不重叠的完整理论空间。
+测试了 elastic card 到已认证 contact coordinates 的转换；对于不同
+外态质量只检验显式局域表达式，没有借用 elastic quotient 认证 inelastic。
+未完成的完整 NR operator matching / 高能 Xe 自旋核响应，不能通过给
+不支持的 amplitude 标注 O1 来补齐。相关输入/精度补足前不扩展评分域。
+
+四、测试、数值误差与失败处理
+
+正式扫描前全套 validate：456 passed，0 failed，0 skipped。
+其中新增 amplitude_observables 针对性回归 20 项通过。
+验证 source_hash 与所有轮次、最终审查相同，evaluator=0.7.0。
+source_hash=e6fe9541ccc64ec3abd4e83f5844d17b32611d4a5b3fe97ed41f2f562521a54e。
+
+独立参考 round5_physics.py 在当前 source 重跑：30 comparisons passed。
+最大 rate 相对误差 9.450742e-15（预设相对容差3e-7）；
+最大 expected-count 相对误差7.243276e-8（预设相对容差0.002）。
+同时使用预先声明的 absolute tolerances。参考为独立 km/s 积分/Pauli
+trace 实现，公式来源 Lewin--Smith 与 Anand et al.，NIST/Helm 输入共享。
+独立算法基准是 synthetic_test；不是实验复现或独立核多体基准。
+
+F bridge 的常数极限对历史 O1 完整前向链：count 相对误差<=2.22e-16，
+shape L1<=1.21e-16。这是已有实现回归，不另称独立物理验证。
+新响应节点中点积分 vs 插值：最大 L1=0.0123861，预设容差0.015。
+全谱步长1 vs0.5 keV：最大 shape L1=0.00047836，count相对误差0.00029345，
+预设容差均0.003；X1T order32 vs64 最大相对 L1=3.08e-14。
+这只是数值收敛；代理响应与真实探测器差异没有因此变小。
+
+最终逐自旋正反通道检查90点，最大相对误差为浮点记录的0。
+contact表达式、已适用的exact-certificate转换与质量维数检查通过。
+对所有实际强度网格点放大耦合后复核；声明的有限能量域内最大范数/
+partial-wave eigenvalue 上界约3.6732e-4，小于0.5。
+该结果没有检验全部散射通道、全部能量或完整 UV unitarity；loop cut
+检验也仅对应已声明中间态与微扰阶数。
+
+旧 O11 p/n 相消问题仍能复现：80位计算仍保留旧核响应负值，说明不能
+仅靠提升最终浮点精度解决。缺输入精度/核响应误差界，该区域保持
+unreliable_nuclear_response。没有 abs/裁零，也没有把它写成物理排除。
+本轮 SS/VV 自然Xe密度桥不使用那份不可靠的 O11 平方响应。
+
+实际问题及处理：
+- 极低速 TeV generic chart 病态：使用 regular spin matrix；测试同时保留
+  chart 失败状态。初期测试错误地要求 chart 处处可逆，修正了该测试要求，
+  没有放宽物理容差或改写失败为成功。
+- 动量依赖 F 的同位素质量和相干相消：新增实现先按每种 isotope 求 F，
+  再相加平方；测试验证单一 isotope 的节点不被伪装成天然 Xe 的完全零。
+- 6 次 nuisance 优化尝试未满足 KKT：保存原失败，按事前预算 warm-start
+  复验；所有20个候选/情景最终完成，没有用失败拟合进入物理排名。
+- X1T 表外信号：保留实际计数和未知范围，不当成通过约束。
+- ELASTIC总分改善被误读成异常解释：补了相同 bin 的 signal localization
+  诊断，不增加重复 likelihood，不回写旧 q0。
+- 最终审查脚本的调用计数由实际产物和带hash的scout引用推导，修正了
+  原先对DE次数写死180、会误算未来冻结重放的审计问题；重新运行审查，
+  原审查产物保留。物理评分器和既有拟合结果未因此改变。
+
+五、数据缺口与仍不能宣称完成的部分
+
+LZ 使用已校验 HEPData v1：1710 science、66 prompt、55 delayed 坐标；
+archive SHA256=c1191aea9ee7935ca1e7a13368227dea8710f5b3bb0433007f88f886073bc91c。
+不是“没有二维事件数据”，而是缺足以重建官方概率模型的 selected ER
+尾部/罕见背景模板、高能 NR migration/efficiency 和 nuisance 相关信息。
+两个代理情景仅作敏感性测试，不能视为对所有合理背景的包络。
+尤其现有17个S1区域的浮动ER强度不是独立测得的背景谱，条件拟合可吸收
+候选。不能冻结拟合出来的背景或调尾部以强行得到官方显著性。
+完整索取清单：docs/LZ_RESPONSE_MISSING_INPUTS_20261010.txt。
+此次使用的是本地 pinned v1；网络访问失败不证明没有新 release。
+
+X1T 表内评分实际可算；本轮所有非零最佳解释都有不可忽略或无法界定
+的表外贡献。Null 的完整性不代表对应 signal hypothesis 已通过检验。
+因此没有把任何高分裂候选宣布为“兼容所有 XENON1T 数据”。
+
+CMS 的66-bin输入在库，但未验证共享 amplitude 的 signal acceptance，
+本轮没有 CMS 分数。IceCube/H.E.S.S. 没有本轮可执行的响应/物理桥，
+PandaX/CRESST/PICO 等已有材料没有足够信息在这个高能子空间新增完整
+联合 likelihood。没有把接口、论文曲线或无信号预测当作约束已通过。
+
+六、执行计数与可追溯性
+
+3轮、10张正式候选参数卡、20个候选×响应情景。
+100个成功profile解，外加6次被拒优化尝试，共106次调用；
+23,095次优化目标函数求值（不是23,095次独立物理模型/候选）。
+主campaign40次LZ模板前向计算、20次X1T前向积分；另有180次DE谱目标计算。
+准备阶段参考/响应检查、独立基准与最终代数复验另存，未声称追踪全部
+底层 isotope/eta/spin 函数调用。不能把这些不同层级的数字相加叫“理论数”。
+20次共享particle-card的双dwarf评价（每次各profile一个J）；另有14次
+near-null 单dwarf诊断。没有额外LZ拟合。
+provider API calls=0，统计 toys=0，local_pvalue=global_pvalue=null。
+旧 source/results 和旧核响应保持原样，新增 evaluator/cache 身份为0.7.0。
+原有完整测试/报告和本轮失败尝试都保留，没有手工改历史排名。
+
+七、主要文件与可执行命令
+
+新物理接口：src/dm_discovery/amplitude_observables.py
+测试：tests/test_amplitude_observables.py
+约定：docs/PHYSICS.md 的 amplitude-density-forward 章节
+运行入口：benchmarks/amplitude_lz_campaign.py
+DE小预算探查：benchmarks/amplitude_f_scout.py
+复核/图：benchmarks/amplitude_campaign_review.py
+冻结重放：benchmarks/amplitude_campaign_replay.py
+三轮输入：configs/amplitude_campaign_round{1,2,3}_20261011.json
+原始产物：benchmarks/amplitude_campaign_20261011/
+最终审查：benchmarks/amplitude_campaign_review_final_20261011/
+前次审查（保留）：benchmarks/amplitude_campaign_review_20261011/
+独立基准：benchmarks/amplitude_physics_reference_20261011/
+DE记录：benchmarks/amplitude_f_scout_20261011/
+旧版快照：benchmarks/amplitude_campaign_before_20261011/
+
+本轮实际运行了 validate、针对性pytest、prepare、三次run、DE scout、
+round5_physics、campaign_review 和 replay --dry-run；完整冻结重放入口
+只做了预检，没有冒称再次重复了整轮昂贵拟合。绘图已打开检查。
+
+复核既有结果（写入新目录，不再拟合）：
+cd '/Users/sunwenrong/Desktop/AI WIMP/dm_discovery'
+OPENBLAS_NUM_THREADS=1 MPLCONFIGDIR=/tmp/dm_discovery_mpl .venv/bin/python benchmarks/amplitude_campaign_review.py --campaign benchmarks/amplitude_campaign_20261011 --output benchmarks/amplitude_campaign_review_next
+
+完整固定候选重放（每次选不存在的output；不是一次新的自适应发现）：
+OPENBLAS_NUM_THREADS=1 .venv/bin/python benchmarks/amplitude_campaign_replay.py --output benchmarks/amplitude_campaign_replay_next
+
+科学结论的当前边界
+可以比较声明幅层子空间对相同真实观测的条件预测；发现参数/响应支持
+缺口；证明共享低能耦合不唯一决定高能预测；追溯每轮反馈来源。
+不能确认高能事件是DM、确定spin、识别UV、给新搜索全局显著性，或声称
+官方LZ二维likelihood、所有F形式和所有互补实验已经完成。

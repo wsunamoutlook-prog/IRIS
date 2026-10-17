@@ -1,0 +1,167 @@
+[
+  {
+    "capability": "elastic_local_quotient",
+    "implementation_status": "implemented",
+    "integration_status": "certified_contacts runtime",
+    "validation_status": "exact polynomial identities + numerical adapter",
+    "support_scope": "4D elastic d_op<=8: Dirac 36, diagonal Majorana 18",
+    "source": "benchmarks/contact_certificate_v2.py",
+    "evidence": "data/theory_certificates_v2",
+    "remaining_blockers": "inelastic/SM-invariant quotient outside scope",
+    "priority": "P1"
+  },
+  {
+    "capability": "correlated_F",
+    "implementation_status": "implemented",
+    "integration_status": "regular amplitude and dedicated smoke search",
+    "validation_status": "analytic inverse + all 36 independent directions checked",
+    "support_scope": "16 elastic spin directions, correlated coefficients, regular M at bad charts",
+    "source": "src/dm_discovery/analytic_chart.py",
+    "evidence": "benchmarks/gap_closure_v2_final_20261010/analytic_chart_points.csv",
+    "remaining_blockers": "standalone invariant rational 36-column catalogue not exported",
+    "priority": "P2"
+  },
+  {
+    "capability": "NR_information_map",
+    "implementation_status": "implemented_partial",
+    "integration_status": "standalone research benchmark",
+    "validation_status": "exact kernels + independently evaluated Taylor remainders",
+    "support_scope": "free elastic spin-amplitude jets through p^4",
+    "source": "benchmarks/nr_information_v2.py",
+    "evidence": "benchmarks/nr_information_v2_final_20261010",
+    "remaining_blockers": "full nuclear NR operator matching and response maps",
+    "priority": "P1"
+  },
+  {
+    "capability": "unequal_mass_Dirac",
+    "implementation_status": "implemented_partial",
+    "integration_status": "free amplitude evaluator",
+    "validation_status": "mass shell, trace, inverse channel tests",
+    "support_scope": "explicit free spinor currents and pole examples",
+    "source": "src/dm_discovery/amplitude_extensions.py",
+    "evidence": "tests/test_amplitude_extensions.py",
+    "remaining_blockers": "inelastic quotient and generic NR/nuclear matching",
+    "priority": "P1"
+  },
+  {
+    "capability": "Majorana",
+    "implementation_status": "implemented_partial",
+    "integration_status": "diagonal contact evaluator",
+    "validation_status": "symbolic projector quotient and charge conjugation tests",
+    "support_scope": "single diagonal species only",
+    "source": "src/dm_discovery/amplitude_extensions.py",
+    "evidence": "data/theory_certificates_v2/majorana_d8.json",
+    "remaining_blockers": "general two-state self-conjugacy and populations",
+    "priority": "P1"
+  },
+  {
+    "capability": "massive_scalar_vector_poles",
+    "implementation_status": "implemented_partial",
+    "integration_status": "free evaluator",
+    "validation_status": "independent longitudinal Ward check and rank-one scalar residue",
+    "support_scope": "t-channel scalar/CP mixture and massive vector/axial exchange",
+    "source": "src/dm_discovery/amplitude_extensions.py",
+    "evidence": "tests/test_amplitude_extensions.py",
+    "remaining_blockers": "s/u channel topologies and gauge completion",
+    "priority": "P1"
+  },
+  {
+    "capability": "photon_vertices",
+    "implementation_status": "implemented_partial",
+    "integration_status": "free evaluator",
+    "validation_status": "Ward, dimension, anapole cancellation and true/zero pole residue tests",
+    "support_scope": "neutral Dirac dipoles/anapole, conserved point-target current",
+    "source": "src/dm_discovery/amplitude_extensions.py",
+    "evidence": "tests/test_amplitude_extensions.py",
+    "remaining_blockers": "realistic nucleon Pauli form factors, SM completion, nuclear responses",
+    "priority": "P2"
+  },
+  {
+    "capability": "loop_candidate",
+    "implementation_status": "implemented_one_sector",
+    "integration_status": "free scalar-exchange evaluator",
+    "validation_status": "XX cut and real subtractions",
+    "support_scope": "complete X self-energy sector at g_chi*g_N*kappa^2",
+    "source": "src/dm_discovery/amplitude_extensions.py",
+    "evidence": "benchmarks/gap_closure_v2_final_20261010/loop_cut.json",
+    "remaining_blockers": "generic boxes/triangles/rational terms and other coupling orders",
+    "priority": "P1"
+  },
+  {
+    "capability": "unitarity",
+    "implementation_status": "implemented_partial",
+    "integration_status": "post-fit guard in dedicated smoke branch",
+    "validation_status": "normalization, reconstruction, all 36 directions, failure cases",
+    "support_scope": "tree elastic block at declared discrete momenta, J cutoff",
+    "source": "src/dm_discovery/partial_waves.py",
+    "evidence": "benchmarks/gap_closure_v2_final_20261010/partial_wave_points.json",
+    "remaining_blockers": "omitted channels, continuous energy/tail certificates, full loop unitarity",
+    "priority": "P1"
+  },
+  {
+    "capability": "adaptive_memory",
+    "implementation_status": "implemented_heuristic",
+    "integration_status": "dedicated CLI",
+    "validation_status": "12 synthetic fits; feedback changes next support",
+    "support_scope": "residual-guided deterministic proposer and random comparator",
+    "source": "src/dm_discovery/amplitude_search.py",
+    "evidence": "benchmarks/amplitude_search_v2_final_20261010",
+    "remaining_blockers": "no authorized real-provider budget, no claim of LLM discovery",
+    "priority": "P2"
+  },
+  {
+    "capability": "Fermi_joint",
+    "implementation_status": "implemented",
+    "integration_status": "shared vector/quark card",
+    "validation_status": "released SED reference and separate J profiling",
+    "support_scope": "Draco+Sculptor conditional approximate_recast",
+    "source": "src/dm_discovery/cross_scale.py",
+    "evidence": "benchmarks/gap_closure_v2_final_20261010/conditional_two_dwarf_results.json",
+    "remaining_blockers": "diffuse/instrument/J cross-correlations omitted; current witnesses weak",
+    "priority": "P1"
+  },
+  {
+    "capability": "CMS",
+    "implementation_status": "inputs_acquired",
+    "integration_status": "blocked_for_model_score",
+    "validation_status": "hash/covariance audit only",
+    "support_scope": "66 monojet recast bins, covariance, selection and detector card",
+    "source": "src/dm_discovery/cross_scale.py",
+    "evidence": "data/gap_inputs_v2_followup_20261010/MA5_CMS_dataverse.json",
+    "remaining_blockers": "validate generation, selection, signal acceptance and conditioning",
+    "priority": "P1"
+  },
+  {
+    "capability": "ATLAS_HESS",
+    "implementation_status": "papers_and_auxiliary_audited",
+    "integration_status": "not_integrated",
+    "validation_status": "no likelihood benchmark",
+    "support_scope": "published studies applicable only to specified particle sectors",
+    "source": "docs/proposal_prd_20261010_v3/highenergy.tex",
+    "evidence": "data/gap_inputs_v2_followup_20261010/manifest.json",
+    "remaining_blockers": "no complete reusable numerical input set obtained",
+    "priority": "P2"
+  },
+  {
+    "capability": "LZ_full_2D",
+    "implementation_status": "not_completed",
+    "integration_status": "legacy proxies separate",
+    "validation_status": "fresh HEPData access failed, existing v1 result tables retained",
+    "support_scope": "not an arbitrary-amplitude event-level likelihood",
+    "source": "src/dm_discovery/lz_experiment.py",
+    "evidence": "data/gap_inputs_v2_network_20261010/manifest.json",
+    "remaining_blockers": "response/background/nuisance workspace absent in verified local set",
+    "priority": "P1"
+  },
+  {
+    "capability": "UV_SM_compiler",
+    "implementation_status": "one_fixed_portal_and_vector_card",
+    "integration_status": "not_generic",
+    "validation_status": "old portal and vector trace tests retained",
+    "support_scope": "nucleon grammar does not define arbitrary elementary channels",
+    "source": "src/dm_discovery/sm_portal.py",
+    "evidence": "tests/test_cross_scale.py",
+    "remaining_blockers": "generic gauge multiplets, anomaly constraints, RG, Higgsino matching",
+    "priority": "P1"
+  }
+]

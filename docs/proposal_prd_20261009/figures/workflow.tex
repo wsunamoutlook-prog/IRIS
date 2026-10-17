@@ -1,0 +1,80 @@
+% Vector artwork; all text and equations remain editable in Overleaf.
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,
+  card/.style={draw=#1,fill=white,rounded corners=2pt,line width=.75pt,
+    minimum width=4.10cm,minimum height=3.60cm,inner sep=0pt},
+  body/.style={font=\fontsize{8}{10}\selectfont,align=center,text width=3.80cm,inner sep=0pt},
+  flow/.style={-{Latex[length=2.6mm]},draw=muted,line width=1pt}]
+\foreach \x/\name/\col in {0/n1/physics,4.6/n2/agent,9.2/n3/physics,13.8/n4/physics}{
+  \node[card=\col] (\name) at (\x,0) {};
+  \fill[\col!11] (\x-2.02,1.28) rectangle (\x+2.02,1.76);
+}
+\foreach \x/\name/\col in {4.6/n7/agent,9.2/n6/data,13.8/n5/physics}{
+  \node[card=\col] (\name) at (\x,-4.70) {};
+  \fill[\col!11] (\x-2.02,-3.42) rectangle (\x+2.02,-2.94);
+}
+\foreach \x/\y/\num/\title/\col in {
+  0/0/1/Finite grammar/physics,
+  4.6/0/2/Agent proposal/agent,
+  9.2/0/3/Build amplitude/physics,
+  13.8/0/4/Consistency/physics,
+  13.8/-4.70/5/Forward physics/physics,
+  9.2/-4.70/6/Data and prediction/data,
+  4.6/-4.70/7/Memory and update/agent}{
+  \node[circle,fill=\col,text=white,font=\sffamily\bfseries\fontsize{8.5}{10}\selectfont,
+    inner sep=2.8pt] at (\x-1.75,\y+1.53) {\num};
+  \node[anchor=west,font=\sffamily\bfseries\fontsize{8.5}{10}\selectfont,text=\col]
+    at (\x-1.45,\y+1.53) {\title};
+}
+\node[body] at (0,-.20) {
+  Massive spin-$\tfrac12$; $N=p,n$\\[5pt]
+  $\mathcal V^C_{\le2}\longrightarrow(Q_C,V_C)$\\[5pt]
+  $\boldsymbol c\in\operatorname{im}V_C$\\[6pt]
+  Contact order + channel data};
+\node[body] at (4.6,-.20) {
+  Channel + active support\\[5pt]
+  Correlated $\boldsymbol F^C(s,t)$\\[5pt]
+  Rationale + prediction\\[6pt]
+  Continuous fit (DE)};
+\node[body] at (9.2,-.20) {
+  $\displaystyle\M_C=\sum_{a=1}^{16}F_a^C\A_a^C$\\[8pt]
+  Full spin amplitudes\\[5pt]
+  Regular charts\\[6pt]
+  Dimensions + identities};
+\node[body] at (13.8,-.20) {
+  Locality / poles / cuts\\[5pt]
+  Channel relations\\[5pt]
+  Perturbative unitarity\\[6pt]
+  Domain + failure status};
+\node[body] at (13.8,-4.90) {
+  $\M\ \to\ c_i^N\mathcal O_i\ \to\ W_T$\\[7pt]
+  Nuclear + halo + response\\[5pt]
+  $\dd R_T/\dd E_R\ \to\ s_e(x)$\\[6pt]
+  Errors + support checks};
+\node[body] at (9.2,-4.90) {
+  $\Lik_{\rm joint}(D|\Theta,\psi,\eta)$\\[7pt]
+  LZ + independent samples\\[5pt]
+  Conditional inputs stated\\[6pt]
+  Discriminating predictions};
+\node[body] at (4.6,-4.90) {
+  Families + failed checks\\[5pt]
+  NR image + fit diagnostics\\[5pt]
+  Cross-target predictions\\[6pt]
+  Evidence updates proposal};
+\draw[flow] (n1.east)--(n2.west);
+\draw[flow] (n2.east)--(n3.west);
+\draw[flow] (n3.east)--(n4.west);
+\draw[flow] (n4.south)--(n5.north);
+\draw[flow] (n5.west)--(n6.east);
+\draw[flow] (n6.west)--(n7.east);
+\draw[flow] (n7.north)--(n2.south)
+  node[midway,left,font=\footnotesize\itshape,text=muted] {next proposal};
+\foreach \y/\col/\label in {-3.6/agent/AI proposal and memory,-4.2/physics/Deterministic physics,-4.8/data/Data and predictions}{
+  \draw[draw=\col,fill=\col!11,rounded corners=1.3pt] (-1.88,\y-.14) rectangle (-1.45,\y+.14);
+  \node[anchor=west,font=\fontsize{8}{10}\selectfont] at (-1.3,\y) {\label};
+}
+\node[font=\fontsize{7.5}{9}\selectfont,align=left,text=muted,text width=3.70cm,anchor=west]
+  at (-1.90,-5.75) {Same physics evaluator.\newline
+  Matched evaluation budgets.};
+\end{tikzpicture}%
+}

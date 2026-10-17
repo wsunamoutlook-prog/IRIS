@@ -1,0 +1,80 @@
+LZ PUBLIC-INPUT CONDITIONAL ANALYSIS — 2026-10-11
+Inference tier: approximate_recast. Official reproduction: false.
+Local/global p-values: null. Four previously selected candidates; no new theory search.
+四张固定参数卡共享 SS 自旋结构与 leading-density/O1 bridge；不代表四个独立 spin structures，也不是四份独立数据。
+
+本轮做了什么
+保持振幅、NR 密度匹配与信号响应代码不变，复算并核对旧信号模板。
+科学样本/及时 veto/延迟 veto 的 1710/66/55 个公开事件仍同时进入二维 Poisson 似然。
+新增线性 Gaussian 辅助约束：sum_j theta_ER,j = 1703.9 +/- 161.360032 个科学样本预期事件。
+均值来自论文 Table 1 预拟合 ER 计数；误差是假设独立分量后平方和开根号。
+sigma x2 是人为放宽率误差的 stress，不是官方误差，也不只是改变这些固定分量误差的相关系数。
+没有使用论文拟合后计数、0.0106 的投影背景、已发表显著性或限制曲线作为额外数据。
+
+计算形式
+lambda[s,b] = mu_signal * S[s,b] + sum_k theta[k] * B[k,s,b](veto nuisance)
+NLL = sum_{s,b}(lambda - n log lambda + log(n!))
+      + existing PREFIT rare-rate/tag Gaussian auxiliaries
+      + (sum_j theta_ER,j - 1703.9)^2/(2*161.360032^2) + Gaussian constants.
+ER 各 S1 组的形状由声明的响应近似给出，各组计数同时拟合；ER 总量约束不提供尾部形状。
+
+条件敏感性：每一列使用自己的背景-only 最优解；q0 不是 sigma
+candidate | public_rates | free_ER_total | ER_total_sigma_x2 | ER_broad_tail_1pct | rare_shapes_broad | MSSI_rate_x10_stress | coarse_ER_groups | latent_response_alternative
+r1_constant_delta300 | 1.9886 | 1.9881 | 1.9882 | 0.0000 | 1.9082 | 1.9435 | 4.4658 | 0.0000
+r1_constant_delta350 | 6.1611 | 6.1605 | 6.1607 | 0.0000 | 6.0403 | 6.0956 | 8.6315 | 0.0000
+r2_q2_elastic | 6.4965 | 6.4938 | 6.4945 | 0.2771 | 6.4311 | 6.4403 | 8.9309 | 9.0564
+r2_correlated_contact_scout | 7.7233 | 7.7228 | 7.7229 | 0.0000 | 7.5994 | 7.6563 | 10.1932 | 0.0000
+
+各条件的全样本背景拟合和候选格计数（共同 null 与振幅无关）
+condition | delta_null_NLL_same_aux | candidate_cell_ER | candidate_cell_rare
+public_rates | 0.0 | 0.00043442339 | 1.0446491e-05
+free_ER_total | not comparable: different auxiliary density | 0.00043458486 | 1.0425284e-05
+ER_total_sigma_x2 | not comparable: different auxiliary density | 0.00043454263 | 1.0430921e-05
+ER_broad_tail_1pct | 1.4050349270819424 | 0.04983169 | 4.1081709e-06
+rare_shapes_broad | 0.9311302935390131 | 0.00040611863 | 3.874959e-05
+MSSI_rate_x10_stress | 0.3177885284316062 | 0.00041749017 | 2.7380275e-05
+coarse_ER_groups | 5.938861394487844 | 3.5779783e-05 | 6.2720216e-05
+latent_response_alternative | 12.582573449702863 | 0.021812696 | 5.0398708e-05
+
+加入 ER 总量约束相对完全放开总量，q0 最大变化为 0.0027288818。
+宽 ER 混合的候选格 ER 计数为 0.04983169；相同辅助约束下，null NLL 只增加 1.40503。不能从科学样本总量或本轮拟合断言该尾部不存在。
+latent proxy 的 null NLL 增加 12.5826；其全样本代价明显大于上述宽 ER stress。两者不应混成等权包络。
+q-squared elastic 可用更多低能事件改善分数；其总信号计数不能当作高能候选事件计数。
+罕见背景的形状 stress、ER broad mixture 和 latent proxy 是诊断选择，不是官方 nuisance 置信区域。
+latent 条件必须与自身全样本拟合质量同时评估；不能把一个拟合较差的 proxy 当作与 baseline 等权的实验系统误差。
+不存在经过统计校准的 discovery claim，也没有把已选择候选当作独立确认样本。
+
+验证和预算
+Full validation: 466 passed, 0 failed, 0 skipped.
+32 candidate-condition cases, 72 converged profiles, 75 attempts, 14041 optimizer objective calls.
+72 independent endpoint comparisons; max absolute NLL error 3.4106051e-13 (tolerance 1e-8).
+8 amplitude spectrum forward calculations reproduced preserved signals; 2 broad-ER integration resolutions checked.
+Provider API calls=0; statistical calibration toys=0; 315 historical output files and 8 tracked inputs/reports verified unchanged.
+The intentionally changed evaluator-version header is verified against its preserved old bytes in the pre-change snapshot.
+Evaluator: deterministic-evaluator-0.7.1; source hash: 841665df75d0b305715fc3daf0246ca618791a2434bfd1a148a48f6ae733b303
+Dataset archive SHA256: c1191aea9ee7935ca1e7a13368227dea8710f5b3bb0433007f88f886073bc91c
+
+仍缺什么，分别阻塞什么
+1. 各背景在 science/prompt/delayed 中的选后二维 PDF，包括 EC 双空穴/AC/MSSI；阻塞官方 shape likelihood。
+2. 与本次分析一致的 ER/EC 校准尾部、NR 波动和相关不确定性；阻塞真实极端泄漏概率的独立验证。
+3. 数值 NR 响应矩阵及选择效率、位置/时间与 raw-S2 选择处理；公开均值参数和效率锚点并不等于这些输入。
+4. 背景率/响应/跨 veto 转移的联合协方差或 nuisance likelihood；当前采用声明的近似。
+Published scalar MSSI tagging efficiency exists, but topology-dependent selected PDFs/transfer covariance are not supplied by it.
+The current histogram cell is [500,550) x [3.95,3.975). Its expected counts are not event-origin probabilities.
+这些缺口不阻止条件模型比较；它们阻止把本轮结果叫作官方事件级复现或新物理显著性。
+
+实现文件
+src/dm_discovery/experiment_likelihood.py: linear external Gaussian observation A theta
+src/dm_discovery/lz_conditional.py: prefit ER total and histogram-component diagnostics
+tests/test_linear_auxiliary.py: analytic MLE, independent distribution and gradient checks
+configs/lz_public_conditional_20261011.json: frozen finite comparison protocol
+benchmarks/lz_public_conditional.py: bounded resumable runner
+
+执行命令
+.venv/bin/python -m dm_discovery validate --config configs/validation.yaml
+.venv/bin/python benchmarks/lz_public_conditional.py --output benchmarks/lz_public_conditional_next
+.venv/bin/python benchmarks/lz_public_conditional_review.py --analysis benchmarks/lz_public_conditional_next --output benchmarks/lz_public_conditional_review_next
+
+Primary sources (pinned inputs; not a claim of checking every future release)
+https://arxiv.org/html/2609.02823v1
+https://www.hepdata.net/record/ins3199115?version=1

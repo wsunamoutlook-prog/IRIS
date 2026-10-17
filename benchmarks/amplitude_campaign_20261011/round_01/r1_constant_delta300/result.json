@@ -1,0 +1,121 @@
+{
+  "id": "r1_constant_delta300",
+  "round": 1,
+  "rationale": "Reproduce the existing fixed high-recoil O1 shape from an explicit scalar amplitude, then compare both detector/background scenarios.",
+  "card": {
+    "form": "polynomial",
+    "mass_GeV": 1000.0,
+    "delta_keV": 300.0,
+    "coefficient_GeV_minus2": 1e-08,
+    "neutron_ratio": 1.0,
+    "polynomial": [
+      1.0,
+      0.0
+    ],
+    "q_reference_GeV": 0.25,
+    "mediator_GeV": null,
+    "intermediate_GeV": null,
+    "kappa_GeV": null,
+    "elementary": null,
+    "halo": {
+      "scenario": "SHM",
+      "rho_GeV_cm3": 0.3,
+      "v0_kms": 220.0,
+      "vesc_kms": 544.0,
+      "vlab_kms": 232.0
+    }
+  },
+  "cases": [
+    {
+      "status": "conditional_fit_completed",
+      "response_case": "moment_baseline",
+      "amplitude_hash": "3685f04b2f10754626c1cc42ca460ca952a9c3c7ae2b367db9babe6f9c70e349",
+      "data_hash": "4df4a9bf4e71957bdf2dbc1ca939b0ffa5e77e63fb644079abce52b9b1947633",
+      "likelihood_hash": "ab538a8f8b5dbf8eab4870129e706c97bec67fcfac78761cc25848da13dada9f",
+      "lz_best_nll": 561.6713660634514,
+      "lz_null_nll": 562.6653972068339,
+      "q0_uncalibrated": 1.9880622867649436,
+      "lz_best_selected_signal": 0.9664571884457009,
+      "reference_selected_count": 0.0038188366359522153,
+      "conditional_joint_grid_best": {
+        "selected_LZ_signal": 0.9664571884457009,
+        "amplitude_scale_squared": 253.07633726644548,
+        "nucleon_reference_coefficient": 1.5908373181015258e-07,
+        "lz_nll": 561.6713660634514,
+        "xenon": {
+          "status": "missing_high_or_low_energy_response",
+          "nll": 0.0,
+          "score_kind": "released_table_component_only",
+          "full_response_nll": null,
+          "omitted_nll_absolute_bound": 4.246723945068891,
+          "outside_true_count": 0.40503495001372336,
+          "selected_counts": 0.0,
+          "all_constraints_satisfied": null,
+          "global_pvalue": null
+        },
+        "fermi": null,
+        "physical_status": "within_declared_card_domain",
+        "conditional_table_support_joint_nll": 561.6713660634514,
+        "bounded_response_joint_nll": null,
+        "lz_missing_selected_count_bound": 0.0,
+        "global_pvalue": null
+      },
+      "joint_fit_kind": "finite common-strength grid with profiled LZ nuisances; not a continuous/global joint optimum",
+      "fits": 5,
+      "rejected_fit_attempts": 0,
+      "optimizer_evaluations": 1160,
+      "all_constraints_satisfied": null,
+      "local_pvalue": null,
+      "global_pvalue": null,
+      "official_reproduction": false,
+      "evaluator_version": "deterministic-evaluator-0.7.0",
+      "inference_tier": "approximate_recast"
+    },
+    {
+      "status": "conditional_fit_completed",
+      "response_case": "latent_both",
+      "amplitude_hash": "3685f04b2f10754626c1cc42ca460ca952a9c3c7ae2b367db9babe6f9c70e349",
+      "data_hash": "4df4a9bf4e71957bdf2dbc1ca939b0ffa5e77e63fb644079abce52b9b1947633",
+      "likelihood_hash": "116142f928428d261b4b25b72fa3b9ddf1d73e50ca6d9b6b0d4d702175d5a382",
+      "lz_best_nll": 575.2483093032515,
+      "lz_null_nll": 575.2483093032516,
+      "q0_uncalibrated": 2.2737367544323206e-13,
+      "lz_best_selected_signal": 0.0,
+      "reference_selected_count": 0.0038188366359522144,
+      "conditional_joint_grid_best": {
+        "selected_LZ_signal": 0.0,
+        "amplitude_scale_squared": 0.0,
+        "nucleon_reference_coefficient": 0.0,
+        "lz_nll": 575.2483093032515,
+        "xenon": {
+          "status": "bounded_response",
+          "nll": 0.0,
+          "score_kind": "released_table_component_only",
+          "full_response_nll": 0.0,
+          "omitted_nll_absolute_bound": 0.0,
+          "outside_true_count": 0.0,
+          "selected_counts": 0.0,
+          "all_constraints_satisfied": null,
+          "global_pvalue": null
+        },
+        "fermi": null,
+        "physical_status": "within_declared_card_domain",
+        "conditional_table_support_joint_nll": 575.2483093032515,
+        "bounded_response_joint_nll": 575.2483093032515,
+        "lz_missing_selected_count_bound": 0.0,
+        "global_pvalue": null
+      },
+      "joint_fit_kind": "finite common-strength grid with profiled LZ nuisances; not a continuous/global joint optimum",
+      "fits": 5,
+      "rejected_fit_attempts": 0,
+      "optimizer_evaluations": 1069,
+      "all_constraints_satisfied": null,
+      "local_pvalue": null,
+      "global_pvalue": null,
+      "official_reproduction": false,
+      "evaluator_version": "deterministic-evaluator-0.7.0",
+      "inference_tier": "approximate_recast"
+    }
+  ],
+  "status": "evaluated_with_scope_limits"
+}

@@ -1,0 +1,175 @@
+=================================================================================
+Welcome to dmscatter, a modern Fortran WIMP-nucleon scattering code.
+Based on the Mathematica script described in arXiv:1308.6288 (2003).
+  VERSION 1.0 RELEASED 2022 from SDSU
+  MIT License
+  Copyright (c) 2022, dmscatter development team
+  Developer contacts:
+            cjohnson@sdsu.edu
+             ogorton@sdsu.edu
+=================================================================================
+
+Select an option:
+[er] Event rate per unit recoil energy (spectra)
+[cs] Differential cross section per recoil energy
+[tp] Scattering probability
+[te] Total scattering events per detector (does not produce spectra data)
+[wd] Nuclear response function
+[ws] Nuclear response spectra
+
+
+  
+ Enter the target proton number 
+  
+ Enter the target neutron number 
+ Setting default parameter values.
+  
+ Enter name of control file (.control):
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ Reading control file.
+ useenergyfile: Set to use recoil energies in file instead of linear grid specification.
+ wimpmass: Set dark matter particle mass to   150.00000000000000     
+ ntscale: Set experimental mass scaling to   2500.0000000000000     
+ vearth: Set velocity of earth in galactic frame set to   232.00000000000000     
+ maxwellv0: Set velocity distribution scaling to   220.00000000000000     
+ vescape: Set escape velocity to   550.00000000000000     
+ quadrelerr: Set adaptive quadrature routine to seek relative error:   9.9999999999999995E-007
+ printdensities: Set to print density matrix.
+ End of control file.
+ 
+ Converting EFT coefficients isospin <=> proton-neutron formalism.
+ s           1  0.50000000000000000     
+ v           1  0.50000000000000000     
+ p           1   1.0000000000000000     
+ n           1   0.0000000000000000     
+ Normalizing EFT coefficients.
+  
+  Enter name of one-body density file (.dres) 
+ target.dres
+ Valence Z, N:
+           6           7
+ Looking for orbitals.
+ Found single particle state quantum numbers.
+ Valence orbitals:
+ ORBIT      N      L      2 x J
+           1           0           2           3
+           2           0           2           5
+           3           1           0           1
+ Number of valence orbitals:
+           3
+ Max. valence occupancy:
+          12
+ Corrected valence particles Z, N:
+           6           7
+ Inert core inferred from valence particles:
+ O-16 core.
+ Number of core orbitals:
+           3
+ Core orbitals:
+ ORBIT      N      L      2 x J
+           4           0           0           1
+           5           0           1           3
+           6           0           1           1
+ Density matrix allocated, size:         792
+ evenA F
+ Ground state Jx2           1
+ Grounod state Tx2           1
+ Filling core orbitals.
+ Orbital           4
+ Orbital           5
+ Orbital           6
+Validating valence particle count against declared values
+Test valence particle count not implemented for isospin densities.
+ Protons:     0.0000 Expected:   6
+ Neutrons:     0.0000 Expected:   7
+Validating total particle count against declared values
+Test valence particle count not implemented for isospin densities.
+ Protons:     0.0000 Expected:  14
+ Neutrons:     0.0000 Expected:  15
+ Printing density matrix.
+ PN-format: F
+ min Jt:           0
+ max Jt:           1
+ # spo =           6
+ J=           0
+           1           1  0.85894000000000004       0.12429999999999999     
+           2           2   5.8347699999999998       0.18339000000000000     
+           3           3   1.6791600000000000       0.50656000000000001     
+           4           4   4.0000000000000000        0.0000000000000000     
+           5           5   5.6568541526794434        0.0000000000000000     
+           6           6   4.0000000000000000        0.0000000000000000     
+ J=           1
+           1           1  -8.0329999999999999E-002  -8.7540000000000007E-002
+           1           2 -0.19661999999999999      -0.18562000000000001     
+           1           3   2.4910000000000002E-002   1.4210000000000000E-002
+           2           1  0.19661999999999999       0.18562000000000001     
+           2           2  0.11526000000000000       0.11107000000000000     
+           3           1  -2.4910000000000002E-002  -1.4210000000000000E-002
+           3           3  0.57213000000000003       0.55286000000000002     
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ Control file settings used:
+useenergyfile           1                                                                                                   
+wimpmass                150                                                                                                 
+ntscale                 2500                                                                                                
+vearth                  232                                                                                                 
+maxwellv0               220                                                                                                 
+vescape                 550                                                                                                 
+quadrelerr              1e-6                                                                                                
+printdensities          1                                                                                                   
+ 
+ Parameters used in this calculation:
+kilometerpersecond                    3.33564E-06
+kilogamday                            7.36340E+55
+femtometer =                   5.067700
+GeV =                          1.000000
+kev =                          0.000001
+b (fm)                         1.859046
+b (1/GeV)                      9.421085
+Nucleon mass (GeV)             0.938272
+WIMP spin                      0.500000
+WIMP mass (GeV)              150.000000
+Target J                      1
+Target T                      1
+Target Mt                    -1
+Target Z,N                   14  15
+Target atomic mass            29.000000
+System reduced mass           23.031916
+Target mass density (1/GeV)    0.036751
+Target experimental mass (kg*days)              2500.000000
+Local WIMP density (GeV/cm^3)  0.300000
+v0 (km/s)                    220.000000
+ve (km/s)                    232.000000
+v escape (km/s)                   550.000000
+quadtype                      1
+quadrelerr                     0.000001
+useenergyfile                 T
+ 
+ EFT coupling coefficients:
+i          p           n           s           v
+ 1  0.9288E-02 0.0000E+00 0.4644E-02 0.4644E-02
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Initializing three-j symbol table...
+ Table min. 2J:           0
+ Table max. 2J:          12
+Memory required (MB):     38.61
+ Table has been saved to memory.
+ Seconds to initialize:   1.03719998E-02
+Initializing six-j symbol table...
+ Table min. 2J:           0
+ Table max. 2J:          12
+Memory required (MB):     38.61
+Table has been saved to memory.
+Seconds to initialize:    0.1446
+ Computing differential event rate spectra
+ Recoil energies will be read from file. Enter filename:
+ Number of event rates to compute:           6
+ E-recoil (kev)              q-transfer (gev/c)        Eventrate (events/gev)
+   1.0000000000000000        7.3769760742461409E-003   26395845589.179222     
+   2.0000000000000000        1.0432619613500725E-002   25702139333.112087     
+   5.0000000000000000        1.6495419970403904E-002   23700551886.611656     
+   10.000000000000000        2.3328046639185199E-002   20628473931.473595     
+   20.000000000000000        3.2990839940807808E-002   15434418856.444916     
+   30.000000000000000        4.0405362020405164E-002   11382756313.023457     
+ Event rate spectra written to eventrate_spectra.dat
+ Compute time (s)   1.17260003E-02
+ 6-J Table Lookup min/max requested:          -1           5

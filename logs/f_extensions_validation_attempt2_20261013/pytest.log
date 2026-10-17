@@ -1,0 +1,48 @@
+........................................................................ [ 11%]
+........................................................................ [ 22%]
+........................................................................ [ 33%]
+........................................................................ [ 44%]
+.........F.............................................................. [ 55%]
+........................................................................ [ 66%]
+........................................................................ [ 77%]
+........................................................................ [ 88%]
+........................................................................ [ 99%]
+.                                                                        [100%]
+=================================== FAILURES ===================================
+_________ test_latest_background_and_gain_dependent_signal_regression __________
+
+    def test_latest_background_and_gain_dependent_signal_regression():
+        from dm_discovery.f_lz_latest import latest_bank,signal_bank
+        from dm_discovery.lz_ec_measured import normalized
+        bank,inp,cfg,spec,contract=latest_bank(ROOT)
+        assert 'width' not in cfg and cfg['gains']['g1']==[.110,.002]
+        c=card(delta_keV=350,blocks=(FBlock(direction=0),));spin=SpinBank(ROOT/'benchmarks/f_spin_bank_20261013')
+        signal,audit,_=signal_bank(ROOT,ROOT/'benchmarks/f_signal_kernels_20261013',c,spin)
+        i=bank['ordinary_keys'].index('r1_constant_delta350')
+        for g in ([0.,0.],[.27,-.43],[1.11,-.73]):
+            v,d=signal.evaluate(g);old,od=bank['ordinary'].evaluate(g)
+            vv,dd=normalized(v,d);oo,doo=normalized(old[i],od[:,i])
+>           np.testing.assert_allclose(vv,oo,rtol=1e-9,atol=1e-13)
+E           AssertionError: 
+E           Not equal to tolerance rtol=1e-09, atol=1e-13
+E           
+E           Mismatched elements: 98 / 952 (10.3%)
+E           First 5 mismatches are at indices:
+E            [9, 48]: 2.6628802632308337e-11 (ACTUAL), 2.645718521438607e-11 (DESIRED)
+E            [9, 49]: 3.0465880025230106e-11 (ACTUAL), 3.0282160955053705e-11 (DESIRED)
+E            [9, 50]: 2.0169760968927352e-11 (ACTUAL), 2.0055997361028542e-11 (DESIRED)
+E            [10, 43]: 5.648530382734808e-10 (ACTUAL), 5.624558768646652e-10 (DESIRED)
+E            [10, 44]: 9.707007414105292e-09 (ACTUAL), 9.669459067096644e-09 (DESIRED)
+E           Max absolute difference among violations: 3.43590042e-06
+E           Max relative difference among violations: 0.00648661
+E            ACTUAL: array([[0.000000e+000, 0.000000e+000, 0.000000e+000, 0.000000e+000,
+E                   4.495997e-322, 3.663386e-311, 1.717939e-300, 4.618715e-290,
+E                   7.131107e-280, 6.333156e-270, 3.239828e-260, 9.556799e-251,...
+E            DESIRED: array([[0.000000e+000, 0.000000e+000, 0.000000e+000, 0.000000e+000,
+E                   2.964394e-323, 3.412994e-312, 2.087155e-301, 7.209753e-291,
+E                   1.407035e-280, 1.551622e-270, 9.670449e-261, 3.407027e-251,...
+
+tests/test_f_search.py:187: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_f_search.py::test_latest_background_and_gain_dependent_signal_regression
+1 failed, 648 passed in 99.18s (0:01:39)

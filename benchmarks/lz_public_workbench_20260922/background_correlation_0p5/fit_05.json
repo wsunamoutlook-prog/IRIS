@@ -1,0 +1,96 @@
+{
+  "active_bounds": [
+    "beta_MSSI:lower"
+  ],
+  "converged": true,
+  "evaluation": {
+    "assumptions": [
+      "Only the three full-sample totals are used; S1/S2 information and the high-energy candidate shape are integrated out.",
+      "Published rounded PREFIT yields from Table 1/S1/S2 are used as fixed cross-sample transfer templates for non-neutron backgrounds.",
+      "Each background has one shared normalization and one Gaussian auxiliary based on Table 1; cross-background auxiliary covariance is assumed diagonal.",
+      "Prompt-gamma and MSSI tagging efficiencies are held fixed through their tabulated central yield ratios; their uncertainties are not profiled in this baseline.",
+      "Neutron yields use the explicit exclusive partition (1-lambda_PN-lambda_DN,lambda_PN,lambda_DN), with independent Gaussian tag auxiliaries. This transfer interpretation is an approximation, not an official detector implementation.",
+      "Neutron total normalization has no Gaussian rate constraint; it is fitted to the three event counts. Bounds are numerical and are reported.",
+      "Signal strength is the selected science-sample yield, with unrelated veto probabilities 0.0001 and 0.0286 treated as exclusive; it is not a DM coupling or raw spectrum normalization.",
+      "No post-fit yields, post-fit uncertainty, local significance or published limit are reused as independent data.",
+      "No p-value, confidence interval or official LZ reproduction is claimed. In particular this reduced likelihood cannot validate a 248 keV signal explanation.",
+      "Stress test only: background auxiliary widths multiplied by 1.0; common pair correlation 0.5. This is not a measured uncertainty model."
+    ],
+    "auxiliary_nll": -13.371206147087017,
+    "dataset_hash": "07e4fa8393ed9e3a0f123a5fe34afe0f661d6bf7dca7558373f509bb3eb6b286",
+    "evaluator_version": "experiment-poisson-shared-transfer-1.0.0",
+    "full_LZ_likelihood": false,
+    "global_pvalue": null,
+    "inference_tier": "approximate_recast",
+    "likelihood_hash": "493154cd047a0aa3c96245c63225abe7cdf17edcf627af84736a3e0ce989b708",
+    "nll": -2.1552107031506598,
+    "parameter_values": {
+      "beta_I125": 0.617544130899494,
+      "beta_Kr83m": 0.615608836891892,
+      "beta_MSSI": 1.5904385560135683e-15,
+      "beta_Xe124": 0.6091244003278738,
+      "beta_Xe127_Xe125": 0.7694088092364838,
+      "beta_Xe136": 0.7866152898849581,
+      "beta_accidentals": 0.7253212639842178,
+      "beta_atmospheric_NR": 0.776499942035599,
+      "beta_detector_ER": 0.8459987120254928,
+      "beta_internal_beta": 0.6294193780100138,
+      "beta_neutrino_ER": 0.9206868949069924,
+      "beta_solar_NR": 0.8706224932302853,
+      "beta_tritium_C14": 0.9290655479567744,
+      "lambda_DN": 0.8700359880104271,
+      "lambda_PN": 0.05003957409314448,
+      "neutron_total": 4.189332153395337,
+      "signal_strength": 600.0
+    },
+    "representation": "sample_totals",
+    "samples": {
+      "delayed": {
+        "expected": 55.10668371594156,
+        "expected_bins": [
+          55.10668371594156
+        ],
+        "observed": 55,
+        "poisson_nll": 2.9242235944500408
+      },
+      "prompt": {
+        "expected": 61.62155731422057,
+        "expected_bins": [
+          61.62155731422057
+        ],
+        "observed": 66,
+        "poisson_nll": 3.1670222713496514
+      },
+      "science": {
+        "expected": 1750.9929764795374,
+        "expected_bins": [
+          1750.9929764795374
+        ],
+        "observed": 1710,
+        "poisson_nll": 5.124749578135379
+      }
+    },
+    "status": "finite"
+  },
+  "global_pvalue": null,
+  "gradient_tolerance": 2e-05,
+  "kkt_residual": 4.428421506885716e-06,
+  "max_evaluations": 1600,
+  "optimizer_evaluations": 111,
+  "optimizer_records": [
+    {
+      "iterations": 29,
+      "message": "Optimization terminated successfully",
+      "status": 0,
+      "success": true
+    },
+    {
+      "iterations": 30,
+      "message": "Optimization terminated successfully",
+      "status": 0,
+      "success": true
+    }
+  ],
+  "result_evaluations": 1,
+  "status": "converged"
+}

@@ -1,0 +1,225 @@
+dm_discovery 当前数据清单
+本地日期：2026-10-10（America/New_York）；核验时间：2026-10-11 UTC
+项目：/Users/sunwenrong/Desktop/AI WIMP/dm_discovery
+
+这是本地已取得资料的盘点，不是对全球最新 release 的重新搜索。
+核对了原始压缩包成员、真实事件行数、表轴、已固定的输入哈希、源码调用和已有运行记录。
+本轮没有新拟合、物理搜索、实验排除、显著性计算或代码改动。
+报告 inference_tier=not_applicable；相关既有推断分别按下文标为 approximate_recast。
+历史数据和报告未覆盖。文件清单与本轮核验结果另存 CURRENT_DATA_INVENTORY_20261010_checks.json。
+
+最重要的区别
+============
+“有论文/限值”“有事件”“有响应”“有可评估 likelihood”“已接入联合分析”不是同一个状态。
+我们有多套真实数据，但没有一套已验证、覆盖所有候选、包含所有实验的总 likelihood。
+目前实际运行的几条分析是：
+1. LZ 三样本二维近似分析，真实事件 + 自建响应/背景近似；官方固定模型复现未成功。
+2. 旧 LZ 单候选近似 + XENON1T 压缩 likelihood 的联合原型；高能响应缺失明确保留。
+3. Draco + Sculptor 的 Fermi SED 近似联合分析；针对共享参数的有限 vector benchmark。
+4. CRESST 的保守总计数检查和高能条件情景；没有并入统一总 likelihood。
+CMS、PandaX、PICO、HESS、ATLAS、IceCube 均不能统一标成“已用于联合排除”。
+
+A. 已取得的实验事件、计数或 likelihood 数据
+=========================================
+
+A1. LZ 2026 扩展核反冲能区：主要研究对象
+来源：arXiv:2609.02823v1；HEPData 182472 v1 / ins3199115。
+https://www.hepdata.net/record/ins3199115?version=1
+https://doi.org/10.17182/hepdata.182472.v1
+本地原始包：data/lz_release_network_20260922T212400Z/HEPData_182472_v1_yaml.tar.gz
+SHA256：c1191aea9ee7935ca1e7a13368227dea8710f5b3bb0433007f88f886073bc91c
+
+实际拥有：
+- science 1710 个、prompt veto 66 个、delayed veto 55 个真实事件，共 1831 个坐标对。
+- 变量是 S1c [phd] 和 log10(S2c/phd)，不是逐事件 NR 真能量。
+- 包内没有逐事件时间戳/事件 ID；248 keV 候选是与论文坐标匹配。
+- 46 张表：3 张事件表；40 张 L01s/v--L20s/v 表；O01s、O01v、O04s 3 张表。
+- 43 张结果表合计 575 个网格行，包含上下限、预期带和局部显著性。
+- 论文另提供曝光 2.84 tonne-year、候选能量摘要、prefit 背景总数及误差、
+  veto tagging 信息、g1/g2、部分效率锚点和 33 个已转录的 ER/NR 响应参数。
+
+能做：真实事件可视化/分箱，三样本总计数分析，声明假设的二维 approximate_recast，
+官方固定模型结果查询与比较。新的二维响应敏感性运行已完成。
+不能做：把公开上限和显著性表当作任意模型的完整 likelihood；不能把它们与同一批
+事件的 likelihood 相乘。缺完整 selected signal/background 2D 模板、响应迁移、
+ER 极端尾部标定、选择效率细节和 nuisance 相关结构。
+最新响应改进后仍未复现官方固定模型；不报告新发现显著性。
+证据：LZ_RELEASE_AUDIT_20260922.md；LZ_RESPONSE_REFINEMENT_REPORT_20261010.txt；
+benchmarks/lz_response_delivery_final_20261010/effective_summary.json。
+
+A2. XENON1T 1 tonne-year NR：真实压缩 likelihood，已有可运行适配
+来源：合作组公开入口指向的近似核反冲 likelihood 仓库；方法 arXiv:2210.07231。
+https://github.com/XENON1T/xenon1t_approximate_nuclear_recoil_likelihood
+固定 commit：e4632582c5e17187c29f04f8bede7ed09c10c79d。
+本地：data/acquisition_round5_xenon/release.zip 及 source/；另有只保留实测分支的归档。
+
+实际拥有：
+- 277 x 80 迁移矩阵，已经包含选择效率；真能量 0.875--70.125 keV，
+  重建能量 0--60 keV。
+- 80 个重建 bin 的 likelihood 表，每 bin 101 个信号点，支持 0--3 个期望事件。
+- 公布的 90% 统计阈值、50 GeV SI 及 100 GeV pion 参考谱、SI 限制曲线。
+- 原始包另含 XENONnT 20 tonne-year projection/toy 表；那不是 XENONnT 实测数据。
+
+能做：支持域内的谱折叠与压缩 likelihood；已完成官方 50 GeV SI 固定模板核查，
+以及旧 LZ 单候选 surrogate 的共同强度联合原型。另有适用范围更窄的 SI 曲线叠加。
+不能做：把高劈裂、高能反冲的表外响应当作零；不能据此声称模型通过完整 XENON1T。
+已有联合运行 table_support_only_assumed 明确忽略表外贡献作情景检查，
+full_response_joint_nll 保持 null；没有把它自动接入当前新的 LZ 二维分支。
+证据：src/dm_discovery/xenon_likelihood.py；docs/LZ_JOINT_LIKELIHOOD.md；
+benchmarks/round5_xenon_final/；benchmarks/lz_round14_joint_fit_refined_20260918/。
+
+A3. PandaX-4T 1.54 tonne-year：真实事件包，未建有效联合 likelihood
+原文：Phys. Rev. Lett. 134, 011805 (2025)。
+原始包：https://static.pandax.sjtu.edu.cn/download/data-share/p4-DM/opendata.tar.gz
+本地：data/joint_round14_pandax_20260918/opendata.tar.gz。
+实际读取：Run0 1117 行、Run1 1373 行，共 2490 个候选记录。
+字段：qS1、qS2B、qS2、x、y、z、t、set_label；包内有 README 和绘图脚本。
+README 给出 run 的部分增益/电场参数，但不等于完整探测器响应。
+已做：来源、成员、列与计数审计。
+仍缺：与选择一致的完整信号响应、背景 PDF 和统计输入；没有给出 PandaX 模型分数。
+这些“候选记录”不是 2490 个暗物质信号，也不能全赋为核反冲真能量。
+证据：LZ_ROUND14_JOINT_REPORT.md；包内 README.md。
+
+A4. CRESST-II TUM40 / Lise：真实事件能量及选择效率，已做有限计数检验
+来源：https://cresst-experiment.org/papers/data
+本地：data/external_crosscheck_20260923/cresst_files.zip、cresst_description.pdf。
+TUM40：29.35 kg-day，75 个正式 acceptance region（AR）事件，0.603--40 keV。
+Lise：52.15 kg-day，1949 个正式 AR 事件，0.307--40 keV。
+每个探测器分别有 O、Ca、W 的 AR cut-survival 表，各 10000 行。
+原包还含 ER-band 事件/效率和 test case；不同选择的数据不能混用。
+已做：共同 LZ 条件归一化下的固定 O1 谱预测、公开 AR 的保守 Poisson 总计数检查。
+限制：高能迁移/分辨率没有完整标定；结果是条件 approximate_recast，不是完整官方分析。
+
+另有“高能四点”材料：原论文及旧理论重分析 HTML 已存于
+data/cresst_high_energy_audit_20260923/。旧重分析用 30--120 keV、52.2 kg-day、
+四点和总体接受率 0.64。我们做过接受率条件检查；这不是取得了新的官方高能数据包。
+没有足以重建高能四点完整选择/响应的输入；没有把预测的空窗口当成实测零事件。
+证据：LZ_ROUND17_EXTERNAL_CROSSCHECK_REPORT.md；LZ_ROUND18_HIGH_ENERGY_DATA_AUDIT.md。
+
+A5. Fermi-LAT 14 年矮星系：作者发布的实测数据压缩产品，部分已实际计算
+论文：arXiv:2311.04982；发布包 DOI：10.6084/m9.figshare.24058650.v2。
+这是论文作者的分析数据产品，不是我们重新分析原始光子，也不是完整合作组工作区。
+本地：data/cross_scale_v1_20261009/dSphs.tar.gz、dSphs.csv、basic_data_usage.ipynb。
+docs/proposal_prd_20261009_v2/data_audit/ 下有相同来源文件副本，不计作第二套独立数据。
+实际拥有：
+- 55 套 SED FITS；每套 26 个光子能量 bin，约 0.5--1000 GeV。
+  FITS 原单位 MeV，代码作单位换算。每 bin 20 个归一化扫描 likelihood 点。
+- v2 的矮星系位置、J-factor 及误差表。
+- 220 个 40 x 60 的预计算 TS 数组，区分 bb/tau 与是否含 J prior。
+- 数据使用 notebook（按文本审计，不执行下载代码）。
+
+已做：Draco 的外部参考数值核查，以及 Draco+Sculptor 的共享模型参数/J nuisance
+近似联合分析；仅运行有限 vector/quark benchmark，不是 LZ 最佳模型的已完成联合排除。
+限制：SED 的谱形分箱近似、flux scan 支持域和 astrophysical nuisance 仍需遵守。
+预计算 TS 的质量轴有元数据冲突：网页写 1--1000 GeV，notebook 写 1--10000 GeV。
+数值核查支持后者，但不等于作者正式更正。生产读轴明确的 SED，不能盲用该 TS 轴。
+未取得 weighted 替代包和 multi-GB blank-field 校准包；未做全部 55 个目标联合。
+证据：docs/GAP_CLOSURE_V2_REPORT_20261010.txt；
+benchmarks/gap_closure_v2_final_20261010/summary.json。
+
+注意：这套矮星系数据不同于 Fan 引用的 Higgsino 银河中心 Fermi 分析（2207.10090）。
+后者的公开 likelihood 仓库已在本次对话通过网页核验，但本地盘点没有找到其
+LL_cube.npy 等发布数组；没有下载/接入该银河中心 likelihood。
+
+A6. CMS EXO-20-004 普通 monojet：计数/协方差已取得，模型评分未完成
+论文：arXiv:2107.13021；CMS 官方结果页已保存。
+公开 MadAnalysis recast：https://doi.org/10.14428/DVN/IRF7ZL
+本地：data/cross_scale_v1_20261009/cms_exo_20_004.info、.cpp、.h、
+delphes_card_cms_exo_20_004.tcl、cms_recast_metadata.json。
+实际拥有：66 个 monojet signal region 的观测、背景中心值、误差及 66 x 66 协方差；
+分析代码、Delphes detector card。已有文件哈希和数值一致性检查。
+仍缺：本项目产生振幅到事件的实现/验证、最终选择与接受率基准、背景协方差的条件性核验。
+当前源码 cms_readiness 返回 blocked_for_scoring、likelihood=null。
+这些是公开 recast 输入，不是完整 CMS monojet+mono-V/control-region workspace。
+HEPData 直接访问失败不证明其未公开。
+证据：src/dm_discovery/cross_scale.py；docs/CROSS_SCALE_V1_README.txt。
+
+注意：用户此前询问的 low-multiplicity jet / 特殊喷注文章（2610.00995）是另一项分析。
+不能把已取得的 EXO-20-004 66-bin 文件说成该特殊喷注分析的数据或 likelihood。
+
+B. 有论文/曲线/归档材料，但没有本项目可用的完整实验 likelihood
+============================================================
+
+B1. PICO
+data/external_crosscheck_20260923/pico_inelastic.html 保存 arXiv:2301.08993v1。
+论文提供 CF3I 3415 kg-day（阈值 7--20 keV）、C3F8 两 run 共 2571 kg-day等信息。
+相关非弹性分析核反冲窗口上限 100 keV；已做窗口审计和未乘效率的理想计数上界。
+尚未取得/验证足以重建该分析的 run-wise nucleation efficiency 和 likelihood。
+另有 WimPyDD 附带的 PICO60_2019 数据/预计算响应（见 C），不是同一分析的充分验证。
+
+B2. IceCube
+目前是论文结果及特定 Higgsino 解释的约束引用。旧分支有 1.08 TeV pure-Higgsino
+delta>566 keV 的文献条件查表，来自 arXiv:2609.02775v1；这不是通用 IceCube cut，
+也不是我们独立计算了俘获、热化、湮灭和中微子响应。
+本项目没有取得/接入适用于任意候选的 IceCube event/response/likelihood 数据包。
+本次对话已阅读的太阳搜索原文 2507.08457 也不能算成已下载的实验工作区。
+证据：docs/LZ_RECAST_AND_FULL_DATA_INTERFACE.md。
+
+B3. H.E.S.S.
+本地有 arXiv:2608.07234v1 原文和附录 HTML：
+data/gap_inputs_v2_network_20261010/HESS_paper.html。
+没有取得本项目已验证的数值 likelihood/完整响应包；暂作特定谱线模型的文献互补约束。
+
+B4. ATLAS disappearing tracks
+本地有 arXiv:2603.08315v2 原文和官方 auxiliary 页面：
+data/gap_inputs_v2_network_20261010/ATLAS_paper.html；
+data/gap_inputs_v2_followup_20261010/ATLAS_auxiliary.html。
+页面含图表，但没有取得/验证本项目候选适用的完整效率网格及统计 workspace。
+没有 ATLAS 模型评分。带电伴态/寿命也不是任意 chi-N 振幅自动给出的信息。
+
+B5. 旧 LZ / XENONnT 实测分析 / 其他仅在 proposal 中列出的实验
+旧 LZ HEPData 入口访问失败记录已保存；没有新增完整旧 LZ likelihood 输入。
+不得与有重叠数据期的扩展能区 LZ 分析直接相乘。
+没有找到已接入的真实 XENONnT S2-only 发布数据包；XENON1T 包里的 nT 文件是预测/toy。
+RelicDensity、CMB 等接口或论文讨论不等于下载并验证了实验 likelihood；不作已完成约束。
+
+C. 计算辅助输入：不能算作新的实验观测
+===================================
+
+C1. NEST v2.4.5beta，commit 19bc9bc063c62961d2f190beec2db16a9e279aa1：
+data/lz_round9_nest_20260914/。软件与 public WS2024 detector 卡已取得；
+LZ 论文 33 参数转录在 benchmarks/lz_round7_kinematics_20260914/nest_published_parameters.csv。
+我们生成的均值/量子涨落表、响应核和 Monte Carlo 是模型产物，不是 LZ calibration events。
+最新实验缺项见 docs/LZ_RESPONSE_MISSING_INPUTS_20261010.txt。
+
+C2. PPPC4DMID photon yields：
+data/cross_scale_v1_20261009/PPPC_AtProduction_gammas.zip。
+62 个质量点（5--100000 GeV）、179 个 log10(E/m) 点、28 个通道的理论光子产额。
+它把指定湮灭过程转换为光子谱，不是 Fermi 观测、不是 likelihood。
+
+C3. 核/同位素输入：
+NIST 天然 Xe 质量丰度原文已保存；W/I/F/C/Ca/O 数值有转录来源记录，
+不能把失败的 HTML 下载称为成功原始数据取得。
+WimPyDD 1.6.2、dmscatter 的核响应/密度输入已归档；它们不是 LZ 专用完整高-q 标定。
+本地：data/raw/software/WimPyDD_1.6.2.zip；data/nuclear_reference_20260914/。
+WimPyDD 归档附带 DAMA_LIBRA_2019、PICO60_2019、XENON_1T_2018 数据和预计算响应。
+这些确实在文件中，但没有在当前项目形成经验证的三套新增实验 likelihood；
+不能将“软件包自带”写成“主搜索已使用”。DAMA 也没有纳入当前总拟合。
+
+C4. 自建模拟、理论证书、拟合产物：
+synthetic_test、toys、NEST 模拟、源快照、缓存、参数拟合结果、理论响应表和绘图
+均不是独立实测数据。多个复制目录也不是多套独立观测。
+当前没有一个从所有实验得出的全局 p-value；旧随机搜索 toy 校准不能借给新搜索。
+
+D. 对当前输入状态的明确修正
+==========================
+1. 根目录 data_manifest.json、DATA_AUDIT.md 和 docs/DATA_HANDOFF_CHECKLIST.md 的早期
+   “LZ 发布包/事件未取得”描述已经过时。2026-09-22 成功归档和本次直接读取可证明已取得。
+   保留旧文件作为历史记录；当前状态以本清单及最新 LZ 响应报告为准。
+2. 2026-10-09 proposal 的早期 Fermi 审计写“尚未做固定模型/J-profile”和固定 TS 质量轴；
+   之后的 cross_scale/gap_closure 已完成有限验证并发现轴冲突。不能照抄旧审计。
+3. “有 CMS 数据”不等于“CMS 已排除/允许模型”；“XENON 表内预测为零”不等于通过约束。
+4. 新 LZ 二维近似、旧 LZ+XENON 原型、Fermi 两矮星系原型是不同分析，不是一个全部相乘的结果。
+5. 本轮只盘点本机资料，不声称 2026-10-10 全球没有更完整/更新的发布。
+
+本轮实际核验
+============
+- 重新用只读适配器加载 LZ、XENON1T、CRESST、CMS 和固定哈希的 Fermi/PPPC 文件。
+- 直接解析 PandaX CSV、55 个 Fermi FITS、220 个有限数值 TS 数组，核验行数/轴形状。
+- 枚举 XENON1T 原包的 XENONnT toy/projection 分支和 WimPyDD 附带实验名。
+- 对 data/ 和原 proposal 数据审计目录的 515 个文件记录当前字节数与 SHA256。
+  该文件数包含软件源码、重复副本、访问错误响应及生成证书，不是实验数或有效数据集数。
+- 没有运行新拟合、没有改物理代码，因此未重跑整套物理测试。
+
+精确路径、输入哈希与本轮数据读取结果：
+/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/docs/CURRENT_DATA_INVENTORY_20261010_checks.json

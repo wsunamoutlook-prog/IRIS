@@ -1,0 +1,43 @@
+{
+  "date": "2026-09-14",
+  "lz_acquisition": "data/acquisition_round5_network/manifest.json",
+  "xenon_acquisition": "data/acquisition_round5_xenon/manifest.json",
+  "xenon_commit": "e4632582c5e17187c29f04f8bede7ed09c10c79d",
+  "analysis_gates": {
+    "LZ_2026_full": {
+      "tier": null,
+      "data": "blocked: payload unacquired, contents unknown; paper aggregate counts only",
+      "signal": "blocked: natural-Xe high-energy operator responses and benchmark unavailable",
+      "detector": "blocked: full selection, migration and sample signal acceptance unavailable",
+      "inference": "blocked: event PDFs/likelihood, nuisance and auxiliaries unacquired"
+    },
+    "XENON1T_SI50_public_template": {
+      "tier": "approximate_recast",
+      "data": "verified: versioned binwise profile likelihood; no event-level reconstruction",
+      "signal": "verified: official SI50 template covers full 0.875..70.125keV response domain",
+      "detector": "verified: official migration includes efficiency; no duplicated exposure",
+      "inference": "verified_in_scope: independent fixed-model upper limits agree with reference code; no combined nuisance reconstruction"
+    },
+    "SM_portal_forward": {
+      "tier": "synthetic_test",
+      "data": "generated fixture, not experimental",
+      "signal": "fixed d5 Dirac CP-even model -> tree/LO -> Helm natural Xe O1 elastic",
+      "detector": "finite synthetic source 0.05..38keV; logistic efficiency/Gaussian migration",
+      "inference": "single-sample profiled likelihood, no discovery calibration"
+    },
+    "portal_joint_physical_fit": {
+      "tier": "synthetic_test",
+      "data": "one finite Poisson source with exclusive science/control assignment",
+      "signal": "shared upstream C determines mass and both nucleon couplings at every point",
+      "detector": "exclusive conditional kernels, nonzero calculated control leakage",
+      "inference": "two shared nuisance with one correlated Gaussian auxiliary; bounded continuous C fit; global_pvalue null"
+    }
+  },
+  "forbidden_promotions": [
+    "download_error_to_dataset",
+    "official_template_to_general_engine_validation",
+    "synthetic_joint_to_LZ",
+    "old_random_calibration_to_new_physical_fit"
+  ],
+  "summary_hash": "17fe3f4fea41654e91c7ff662bf3e91f97d9cdf2db8e36aea2c82dbe5a5cd45a"
+}

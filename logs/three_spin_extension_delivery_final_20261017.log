@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/benchmarks/three_spin_extension_delivery_20261017.py", line 157, in <module>
+    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--run',type=Path,required=True);a=p.parse_args();run(a.output,a.run)
+                                                                                                                                                    ^^^^^^^^^^^^^^^^^^^
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/benchmarks/three_spin_extension_delivery_20261017.py", line 17, in run
+    rows.append(dict(spin=spin,branch=branch,before_q=before['q'],after_q=b['q'],delta_q=b['q']-before['q'],before_mass_GeV=before['candidate']['mass_GeV'],mass_GeV=c['mass_GeV'],before_delta_keV=before['candidate']['delta_keV'],delta_keV=c['delta_keV'],selected_signal=b['selected_signal_count'],coefficient_GeV_minus2=b['coefficient_GeV_minus2'],NR_error=b['nr_error'],partial_wave=b['fitted_partial_wave'],source=str(path.relative_to(ROOT))))
+                                                                                                                                                                                                                                                                                                                                                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.2/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 682, in relative_to
+    raise ValueError(f"{str(self)!r} is not in the subpath of {str(other)!r}")
+ValueError: 'benchmarks/three_spin_extension_combined_20261017/baseline/spin0_elastic' is not in the subpath of '/Users/sunwenrong/Desktop/AI WIMP/dm_discovery'

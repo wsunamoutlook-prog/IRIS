@@ -1,0 +1,72 @@
+{
+  "purpose": "Diagnose non-positive-semidefinite archived response in cancellation directions; no correction/projection applied",
+  "rows": [
+    {
+      "target": "Xe129",
+      "response_hash": "4f16d00ee605822610b75ff01bb1f416ceb5fd140b5216be6d373f1c31ab359e",
+      "checks": {
+        "all_velocity_terms_zero": true,
+        "max_relative_error": 1.3650279041826344e-15,
+        "reference_probes": 32,
+        "tolerance": 1e-10
+      },
+      "channels": [
+        {
+          "channel": "M",
+          "min_eigenvalue": -7.981503278987828e-05,
+          "energy_keV": 0.05,
+          "ratio_to_largest_eigenvalue": -1.1773150271522172e-07,
+          "negative_grid_points": 210
+        },
+        {
+          "channel": "Sigma_double_prime",
+          "min_eigenvalue": -1.6033499015805693e-08,
+          "energy_keV": 0.05,
+          "ratio_to_largest_eigenvalue": -8.172694518502465e-07,
+          "negative_grid_points": 512
+        },
+        {
+          "channel": "Sigma_prime",
+          "min_eigenvalue": -1.4134967104593726e-08,
+          "energy_keV": 0.05,
+          "ratio_to_largest_eigenvalue": -3.6071535097764303e-07,
+          "negative_grid_points": 45
+        }
+      ]
+    },
+    {
+      "target": "Xe131",
+      "response_hash": "c81e07c1999fb8839ef03fea063560e741aaeec7abcad2a2eed4498559e0cc31",
+      "checks": {
+        "all_velocity_terms_zero": true,
+        "max_relative_error": 7.825039658741202e-15,
+        "reference_probes": 32,
+        "tolerance": 1e-10
+      },
+      "channels": [
+        {
+          "channel": "M",
+          "min_eigenvalue": -0.00010217935670199806,
+          "energy_keV": 33.24696673189824,
+          "ratio_to_largest_eigenvalue": -4.471666256566896e-07,
+          "negative_grid_points": 372
+        },
+        {
+          "channel": "Sigma_double_prime",
+          "min_eigenvalue": 5.1316606531482645e-09,
+          "energy_keV": 0.05,
+          "ratio_to_largest_eigenvalue": 3.666049090268763e-07,
+          "negative_grid_points": 0
+        },
+        {
+          "channel": "Sigma_prime",
+          "min_eigenvalue": 2.081745511568651e-08,
+          "energy_keV": 0.05,
+          "ratio_to_largest_eigenvalue": 7.475180769004471e-07,
+          "negative_grid_points": 0
+        }
+      ]
+    }
+  ],
+  "interpretation": "Some rounded archive response matrices have negative eigenvalues. Exact cause/precision is not certified; affected coupling points must fail, not be assigned zero signal."
+}

@@ -1,0 +1,197 @@
+\section{Shared amplitudes and high-energy observables}
+\label{sec:highenergy}
+
+High-energy predictions require a family of related amplitudes, rather
+than an extrapolation of the fitted nucleon functions:
+\begin{equation}
+ \theta\longrightarrow\left\{
+ \begin{array}{l}
+  \M_{\chi q},\M_{\chi g}\xrightarrow{\rm matching,\ RG}
+             \boldsymbol F^{p,n}\longrightarrow\hbox{recoils},\\
+  \M_{ij\to\chi\bar\chi+X}\longrightarrow\hbox{collider events},\\
+  \M_{\chi_a\chi_b\to X}\longrightarrow\hbox{annihilation spectra}.
+ \end{array}\right.
+ \label{eq:sharedfamily}
+\end{equation}
+Crossing applies to amplitudes with the same elementary external states,
+with the required spin and charge conjugations. It does not turn a
+composite nucleon into a quark. The sixteen-structure formula applies
+to the massive four-fermion channels; amplitudes with gluons, Higgs
+bosons, or additional radiation have their own little-group bases.
+The common data are particle content and on-shell couplings, not a
+universal sixteen-element basis for every process.
+
+This remains amplitude-first: build three-point tensors and local
+completions, impose factorization, crossing and gauge/Ward identities,
+and determine the coupled channels without requiring the agent to
+propose a Lagrangian. For broken gauge symmetries, Goldstone/longitudinal
+relations and partner states are essential. On-shell high-energy
+consistency can derive nontrivial gauge relations under stated
+assumptions \cite{LiuYin}; a finite-domain partial-wave screen alone
+does not prove these relations or a UV completion. Any generated model
+exported to an event generator must preserve them.
+
+Let $\mathcal E[\boldsymbol F^{p,n}]$ be the set of admissible elementary
+amplitude families that match to a particular low-energy candidate.
+Collider predictions are conditional on a member of this set and can
+differ widely between members. The low-energy catalogue therefore
+remains available, but a candidate must acquire a specified member to
+enter the joint high-energy analysis. In that stratum $h^p,h^n$ are
+derived from $\theta$ and hadronic inputs; they cannot also float
+independently. Excluding one embedding is not exclusion of the whole
+low-energy family.
+
+\subsection{A concrete low-energy degeneracy that high energy can test}
+
+For elastic Dirac DM coupled to a neutral vector mediator through
+conserved vector currents, choose the sign convention
+\begin{equation}
+ \M_{\chi q}=\frac{g_\chi g_q}{M_V^2-t}
+ (\bar u_\chi\gamma^\mu u_\chi)(\bar u_q\gamma_\mu u_q).
+ \label{eq:vectorlink}
+\end{equation}
+At $|t|\ll M_V^2$, vector-charge matching at zero momentum gives the
+coefficients of the analogous nucleon bilinear product,
+\begin{equation}
+ f_p=\frac{g_\chi(2g_u+g_d)}{M_V^2},\qquad
+ f_n=\frac{g_\chi(g_u+2g_d)}{M_V^2}.
+ \label{eq:vectorcharges}
+\end{equation}
+Finite-$t$ nucleon form factors and magnetic terms must subsequently
+be restored. These equations illustrate why the recoil normalization
+does not determine the mediator mass or its two couplings separately.
+Here $g_u,g_d$ are broken-phase charges; an electroweak embedding may
+relate them and requires the corresponding lepton/Higgs/partner channels.
+The crossed annihilation/production amplitude samples a timelike
+propagator, schematically
+\begin{equation}
+ \M_{q\bar q\to\chi\bar\chi}\ \propto\
+ \frac{g_qg_\chi}{\hat s-M_V^2+\Pi_V(\hat s)}.
+ \label{eq:timelike}
+\end{equation}
+The self-energy convention gives $+iM_V\Gamma_V$ near a narrow
+resonance; widths follow from the declared decay channels. Extra hidden
+width requires explicit states or a labelled nuisance scenario.
+A constant Breit--Wigner width is not inserted into the spacelike
+propagator in Eq.~\eqref{eq:vectorlink}.
+
+The scaling $M_V\to\kappa M_V$, $g_\chi\to\kappa g_\chi$,
+$g_q\to\kappa g_q$ preserves Eq.~\eqref{eq:vectorcharges} but changes
+the pole, width, parton luminosities, and on-shell production rates,
+where both parameter points remain perturbative. Hence equal leading
+NR amplitudes need not imply equal high-energy observables. This is
+not a prediction that every degeneracy is measurable: a heavy,
+weakly produced mediator may be inaccessible. For Majorana elastic
+scattering the diagonal vector current vanishes; for axial/inelastic
+currents the omitted longitudinal terms must be reinstated. A
+gauge-consistent particle card is required before using this example
+as a collider model \cite{DMWG2017}.
+
+\subsection{Forward calculations and the useful data blocks}
+
+For hadron-collider bin $k$, a leading-order schematic yield is
+\begin{align}
+ s_k^{pp}(\theta)={}&\mathcal L_{pp}\sum_{ij}
+ \int\dd x_1\dd x_2\,f_i(x_1,\mu_F)f_j(x_2,\mu_F)\nonumber\\
+ &\times\frac1{2\hat s}\int\dd\Phi_f\,
+ \overline{|\M_{ij\to f}(\theta)|^2}\,
+ \mathcal R_k(\Phi_f).
+ \label{eq:collideryield}
+\end{align}
+Here $\hat s=x_1x_2s_{pp}$; color/spin averages and final-state symmetry
+factors are understood.
+$\mathcal R_k$ includes showering, hadronization, reconstruction and
+selection; PDF, scale and detector uncertainties are retained.
+Monojet production requires the gauge-consistent radiation amplitudes
+and a validated jet-matching prescription. It is not obtained by
+multiplying a nucleon cross section by a universal jet probability.
+Use explicit propagators when the event energy resolves the mediator;
+otherwise enforce the EFT validity domain on the hard events.
+
+For annihilation photons an expression that avoids hidden Dirac versus
+Majorana normalization choices is
+\begin{equation}
+ \frac{\dd\Phi_\gamma}{\dd E\dd\Omega}
+ =\frac1{4\pi}\int_{\rm los}\dd\ell
+ \sum_{a\le b}\frac{n_a n_b}{1+\delta_{ab}}
+ \sum_X\langle\sigma v\rangle_{ab\to X}
+                 \frac{\dd N^X_\gamma}{\dd E}.
+ \label{eq:photonflux}
+\end{equation}
+Here $a,b$ label actual particle/antiparticle and excited-state
+populations. The amplitudes determine annihilation rates and branching
+fractions, with fragmentation and electroweak radiation needed for
+continuum yields; instrument energy/spatial response follows. Halo
+densities, dwarf $J$ factors and population fractions are additional
+inputs, shared where justified. Asymmetric DM can suppress annihilation
+without eliminating nuclear scattering. For electroweak multiplets,
+coupled-channel Sommerfeld effects and the charged-neutral splitting
+must be tested where relevant. Annihilating DM may be nonrelativistic
+while producing photons of energy $\sim m_\chi$: high-energy photons
+probe rest-mass conversion, not a fast halo population.
+
+\begin{table*}[t]
+\caption{High-energy programme and release audit, 9 October 2026.
+Public results are constraints, not additional established DM signals.
+No new collider or gamma-ray fit is reported here.}
+\label{tab:highdata}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.22\textwidth}YY@{}}
+\toprule
+Data block & Signature and shared physics & Use and limitation\\
+\midrule
+CMS EXO-20-004 monojet/mono-$V$ \cite{CMSMonojet}
+& Missing-momentum shape and rate from quark/gluon production and associated radiation; Run-2 combination $137\,\mathrm{fb}^{-1}$.
+& First collider validation target. Retrieved monojet recast contains 66 bins, covariance and detector card \cite{CMSMonojetRecast}; validation against the final published selection and limits remains necessary.\\
+Visible mediator resonances \cite{DMWG2017}
+& Dijet/dilepton invariant mass and mediator branching ratios, sharing the production/decay couplings with missing-energy channels.
+& Activate only for declared visible couplings; choose a release after the mediator mass/width domain is fixed. No universal spin-$1/2$ DM mass bound.\\
+ATLAS disappearing tracks \cite{ATLASTrack}
+& Charged-partner mass, lifetime, production rate and soft pion; $137\,\mathrm{fb}^{-1}$ Run 2.
+& Relevant to specified electroweak sectors, not all singlet DM. Charged-neutral splitting differs from the neutral inelastic splitting. Efficiencies and lifetime coverage must be validated.\\
+Fermi-LAT dwarf SED likelihoods \cite{FermiLegacy,FermiLegacyData}
+& Annihilation continuum and dwarf $J$ factors; independent targets constrain shared annihilation channels.
+& Retrieved v2: 55 SED files, 26 bins over $0.5$--$1000\GeV$, and 220 model-specific TS arrays. Primary likelihood uses explicit FITS energy axes. TS metadata disagree on the mass axis; the notebook $1$--$10^4\GeV$ convention passes the numerical reference check, but remains an inferred identification.\\
+H.E.S.S. Inner Galaxy Survey lines \cite{HESS2026}
+& TeV gamma-ray line/endpoint predictions; electroweak representations, loop amplitudes and halo profile.
+& Important for TeV candidates. Published analysis verified; a reusable full likelihood has not been obtained in this audit. Halo-dependent limit comparisons have their own inference tier.\\
+CMS low-multiplicity jet, SUS-23-017 \cite{CMSPencil}
+& Additional dark radiation, with a light vector yielding a narrow low-multiplicity hadronic jet.
+& Conditional extension requiring that dark-sector radiation/decay model; not a generic monojet bound on every candidate.\\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+The release audit downloaded the dwarf SED archive, corrected v2
+$J$-factor table, and usage notebook, and the monojet analysis, detector
+card and statistical inputs. It verified file checksums, finite ordered
+SED scans, and a symmetric positive-definite $66\times66$ covariance
+with the stated diagonal errors. The subsequent SED likelihood and reference checks are described in Appendix~\ref{app:executable}; they remain approximate recasts, not event-level reproductions. The CMS HEPData endpoint returned HTTP 403;
+the successful source was the public recast linked by CMS. Its metadata
+also refers to a preliminary selection: establish final-paper agreement
+and whether backgrounds are control-region or signal-region conditioned
+before using them as auxiliary constraints. No downloaded analysis code
+was executed. No large blank-field package was downloaded. The source
+manifest records versions, URLs, hashes and unverified steps.
+
+For the first cross-scale result we require a vector-mediated reference
+and an electroweak transition reference, not merely a table of prospective
+experiments. Each must predict LZ-region recoils and at least one
+high-energy distribution or a quantified loss of sensitivity. For the
+former start with CMS monojet; for a TeV Higgsino-like candidate prioritize
+gamma rays and the charged-partner prediction. Current disappearing-track
+reach depends strongly on lifetime and does not generically exclude a
+thermal TeV Higgsino \cite{ATLASTrack}. LZ/Higgsino--gamma-ray
+interpretations already exist \cite{HiggsinoFermi}; the prospective
+advance is to compare independently generated amplitude families with
+shared parameters and quantify which degeneracies these data break.
+
+Equation~\eqref{eq:joint} then includes usable collider and photon
+blocks with the same $\theta$. Their detector nuisances differ; theory
+parameters, abundance assumptions and correlated halo inputs do not
+become independent per experiment. Gamma-ray regions that overlap are
+not multiplied as independent measurements; published limits and their
+underlying spectra are not counted twice. A failed likelihood acquisition
+means \emph{not evaluated}, not allowed. Null high-energy searches can
+be essential: they test whether a proposed recoil explanation has an
+unavoidable, already excluded companion signal.

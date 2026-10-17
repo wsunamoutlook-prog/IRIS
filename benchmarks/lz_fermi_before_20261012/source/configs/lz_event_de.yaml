@@ -1,0 +1,23 @@
+analysis_id: LZ-one-candidate-DE-round13
+inference_tier: approximate_recast
+models: [free_isoscalar, free_Z_ratio, fixed_higgsino_1080]
+mass_bounds_GeV: [50.0, 10000.0]
+splitting_bounds_keV: [0.0, 600.0]
+coupling_norm_bounds_GeV_minus2: [1.0e-12, 1.0e-3]
+halo: {scenario: SHM, rho_GeV_cm3: 0.3, v0_kms: 220.0, vesc_kms: 544.0, vlab_kms: 232.0}
+observation:
+  backend: one_attributed_signal
+  gaussian_sigma_keV: [32.526911934581186]
+  constant_acceptances: [0.5]
+seeds: [1701, 2903]
+maxiter: 45
+popsize: 6
+objective_population_atol: 0.0001
+max_forward_calls: 6000
+baseline_dirs:
+  - benchmarks/lz_round12_event_recast_20260917
+  - benchmarks/lz_round12_thermal_refinement_20260917
+polish: false
+workers: 1
+api_budget_usd: 0
+toys: 0

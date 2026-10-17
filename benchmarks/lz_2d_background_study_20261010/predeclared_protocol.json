@@ -1,0 +1,75 @@
+{
+  "primary": {
+    "table": "O01s",
+    "mass_GeV": 1000.0,
+    "delta_keV": 300.0
+  },
+  "heldout_model_points_keV": [
+    200.0,
+    350.0
+  ],
+  "response_checks": {
+    "efficiency_at_269p9_target": 0.5,
+    "absolute_tolerance": 0.1,
+    "candidate_NR_z_target": -1.5,
+    "candidate_ER_z_target": -6.7,
+    "z_absolute_tolerance": 0.5
+  },
+  "engineering": {
+    "kkt_tolerance": 5e-05,
+    "quadrature_signal_L1_tolerance": 0.002,
+    "energy_signal_L1_tolerance": 0.002,
+    "binning_delta_q0_tolerance": 0.5
+  },
+  "official_comparison": {
+    "coupling_upper_relative_tolerance": 0.3,
+    "comparison_is_only_diagnostic": true,
+    "native_table_interpretation": "c1s*vH^2 (UNSQUARED), inferred from independent Fig6 axis/curve cross-check",
+    "native_ambiguity": "Table header does not state power; author confirmation remains desirable.",
+    "evidence": "Fig6 at delta0,300,350: plotted squared upper ~1.8e-9,2.6e-4,2e-2; table upper 4.2e-5,.016,.14.",
+    "threshold": 2.705543454095404,
+    "threshold_kind": "uncalibrated Wilks 90pct proxy, not official construction"
+  },
+  "background_scenarios": {
+    "nominal": {},
+    "er_width_0p8": {
+      "er_width": 0.8
+    },
+    "er_width_1p2": {
+      "er_width": 1.2
+    },
+    "er_broad_tail_1pct": {
+      "er_tail_fraction": 0.01
+    },
+    "rare_shapes_broad": {
+      "ac_scale": 150.0,
+      "mssi_scale": 350.0
+    },
+    "neutron_hard": {
+      "neutron_scale": 200.0
+    },
+    "atmospheric_hard": {
+      "atmo_index": 1.0
+    },
+    "mssi_rate_x10_stress": {
+      "mssi_rate_scale": 10.0
+    },
+    "combined_stress": {
+      "er_tail_fraction": 0.01,
+      "ac_scale": 150.0,
+      "mssi_scale": 350.0,
+      "neutron_scale": 200.0,
+      "mssi_rate_scale": 10.0
+    }
+  },
+  "forbidden": [
+    "tuning to official intervals",
+    "using postfit as auxiliary",
+    "fitting candidate to set response",
+    "assigning significance without calibration"
+  ],
+  "global_pvalue": null,
+  "local_pvalue": null,
+  "calibration_toys": 0,
+  "llm_calls": 0
+}

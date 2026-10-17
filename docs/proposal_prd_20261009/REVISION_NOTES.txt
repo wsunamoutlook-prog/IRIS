@@ -1,0 +1,77 @@
+本轮修订：面向 PRD 的研究项目，2026-10-09
+
+定位
+保留标题 AImplitude for Dark Matter Search，保留 M=sum(F_a A_a) 的振幅生成路线。
+核心物理问题改为：哪些相对论振幅信息在受控 NR 展开与实验响应后仍可辨识，
+哪些能解释 LZ 高反冲候选的条件特征，以及什么额外观测可以区分这些解释。
+没有把单个候选事件写成发现，也没有把核子振幅写成已经确定的 UV completion。
+
+本轮实际修改
+1. 使用 REVTeX PRD 双栏格式；新版本独立保存，未覆盖历史 proposal、结果或代码。
+2. 加入与 NR EFT、Lorentz-to-Galileo dictionary、非弹性 EFT、算符重建、
+   benchmark-free discrimination、Higgsino、LZ-to-LHC 以及 SBI 工作的对照表。
+3. 首篇研究范围明确为：spin-1/2 核子 contact，至多两次显式动量插入；
+   弹性 Dirac 与双暗态非弹性分支；接触空间包括 mixed/tensor 结构。
+   SS、VV、AA、PP 只作为验证例子，不是生成菜单；取消硬性的 K<=3 directions。
+4. F-vector 的分母、分子阶数、相关系数由声明截断下的构造与投影确定。
+   说明 h 和受约束 F 是等价坐标，不能靠改名字声称新增物理空间。
+5. 保留 physical poles 和受约束 loops 的正式地位，但不把一般 pole/loop 搜索
+   列为首篇必须全部实现的工作。区分坐标分母、交换极点、unitarity cuts。
+6. 将相对论恒等式、NR 固定阶 kernel、有限曝光实验可分辨性分开。
+   给出 SS/VV kernel 示例、Poisson expected log-likelihood distance、
+   二次型响应，以及公平的包含型 NR baseline 的最大似然不等式。
+7. 补齐 amplitude -> matching -> nucleus -> cross section -> halo integral
+   -> detector-selected counts -> conditional joint likelihood 的公式。
+   强调 high-q 核计算、两体流和物理核子形状因子不是由自由核子振幅自动给出。
+8. Higgsino 是有相关耦合和 Majorana transition 的固定基准；其 microscopic
+   解释要单独验证，不能当成任意核子振幅的自动 collider/solar/relic 预测。
+9. 给出有限 pilot 范围、预先声明的检查容差、AI/random/deterministic 同成本
+   比较、数据分层、shared nuisance、重复事件处理和完整策略统计校准要求。
+10. 两张重新设计的可编辑矢量图：完整闭环；从振幅到实验的信息关系。
+11. 列出六个研究验收门槛 G1-G6、最小结果图表包和不能夸大的结论。
+
+新研究结果与已有证据
+本轮重跑原有 verify_expert_revision.py，13 项断言通过，输出随包提供。
+检查内容是弹性 chart、AA 的六项展开及逐自旋恒等式、质量维数、阈值极限、
+PP/NR 关系、截面 Jacobian 与 coherent normalization。
+这不是完整 d_op<=8 空间证明、unequal-mass matching、独立核物理验证或数据拟合。
+本轮未启动大规模 search、toys、付费 LLM 调用或修改生产 evaluator。
+
+下一项关键科研工作
+G1：在已声明的外态/物种条件下，实际枚举并精确约化 contact 生成空间；
+给出 rank、relations、质量特殊点和 F-vector 投影。随后完成 G2 的受控 NR map。
+没有这两项，不应宣传“完整振幅搜索”或把候选菜单换个名称当作理论创新。
+同时可独立推进固定 Higgsino/非弹性 benchmark 及高能核响应与数据支持域审计。
+
+文献处理
+原有 .bib 文件名保持：AMPLITUDE_FIRST_DM_THEORY_SPACE_PROPOSAL_PRL_v3.bib
+原有九条记录保留。本轮新增以下 24 个 citation keys（条目已加入新包）：
+LZ                arXiv:2609.02823
+HEPData           DOI:10.17182/hepdata.182472.v1
+FanReeceWang       arXiv:1008.1591
+Fitzpatrick       arXiv:1203.3542
+Anand             arXiv:1308.6288
+Barello           arXiv:1409.0536
+CatenaReconstruction  arXiv:1406.0524
+CatenaBias         arXiv:1407.0127
+CatenaGondolo      arXiv:1504.06554
+Roadmap           arXiv:1406.7008
+Edwards           arXiv:1805.04117
+WimPyDD           arXiv:2106.06207
+Herrera           arXiv:2601.05332
+Higgsino          arXiv:2609.01504 (v3, 2026-10-07)
+DiMauroLZ         arXiv:2609.02608
+SolarCapture      arXiv:2609.06760
+LZLHC             arXiv:2610.06756
+SBI2026           arXiv:2610.06159
+Hoferichter       arXiv:1503.04811
+DiLuzio           arXiv:1706.01868
+XENON1T           official approximate NR likelihood repository
+XENONnT           official S2-only data release repository
+PICOInelastic     arXiv:2301.08993
+CRESSTData        official public data portal
+
+发表条件
+这是已经整理成可执行研究路线的 proposal，不是已经达到投稿条件的结果论文。
+需要实际完成 G1-G6 中支撑最终主张的计算，得到相对已有文献的实质性新结果。
+期刊是否接收不能通过排版、测试数量或仅增加 AI 模块保证。

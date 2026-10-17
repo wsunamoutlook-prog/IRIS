@@ -1,0 +1,212 @@
+\section{The sixteen-component chart}\label{app:chart}
+The ordering in Eq.~\eqref{eq:chart} is fixed by Table~\ref{tab:alphabet}.
+The labels S, P, V, A in this table refer to the four line matrices of
+that equation. Thus $X_A N_A$ is not the same object as the contracted
+axial--axial current in Eq.~\eqref{eq:AA}.
+
+\begin{table}[h]
+\caption{Complete product-chart indexing. A zero coefficient is permitted;
+the list does not require every direction to be active.}
+\label{tab:alphabet}
+\begin{ruledtabular}
+\begin{tabular}{c|cccc}
+ & $N_S$ & $N_P$ & $N_V$ & $N_A$\\
+\hline
+$X_S$ & $\A_1$ & $\A_2$ & $\A_3$ & $\A_4$\\
+$X_P$ & $\A_5$ & $\A_6$ & $\A_7$ & $\A_8$\\
+$X_V$ & $\A_9$ & $\A_{10}$ & $\A_{11}$ & $\A_{12}$\\
+$X_A$ & $\A_{13}$ & $\A_{14}$ & $\A_{15}$ & $\A_{16}$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+For elastic scattering an explicit nonsingular construction is especially
+simple. Let $m=m_a=m_b$, $n=m_N$, and choose symmetric CM momenta
+$\boldsymbol p_1=(a,0,b)$, $\boldsymbol p_3=(a,0,-b)$, with target
+momenta of the opposite sign. Set $E=\sqrt{m^2+a^2+b^2}$ and
+$e=\sqrt{n^2+a^2+b^2}$. Decompose each line matrix on
+$(1,\sigma_x,\sigma_y,\sigma_z)$. The dark-line scalar and vector
+columns have components
+\begin{align}
+ X_S&=\left(2m+\frac{2b^2}{E+m}\right)1
+              +\frac{2iab}{E+m}\sigma_y,\nonumber\\
+ X_V&=\frac{2}{n}\left(eE-\frac{eb^2}{E+m}+a^2\right)1
+              -\frac{2iab(E+e+m)}{n(E+m)}\sigma_y,\nonumber\\
+ X_P&=2ib\sigma_z,\qquad
+ X_A=\frac{2a(E+e)}{n}\sigma_x.
+ \label{eq:paulix}
+\end{align}
+The S/V two-column determinant is
+\begin{equation}
+ \det B_X^{(1,y)}=-\frac{4iab(E+e)}{n}.
+ \label{eq:svdet}
+\end{equation}
+Together with the nonzero P and A columns this establishes line rank four
+for $ab\ne0$. The nucleon line follows by $m\leftrightarrow n$,
+$E\leftrightarrow e$, and opposite P/A signs. Up to a harmless row
+permutation, the full matrix is $B_X\otimes B_N$ and has rank sixteen.
+This derivation is elastic; unequal-mass numerical audits and channel
+relations are distinct checks. The generic rank count does not imply
+stable inversion at every point or a polynomial locality certificate.
+
+\section{Axial--axial contact and cancellation of chart singularities}
+\label{app:AA}
+For the elastic contact of Eq.~\eqref{eq:AA}, define
+\begin{align}
+ \nu&=s-m^2-n^2,&
+ D&=\lambda(s,m^2,n^2)+st,\nonumber\\
+ \lambda(x,y,z)&=(x-y-z)^2-4yz.
+ \label{eq:AAdefs}
+\end{align}
+For CM momentum $p$ and angle $z=\cos\theta$,
+$t=-2p^2(1-z)$ and $D=2sp^2(1+z)$. The six nonzero coordinates are
+\begin{align}
+ F_1&=-g_Nmn\frac{(2\nu+t)^2}{tD},\nonumber\\
+ F_3&=g_Nm^2\frac{(2\nu+t)(4n^2-t)}{tD},\nonumber\\
+ F_9&=g_Nn^2\frac{(4m^2-t)(2\nu+t)}{tD},\nonumber\\
+ F_{11}&=-g_Nmn\frac{(4m^2-t)(4n^2-t)}{tD},\nonumber\\
+ F_6&=\frac{4g_Nmn}{t},\qquad
+ F_{16}=g_Nmn\frac{2\nu+t}{D}.
+ \label{eq:AAcoords}
+\end{align}
+All have dimension $-2$. Substitution of Eq.~\eqref{eq:paulix} and its
+nucleon counterpart into $\sum_aF_aX_iN_j$ gives the contracted axial
+currents identically at $tD\ne0$. This is a change-of-coordinates identity,
+not a fit of six functions to selected momentum points. The implementation
+also checks it against independently evaluated Dirac matrices at ordinary
+points.
+
+The apparent $t=0$ and $D=0$ poles are not exchange poles: multiplying out
+the full spin matrix cancels them. At threshold the regular result is
+\begin{equation}
+ \lim_{p\to0}\M_{\rm AA}
+ =-4g_Nmn\sum_{i=1}^3\sigma_\chi^i\otimes\sigma_N^i.
+ \label{eq:AAlimit}
+\end{equation}
+This follows directly from $J_A^0\to0$ and
+$\boldsymbol J_A\to2m\boldsymbol\sigma$ for each line. It also gives
+$\widehat\M_{\rm NR}=-4g_N\mathcal O_4$ in Eq.~\eqref{eq:matching}.
+At forward and backward scattering the contracted-current expression
+likewise remains finite; Eq.~\eqref{eq:AAcoords} is not evaluated by
+dividing by its vanishing chart denominators.
+
+The example separates three facts: AA is local, its generic coordinates
+are rational and correlated, and a direct floating-point inverse can be
+unstable. A local construction solves the latter two issues without removing
+the physical amplitude from the search. Conversely, arbitrary bounded
+rational functions are not automatically finite-order contacts. They
+require a local momentum-polynomial representative and a stated derivative
+grade. A generic-support prior of three directions would forbid this
+six-coordinate amplitude irrespective of how flexible the individual
+functions were. Counting a regular AA block as one block is useful, but is
+not the same sparsity prior and does not make its six entries independent.
+
+\section{A constructive one-loop sector}\label{app:loop}
+The current loop example consists of a scalar mediator coupled to two
+declared distinguishable real scalar states $X,Y$ of masses $m_X,m_Y$,
+with a cubic on-shell coupling $\kappa$ of mass dimension one. The external
+dark matter remains spin $1/2$. Define $D(z)=M^2-z$ and
+\begin{align}
+\Delta(x)&=xm_X^2+(1-x)m_Y^2,\nonumber\\
+ r(z,x)&=\frac{zx(1-x)}{\Delta(x)},\nonumber\\
+ \Sigma_R(z)&=\frac{\kappa^2}{16\pi^2}\int_0^1dx\,
+       [-\log(1-r-i0)-r].
+ \label{eq:loopSigma}
+\end{align}
+The subtraction specifies $\Sigma_R(0)=\Sigma_R'(0)=0$.
+The $i0$ fixes the physical continuation; for spacelike $z$ the function
+is real. The cut begins at $s_+=(m_X+m_Y)^2$, and
+\begin{equation}
+ 2\operatorname{Im}\Sigma_R(s)
+  =\frac{\kappa^2}{8\pi}
+    \frac{\sqrt{\lambda(s,m_X^2,m_Y^2)}}{s}\,
+    \Theta(s-s_+).
+ \label{eq:loopcut}
+\end{equation}
+There is no identical-particle factor $1/2$ for the declared distinguishable
+states, even if their masses coincide. An independent twice-subtracted
+dispersion integral checks the spacelike function:
+\begin{equation}
+ \Sigma_R(z)=\frac{z^2}{\pi}\int_{s_+}^{\infty}
+   \frac{ds'\operatorname{Im}\Sigma_R(s')}{s'^2(s'-z)}.
+ \label{eq:loopdisp}
+\end{equation}
+The exchange form factor at the retained order is proportional to
+\begin{equation}
+ \frac{1}{D(z)}+\frac{\Sigma_R(z)}{D(z)^2},
+ \qquad |\Sigma_R/D|\le0.1.
+ \label{eq:loopF}
+\end{equation}
+The squared denominator is a perturbative insertion, not an additional
+physical state. $M$ is a subtraction-scheme mass parameter rather than
+an exactly determined resummed pole mass. A finite local polynomial can
+encode other allowed subtraction choices, but its coefficients and scheme
+must be declared; they are not unrestricted functions.
+
+For nonzero Born amplitude the event rate retains
+$|\M^{(0)}|^2+2\operatorname{Re}(\M^{(0)*}\M^{(1)})$, omitting loop-squared
+terms at that order. The implementation rejects a negative fixed-order
+rate or a correction above its declared $30\%$ rate-domain threshold.
+It never repairs this by taking an absolute value. This construction tests
+the specified self-energy order $g_\chi g_N\kappa^2$. Vertex, box, rational,
+and real-emission terms of a more general complete NLO theory are not
+implicitly supplied. General unitarity reconstruction requires all the
+intermediate channels and subtraction information appropriate to the order.
+
+\section{Search coordinates, free parameters, and reproducibility}
+\label{app:repro}
+Table~\ref{tab:free} separates physical coordinates from algorithmic and
+experimental inputs. The general amplitude representation and the actual
+pilot have deliberately different scopes.
+
+\begin{table*}[t]
+\caption{Parameter ownership in the executed campaign. A slot in the
+generic representation, a free real parameter, and a correlated construction
+block are different counts.}
+\label{tab:free}
+\small
+\begin{ruledtabular}
+\begin{tabular}{L{.22\textwidth}L{.31\textwidth}L{.38\textwidth}}
+Quantity & Who sets or fits it? & Scope in this paper\\
+External species and spin & Declared channel & Massive Dirac spin-$1/2$ transition or elastic limit; nucleon target\\
+Active $\A_a$ or $\mathcal C_j$ & Assistant structural proposal & Direct support and registered tensor/derivative blocks; not a four-seed menu\\
+$k_j$, expression topology & Assistant, within finite grammar & Integer powers and the family in Eq.~\eqref{eq:campaign}; fixed within each DE stage\\
+$m_a,\delta,r_j,b$ & DE & Bounded real coordinates; six for three blocks and five for two blocks, including $r_{np}$\\
+$r_{np}$ & DE & One real common n/p ratio, not independent ratios for all blocks\\
+$\alpha$ & Constrained likelihood profile & One common strength, bounded by the tested partial waves in the final fit\\
+$F_a^{p,n}$ & Constructed from the above & Some directly parameterized; others linked by the exact covariant conversion\\
+Background/calibration $\eta$ & Constrained profile at each point & Shared gains, published auxiliary inputs, and stated selection/transfer assumptions\\
+Halo, nuclear model, detector family & Fixed analysis protocol & Not optimized by the agent or DE in this campaign\\
+$\Lambda_{\rm ref},s_j,C,0.15$ & Fixed coordinate/scoring conventions & Not independently inferred physical scales or model evidence\\
+Pole/loop states and couplings & Available registered constructions & Not varied in this DE campaign\\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+The first two rounds use twelve population members and three DE generations
+per family, giving 48 objective calls including initialization. The final
+round and the two single-structure controls use twelve members and four
+generations, giving 60 calls per family. DE uses immediate updating,
+bounded random populations with one declared initial point, no final polish,
+and the stored random seeds. All stages stop at their finite iteration
+budget; no global convergence certificate is asserted.
+
+The trial ledger distinguishes provisional objective calls from full
+candidate checks and from nuisance-optimizer function evaluations. Repeated
+evaluation of one amplitude is not a new structure. Source and data hashes
+prevent resuming a run under a silently changed evaluator. Invalid states,
+missing matrix elements, and numerical failures retain explicit reasons and
+null physical rewards. An optimizer-only penalty steers DE away from such
+points without converting it into a likelihood or exclusion.
+
+The companion package contains the three proposal files, selected results,
+a provenance manifest, and figure-generation and transcription-check scripts.
+It is not a public code release. Source identifiers are
+\texttt{552db6dc3fcc} (campaign) and \texttt{c69e19f82933}
+(post-audit correction); the frozen dataset begins \texttt{7a59d16e50a6}.
+The manifest records full hashes.
+
+Fifteen direct chart directions have individual leading nuclear maps in the
+current transition audit; combinations still require their own matching
+and response checks. The sixteenth needs an additional double-velocity
+nuclear response.

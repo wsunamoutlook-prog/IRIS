@@ -1,0 +1,243 @@
+{
+  "$defs": {
+    "Halo": {
+      "additionalProperties": false,
+      "properties": {
+        "scenario": {
+          "const": "SHM",
+          "default": "SHM",
+          "title": "Scenario",
+          "type": "string"
+        },
+        "rho_GeV_cm3": {
+          "default": 0.3,
+          "exclusiveMinimum": 0,
+          "title": "Rho Gev Cm3",
+          "type": "number"
+        },
+        "v0_kms": {
+          "default": 220.0,
+          "exclusiveMinimum": 0,
+          "title": "V0 Kms",
+          "type": "number"
+        },
+        "vesc_kms": {
+          "default": 544.0,
+          "exclusiveMinimum": 0,
+          "title": "Vesc Kms",
+          "type": "number"
+        },
+        "vlab_kms": {
+          "default": 232.0,
+          "exclusiveMinimum": 0,
+          "title": "Vlab Kms",
+          "type": "number"
+        }
+      },
+      "title": "Halo",
+      "type": "object"
+    },
+    "PortalField": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "lorentz": {
+          "enum": [
+            "Dirac",
+            "complex_scalar"
+          ],
+          "title": "Lorentz",
+          "type": "string"
+        },
+        "su3_dimension": {
+          "minimum": 1,
+          "title": "Su3 Dimension",
+          "type": "integer"
+        },
+        "su2_dimension": {
+          "minimum": 1,
+          "title": "Su2 Dimension",
+          "type": "integer"
+        },
+        "hypercharge": {
+          "title": "Hypercharge",
+          "type": "number"
+        },
+        "z2": {
+          "enum": [
+            -1,
+            1
+          ],
+          "title": "Z2",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "lorentz",
+        "su3_dimension",
+        "su2_dimension",
+        "hypercharge",
+        "z2"
+      ],
+      "title": "PortalField",
+      "type": "object"
+    },
+    "ScalarMatrixElements": {
+      "additionalProperties": false,
+      "properties": {
+        "convention": {
+          "const": "isospin_symmetric_one_body_LO",
+          "default": "isospin_symmetric_one_body_LO",
+          "title": "Convention",
+          "type": "string"
+        },
+        "fud": {
+          "const": 0.052,
+          "default": 0.052,
+          "title": "Fud",
+          "type": "number"
+        },
+        "fs": {
+          "const": 0.043,
+          "default": 0.043,
+          "title": "Fs",
+          "type": "number"
+        },
+        "source": {
+          "const": "arXiv:1708.02245v2 below Table 1; fixed central inputs, no uncertainty fit",
+          "default": "arXiv:1708.02245v2 below Table 1; fixed central inputs, no uncertainty fit",
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "title": "ScalarMatrixElements",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "template": {
+      "const": "sm_singlet_dirac_higgs_portal_cp_even_d5",
+      "default": "sm_singlet_dirac_higgs_portal_cp_even_d5",
+      "title": "Template",
+      "type": "string"
+    },
+    "fields": {
+      "default": [
+        {
+          "name": "chi",
+          "lorentz": "Dirac",
+          "su3_dimension": 1,
+          "su2_dimension": 1,
+          "hypercharge": 0.0,
+          "z2": -1
+        },
+        {
+          "name": "H",
+          "lorentz": "complex_scalar",
+          "su3_dimension": 1,
+          "su2_dimension": 2,
+          "hypercharge": 0.5,
+          "z2": 1
+        }
+      ],
+      "items": {
+        "$ref": "#/$defs/PortalField"
+      },
+      "title": "Fields",
+      "type": "array"
+    },
+    "contraction": {
+      "const": "(chi_bar chi)(H_dagger_i H_i)",
+      "default": "(chi_bar chi)(H_dagger_i H_i)",
+      "title": "Contraction",
+      "type": "string"
+    },
+    "gauge_group": {
+      "const": "SU3c_x_SU2L_x_U1Y",
+      "default": "SU3c_x_SU2L_x_U1Y",
+      "title": "Gauge Group",
+      "type": "string"
+    },
+    "cp": {
+      "const": "even",
+      "default": "even",
+      "title": "Cp",
+      "type": "string"
+    },
+    "bare_mass_GeV": {
+      "default": 50.0,
+      "exclusiveMinimum": 0,
+      "maximum": 1000,
+      "title": "Bare Mass Gev",
+      "type": "number"
+    },
+    "wilson": {
+      "default": 0.2,
+      "maximum": 1,
+      "minimum": -1,
+      "title": "Wilson",
+      "type": "number"
+    },
+    "cutoff_GeV": {
+      "default": 1000.0,
+      "minimum": 1000,
+      "title": "Cutoff Gev",
+      "type": "number"
+    },
+    "higgs_mass_GeV": {
+      "default": 125.1,
+      "maximum": 130,
+      "minimum": 120,
+      "title": "Higgs Mass Gev",
+      "type": "number"
+    },
+    "vev_GeV": {
+      "default": 246.0,
+      "maximum": 250,
+      "minimum": 240,
+      "title": "Vev Gev",
+      "type": "number"
+    },
+    "hadronic": {
+      "$ref": "#/$defs/ScalarMatrixElements",
+      "default": {
+        "convention": "isospin_symmetric_one_body_LO",
+        "fud": 0.052,
+        "fs": 0.043,
+        "source": "arXiv:1708.02245v2 below Table 1; fixed central inputs, no uncertainty fit"
+      }
+    },
+    "halo": {
+      "$ref": "#/$defs/Halo",
+      "default": {
+        "scenario": "SHM",
+        "rho_GeV_cm3": 0.3,
+        "v0_kms": 220.0,
+        "vesc_kms": 544.0,
+        "vlab_kms": 232.0
+      }
+    },
+    "applicability": {
+      "default": "ground_state_nuclei_one_body_coherent_Helm",
+      "enum": [
+        "ground_state_nuclei_one_body_coherent_Helm",
+        "archived_one_body_elastic_low_energy"
+      ],
+      "title": "Applicability",
+      "type": "string"
+    },
+    "stability": {
+      "const": "conserved_dark_U1_and_Z2_no_relic_prediction",
+      "default": "conserved_dark_U1_and_Z2_no_relic_prediction",
+      "title": "Stability",
+      "type": "string"
+    }
+  },
+  "title": "HiggsPortalSpec",
+  "type": "object"
+}

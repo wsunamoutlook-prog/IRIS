@@ -1,0 +1,50 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "interface_version": {
+      "const": "1",
+      "default": "1",
+      "title": "Interface Version",
+      "type": "string"
+    },
+    "stage": {
+      "enum": [
+        "model_validation",
+        "amplitude_and_matching",
+        "nuclear_response_and_recoil",
+        "detector_response",
+        "profiled_likelihood",
+        "applicable_constraints"
+      ],
+      "title": "Stage",
+      "type": "string"
+    },
+    "implementation_version": {
+      "minLength": 1,
+      "title": "Implementation Version",
+      "type": "string"
+    },
+    "input_hashes": {
+      "items": {
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Input Hashes",
+      "type": "array"
+    },
+    "payload": {
+      "additionalProperties": true,
+      "title": "Payload",
+      "type": "object"
+    }
+  },
+  "required": [
+    "stage",
+    "implementation_version",
+    "input_hashes",
+    "payload"
+  ],
+  "title": "StageArtifact",
+  "type": "object"
+}

@@ -1,0 +1,129 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "analysis_id": {
+      "default": "synthetic-xe-v1",
+      "title": "Analysis Id",
+      "type": "string"
+    },
+    "inference_tier": {
+      "default": "synthetic_test",
+      "enum": [
+        "synthetic_test",
+        "approximate_recast",
+        "official_reproduction"
+      ],
+      "title": "Inference Tier",
+      "type": "string"
+    },
+    "nuclear_backend": {
+      "default": "helm",
+      "enum": [
+        "helm",
+        "wimpydd_archive"
+      ],
+      "title": "Nuclear Backend",
+      "type": "string"
+    },
+    "target": {
+      "default": "natural_xenon",
+      "enum": [
+        "natural_xenon",
+        "Xe129",
+        "Xe131"
+      ],
+      "title": "Target",
+      "type": "string"
+    },
+    "grammar": {
+      "default": "baseline",
+      "enum": [
+        "baseline",
+        "expanded_elastic"
+      ],
+      "title": "Grammar",
+      "type": "string"
+    },
+    "fit_parameterization": {
+      "default": "fixed_ratios",
+      "enum": [
+        "fixed_ratios",
+        "independent_pn"
+      ],
+      "title": "Fit Parameterization",
+      "type": "string"
+    },
+    "seed": {
+      "default": 20260913,
+      "title": "Seed",
+      "type": "integer"
+    },
+    "max_proposals": {
+      "default": 9,
+      "maximum": 100,
+      "minimum": 1,
+      "title": "Max Proposals",
+      "type": "integer"
+    },
+    "evaluations_per_model": {
+      "default": 80,
+      "maximum": 10000,
+      "minimum": 12,
+      "title": "Evaluations Per Model",
+      "type": "integer"
+    },
+    "max_physics_calls": {
+      "default": 800,
+      "maximum": 100000,
+      "minimum": 1,
+      "title": "Max Physics Calls",
+      "type": "integer"
+    },
+    "model_timeout_seconds": {
+      "default": 30,
+      "exclusiveMinimum": 0,
+      "maximum": 600,
+      "title": "Model Timeout Seconds",
+      "type": "number"
+    },
+    "mode": {
+      "const": "cold_start",
+      "default": "cold_start",
+      "title": "Mode",
+      "type": "string"
+    },
+    "proposal_provider": {
+      "const": "grammar_random",
+      "default": "grammar_random",
+      "title": "Proposal Provider",
+      "type": "string"
+    },
+    "api_budget_usd": {
+      "const": 0,
+      "default": 0,
+      "title": "Api Budget Usd",
+      "type": "integer"
+    },
+    "exposure_kg_day": {
+      "default": 10000,
+      "exclusiveMinimum": 0,
+      "title": "Exposure Kg Day",
+      "type": "number"
+    },
+    "injection_scale": {
+      "default": 0.0,
+      "minimum": 0,
+      "title": "Injection Scale",
+      "type": "number"
+    },
+    "toys": {
+      "default": 30,
+      "maximum": 10000,
+      "minimum": 0,
+      "title": "Toys",
+      "type": "integer"
+    }
+  },
+  "title": "ScanConfig",
+  "type": "object"
+}

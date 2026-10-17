@@ -1,0 +1,91 @@
+AMPLITUDE-FIRST AGENT LOOP — usage and boundaries
+
+Automatic offline loop, with real public LZ inputs and approximate responses:
+
+  .venv/bin/python -m dm_discovery validate --config configs/validation.yaml
+  .venv/bin/python -m dm_discovery amplitude-agent \
+    --config configs/amplitude_agent_mock_20261011.json \
+    --output benchmarks/amplitude_agent_my_run
+
+Use a fresh output directory. Add --resume only for an identical existing run.
+The mock is a deterministic memory-dependent test policy, not an LLM.
+
+The current assistant can instead act as proposer:
+
+  .venv/bin/python -m dm_discovery amplitude-agent \
+    --config configs/amplitude_agent_assistant_20261011.json \
+    --output benchmarks/amplitude_agent_assistant_my_run
+
+This writes round_01/context.json and returns awaiting_assistant_proposal.
+Read that context, author one strict JSON proposal with its round and memory_hash,
+then resume with --proposal /absolute/path/to/proposal.json. The next context
+contains feedback from the completed fits. Existing completed provider jobs and
+fits are never repeated on resume. Assistant proposals and automatic mock calls
+have separate counters and provenance.
+
+Proposal content
+
+Each candidate specifies form, mass_GeV, delta_keV, neutron_ratio, a0, a1,
+mediator_GeV, intermediate_GeV, kappa_GeV, plus a bounded rationale and safe ID.
+Unused exchange fields must be null. The context includes the machine-readable
+proposal schema. For a scalar exchange, a0=1 and a1=0. Polynomial coefficients
+can be signed, including a physical coherent zero. All cards use fixed SHM,
+q_ref=0.25 GeV and a reference coefficient 1e-8 GeV^-2; the likelihood fits the
+common squared amplitude normalization under the existing coupling domain.
+The formal sixteen-direction amplitude grammar is broader than this scored
+scalar-density/O1 subset. Unsupported spin directions are rejected explicitly.
+
+The deterministic evaluator checks the exact free-spin amplitude and F-vector,
+existing trace/cut/finite-energy perturbativity diagnostics, true recoil spectrum,
+energy integration, pinned selected-response kernel, and joint science/prompt/
+delayed Poisson likelihood with the published-prefit ER total constraint.
+It profiles a shared null for each background condition. Candidate-specific
+fits also validate the actual fitted coupling, not just its reference value.
+Evaluator 0.7.2 extends the scalar norm envelope to both proton and neutron
+couplings, and checks the loop expansion at the backward endpoints used by
+that envelope. These remain finite-energy diagnostics, not full S-matrix
+unitarity or UV completion. Previous 0.7.1 runs and their snapshots are kept.
+
+Feedback reports baseline q0, q0 under each declared background stress, the
+selected-count prediction and candidate histogram-cell diagnostic, and the
+XENON1T released-table component plus a missing-response bound. The XENON1T
+diagnostic is evaluated at the LZ best normalization; it is NOT a joint optimum.
+Scalar nucleon F alone does not predict CMS, IceCube or gamma-ray production.
+Their absence is reported, not passed. Complete LZ component PDFs/calibration
+tails remain unavailable to this analysis. No background model is chosen by
+the agent to improve its score.
+
+The minimum of selected stress q0 values is only a sensitivity diagnostic.
+No sqrt(q0) significance, local/global p-value, statistical coverage, discovery
+claim or official reproduction is supplied. Fine-bin signal counts are not
+event-origin probabilities and other-cell counts depend on the chosen binning.
+
+External API entry point (not run in this session)
+
+OpenAI Responses adapter: agent_providers.OpenAIResponsesProvider. It sends one
+JSON-schema request per round, with no tools, uploads, previous_response_id or
+automatic retry; store=false. The documented schema format was checked against:
+https://developers.openai.com/api/docs/guides/structured-outputs?api-mode=responses
+
+To enable later, make a separate configuration selecting kind=openai_responses,
+the exact authorized model, a positive max_api_calls, max_output_tokens and a
+key_env naming a locally configured credential. Use --allow-live-api explicitly.
+There is no default live model. Call/token/context-size limits are operational
+bounds, not a current-price dollar estimate. Credentials and HTTP error bodies
+are not saved. Live availability and external-provider search quality remain
+unverified; this session has zero external API calls.
+
+Persistence
+
+contract.json pins configuration, source, data, response and provider identity.
+journal.jsonl is hash-chained with fsynced reservations before provider/physics/
+profile work. Each job result is immutable and hashed by a completion record.
+Round contexts, proposals, candidate results and memory form a separate chain.
+An unknown interrupted reservation blocks automatic replay; do not delete it
+to reclaim spent budget. A completed artifact written before its completion
+event is recovered without rerunning the job. API reservations consume budget
+conservatively; they are recorded separately from successful responses. If an
+external outcome is unknown, the confirmed-call counter is null, never zero.
+Malformed proposals/numerical
+failures become feedback and never physical exclusions. Failed external calls
+stop the loop and are not automatically retried on resume.

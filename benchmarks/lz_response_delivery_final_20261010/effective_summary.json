@@ -1,0 +1,921 @@
+{
+  "status": "completed_with_experimental_validation_blockers",
+  "source_hash": "57d2d015d3b430713ccdc5529015fce66d4f89564a6becfee689d9af326f037b",
+  "evaluator_version": "deterministic-evaluator-0.6.2",
+  "inference_tier": "approximate_recast",
+  "latents_sha256": "f5590035bb6b7cc0f114063b12003db7d53007eee40e2cc10922201a4c15697a",
+  "response_ER_sha256": "49119e5994020ab0a03fde5490a92a7a45a6fb0b9fc554c7f664cd1871d803da",
+  "response_NR_sha256": "6bcac3cc49b54408d474c8009bd357906b108969602596d0777d2a58757be57a",
+  "dataset_archive_sha256": "c1191aea9ee7935ca1e7a13368227dea8710f5b3bb0433007f88f886073bc91c",
+  "mc_results": [
+    {
+      "kind": "ER",
+      "energy_keV": 10.0,
+      "draws": 300000,
+      "histogram_L1": 0.0392112811797941,
+      "probability_sum": 1.0000000000000002,
+      "passed": true
+    },
+    {
+      "kind": "ER",
+      "energy_keV": 30.0,
+      "draws": 300000,
+      "histogram_L1": 0.02369217941107383,
+      "probability_sum": 1.0000000000000004,
+      "passed": true
+    },
+    {
+      "kind": "ER",
+      "energy_keV": 70.0,
+      "draws": 300000,
+      "histogram_L1": 0.017342097390684943,
+      "probability_sum": 1.0000000000000004,
+      "passed": true
+    },
+    {
+      "kind": "ER",
+      "energy_keV": 100.0,
+      "draws": 300000,
+      "histogram_L1": 0.010703669195989437,
+      "probability_sum": 1.0000000000000004,
+      "passed": true
+    },
+    {
+      "kind": "NR",
+      "energy_keV": 50.0,
+      "draws": 300000,
+      "histogram_L1": 0.03717751809447132,
+      "probability_sum": 1.0,
+      "passed": true
+    },
+    {
+      "kind": "NR",
+      "energy_keV": 150.0,
+      "draws": 300000,
+      "histogram_L1": 0.024612115690605427,
+      "probability_sum": 1.0000000000000002,
+      "passed": true
+    },
+    {
+      "kind": "NR",
+      "energy_keV": 248.0,
+      "draws": 300000,
+      "histogram_L1": 0.020614947487703185,
+      "probability_sum": 1.0,
+      "passed": true
+    },
+    {
+      "kind": "NR",
+      "energy_keV": 269.9,
+      "draws": 300000,
+      "histogram_L1": 0.019073110754037385,
+      "probability_sum": 1.0000000000000002,
+      "passed": true
+    }
+  ],
+  "numerical_checks": [
+    {
+      "kind": "ER",
+      "energies_keV": [
+        60,
+        70,
+        80,
+        90,
+        100
+      ],
+      "max_bin_relative_error_above_1e_minus12": 4.422125779668384e-06,
+      "relative_total_L1": 1.3463432876799168e-07,
+      "passed": true
+    },
+    {
+      "kind": "NR",
+      "energies_keV": [
+        50,
+        150,
+        200,
+        248,
+        269.9,
+        300,
+        350
+      ],
+      "max_bin_relative_error_above_1e_minus12": 6.959410825402301e-11,
+      "relative_total_L1": 1.2999682888726137e-11,
+      "passed": true
+    }
+  ],
+  "bands": [
+    {
+      "kind": "ER",
+      "cdf": 2.8701357373037594e-05,
+      "cdf_equivalent_z": -4.023240956367781,
+      "event_log10_s2": 3.966964,
+      "q10": 4.57062994502531,
+      "median": 4.794824782944029,
+      "q90": 5.028963687347938,
+      "lower_quantile_width_z": -4.732251162801263,
+      "symmetric_quantile_width_z": -4.629579646737347,
+      "quoted_paper_separation": -6.7,
+      "quoted_sigma_definition_confirmed": false,
+      "energy_grid_z_difference": 2.4447057240806203e-06,
+      "flat_energy_endpoint_study": [
+        {
+          "upper_keV": 100.0,
+          "cdf_equivalent_z": -3.9610356746661197
+        },
+        {
+          "upper_keV": 150.0,
+          "cdf_equivalent_z": -4.022429058935044
+        },
+        {
+          "upper_keV": 200.0,
+          "cdf_equivalent_z": -4.023243401073505
+        }
+      ]
+    },
+    {
+      "kind": "NR",
+      "cdf": 0.03226581734779743,
+      "cdf_equivalent_z": -1.848488996764647,
+      "event_log10_s2": 3.966964,
+      "q10": 3.984807971923854,
+      "median": 4.025286551924842,
+      "q90": 4.067215381953321,
+      "lower_quantile_width_z": -1.846491594418896,
+      "symmetric_quantile_width_z": -1.8139960398976447,
+      "quoted_paper_separation": -1.5,
+      "quoted_sigma_definition_confirmed": false,
+      "energy_grid_z_difference": 2.1594348531550622e-10,
+      "flat_energy_endpoint_study": [
+        {
+          "upper_keV": 330.0,
+          "cdf_equivalent_z": -1.8484889965487035
+        },
+        {
+          "upper_keV": 500.0,
+          "cdf_equivalent_z": -1.8484890174431674
+        },
+        {
+          "upper_keV": 700.0,
+          "cdf_equivalent_z": -1.8484890174431674
+        }
+      ]
+    }
+  ],
+  "high_NR_diagnostics": [
+    {
+      "g1": 0.11,
+      "g2": 34.5,
+      "nr_width_scale": 1.0,
+      "raw_ROI_probability": 0.9797117527672041,
+      "roi_times_assumed_0p96": 0.940523282656516,
+      "published_total_efficiency": 0.5,
+      "total_efficiency_not_reproduced": true
+    },
+    {
+      "g1": 0.108,
+      "g2": 33.4,
+      "nr_width_scale": 1.0,
+      "raw_ROI_probability": 0.9932000506090608,
+      "roi_times_assumed_0p96": 0.9534720485846984,
+      "published_total_efficiency": 0.5,
+      "total_efficiency_not_reproduced": true
+    },
+    {
+      "g1": 0.108,
+      "g2": 35.6,
+      "nr_width_scale": 1.0,
+      "raw_ROI_probability": 0.9928454832178509,
+      "roi_times_assumed_0p96": 0.9531316638891368,
+      "published_total_efficiency": 0.5,
+      "total_efficiency_not_reproduced": true
+    },
+    {
+      "g1": 0.112,
+      "g2": 33.4,
+      "nr_width_scale": 1.0,
+      "raw_ROI_probability": 0.9492367414917636,
+      "roi_times_assumed_0p96": 0.911267271832093,
+      "published_total_efficiency": 0.5,
+      "total_efficiency_not_reproduced": true
+    },
+    {
+      "g1": 0.112,
+      "g2": 35.6,
+      "nr_width_scale": 1.0,
+      "raw_ROI_probability": 0.94889180280224,
+      "roi_times_assumed_0p96": 0.9109361306901503,
+      "published_total_efficiency": 0.5,
+      "total_efficiency_not_reproduced": true
+    },
+    {
+      "g1": 0.11,
+      "g2": 34.5,
+      "nr_width_scale": 0.8,
+      "raw_ROI_probability": 0.9798826775309799,
+      "roi_times_assumed_0p96": 0.9406873704297407,
+      "published_total_efficiency": 0.5,
+      "total_efficiency_not_reproduced": true
+    },
+    {
+      "g1": 0.11,
+      "g2": 34.5,
+      "nr_width_scale": 1.2,
+      "raw_ROI_probability": 0.9792899890019259,
+      "roi_times_assumed_0p96": 0.9401183894418488,
+      "published_total_efficiency": 0.5,
+      "total_efficiency_not_reproduced": true
+    }
+  ],
+  "cases": [
+    {
+      "status": "fit_completed",
+      "scenario": "nominal",
+      "mass_GeV": 1000.0,
+      "delta_keV": 300.0,
+      "selected_science_signal": 0.9664555670998245,
+      "conditional_c1s_vH2": 0.00962709644617034,
+      "q0": 1.987624237144928,
+      "local_pvalue": null,
+      "global_pvalue": null,
+      "best_from_null": false,
+      "efficiency_model": "published_anchors",
+      "high_efficiency_width": 10.0,
+      "wilks90_proxy_yield": [
+        0.0,
+        3.5386076999608345
+      ],
+      "conditional_c1s_vH2_interval": [
+        0.0,
+        0.018421313167228937
+      ],
+      "native_coupling_power_inferred_not_explicitly_labeled": true,
+      "expected_science_background_fixed_region": 0.0005893460565383641,
+      "selected_signal_at_c1s_vH2_0p1": 104.27765272890714,
+      "response_extrapolated_above_330_fraction": 1.6549259285641322e-12,
+      "response_last_20keV_fraction": 0.0,
+      "fits": 7,
+      "optimizer_evaluations": 1456,
+      "best_nll": 561.6715850881749,
+      "null_nll": 562.6653972067473,
+      "max_kkt_residual": 3.037044776238451e-05,
+      "rejected_optimizer_attempts": 0,
+      "poisson_deviance": 420.50542573270843,
+      "deviance_pvalue": null,
+      "goodness_of_fit_calibrated": false,
+      "n_parameters": 42,
+      "n_bins": 2856,
+      "dataset_hash": "4df4a9bf4e71957bdf2dbc1ca939b0ffa5e77e63fb644079abce52b9b1947633",
+      "likelihood_hash": "f87c0fe704686e7f74e11f0015b9b5f88d9616036bf949447eafac81ffa58c19",
+      "case": "moment_baseline",
+      "response_hash": "656efc61867c825df27306307fdc64306fa60e7d61fae4fd6c2bd7a85cff65d6",
+      "response_card": {
+        "ER": "7f4adbd15c54f90c5eef89835511de24a346a87f64dee8cafd2f241792c3e77d",
+        "NR": "7f4adbd15c54f90c5eef89835511de24a346a87f64dee8cafd2f241792c3e77d",
+        "version": "lz-latent-recombination-response-0.1.0"
+      },
+      "source_hash": "57d2d015d3b430713ccdc5529015fce66d4f89564a6becfee689d9af326f037b",
+      "evaluator_version": "deterministic-evaluator-0.6.2",
+      "inference_tier": "approximate_recast",
+      "official_reference": {
+        "status": "published_reference_only",
+        "table": "O01s",
+        "table_doi": "10.17182/hepdata.182472.v1/t44",
+        "mass_GeV": 1000.0,
+        "delta_keV": 300.0,
+        "row": {
+          "source_row_1based": 17,
+          "values": {
+            "Mass (GeV)": 1000.0,
+            "Delta (keV)": 300.0,
+            "Upper Limit": 0.016,
+            "Lower Limit": 0.0036,
+            "Median": 0.011,
+            "+1 sigma": 0.012,
+            "-1 sigma": 0.0086,
+            "+2 sigma": 0.015,
+            "-2 sigma": 0.0072,
+            "Local Significance": 3.0
+          }
+        },
+        "interpolation": false,
+        "nll": null,
+        "constraint_decision": null,
+        "global_pvalue": null,
+        "evaluator_version": "lz-published-results-v1.0.0",
+        "dataset_hash": "c1191aea9ee7935ca1e7a13368227dea8710f5b3bb0433007f88f886073bc91c",
+        "inference_tier": null
+      }
+    },
+    {
+      "status": "fit_completed",
+      "scenario": "nominal",
+      "mass_GeV": 1000.0,
+      "delta_keV": 300.0,
+      "selected_science_signal": 0.967056596243989,
+      "conditional_c1s_vH2": 0.009630089478868701,
+      "q0": 2.032844632539536,
+      "local_pvalue": null,
+      "global_pvalue": null,
+      "best_from_null": false,
+      "efficiency_model": "published_anchors",
+      "high_efficiency_width": 10.0,
+      "wilks90_proxy_yield": [
+        0.0,
+        3.5394235349345733
+      ],
+      "conditional_c1s_vH2_interval": [
+        0.0,
+        0.018423436585065685
+      ],
+      "native_coupling_power_inferred_not_explicitly_labeled": true,
+      "expected_science_background_fixed_region": 0.0005566082669023971,
+      "selected_signal_at_c1s_vH2_0p1": 104.27765272890713,
+      "response_extrapolated_above_330_fraction": 1.6549259285641308e-12,
+      "response_last_20keV_fraction": 0.0,
+      "fits": 7,
+      "optimizer_evaluations": 1277,
+      "best_nll": 561.6498400392574,
+      "null_nll": 562.6662623555271,
+      "max_kkt_residual": 1.1791120740178851e-05,
+      "rejected_optimizer_attempts": 0,
+      "poisson_deviance": 420.4619280877123,
+      "deviance_pvalue": null,
+      "goodness_of_fit_calibrated": false,
+      "n_parameters": 42,
+      "n_bins": 2856,
+      "dataset_hash": "4df4a9bf4e71957bdf2dbc1ca939b0ffa5e77e63fb644079abce52b9b1947633",
+      "likelihood_hash": "ce0304235bd40cc800432e338fe166c6682105ee900cff5c2127159c5920aa35",
+      "case": "latent_NR_only",
+      "response_hash": "10c48006138ec0eb5e12ad0826d3b9c003e0ba403cc4c195444b286717755de8",
+      "response_card": {
+        "ER": "7f4adbd15c54f90c5eef89835511de24a346a87f64dee8cafd2f241792c3e77d",
+        "NR": "6bcac3cc49b54408d474c8009bd357906b108969602596d0777d2a58757be57a",
+        "version": "lz-latent-recombination-response-0.1.0"
+      },
+      "source_hash": "57d2d015d3b430713ccdc5529015fce66d4f89564a6becfee689d9af326f037b",
+      "evaluator_version": "deterministic-evaluator-0.6.2",
+      "inference_tier": "approximate_recast",
+      "official_reference": {
+        "status": "published_reference_only",
+        "table": "O01s",
+        "table_doi": "10.17182/hepdata.182472.v1/t44",
+        "mass_GeV": 1000.0,
+        "delta_keV": 300.0,
+        "row": {
+          "source_row_1based": 17,
+          "values": {
+            "Mass (GeV)": 1000.0,
+            "Delta (keV)": 300.0,
+            "Upper Limit": 0.016,
+            "Lower Limit": 0.0036,
+            "Median": 0.011,
+            "+1 sigma": 0.012,
+            "-1 sigma": 0.0086,
+            "+2 sigma": 0.015,
+            "-2 sigma": 0.0072,
+            "Local Significance": 3.0
+          }
+        },
+        "interpolation": false,
+        "nll": null,
+        "constraint_decision": null,
+        "global_pvalue": null,
+        "evaluator_version": "lz-published-results-v1.0.0",
+        "dataset_hash": "c1191aea9ee7935ca1e7a13368227dea8710f5b3bb0433007f88f886073bc91c",
+        "inference_tier": null
+      }
+    },
+    {
+      "status": "fit_completed",
+      "scenario": "nominal",
+      "mass_GeV": 1000.0,
+      "delta_keV": 300.0,
+      "selected_science_signal": 1.7485465902049307e-17,
+      "conditional_c1s_vH2": 4.094896987173255e-11,
+      "q0": 0.0,
+      "local_pvalue": null,
+      "global_pvalue": null,
+      "best_from_null": false,
+      "efficiency_model": "published_anchors",
+      "high_efficiency_width": 10.0,
+      "wilks90_proxy_yield": [
+        0.0,
+        1.3922659911592
+      ],
+      "conditional_c1s_vH2_interval": [
+        0.0,
+        0.01155488118218939
+      ],
+      "native_coupling_power_inferred_not_explicitly_labeled": true,
+      "expected_science_background_fixed_region": 0.22401267157157265,
+      "selected_signal_at_c1s_vH2_0p1": 104.27765272890714,
+      "response_extrapolated_above_330_fraction": 1.6549259285641322e-12,
+      "response_last_20keV_fraction": 0.0,
+      "fits": 7,
+      "optimizer_evaluations": 868,
+      "best_nll": 575.2408200205568,
+      "null_nll": 575.2408200205568,
+      "max_kkt_residual": 2.1401074957072552e-05,
+      "rejected_optimizer_attempts": 2,
+      "poisson_deviance": 447.65009739115396,
+      "deviance_pvalue": null,
+      "goodness_of_fit_calibrated": false,
+      "n_parameters": 42,
+      "n_bins": 2856,
+      "dataset_hash": "4df4a9bf4e71957bdf2dbc1ca939b0ffa5e77e63fb644079abce52b9b1947633",
+      "likelihood_hash": "d3c33b8e78466ce58ebe3997057b25a088f6f6b9be5f0ad944151ec7b96df355",
+      "case": "latent_ER_only"
+    },
+    {
+      "status": "fit_completed",
+      "scenario": "nominal",
+      "mass_GeV": 1000.0,
+      "delta_keV": 300.0,
+      "selected_science_signal": 0.0,
+      "conditional_c1s_vH2": 0.0,
+      "q0": 0.0,
+      "local_pvalue": null,
+      "global_pvalue": null,
+      "best_from_null": true,
+      "efficiency_model": "published_anchors",
+      "high_efficiency_width": 10.0,
+      "wilks90_proxy_yield": [
+        0.0,
+        1.3943618701609013
+      ],
+      "conditional_c1s_vH2_interval": [
+        0.0,
+        0.011563575111978797
+      ],
+      "native_coupling_power_inferred_not_explicitly_labeled": true,
+      "expected_science_background_fixed_region": 0.22401799889448815,
+      "selected_signal_at_c1s_vH2_0p1": 104.27765272890713,
+      "response_extrapolated_above_330_fraction": 1.6549259285641308e-12,
+      "response_last_20keV_fraction": 0.0,
+      "fits": 6,
+      "optimizer_evaluations": 1226,
+      "best_nll": 575.2483093032528,
+      "null_nll": 575.2483093032528,
+      "max_kkt_residual": 1.6224772423800715e-05,
+      "rejected_optimizer_attempts": 1,
+      "poisson_deviance": 447.66514091661793,
+      "deviance_pvalue": null,
+      "goodness_of_fit_calibrated": false,
+      "n_parameters": 42,
+      "n_bins": 2856,
+      "dataset_hash": "4df4a9bf4e71957bdf2dbc1ca939b0ffa5e77e63fb644079abce52b9b1947633",
+      "likelihood_hash": "9aa787167c4c029eff175a970ee0dfdf18292a1400085e5ffe68920c8f36d897",
+      "case": "latent_both",
+      "response_hash": "5ee3d1017395a00bd8d8c360f91e5e94b0c4d3bffbdbfd2fdbca13ed39a60cb1",
+      "response_card": {
+        "ER": "49119e5994020ab0a03fde5490a92a7a45a6fb0b9fc554c7f664cd1871d803da",
+        "NR": "6bcac3cc49b54408d474c8009bd357906b108969602596d0777d2a58757be57a",
+        "version": "lz-latent-recombination-response-0.1.0"
+      },
+      "source_hash": "57d2d015d3b430713ccdc5529015fce66d4f89564a6becfee689d9af326f037b",
+      "evaluator_version": "deterministic-evaluator-0.6.2",
+      "inference_tier": "approximate_recast",
+      "official_reference": {
+        "status": "published_reference_only",
+        "table": "O01s",
+        "table_doi": "10.17182/hepdata.182472.v1/t44",
+        "mass_GeV": 1000.0,
+        "delta_keV": 300.0,
+        "row": {
+          "source_row_1based": 17,
+          "values": {
+            "Mass (GeV)": 1000.0,
+            "Delta (keV)": 300.0,
+            "Upper Limit": 0.016,
+            "Lower Limit": 0.0036,
+            "Median": 0.011,
+            "+1 sigma": 0.012,
+            "-1 sigma": 0.0086,
+            "+2 sigma": 0.015,
+            "-2 sigma": 0.0072,
+            "Local Significance": 3.0
+          }
+        },
+        "interpolation": false,
+        "nll": null,
+        "constraint_decision": null,
+        "global_pvalue": null,
+        "evaluator_version": "lz-published-results-v1.0.0",
+        "dataset_hash": "c1191aea9ee7935ca1e7a13368227dea8710f5b3bb0433007f88f886073bc91c",
+        "inference_tier": null
+      }
+    },
+    {
+      "status": "fit_completed",
+      "scenario": "nominal",
+      "mass_GeV": 1000.0,
+      "delta_keV": 200.0,
+      "selected_science_signal": 1.89364387701854,
+      "conditional_c1s_vH2": 0.0015558184293604717,
+      "q0": 0.9646630375714267,
+      "local_pvalue": null,
+      "global_pvalue": null,
+      "best_from_null": false,
+      "efficiency_model": "published_anchors",
+      "high_efficiency_width": 10.0,
+      "wilks90_proxy_yield": [
+        0.0,
+        7.038103247687003
+      ],
+      "conditional_c1s_vH2_interval": [
+        0.0,
+        0.0029994220125810814
+      ],
+      "native_coupling_power_inferred_not_explicitly_labeled": true,
+      "expected_science_background_fixed_region": 0.21681551670209867,
+      "selected_signal_at_c1s_vH2_0p1": 7823.128875978108,
+      "response_extrapolated_above_330_fraction": 3.210325618735608e-13,
+      "response_last_20keV_fraction": 0.0,
+      "fits": 9,
+      "optimizer_evaluations": 2056,
+      "best_nll": 574.765977784467,
+      "null_nll": 575.2483093032528,
+      "max_kkt_residual": 2.5037393497281957e-06,
+      "rejected_optimizer_attempts": 0,
+      "poisson_deviance": 446.69428318429124,
+      "deviance_pvalue": null,
+      "goodness_of_fit_calibrated": false,
+      "n_parameters": 42,
+      "n_bins": 2856,
+      "dataset_hash": "4df4a9bf4e71957bdf2dbc1ca939b0ffa5e77e63fb644079abce52b9b1947633",
+      "likelihood_hash": "71d92bbbfa8f4c3aa8dcbcd0d0e0947dd45f82462c511718329a1864fe2c2d1a",
+      "case": "latent_both_delta200",
+      "response_hash": "5ee3d1017395a00bd8d8c360f91e5e94b0c4d3bffbdbfd2fdbca13ed39a60cb1",
+      "response_card": {
+        "ER": "49119e5994020ab0a03fde5490a92a7a45a6fb0b9fc554c7f664cd1871d803da",
+        "NR": "6bcac3cc49b54408d474c8009bd357906b108969602596d0777d2a58757be57a",
+        "version": "lz-latent-recombination-response-0.1.0"
+      },
+      "source_hash": "57d2d015d3b430713ccdc5529015fce66d4f89564a6becfee689d9af326f037b",
+      "evaluator_version": "deterministic-evaluator-0.6.2",
+      "inference_tier": "approximate_recast",
+      "official_reference": {
+        "status": "published_reference_only",
+        "table": "O01s",
+        "table_doi": "10.17182/hepdata.182472.v1/t44",
+        "mass_GeV": 1000.0,
+        "delta_keV": 200.0,
+        "row": {
+          "source_row_1based": 11,
+          "values": {
+            "Mass (GeV)": 1000.0,
+            "Delta (keV)": 200.0,
+            "Upper Limit": 0.0023,
+            "Lower Limit": 0.0,
+            "Median": 0.0015,
+            "+1 sigma": 0.002,
+            "-1 sigma": 0.0011,
+            "+2 sigma": 0.0025,
+            "-2 sigma": 0.00084,
+            "Local Significance": 2.7
+          }
+        },
+        "interpolation": false,
+        "nll": null,
+        "constraint_decision": null,
+        "global_pvalue": null,
+        "evaluator_version": "lz-published-results-v1.0.0",
+        "dataset_hash": "c1191aea9ee7935ca1e7a13368227dea8710f5b3bb0433007f88f886073bc91c",
+        "inference_tier": null
+      }
+    },
+    {
+      "status": "fit_completed",
+      "scenario": "nominal",
+      "mass_GeV": 1000.0,
+      "delta_keV": 350.0,
+      "selected_science_signal": 0.0,
+      "conditional_c1s_vH2": 0.0,
+      "q0": 0.0,
+      "local_pvalue": null,
+      "global_pvalue": null,
+      "best_from_null": false,
+      "efficiency_model": "published_anchors",
+      "high_efficiency_width": 10.0,
+      "wilks90_proxy_yield": [
+        0.0,
+        2.3908327357141674
+      ],
+      "conditional_c1s_vH2_interval": [
+        0.0,
+        0.3915071134254966
+      ],
+      "native_coupling_power_inferred_not_explicitly_labeled": true,
+      "expected_science_background_fixed_region": 0.22401813220540034,
+      "selected_signal_at_c1s_vH2_0p1": 0.1559803458748806,
+      "response_extrapolated_above_330_fraction": 4.995493967630048e-11,
+      "response_last_20keV_fraction": 0.0,
+      "fits": 7,
+      "optimizer_evaluations": 1303,
+      "best_nll": 575.2483093032603,
+      "null_nll": 575.2483093032603,
+      "max_kkt_residual": 2.3283012636543532e-05,
+      "rejected_optimizer_attempts": 0,
+      "poisson_deviance": 447.6651410977873,
+      "deviance_pvalue": null,
+      "goodness_of_fit_calibrated": false,
+      "n_parameters": 42,
+      "n_bins": 2856,
+      "dataset_hash": "4df4a9bf4e71957bdf2dbc1ca939b0ffa5e77e63fb644079abce52b9b1947633",
+      "likelihood_hash": "2e4ba694911f1ded7a2f0d7791120ed4d3fd59764745e9658d3bfde451df5276",
+      "case": "latent_both_delta350",
+      "response_hash": "5ee3d1017395a00bd8d8c360f91e5e94b0c4d3bffbdbfd2fdbca13ed39a60cb1",
+      "response_card": {
+        "ER": "49119e5994020ab0a03fde5490a92a7a45a6fb0b9fc554c7f664cd1871d803da",
+        "NR": "6bcac3cc49b54408d474c8009bd357906b108969602596d0777d2a58757be57a",
+        "version": "lz-latent-recombination-response-0.1.0"
+      },
+      "source_hash": "57d2d015d3b430713ccdc5529015fce66d4f89564a6becfee689d9af326f037b",
+      "evaluator_version": "deterministic-evaluator-0.6.2",
+      "inference_tier": "approximate_recast",
+      "official_reference": {
+        "status": "published_reference_only",
+        "table": "O01s",
+        "table_doi": "10.17182/hepdata.182472.v1/t44",
+        "mass_GeV": 1000.0,
+        "delta_keV": 350.0,
+        "row": {
+          "source_row_1based": 19,
+          "values": {
+            "Mass (GeV)": 1000.0,
+            "Delta (keV)": 350.0,
+            "Upper Limit": 0.14,
+            "Lower Limit": 0.04,
+            "Median": 0.098,
+            "+1 sigma": 0.11,
+            "-1 sigma": 0.077,
+            "+2 sigma": 0.13,
+            "-2 sigma": 0.07,
+            "Local Significance": 3.3
+          }
+        },
+        "interpolation": false,
+        "nll": null,
+        "constraint_decision": null,
+        "global_pvalue": null,
+        "evaluator_version": "lz-published-results-v1.0.0",
+        "dataset_hash": "c1191aea9ee7935ca1e7a13368227dea8710f5b3bb0433007f88f886073bc91c",
+        "inference_tier": null
+      }
+    },
+    {
+      "status": "fit_completed",
+      "scenario": "nominal",
+      "mass_GeV": 1000.0,
+      "delta_keV": 300.0,
+      "selected_science_signal": 0.0,
+      "conditional_c1s_vH2": 0.0,
+      "q0": 0.0,
+      "local_pvalue": null,
+      "global_pvalue": null,
+      "best_from_null": true,
+      "efficiency_model": "published_anchors",
+      "high_efficiency_width": 5.0,
+      "wilks90_proxy_yield": [
+        0.0,
+        1.3964205111716306
+      ],
+      "conditional_c1s_vH2_interval": [
+        0.0,
+        0.011568001473342493
+      ],
+      "native_coupling_power_inferred_not_explicitly_labeled": true,
+      "expected_science_background_fixed_region": 0.2240112213491391,
+      "selected_signal_at_c1s_vH2_0p1": 104.35170484680238,
+      "response_extrapolated_above_330_fraction": 2.8107822843204996e-37,
+      "response_last_20keV_fraction": 0.0,
+      "fits": 7,
+      "optimizer_evaluations": 1335,
+      "best_nll": 575.2483302304302,
+      "null_nll": 575.2483302304302,
+      "max_kkt_residual": 4.610828737838801e-05,
+      "rejected_optimizer_attempts": 2,
+      "poisson_deviance": 447.665180166896,
+      "deviance_pvalue": null,
+      "goodness_of_fit_calibrated": false,
+      "n_parameters": 42,
+      "n_bins": 2856,
+      "dataset_hash": "4df4a9bf4e71957bdf2dbc1ca939b0ffa5e77e63fb644079abce52b9b1947633",
+      "likelihood_hash": "b606e717465391626d84d213c6a4ba124ddb049c2f27429a0ec3d27a233350b7",
+      "case": "upper_efficiency_width5",
+      "response_hash": "5ee3d1017395a00bd8d8c360f91e5e94b0c4d3bffbdbfd2fdbca13ed39a60cb1",
+      "response_card": {
+        "ER": "49119e5994020ab0a03fde5490a92a7a45a6fb0b9fc554c7f664cd1871d803da",
+        "NR": "6bcac3cc49b54408d474c8009bd357906b108969602596d0777d2a58757be57a",
+        "version": "lz-latent-recombination-response-0.1.0"
+      },
+      "source_hash": "57d2d015d3b430713ccdc5529015fce66d4f89564a6becfee689d9af326f037b",
+      "evaluator_version": "deterministic-evaluator-0.6.2",
+      "inference_tier": "approximate_recast",
+      "official_reference": {
+        "status": "published_reference_only",
+        "table": "O01s",
+        "table_doi": "10.17182/hepdata.182472.v1/t44",
+        "mass_GeV": 1000.0,
+        "delta_keV": 300.0,
+        "row": {
+          "source_row_1based": 17,
+          "values": {
+            "Mass (GeV)": 1000.0,
+            "Delta (keV)": 300.0,
+            "Upper Limit": 0.016,
+            "Lower Limit": 0.0036,
+            "Median": 0.011,
+            "+1 sigma": 0.012,
+            "-1 sigma": 0.0086,
+            "+2 sigma": 0.015,
+            "-2 sigma": 0.0072,
+            "Local Significance": 3.0
+          }
+        },
+        "interpolation": false,
+        "nll": null,
+        "constraint_decision": null,
+        "global_pvalue": null,
+        "evaluator_version": "lz-published-results-v1.0.0",
+        "dataset_hash": "c1191aea9ee7935ca1e7a13368227dea8710f5b3bb0433007f88f886073bc91c",
+        "inference_tier": null
+      }
+    },
+    {
+      "status": "fit_completed",
+      "scenario": "nominal",
+      "mass_GeV": 1000.0,
+      "delta_keV": 300.0,
+      "selected_science_signal": 0.0,
+      "conditional_c1s_vH2": 0.0,
+      "q0": 0.0,
+      "local_pvalue": null,
+      "global_pvalue": null,
+      "best_from_null": true,
+      "efficiency_model": "published_anchors",
+      "high_efficiency_width": 20.0,
+      "wilks90_proxy_yield": [
+        0.0,
+        1.3870568306750264
+      ],
+      "conditional_c1s_vH2_interval": [
+        0.0,
+        0.011555308637567423
+      ],
+      "native_coupling_power_inferred_not_explicitly_labeled": true,
+      "expected_science_background_fixed_region": 0.2240007150716328,
+      "selected_signal_at_c1s_vH2_0p1": 103.87981219938756,
+      "response_extrapolated_above_330_fraction": 9.693423096150004e-06,
+      "response_last_20keV_fraction": 1.5046583133456557e-100,
+      "fits": 5,
+      "optimizer_evaluations": 1014,
+      "best_nll": 575.247851049631,
+      "null_nll": 575.247851049631,
+      "max_kkt_residual": 4.087693387289093e-05,
+      "rejected_optimizer_attempts": 0,
+      "poisson_deviance": 447.6642251705685,
+      "deviance_pvalue": null,
+      "goodness_of_fit_calibrated": false,
+      "n_parameters": 42,
+      "n_bins": 2856,
+      "dataset_hash": "4df4a9bf4e71957bdf2dbc1ca939b0ffa5e77e63fb644079abce52b9b1947633",
+      "likelihood_hash": "24992f738c66d75bf030fec5124d1abbab7b4103b3a1f628918fee8046a1cf97",
+      "case": "upper_efficiency_width20",
+      "response_hash": "5ee3d1017395a00bd8d8c360f91e5e94b0c4d3bffbdbfd2fdbca13ed39a60cb1",
+      "response_card": {
+        "ER": "49119e5994020ab0a03fde5490a92a7a45a6fb0b9fc554c7f664cd1871d803da",
+        "NR": "6bcac3cc49b54408d474c8009bd357906b108969602596d0777d2a58757be57a",
+        "version": "lz-latent-recombination-response-0.1.0"
+      },
+      "source_hash": "57d2d015d3b430713ccdc5529015fce66d4f89564a6becfee689d9af326f037b",
+      "evaluator_version": "deterministic-evaluator-0.6.2",
+      "inference_tier": "approximate_recast",
+      "official_reference": {
+        "status": "published_reference_only",
+        "table": "O01s",
+        "table_doi": "10.17182/hepdata.182472.v1/t44",
+        "mass_GeV": 1000.0,
+        "delta_keV": 300.0,
+        "row": {
+          "source_row_1based": 17,
+          "values": {
+            "Mass (GeV)": 1000.0,
+            "Delta (keV)": 300.0,
+            "Upper Limit": 0.016,
+            "Lower Limit": 0.0036,
+            "Median": 0.011,
+            "+1 sigma": 0.012,
+            "-1 sigma": 0.0086,
+            "+2 sigma": 0.015,
+            "-2 sigma": 0.0072,
+            "Local Significance": 3.0
+          }
+        },
+        "interpolation": false,
+        "nll": null,
+        "constraint_decision": null,
+        "global_pvalue": null,
+        "evaluator_version": "lz-published-results-v1.0.0",
+        "dataset_hash": "c1191aea9ee7935ca1e7a13368227dea8710f5b3bb0433007f88f886073bc91c",
+        "inference_tier": null
+      }
+    }
+  ],
+  "kernel_evaluations": {
+    "ER": 2,
+    "NR": 10
+  },
+  "profile_fits": 58,
+  "optimizer_evaluations": 11392,
+  "case_failures": 0,
+  "independent_GetQuanta_calls": 2400000,
+  "statistical_calibration_toys": 0,
+  "llm_calls": 0,
+  "local_pvalue": null,
+  "global_pvalue": null,
+  "official_reproduction": false,
+  "wall_seconds": 1068.6790249347687,
+  "validation_tests": {
+    "failed": 0,
+    "official_reproduction": "blocked",
+    "passed": 436,
+    "skipped": 0,
+    "source_hash": "57d2d015d3b430713ccdc5529015fce66d4f89564a6becfee689d9af326f037b",
+    "status": "passed",
+    "tests": 436,
+    "unsupported": [
+      "natural-Xe archive completion",
+      "high-energy LZ reproduction",
+      "general UV grammar",
+      "LLM-guided comparison"
+    ]
+  },
+  "original_failed_cases": [
+    {
+      "case": "latent_ER_only",
+      "status": "numerical_or_input_failure",
+      "reason": "Profile failed: optimizer_not_converged KKT=5.84678200024058e-05",
+      "nll": null,
+      "inference_tier": "approximate_recast",
+      "source_hash": "57d2d015d3b430713ccdc5529015fce66d4f89564a6becfee689d9af326f037b",
+      "evaluator_version": "deterministic-evaluator-0.6.2",
+      "response_hash": "d6bae274e9cbcebd208dec951735a077d285d99b69ac72fd6f092b9fd630c1cb",
+      "global_pvalue": null
+    }
+  ],
+  "recovery": {
+    "result": {
+      "status": "fit_completed",
+      "scenario": "nominal",
+      "mass_GeV": 1000.0,
+      "delta_keV": 300.0,
+      "selected_science_signal": 1.7485465902049307e-17,
+      "conditional_c1s_vH2": 4.094896987173255e-11,
+      "q0": 0.0,
+      "local_pvalue": null,
+      "global_pvalue": null,
+      "best_from_null": false,
+      "efficiency_model": "published_anchors",
+      "high_efficiency_width": 10.0,
+      "wilks90_proxy_yield": [
+        0.0,
+        1.3922659911592
+      ],
+      "conditional_c1s_vH2_interval": [
+        0.0,
+        0.01155488118218939
+      ],
+      "native_coupling_power_inferred_not_explicitly_labeled": true,
+      "expected_science_background_fixed_region": 0.22401267157157265,
+      "selected_signal_at_c1s_vH2_0p1": 104.27765272890714,
+      "response_extrapolated_above_330_fraction": 1.6549259285641322e-12,
+      "response_last_20keV_fraction": 0.0,
+      "fits": 7,
+      "optimizer_evaluations": 868,
+      "best_nll": 575.2408200205568,
+      "null_nll": 575.2408200205568,
+      "max_kkt_residual": 2.1401074957072552e-05,
+      "rejected_optimizer_attempts": 2,
+      "poisson_deviance": 447.65009739115396,
+      "deviance_pvalue": null,
+      "goodness_of_fit_calibrated": false,
+      "n_parameters": 42,
+      "n_bins": 2856,
+      "dataset_hash": "4df4a9bf4e71957bdf2dbc1ca939b0ffa5e77e63fb644079abce52b9b1947633",
+      "likelihood_hash": "d3c33b8e78466ce58ebe3997057b25a088f6f6b9be5f0ad944151ec7b96df355"
+    },
+    "recovered_case": "latent_ER_only",
+    "original_run": "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/benchmarks/lz_response_refinement_20261010",
+    "source_hash": "57d2d015d3b430713ccdc5529015fce66d4f89564a6becfee689d9af326f037b",
+    "evaluator_version": "deterministic-evaluator-0.6.2",
+    "inference_tier": "approximate_recast",
+    "response_hash": "d6bae274e9cbcebd208dec951735a077d285d99b69ac72fd6f092b9fd630c1cb",
+    "coordinate_objective_calls": 48,
+    "likelihood_unchanged_except_initial_values": true,
+    "original_failure_preserved": true,
+    "global_pvalue": null,
+    "official_reproduction": false
+  },
+  "rejected_profile_attempts": 8
+}

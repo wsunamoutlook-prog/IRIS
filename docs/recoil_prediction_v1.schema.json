@@ -1,0 +1,75 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "differential_rate": {
+      "items": {
+        "type": "number"
+      },
+      "title": "Differential Rate",
+      "type": "array"
+    },
+    "model_id": {
+      "title": "Model Id",
+      "type": "string"
+    },
+    "origin": {
+      "enum": [
+        "amplitude",
+        "lagrangian",
+        "nr_eft",
+        "synthetic"
+      ],
+      "title": "Origin",
+      "type": "string"
+    },
+    "outside_rate_per_kg_day": {
+      "minimum": 0,
+      "title": "Outside Rate Per Kg Day",
+      "type": "number"
+    },
+    "outside_support_evidence": {
+      "title": "Outside Support Evidence",
+      "type": "string"
+    },
+    "physics_metadata": {
+      "additionalProperties": true,
+      "title": "Physics Metadata",
+      "type": "object"
+    },
+    "target_id": {
+      "title": "Target Id",
+      "type": "string"
+    },
+    "true_energy_edges_keV": {
+      "items": {
+        "type": "number"
+      },
+      "title": "True Energy Edges Kev",
+      "type": "array"
+    },
+    "units": {
+      "const": "events_per_kg_day_keV",
+      "title": "Units",
+      "type": "string"
+    },
+    "within_bin_convention": {
+      "const": "piecewise_constant_differential_rate",
+      "title": "Within Bin Convention",
+      "type": "string"
+    }
+  },
+  "required": [
+    "model_id",
+    "target_id",
+    "origin",
+    "true_energy_edges_keV",
+    "differential_rate",
+    "units",
+    "within_bin_convention",
+    "outside_rate_per_kg_day",
+    "outside_support_evidence",
+    "physics_metadata"
+  ],
+  "title": "RecoilPrediction",
+  "type": "object"
+}

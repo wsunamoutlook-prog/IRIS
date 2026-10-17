@@ -1,0 +1,65 @@
+{
+  "version": "sm-comparison-1.0.0",
+  "evaluator_version": "deterministic-evaluator-0.12.0",
+  "source_hash": "65c6813ebc3a217aac53dcdb8c48675c413120e420d048e24eb1e7a02d5035fe",
+  "event_hash": "77ee32d20a94dae39bb97e89ea7791acf0f45734a02383f5e50351ee1e4e0429",
+  "neutron_manifest_sha256": "37e05e31f67c91a9645ec2509a24784f24515c303dcdaaa24c70b3fcf40c7877",
+  "atmo_manifest_sha256": "962f4b769f55b4a89685f3147271e90fa4e88c93f5c7b38e460e6583ab5fd20d",
+  "preservation_sha256": "a56278d526d9e5c56820166b15f9b0072a65128300b49ff15c9d4c567bd2c838",
+  "observation_counts": {
+    "science": 1710,
+    "prompt": 66,
+    "delayed": 55,
+    "AC_UDT": 3,
+    "MSSI_disjoint": 25
+  },
+  "scenarios": {
+    "reference": {
+      "legacy_neutron": true
+    },
+    "neutron_tagged": {},
+    "neutron_untagged_stress": {
+      "no_tag": true
+    },
+    "neutron_multiscatter_alternative": {
+      "ms": true
+    },
+    "joint_SM": {
+      "atmo_free": true,
+      "split": true
+    },
+    "joint_SM_EC08": {
+      "atmo_free": true,
+      "split": true,
+      "high": 0.8
+    },
+    "joint_SM_EC10": {
+      "atmo_free": true,
+      "split": true,
+      "high": 1.0
+    },
+    "joint_SM_MSSI2": {
+      "atmo_free": true,
+      "split": true,
+      "transfer": 2.0
+    },
+    "joint_SM_control_contamination": {
+      "atmo_free": true,
+      "split": true,
+      "contamination": true
+    }
+  },
+  "labels": {
+    "candidate_01": "A14",
+    "candidate_02": "AA",
+    "candidate_03": "A14_A2",
+    "candidate_04": "A14_A8"
+  },
+  "max_profile_starts": 90,
+  "local_pvalue": null,
+  "global_pvalue": null,
+  "inference_tier": "approximate_recast",
+  "official_reproduction": false,
+  "atmospheric_caveat": "published DUNE table site label unresolved (Fermilab vs SURF), not certified LZ flux",
+  "detector_caveat": "shared conditional moment response, official rare tails/energy-dependent selection missing"
+}

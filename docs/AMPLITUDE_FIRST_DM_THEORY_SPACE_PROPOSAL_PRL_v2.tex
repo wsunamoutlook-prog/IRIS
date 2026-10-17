@@ -1,0 +1,548 @@
+\documentclass[aps,prl,twocolumn,nofootinbib]{revtex4-2}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs}
+\usepackage[bookmarks=false,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newcommand{\M}{\mathcal M}
+\newcommand{\A}{\mathcal A}
+\newcommand{\T}{\mathfrak T}
+\newcommand{\Sp}{\mathrm S}
+\newcommand{\Ps}{\mathrm P}
+\newcommand{\Ve}{\mathrm V}
+\newcommand{\Ax}{\mathrm A}
+\newcommand{\gdot}[1]{\gamma\!\cdot\!#1}
+
+\begin{document}
+\title{An Amplitude-First Theory Space for Spin-0 and Spin-$\frac12$ Dark Matter--Nucleon Scattering}
+\date{23 September 2026}
+\begin{abstract}
+We propose to generate theories of dark matter--nucleon scattering by specifying
+physical external particle states and constructing their allowed on-shell
+$2\to2$ amplitudes. The central object is a spin-covariant reduced amplitude,
+$\M_C=\sum_a F_a(s,t)\A_a^{(C)}$. This document derives the expansion from
+Poincar\'e invariance and massive-little-group representation theory, gives
+explicit covariant choices for all four generic scalar--nucleon and sixteen
+generic fermion--nucleon spin structures, and separates generic amplitudes
+from local contact amplitudes. It then defines a controlled hierarchy of
+coefficient functions: contact constants, derivative expansions, factorized
+exchange poles, and eventually loop form factors. The construction ends with
+a precise definition of the theory space. No nuclear, detector, experimental,
+or statistical analysis is undertaken here.
+\end{abstract}
+\maketitle
+
+\section{Question, scope, and guiding distinction}
+
+Our question is: \emph{what on-shell scattering amplitudes are allowed for a
+massive spin-0 or spin-$\tfrac12$ dark particle scattering from a massive
+spin-$\tfrac12$ nucleon?} An off-shell Lagrangian is one possible later
+interpretation of such an amplitude. We instead use the amplitude as the
+initial coordinate system for the search.
+
+This choice makes the physical content of each proposal easier to identify.
+We specify external masses, spins, and massive-little-group covariance before
+writing interactions, so independent on-shell tensors label distinct
+scattering structures. In a Lagrangian scan, integration by parts, equations
+of motion, Fierz identities, and field redefinitions can make different
+operators yield the same amplitude; a short operator menu may also omit
+allowed spin or momentum dependence. An amplitude basis avoids such
+duplication and displays interference and candidate factorization channels.
+Following Arkani-Hamed, Huang, and Huang, we organize couplings by
+particle-state covariance and use locality and unitarity to test their
+consistent assembly \cite{AHH,Durieux,ShadmiWeiss}. This yields a more
+transparent \emph{search space}, not information beyond a complete
+Lagrangian theory. The coefficient functions and any Standard Model or
+ultraviolet embedding still require dynamical input.
+
+There are two logically distinct tasks:
+\begin{enumerate}
+\item Determine the finite set of independent \emph{spin structures} allowed
+by the external states and Poincar\'e covariance.
+\item Specify the scalar \emph{dynamical functions} multiplying those
+structures. Poincar\'e symmetry does not determine these functions.
+\end{enumerate}
+This distinction is what we mean by an \emph{amplitude-first theory space}.
+The proposal is restricted to four-dimensional approximately Minkowski
+scattering and massive external states. It does not assert that every
+Poincar\'e-covariant expression has a consistent ultraviolet completion.
+
+\section{External states and Poincar\'e invariance}
+
+\subsection{The channel and its kinematics}
+
+Label a channel by $C=(\chi_a,N\to\chi_b,N)$ and write
+\begin{equation}
+ \chi_a(p_1)+N(p_2)\longrightarrow\chi_b(p_3)+N(p_4),
+ \qquad N\in\{p,n\}.
+ \label{eq:channel}
+\end{equation}
+The nucleon has mass $m_N>0$ and spin $\tfrac12$. Both dark states have the
+same chosen spin $s_\chi\in\{0,\tfrac12\}$, with positive masses $m_a,m_b$.
+Elastic scattering has $a=b$ and $m_a=m_b$; an inelastic transition has
+$a\ne b$ and $\delta=m_b-m_a$, of either sign. Proton and neutron are
+separate channels and may have separate dynamics. Species identity,
+self-conjugacy, and dark-sector charges are additional labels; mass and spin
+alone do not encode them.
+
+The external states obey
+\begin{equation}
+ \begin{aligned}
+ p_1^2&=m_a^2,\quad p_3^2=m_b^2,\quad
+ p_2^2=p_4^2=m_N^2,\\
+ p_i^0&>0,\qquad p_1+p_2=p_3+p_4 .
+ \end{aligned}\label{eq:onshell}
+\end{equation}
+With metric $(+,-,-,-)$, define
+\begin{equation}
+ \begin{aligned}
+ s&=(p_1+p_2)^2,\quad t=(p_1-p_3)^2,\\
+ u&=(p_1-p_4)^2,\\
+ s+t+u&=m_a^2+m_b^2+2m_N^2 .
+ \end{aligned}\label{eq:stu}
+\end{equation}
+For fixed masses, only two of $s,t,u$ are independent. The physical
+two-body region requires $s\geq\max\{(m_a+m_N)^2,(m_b+m_N)^2\}$ and the
+usual angle-dependent bounds on $t$. The expansion below is understood on
+the generic, non-collinear interior of that region and by continuation where
+needed. Special points can have an accidentally lower rank.
+
+\subsection{What Poincar\'e invariance actually says}
+
+Normalize one-particle states by
+\begin{equation}
+ \langle p',\sigma'|p,\sigma\rangle
+ =2E_{\boldsymbol p}(2\pi)^3\delta^{(3)}(\boldsymbol p'-\boldsymbol p)
+ \delta_{\sigma'\sigma}.
+\end{equation}
+The S-matrix operator must obey
+\begin{equation}
+ U(a,\Lambda)S U(a,\Lambda)^{-1}=S,
+ \qquad [S,P^\mu]=[S,J^{\mu\nu}]=0. \label{eq:poincare}
+\end{equation}
+Translation invariance gives the momentum-conservation delta function.
+Writing $S=1+iT$, define the \emph{reduced} amplitude by
+\begin{equation}
+ \langle f|iT|i\rangle
+ =i(2\pi)^4\delta^{(4)}(p_1+p_2-p_3-p_4)
+ \M^{\sigma_3\sigma_4}{}_{\sigma_1\sigma_2}(p_i). \label{eq:reduced}
+\end{equation}
+In four spacetime dimensions, $\M$ has mass dimension zero with these
+relativistic external-state conventions.
+
+The operator $S$ is invariant, but a particular spin-resolved number
+$\M^{\sigma_3\sigma_4}{}_{\sigma_1\sigma_2}$ is \emph{not} separately a
+Lorentz scalar. A massive one-particle state transforms through its Wigner
+rotation,
+\begin{equation}
+ U(\Lambda)|p,\sigma\rangle
+ =\sum_{\sigma'}D^{(s)}_{\sigma'\sigma}
+ \bigl(W(\Lambda,p)\bigr)|\Lambda p,\sigma'\rangle.
+ \label{eq:wigner}
+\end{equation}
+Consequently the outgoing spin indices of $\M$ transform with their
+little-group matrices, and the incoming indices with the corresponding dual
+matrices. We call this \emph{covariance of the reduced amplitude}. The
+scalar coefficients in a covariant tensor decomposition may depend only on
+Lorentz invariants, masses, and specified internal labels.
+
+\section{The massive little group and the number of structures}
+
+\subsection{One leg: why spin enters as an $SU(2)$ representation}
+
+For a positive-energy massive momentum, choose a rest momentum
+$k^\mu=(m,0,0,0)$. Its stabilizer under proper Lorentz transformations is
+$SO(3)$, whose double cover is $SU(2)$. A spin-$j$ state therefore belongs
+to a representation $V_j$ of dimension $2j+1$. In massive spinor-helicity
+notation one may write, schematically,
+\begin{equation}
+ p_{\alpha\dot\alpha}
+ =\lambda_\alpha^{I}\tilde\lambda_{\dot\alpha I},
+ \qquad I=1,2, \label{eq:massivespinor}
+\end{equation}
+where $I$ transforms under the massive little group. An external spin-$j$
+amplitude carries $2j$ symmetrized fundamental indices on that leg
+\cite{AHH}. Thus a scalar carries no spin index, while a spin-$\tfrac12$
+leg carries one.
+
+\subsection{Four legs: the $4$ and $16$ calculations}
+
+For four distinguishable massive legs at generic kinematics, the number
+of independent \emph{generic spinor structures over the field of scalar
+rational functions} is \cite[Sec.~4.2.1]{Durieux}
+\begin{equation}
+ N_{\mathrm{generic}}(C)=\prod_{i=1}^{4}(2s_i+1).
+ \label{eq:count}
+\end{equation}
+The little-group tensor-product dimension gives the count; the nontrivial
+claim that it can be attained by independent covariant structures is
+established by the explicit four-point construction in Ref.~\cite{Durieux}.
+For the two channels here,
+\begin{align}
+ N_{0N}&=(1)(2)(1)(2)=\boxed{4},
+ \label{eq:scalarcount}\\
+ N_{\frac12N}&=(2)(2)(2)(2)=\boxed{16}.
+ \label{eq:fermioncount}
+\end{align}
+The first is the $ffss$ spin assignment; the second is $ffff$.
+Here $ffss$ and $ffff$ name the spin assignments of four external legs;
+they do not fix particle identities, couplings, or an operator dimension.
+
+There is also a useful elementary spin-space interpretation. After choosing
+a common center-of-mass spin frame, a fermion transition acts on a
+two-dimensional spin space. Its $2\times2$ matrix has four components,
+\begin{equation}
+ \operatorname{End}(V_{1/2})\cong V_0\oplus V_1,
+ \qquad \dim\operatorname{End}(V_{1/2})=1+3=4.
+ \label{eq:paulidecomp}
+\end{equation}
+In an ordinary Pauli basis these are $\mathbf1,\sigma_x,\sigma_y,\sigma_z$.
+A scalar dark particle has no spin transition, leaving four nucleon-spin
+components. Two fermion transitions give $4\times4=16$. This is a count
+of spin-tensor components, not permission to insert fixed spatial axes into
+a supposedly Lorentz-invariant amplitude: a covariant basis must build the
+spin dependence from the external momenta and spinors.
+
+\section{Deriving the expansion $\M=\sum_a F_a\A_a$}
+
+Fix a channel $C$ and generic $s,t$. Let $\mathcal V_C$ denote the finite
+vector space of little-group-covariant spin tensors with the required
+external indices, over the field of scalar functions of the invariants.
+Choose a basis $\{\A_a^{(C)}\}_{a=1}^{N_{\mathrm{generic}}}$ of this space.
+The spin-resolved amplitude is another element of $\mathcal V_C$. Ordinary
+linear algebra therefore gives a unique decomposition at a generic point:
+\begin{equation}
+ \boxed{\displaystyle
+ \M_C^{\{I\}}(s,t)
+ =\sum_{a=1}^{N_{\mathrm{generic}}(C)}
+ F_a^{(C)}(s,t)\A_a^{(C),\{I\}}(p_i).}
+ \label{eq:master}
+\end{equation}
+Because both sides transform with the same external little-group matrices,
+the coordinates $F_a$ are little-group scalars. At four points their
+independent kinematic arguments can be taken to be $s,t$; masses and
+species labels are fixed by $C$.
+
+For an explicit independence test, define a spin-summed Gram or $P$ matrix,
+\begin{equation}
+ P_{ab}(s,t)=\sum_{\{I\}}
+ \bigl(\A_a^{\{I\}}\bigr)^*\A_b^{\{I\}}.
+ \label{eq:pmatrix}
+\end{equation}
+Its nonzero determinant at one ordinary, nonexceptional kinematic point
+shows that the chosen analytic structures are generically independent.
+Repeated tests over masses and scattering angles catch accidental rank loss
+at thresholds, forward scattering, or a poor basis choice. Equation
+\eqref{eq:pmatrix} also makes clear that different basis terms can interfere;
+one cannot assign independent probabilities to them.
+
+\section{Explicit generic covariant structures}
+
+\subsection{Conventions and on-shell reductions}
+
+The following is a concrete \emph{covariant Dirac-bilinear realization} of
+the generic basis. It is convenient for calculation and is not claimed to
+be the unique massive-spinor-helicity basis of Ref.~\cite{Durieux}. The
+massive little-group indices remain present in the incoming and outgoing
+spinors. Define
+\begin{align}
+ k^\mu&=p_1^\mu+p_3^\mu,\quad
+ \ell^\mu=p_2^\mu+p_4^\mu,\nonumber\\
+ \gdot{v}&=\gamma_\mu v^\mu,\quad
+ \{\gamma^\mu,\gamma^\nu\}=2g^{\mu\nu}.
+ \label{eq:kl}
+\end{align}
+Spinors obey $(\gdot{p}-m)u(p)=0$, $\bar u(p)(\gdot{p}-m)=0$, and
+$\bar u(p)u(p)=2m$. We write $i\gamma_5$ for a pseudoscalar Dirac matrix.
+
+The Dirac equation removes many tempting but redundant insertions. On
+the dark-fermion line, for example,
+\begin{align}
+ \bar u_b(p_3)\gdot{k}\,u_a(p_1)
+ &=(m_a+m_b)\bar u_b(p_3)u_a(p_1),\\
+ \bar u_b(p_3)\gdot{k}\gamma_5u_a(p_1)
+ &=(m_b-m_a)\bar u_b(p_3)\gamma_5u_a(p_1).
+ \label{eq:ownmomentum}
+\end{align}
+Thus the \emph{dark line's own} momentum sum $k$ does not add new
+spin structures. The \emph{other line's} sum $\ell$ can. The analogous
+statement holds with the lines exchanged. This is why the bases below
+use opposite-line momentum sums.
+
+\subsection{Spin-0 dark matter: all four generic structures}
+
+There is no dark-particle spinor. Define four nucleon transition tensors
+(their incoming/outgoing spin labels are suppressed):
+\begin{align}
+ N_{\Sp}&=\bar u_N(p_4)u_N(p_2),\nonumber\\
+ N_{\Ps}&=\bar u_N(p_4)i\gamma_5u_N(p_2),\nonumber\\
+ N_{\Ve}&=\bar u_N(p_4)\frac{\gdot{k}}{m_a+m_b}u_N(p_2),\nonumber\\
+ N_{\Ax}&=\bar u_N(p_4)\frac{(\gdot{k})\gamma_5}{m_a+m_b}u_N(p_2).
+ \label{eq:nbasis}
+\end{align}
+All denominators in Eq.~\eqref{eq:nbasis} are fixed positive masses,
+not kinematic poles. An explicit generic basis is
+\begin{align}
+ \A^{(0N)}_1&=N_{\Sp},\quad \A^{(0N)}_2=N_{\Ps},\nonumber\\
+ \A^{(0N)}_3&=N_{\Ve},\quad \A^{(0N)}_4=N_{\Ax}.
+ \label{eq:fourA}
+\end{align}
+At generic nonforward momenta these four $2\times2$ spin matrices span
+the nucleon transition space. A real or self-conjugate scalar may obey
+additional crossing or species relations; those relations belong to the
+channel definition, not to the generic four-structure count.
+
+\subsection{Spin-$\frac12$ dark matter: an explicit sixteen-structure basis}
+
+For the dark-fermion transition introduce, in addition to
+Eq.~\eqref{eq:nbasis},
+\begin{align}
+ X_{\Sp}&=\bar u_b(p_3)u_a(p_1),\nonumber\\
+ X_{\Ps}&=\bar u_b(p_3)i\gamma_5u_a(p_1),\nonumber\\
+ X_{\Ve}&=\bar u_b(p_3)\frac{\gdot{\ell}}{2m_N}u_a(p_1),\nonumber\\
+ X_{\Ax}&=\bar u_b(p_3)\frac{(\gdot{\ell})\gamma_5}{2m_N}u_a(p_1).
+ \label{eq:xbasis}
+\end{align}
+Each $X_i$ and $N_j$ is a matrix between the respective two-dimensional
+spin spaces. Their tensor products give the following explicit list;
+$\A_{4(i-1)+j}=X_iN_j$ for $i,j=1,\ldots,4$:
+\begin{widetext}
+\begin{equation}
+\renewcommand{\arraystretch}{1.25}
+\begin{array}{c|cccc}
+ &N_{\Sp}&N_{\Ps}&N_{\Ve}&N_{\Ax}\\ \hline
+ X_{\Sp}&\A_1=X_{\Sp}N_{\Sp}&\A_2=X_{\Sp}N_{\Ps}&
+             \A_3=X_{\Sp}N_{\Ve}&\A_4=X_{\Sp}N_{\Ax}\\
+ X_{\Ps}&\A_5=X_{\Ps}N_{\Sp}&\A_6=X_{\Ps}N_{\Ps}&
+             \A_7=X_{\Ps}N_{\Ve}&\A_8=X_{\Ps}N_{\Ax}\\
+ X_{\Ve}&\A_9=X_{\Ve}N_{\Sp}&\A_{10}=X_{\Ve}N_{\Ps}&
+             \A_{11}=X_{\Ve}N_{\Ve}&\A_{12}=X_{\Ve}N_{\Ax}\\
+ X_{\Ax}&\A_{13}=X_{\Ax}N_{\Sp}&\A_{14}=X_{\Ax}N_{\Ps}&
+             \A_{15}=X_{\Ax}N_{\Ve}&\A_{16}=X_{\Ax}N_{\Ax}
+\end{array}
+\label{eq:sixteenA}
+\end{equation}
+\end{widetext}
+The notation $X_iN_j$ means the product of two spinor bilinears, with
+all Lorentz indices contracted inside their definitions. These objects
+are covariant spin tensors, not sixteen Lorentz-invariant numerical
+values for individually fixed spin labels.
+
+For generic kinematics the four $X_i$ and four $N_j$ separately have
+rank four as $2\times2$ spin matrices. Their products then have rank
+$4\times4=16$. More formally, if $B_X$ and $B_N$ are the matrices whose
+columns are the vectorized $X_i$ and $N_j$, the columns of the product
+basis form $B_X\otimes B_N$; hence
+\begin{equation}
+ \det(B_X\otimes B_N)=\det(B_X)^4\det(B_N)^4\ne0
+ \label{eq:kronecker}
+\end{equation}
+away from exceptional points. This gives an explicit realization of the
+representation-theory count. A chosen basis can become ill-conditioned
+or singular at special kinematics without the physical amplitude becoming
+singular; calculations there require a regular alternative basis or a
+continuous limit.
+
+\subsection{What the sixteen structures do not mean}
+
+These sixteen form a \emph{generic spinor-structure basis}: arbitrary
+generic amplitudes can be represented if scalar coefficients are permitted
+to be rational functions of invariants. They are not automatically a
+\emph{complete polynomial module for local contact interactions}.
+Ref.~\cite[Table~1 and Sec.~4.2]{Durieux} finds, for four distinguishable
+fermion legs, sixteen generic structures but eighteen stripped contact
+structures (SCTs). The eighteen have the following published helicity-family
+counting, with parity conjugates and leg permutations included:
+\begin{center}
+\begin{tabular}{@{}p{0.37\columnwidth}p{0.34\columnwidth}r@{}}
+\toprule
+Representative family & Representative spinor product & SCT count\\
+\midrule
+All like-helicity and conjugate & $[12][34],\ [13][24]$ & $4$\\
+Two of each helicity & $[12]\langle34\rangle$ & $6$\\
+Three of one helicity and conjugate & $[12][324\rangle$ & $8$\\
+\midrule
+Total & & $18$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Square/angle bracket products in this table use the all-outgoing
+massive-spinor notation of Ref.~\cite{Durieux}; they are not a claim that
+the products in Eq.~\eqref{eq:sixteenA} are its canonical SCT basis.
+The scalar--nucleon case has four generic structures and four SCTs.
+At a fixed contact order, polynomially dressed SCTs must still be reduced
+by their local relations. Consequently our theory generator must label
+which notion of basis it uses and must never identify ``sixteen'' with
+``all possible local four-fermion contact terms.''
+
+\section{The dynamical functions $F_a(s,t)$}
+
+The finite alphabet $\{\A_a\}$ does not make the full dynamical space
+finite. We therefore define a hierarchy of coefficient-function classes.
+Since each bilinear in Eqs.~\eqref{eq:nbasis} and \eqref{eq:xbasis}
+has mass dimension one, the $F_a$ multiplying Eq.~\eqref{eq:fourA}
+have mass dimension $-1$, while those multiplying
+Eq.~\eqref{eq:sixteenA} have dimension $-2$. These are dimensions of
+our chosen amplitude coordinates, not by themselves EFT operator dimensions.
+
+\subsection{Class C0: constant coefficients}
+
+The simplest restricted ansatz is
+\begin{equation}
+ F_a^{N}(s,t)=c_a^{N},\qquad N=p,n.
+ \label{eq:constant}
+\end{equation}
+It produces local contact amplitudes when applied to the polynomial
+structures above, but need not exhaust all local amplitudes at a stated
+operator dimension. The coefficients may be complex for transitions;
+Hermitian conjugate channels are correlated rather than assigned
+independent arbitrary values. Coefficients, basis phases, and masses
+must use a fixed convention before sparsity is meaningful.
+
+\subsection{Class CD: finite local derivative expansion}
+
+For a controlled local contact expansion, choose a positive reference
+scale $\Lambda_*$ and a fixed reference value $s_0$ (for example the
+incoming threshold). Define dimensionless variables
+\begin{equation}
+ x=\frac{s-s_0}{\Lambda_*^2},\qquad y=\frac{t}{\Lambda_*^2}.
+ \label{eq:xy}
+\end{equation}
+A finite polynomial class may be written
+\begin{equation}
+ F_a^{N}(s,t)=\Lambda_*^{-d_a}
+ \sum_{r+n\le D}c_{a,rn}^{N}x^r y^n,
+ \label{eq:polynomial}
+\end{equation}
+where $d_a$ is the mass dimension of the chosen $\A_a$ and each
+$c_{a,rn}^{N}$ is dimensionless. The actual EFT derivative/order grading
+must include momentum factors already inside $\A_a$; polynomial degree
+$D$ alone is not an operator mass dimension. If completeness of the
+\emph{local} contact space is intended, the expansion must use a
+dimension-graded SCT/contact basis and quotient local relations, rather
+than merely polynomially dress all sixteen generic four-fermion
+structures; algorithmic EFT-basis methods are discussed in
+Ref.~\cite{DeAngelis}. The use of $x,y$ also keeps the truncation and
+coefficient normalization explicit.
+
+\subsection{Class P: factorized exchange poles}
+
+For a proposed mediator $X$ of mass $M_X$, an exchange contribution
+may have a pole in $P^2=t,s$, or $u$. Define its residue $R_X$.
+Factorization into legal three-point amplitudes requires
+\begin{align}
+ R_X&=\sum_{\lambda_X}
+    \M_3^L(\lambda_X)\M_3^R(\lambda_X),\nonumber\\
+ \M_4&\underset{P^2\to M_X^2}{\sim}
+ \frac{R_X}{P^2-M_X^2}+\M_{\rm regular}.
+ \label{eq:factorization}
+\end{align}
+The internal sum uses physical spin states. We would generate this
+residue by gluing admissible three-point amplitudes, not choose an
+arbitrary numerator independently. Factorization constrains the pole
+part but leaves contact-term ambiguities. A $t$-channel pole may lie
+outside the physical scattering region and is then tested by analytic
+continuation; this does not weaken the factorization requirement.
+
+\subsection{Class L: loop form factors, a later extension}
+
+The decomposition \eqref{eq:master} also describes loop amplitudes, but
+$F_a$ can then contain logarithms, threshold cuts, imaginary parts,
+and other non-rational functions. An unrestricted complex function is
+not an admissible theory generator. A future loop class must specify
+allowed thresholds and cuts, a perturbative order, and unitarity
+relations for their discontinuities. This class is defined as a later
+extension, not part of the first construction.
+
+\section{Consistency conditions beyond the kinematic basis}
+
+The checks below play different roles and should not be collapsed into
+one vague label of ``physical.''
+
+\paragraph{Poincar\'e covariance.}
+Equations \eqref{eq:onshell}--\eqref{eq:master} define the kinematically
+legal external-spin form and invariant scalar arguments.
+
+\paragraph{Species, statistics, and stability labels.}
+The generic counts assume distinguishable legs. A real scalar, a
+Majorana fermion, or a particular pair of dark states may obey
+additional crossing and self-conjugacy relations. The lightest dark
+state can be required to carry a conserved dark parity or charge;
+that stability condition is metadata about the allowed collection
+of channels and interactions, not a consequence of Poincar\'e symmetry.
+
+\paragraph{Hermitian channel relations.}
+The amplitude for $aN\to bN$ and the inverse channel $bN\to aN$ must
+be related by the appropriate conjugation and interchange of external
+states. The precise spin phases depend on the state convention. A
+generic complex coefficient for one transition is therefore not a
+second independent complex coefficient for its inverse.
+
+\paragraph{Locality and analytic structure.}
+Contact classes are polynomial in the specified local basis; pole
+classes have only declared physical poles with factorized residues;
+loop classes have controlled cuts. This is stronger than merely
+allowing an arbitrary scalar $F_a(s,t)$.
+
+\paragraph{Unitarity over a stated validity domain.}
+For tree contact or exchange amplitudes, one can construct helicity
+partial-wave matrices $a^J(s)$ with a documented normalization and
+check perturbative unitarity over a declared energy interval. For
+inelastic channels this is a coupled-channel, phase-space-weighted
+condition. A bound such as $|\operatorname{Re}a^J_{\rm eig}|\lesssim1/2$
+has meaning only after the normalization is fixed. Passing a finite
+set of tree-level checks does not prove a complete UV realization.
+
+\paragraph{Optional discrete and ultraviolet symmetries.}
+Parity, charge conjugation, and CP are not imposed on the generic
+alphabet. Imposing any of them defines a smaller named theory
+subspace. Electroweak gauge invariance is likewise not implied by a
+nucleon-level on-shell amplitude and is not claimed at this stage.
+
+\section{A precise first-version theory space}
+
+We propose to treat one candidate as a typed tuple
+\begin{equation}
+ \Theta=(C,\mathcal B_C,\mathcal F,\Lambda_*,\mathcal R,\mathcal V),
+ \label{eq:tuple}
+\end{equation}
+with the following meanings:
+\begin{description}
+\item[$C$] External channel: $N=p$ or $n$, dark spin
+$0$ or $\tfrac12$, masses $m_a,m_b>0$, elastic/transition identity,
+self-conjugacy option, and dark charge/parity labels.
+\item[$\mathcal B_C$] An explicitly named and versioned generic basis
+for unrestricted amplitudes, or a dimension-graded SCT/contact basis
+for a complete local sector. Basis normalization and spin phases are
+part of this choice.
+\item[$\mathcal F$] A finite specification of active structures and
+coefficient functions from one declared class C0, CD, P, or L, with
+units and coefficient relations between inverse channels.
+\item[$\Lambda_*$] The reference scale and truncation convention where
+an expansion is used; changing it changes the numerical coordinates
+but not an exactly represented physical amplitude.
+\item[$\mathcal R$] A declared region of $(s,t)$ and masses where the
+ansatz is intended to apply, excluding undeclared singularities and
+recording special kinematic limits.
+\item[$\mathcal V$] A structured record of which covariance,
+identity, locality, factorization, and unitarity checks were actually
+performed and which remain open.
+\end{description}
+
+The \emph{initial construction target} is the union of spin-0 and
+spin-$\tfrac12$ elastic and inelastic nucleon channels, with C0 and
+finite CD contact classes. The full generic alphabets contain four
+and sixteen directions respectively; the complete local four-fermion
+construction uses the eighteen-SCT framework and its relations.
+Factorized poles form the next theory-space extension, and loop
+form factors a later one. A search prior such as ``at most three
+active structures'' may be adopted only after a canonical basis is
+fixed; it is not a theorem about the number of allowed structures
+and changes under a general basis rotation.
+
+The boundary of this proposal is the construction of $\M_C(s,t)$
+and its validity record. It does not claim that a kinematically legal
+amplitude already specifies any other physical calculation.
+
+\bibliography{AMPLITUDE_FIRST_DM_THEORY_SPACE_PROPOSAL_PRL_v2}
+
+\end{document}

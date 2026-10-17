@@ -1,0 +1,59 @@
+Public high-energy input audit — 9 October 2026
+Operation: release/schema audit. No physical evaluator, fit or inference ran.
+Inference tier: not applicable. No constraint is marked passed by this audit.
+
+FERMI-LAT DWARF ANALYSIS (author-provided release, not a new raw-photon analysis)
+Paper: https://arxiv.org/abs/2311.04982
+Release v2: https://doi.org/10.6084/m9.figshare.24058650.v2
+Metadata: https://api.figshare.com/v2/articles/24058650
+Downloaded (publisher MD5 verified; SHA256 in release_audit.json):
+  dSphs.tar.gz: https://ndownloader.figshare.com/files/42263853
+  basic_data_usage.ipynb: https://ndownloader.figshare.com/files/42768952
+  dSphs.csv: https://ndownloader.figshare.com/files/44477168
+The v2 table fixes J factors. Use this table, not v1.
+Contents inspected: 55 FITS SED likelihood products, each 26 bins spanning
+0.5–1000 GeV photon energy, with 20 norm-scan samples per bin; 220 precomputed
+40x60 DM mass/cross-section TS arrays. All arrays/scans read with finite values;
+flux-scan ordering checked. Numpy loaded with allow_pickle=False.
+Precomputed TS grids cover 1–1000 GeV DM mass and only the published channels.
+Those are NOT interchangeable with the energy range of the SED products.
+For a new spectrum use the SED likelihood only after validating units, spectral
+bin approximation, interpolation, boundary support and the released assumptions.
+Do not extrapolate precomputed TS arrays to a 1.1 TeV Higgsino.
+The usage notebook was inspected as text, not executed.
+Not downloaded: weighted alternative and multi-GB blank-field packages.
+Not done: fixed-model limit reproduction, J-factor treatment, joint field
+selection/correlation validation, new spectrum fit or population assumptions.
+
+CMS MONOJET
+Paper: https://arxiv.org/abs/2107.13021
+Official page: https://cms-results.web.cern.ch/cms-results/public-results/publications/EXO-20-004/
+HEPData linked record: https://www.hepdata.net/record/ins1894408
+HEPData JSON retrieval returned HTTP 403. This is an access result, not absence.
+Public reinterpretation linked by CMS: https://doi.org/10.14428/DVN/IRF7ZL
+Metadata: https://dataverse.uclouvain.be/api/datasets/:persistentId/?persistentId=doi:10.14428/DVN/IRF7ZL
+Downloaded public recast files:
+  cms_exo_20_004.cpp: https://dataverse.uclouvain.be/api/access/datafile/4639
+  cms_exo_20_004.h: https://dataverse.uclouvain.be/api/access/datafile/4640
+  cms_exo_20_004.info: https://dataverse.uclouvain.be/api/access/datafile/9161
+  delphes_card_cms_exo_20_004.tcl: https://dataverse.uclouvain.be/api/access/datafile/4625
+All publisher MD5 checks passed. The info file contains observed counts,
+backgrounds and errors in 66 monojet regions plus a 66x66 covariance.
+Max asymmetry: 1.1641532182693481e-10; minimum eigenvalue: 8.069417446560925.
+Each diagonal equals its quoted background error squared within rtol=1e-10.
+These are monojet inputs, not the full CMS mono-V plus control-region workspace.
+Metadata references a preliminary analysis: final-paper agreement and the
+conditioning of the background fit still require verification. Do not treat a
+signal-region-conditioned postfit background as an independent auxiliary datum.
+No downloaded C++/Tcl code was executed; no events were generated.
+No acceptance benchmark or published-limit reproduction has been run.
+
+OTHER VERIFIED PRIMARY RESULTS (no full likelihood obtained in this audit)
+ATLAS disappearing tracks: https://arxiv.org/abs/2603.08315
+H.E.S.S. Inner Galaxy Survey lines: https://arxiv.org/abs/2608.07234
+CMS special low-multiplicity jet: https://arxiv.org/abs/2610.00995
+LZ + Higgsino + Fermi interpretation already exists: https://arxiv.org/abs/2609.01590
+
+NEXT REPRODUCIBLE READ-ONLY CHECK (from dm_discovery)
+.venv/bin/python docs/proposal_prd_20261009_v2/data_audit/verify_release.py
+It regenerates the audit JSON. This is not a likelihood-evaluation command.

@@ -1,0 +1,908 @@
+{
+  "candidate_budget": 4,
+  "capabilities": {
+    "amplitude": "existing full 16-direction FCandidate; only validated matching/nuclear subset scores",
+    "research_only": {
+      "detector_research": [
+        "calibrated response/topology distribution",
+        "selection-matched control data and transfer uncertainty"
+      ],
+      "neutrino_scattering": [
+        "declared on-shell external states and SM/new interference",
+        "validated nuclear/atomic matching and full source spectrum",
+        "mapped independent neutrino constraints"
+      ],
+      "neutron_transport": [
+        "source spectrum/rate and evaluated nuclear scattering data",
+        "validated geometry/transport and veto/multiple-scatter transfer"
+      ],
+      "source_driven_dark": [
+        "production amplitude and constrained incident flux",
+        "non-SHM recoil and detector calculation",
+        "source-specific cross-check data"
+      ]
+    },
+    "scenarios": {
+      "control_contamination": {
+        "contamination": true,
+        "evidence": "unknown contamination of disjoint controls ONLY",
+        "extra": 12
+      },
+      "high_charge_0p8": {
+        "evidence": "uncalibrated high-energy EC mean-charge diagnostic",
+        "extra": 0,
+        "high": 0.8
+      },
+      "high_charge_1p0": {
+        "evidence": "uncalibrated high-energy EC mean-charge diagnostic",
+        "extra": 0,
+        "high": 1.0
+      },
+      "reference": {
+        "evidence": "existing measured nuisances; conditional moment response",
+        "extra": 0
+      },
+      "split_selection": {
+        "evidence": "unknown low/high EC selection; no invented prior",
+        "extra": 1,
+        "split": true
+      },
+      "transfer_double": {
+        "evidence": "uncalibrated MSSI control-to-science transfer diagnostic",
+        "extra": 0,
+        "transfer": 2.0
+      },
+      "transfer_half": {
+        "evidence": "uncalibrated MSSI control-to-science transfer diagnostic",
+        "extra": 0,
+        "transfer": 0.5
+      }
+    },
+    "scored": [
+      "known_background",
+      "dm_nuclear"
+    ]
+  },
+  "data_contract": {
+    "dataset_hash": "7a59d16e50a64c24278c0e408ab5174a55b9c7e81a5903e5ae9c1e4580b3685e",
+    "evaluator_version": "deterministic-evaluator-0.10.0",
+    "external_data_hash": "4b348bddf8508c703ca479a8d13e160295b52402ce3bada26f82055d5cc19d87",
+    "external_policy": "XENON endpoint diagnostic; incomplete coverage never passes",
+    "global_pvalue": null,
+    "inference_tier": "approximate_recast",
+    "input_hashes": {
+      "benchmarks/f_signal_kernels_20261013/contract.json": "1338a345e136da54d092a71dbbdb2d4fab5f24d10f8a50b583d09465de3b2506",
+      "benchmarks/f_signal_kernels_20261013/manifest.json": "6546bc9b8f253a2bdece8544789c553b56d58758da26d775ef7cf2cc12548ef3",
+      "benchmarks/f_signal_kernels_20261013/node_0_0.npy": "1615ff7ece647547583a6a9ed07351f19d37fa4b45ae3de18e5c392b9460ccb0",
+      "benchmarks/f_signal_kernels_20261013/node_0_1.npy": "f4c68f84d67c5649335d0200596cb248aa25675559f63216f18a05ec111b5140",
+      "benchmarks/f_signal_kernels_20261013/node_0_2.npy": "669c685008547138ad8815daf6400b1e3dc0bfc90faf0d07ad452a28273ca2ef",
+      "benchmarks/f_signal_kernels_20261013/node_0_3.npy": "cd4315d6400eeff4b00ebf823ab8c8fa78de3ba3e3bdaf366235359e2bad27aa",
+      "benchmarks/f_signal_kernels_20261013/node_0_4.npy": "33c47986f13221826dbe26bac85841e6b094a7519f589d8a92db87284b9561f8",
+      "benchmarks/f_signal_kernels_20261013/node_0_5.npy": "11295d9bd418df54dd33c5708f5d4c8c7c02bd077179dbcac7635cb31cdd644a",
+      "benchmarks/f_signal_kernels_20261013/node_0_6.npy": "012bd37f91e170b914544215e64a3c6b8011eeddb83973cc2acd8c2c030b07ce",
+      "benchmarks/f_signal_kernels_20261013/node_1_0.npy": "9bff36a16481b69841d364ebc78fec973968439af456d3a1e1b75bf45c521378",
+      "benchmarks/f_signal_kernels_20261013/node_1_1.npy": "835ccb38ee8a69f200954033e01284fd4f99108ba12700c919183b1a3d7ef8bf",
+      "benchmarks/f_signal_kernels_20261013/node_1_2.npy": "86d8dc5b6729c43a794cc6da119df354c92ad6eee8396016ac51c7721bda5289",
+      "benchmarks/f_signal_kernels_20261013/node_1_3.npy": "4dd43216bad17323909411fcdf635bb1293df33867abda725a86ba281683acd6",
+      "benchmarks/f_signal_kernels_20261013/node_1_4.npy": "28a3288f3baf38c73d4a7d8c70c34e1317b2617904c226d7e46da934b7a3b48f",
+      "benchmarks/f_signal_kernels_20261013/node_1_5.npy": "78ec0350cb6498b6b2b1427c9a595fcf711bd20ba2e3c256807192176773f10c",
+      "benchmarks/f_signal_kernels_20261013/node_1_6.npy": "53a22d9f194482714a0522983dfb59e1e5d2a02559583f22d97f07f3c14cd8e1",
+      "benchmarks/f_signal_kernels_20261013/node_2_0.npy": "501049527926c37d12d44a3ce72b22dbee4b09fd6034115d86eaf13fcf1e041d",
+      "benchmarks/f_signal_kernels_20261013/node_2_1.npy": "8d51b060a3ee8241debbfa0636f3a34a22a64711103fcb7a5148ad13d466276a",
+      "benchmarks/f_signal_kernels_20261013/node_2_2.npy": "5482c2504bd8c6fffc86c5508de50c3cf6825f1bd5b0750330a49b28bcd59f89",
+      "benchmarks/f_signal_kernels_20261013/node_2_3.npy": "36c4cfd40e0e576ed4812bc6e3421bd0bc42831e1dc013e03285d4d69f4954c5",
+      "benchmarks/f_signal_kernels_20261013/node_2_4.npy": "4ab82b3a3dae6f77b0a928233305c91d863baeaf574d3080764fcdef7d52faa0",
+      "benchmarks/f_signal_kernels_20261013/node_2_5.npy": "afc90354563d0cb6fd7ffd7c38835c0640fb41d9f1459417694b000516e0d42c",
+      "benchmarks/f_signal_kernels_20261013/node_2_6.npy": "e4b8e5cff593fe1076b7a368d2d5c9d8c0feeffd7ffbb669cc1687705bf39cb1",
+      "benchmarks/f_signal_kernels_20261013/node_3_0.npy": "cb41c5f0cfeae895e091c286612b0bdca01e2075ac40b18ef55a380c8ebc7295",
+      "benchmarks/f_signal_kernels_20261013/node_3_1.npy": "dbf04de93014512f950a7c723a54aee910534c282b8f2fe77df6301045f5b782",
+      "benchmarks/f_signal_kernels_20261013/node_3_2.npy": "06960202e0ae770269a1e3b1c0c15bf7f27fbbaa74efe91f9c5b5bad89c44424",
+      "benchmarks/f_signal_kernels_20261013/node_3_3.npy": "53702c0fbd176f26d7ef5e28e4ce25a6cdf10e03d2019b80f717f8c61b20a850",
+      "benchmarks/f_signal_kernels_20261013/node_3_4.npy": "68bbb236050a7fc0063c228c6c7320e204cc4400e028cdb3e77b619f7fd6031d",
+      "benchmarks/f_signal_kernels_20261013/node_3_5.npy": "86f128a4c6fa97e46675f43f01bbd6c668710a9414158b511372671e12e5a641",
+      "benchmarks/f_signal_kernels_20261013/node_3_6.npy": "c3aabb283fd4793c06c938c59b2570acfb474e02b62d13330c7f957b101efd08",
+      "benchmarks/f_signal_kernels_20261013/node_4_0.npy": "1ab61ce74ffece93e90dea2f2798ebe042084314408612e0199ef4e4c494ef52",
+      "benchmarks/f_signal_kernels_20261013/node_4_1.npy": "a88d07a77e3250550d4de2945cea3f68d33f1959684c23362bb15bd065215181",
+      "benchmarks/f_signal_kernels_20261013/node_4_2.npy": "e11d2eb66bb2e7903fcd8a9700af76386a8aa4059ad6b71e2c2a29aa17048844",
+      "benchmarks/f_signal_kernels_20261013/node_4_3.npy": "f75a7604cde0ee3b5d35d5e6b8e7cc1f4095720c431c5f5d9fcc2e48c8254ca1",
+      "benchmarks/f_signal_kernels_20261013/node_4_4.npy": "c30de80173d767dae097ff43aea9cda4042fcf6ac8891a68a69ca45c538c99a4",
+      "benchmarks/f_signal_kernels_20261013/node_4_5.npy": "34ff19718d228b06f2aa844f41e53d7e550b98437dba14b3ff0beb43a4e783ec",
+      "benchmarks/f_signal_kernels_20261013/node_4_6.npy": "678f7651ec4a83e172046c984132ddcb3e80a0bda7624f5161630e788c0bc04b",
+      "benchmarks/f_signal_kernels_20261013/node_5_0.npy": "3911d28f0734cade56378287c609f61f0d3eb5229ef7a625d0ac8c0e30f86300",
+      "benchmarks/f_signal_kernels_20261013/node_5_1.npy": "53f3c550c783d5bc6a6a61fc291fc6a25260dda66a4a9566ce51da88c29f504a",
+      "benchmarks/f_signal_kernels_20261013/node_5_2.npy": "0f516936a82606da29c17421a43caa37dc7d6199c206f5b0de5542b75453595f",
+      "benchmarks/f_signal_kernels_20261013/node_5_3.npy": "bc5bae95558e75078c065127ebf430885f564223b26b7dbe2a2d6647c8264329",
+      "benchmarks/f_signal_kernels_20261013/node_5_4.npy": "5e09789fed43843bef15ca6e0a3263f4f2a12c15eb3c50bab861adb72ebca8e8",
+      "benchmarks/f_signal_kernels_20261013/node_5_5.npy": "b601b72e6b775bba58f84d8d0e02b3ee52be7d8f2b770f3fba185d51c966af99",
+      "benchmarks/f_signal_kernels_20261013/node_5_6.npy": "7d8b15d5c31bf81730541e10b7d9520bc8de6dbd6ded394702ee9d5cf50d742e",
+      "benchmarks/f_signal_kernels_20261013/node_6_0.npy": "36b41f25e80a92b0252438a6887185374b64dc760f0edfca96214f6118ba471b",
+      "benchmarks/f_signal_kernels_20261013/node_6_1.npy": "6c11eb4c6b3f645962babdb16d9166390f6ce105b065f11953422c485acd6169",
+      "benchmarks/f_signal_kernels_20261013/node_6_2.npy": "397d530ee19ddba38ffb8c6b814566dceeb360a0fa8bd5e0cc5aa06de5eb174e",
+      "benchmarks/f_signal_kernels_20261013/node_6_3.npy": "bb95217cdfe356bde91ac21c03d1b2c1c192788e1bc0116f0b351064526aba91",
+      "benchmarks/f_signal_kernels_20261013/node_6_4.npy": "d368dc1b523be8580db9ebd3aa762742b0757f8c22bab322dc8b5f7dccca5278",
+      "benchmarks/f_signal_kernels_20261013/node_6_5.npy": "316a807666ef475bfa2670355c316e8df59007254ca97f450f7681aa4eb8f936",
+      "benchmarks/f_signal_kernels_20261013/node_6_6.npy": "f32f4d94c7719abe905a6a8578fb7dd48e3ca3d6aa6f6680adcf6edc08565a4f",
+      "benchmarks/f_spin_bank_20261013/manifest.json": "7c8379c0c507ed18c64eb76b3a66f1bce1b79152d8f6207b599a2861d52531d0",
+      "benchmarks/f_spin_bank_20261013/protocol.json": "ca0dfb7f0a2e070530e42c20c039f5899136b461dd7d03c7278bd171a7a3f5c9",
+      "benchmarks/f_spin_bank_20261013/spin.npz": "a2307c71e4337435dd80ee7cefc04482a6413330202fe5359f90347f3b0e02b0",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/I125_K_0.8.npz": "74a8b0a4b610da6e923b21e162faef47002a8914ce0aaf7484d936f47ef62364",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/I125_K_0.9.npz": "c0d914005315e1f3613eabf00529a35465556306e1c465a5cad64d8b7eeda9d9",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/I125_K_1.0.npz": "34e6ffab25b795b1fe4ffd4ab7a9bfe53739c6be785a5be3206abb8966ed5c98",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/I125_L_0.8.npz": "b7344844ec5f3c79a6e7a2d54b37c437ca30474ac74298ab19653ef26b995a9b",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/I125_L_0.9.npz": "64c43a7fe773529a94477f233cfb36a6f50c0eec72bcb7bdcd7eff3812e4e783",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/I125_L_1.0.npz": "812e572469934776e891e90c08c582a42242a072185e469d0f1c4b81b11a8636",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/I125_M_0.8.npz": "b5abd0b6b49a8b7674987edd10a4900403c4bb0fd960282e5d6cc07f834fef7d",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/I125_M_0.9.npz": "7b590d5bed434527abae366bad13fb9c4531076df91c72fea80630bfccfc89a0",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/I125_M_1.0.npz": "e4f2fdfe2b8a0b95b0e6c729d10d3526b7f16571f4bceac178dd94886c0020ab",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/I125_higher_high_0.8.npz": "b5abd0b6b49a8b7674987edd10a4900403c4bb0fd960282e5d6cc07f834fef7d",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/I125_higher_high_0.9.npz": "7b590d5bed434527abae366bad13fb9c4531076df91c72fea80630bfccfc89a0",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/I125_higher_high_1.0.npz": "e4f2fdfe2b8a0b95b0e6c729d10d3526b7f16571f4bceac178dd94886c0020ab",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/I125_higher_low_0.8.npz": "da05ede8a93cdf13676d17a42f8134fd34edac4afc238c366fa39e302a2633ae",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/I125_higher_low_0.9.npz": "3b805de4cdec21a6d00f5266fdf8f6b658d42667735ee492bcc567c20bfba4fa",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/I125_higher_low_1.0.npz": "517c3f81006744e7713e89544de8382a3476be181ea4cd76d80793b5b151b232",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/Xe124_KK_0.8.npz": "a90d64e5f6f043313bce0ea36addfb595088fe37b3251204d534b9ad3f7960da",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/Xe124_KK_0.9.npz": "f048d3000c44afd46bf280f1f9570659fcf078c217ec45a5909fbe919bb4943e",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/Xe124_KK_1.0.npz": "05c35946f6d610b44c7d93a418801b71fc5ec427d73c1444c06197e6880816d8",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/Xe124_KL_0.8.npz": "121307576ed5d724ccbe0438369b172c35c61979c72a15f5f6dea3ed8bfa133f",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/Xe124_KL_0.9.npz": "756506d3159159f011264a8f13f7ee9a37c5be63453c6185c9189fe23de48220",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/Xe124_KL_1.0.npz": "ef8f2a143f693d02ec4f56106a3b6329b10fe6c6d786e745a6dbdf778dcbdff8",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/Xe124_KM_0.8.npz": "b421a3bee7000090c4e6857669baf1140880828e629be3b7f15381eb22e3dfc8",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/Xe124_KM_0.9.npz": "c76b000882692be729f742af8cd786899de76d01de1efa9ee30207fc7a9b7609",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/Xe124_KM_1.0.npz": "8367ced8e9f1844944a62a1cad9fb2e5e74e3244e5ca83b278bc1f67000feb1e",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/Xe124_KN_0.8.npz": "df1732bfd41a6ec44669951487d2a3406c23e4046d53d191af5ec9f41cc981f9",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/Xe124_KN_0.9.npz": "2b6f06ca2137fcbee2079cc6756225bbd48ee9a9e1cbe43a6a3205ca5853ea68",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/Xe124_KN_1.0.npz": "b0fdd1f6a03edde2c618019facda329ef3eda7b2782573d7ba7da2a5dc8d08a3",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/Xe124_KO_0.8.npz": "9ec89b714271f7f9b4ec0a103e9a33cc82c6dc1a6383d14bdec1b31cb4178e6b",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/Xe124_KO_0.9.npz": "75164bbd5d09c18ab5830197dbacf4e55546e5c42b1873c2ccbddb68021071c6",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/Xe124_KO_1.0.npz": "3959858dcfb2ffd6351f3a029fcab5940b0253c33e1c0cddf143f1d172585515",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/Xe124_LL_0.8.npz": "ac63eb1bf94e8f66f5d567b6b22378848984f435607b101f6009f0f9761107be",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/Xe124_LL_0.9.npz": "ac63eb1bf94e8f66f5d567b6b22378848984f435607b101f6009f0f9761107be",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/Xe124_LL_1.0.npz": "ac63eb1bf94e8f66f5d567b6b22378848984f435607b101f6009f0f9761107be",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/Xe124_LM_0.8.npz": "eda70f36982118a94db3e60cc0eff4a4e42699a92c533419de84115151297a64",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/Xe124_LM_0.9.npz": "eda70f36982118a94db3e60cc0eff4a4e42699a92c533419de84115151297a64",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/Xe124_LM_1.0.npz": "eda70f36982118a94db3e60cc0eff4a4e42699a92c533419de84115151297a64",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/Xe124_LN_0.8.npz": "4a624c5cb4491c0487f38de4c66783f24ea56b2556f8c51a3aa8b774442a72b8",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/Xe124_LN_0.9.npz": "4a624c5cb4491c0487f38de4c66783f24ea56b2556f8c51a3aa8b774442a72b8",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/Xe124_LN_1.0.npz": "4a624c5cb4491c0487f38de4c66783f24ea56b2556f8c51a3aa8b774442a72b8",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/Xe124_MM_0.8.npz": "d02eb608958354004746e0a8dd752f5035a6a4c2a38ae8d091723b2b10052466",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/Xe124_MM_0.9.npz": "d02eb608958354004746e0a8dd752f5035a6a4c2a38ae8d091723b2b10052466",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/Xe124_MM_1.0.npz": "d02eb608958354004746e0a8dd752f5035a6a4c2a38ae8d091723b2b10052466",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/contract.json": "5862ca08bdf74482636c03c596a810e206b423d934d31264cd035fb0f2757ee4",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/gain_0_0.npz": "7ccdb4d9b495fe1d089f52f2d20cf22a4927dc1ff95390aa5380e0f2ba7342b5",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/gain_0_1.npz": "f6bc3e84b15233ae577b574445b45e2cae16b02303f56f5ea31731cddf379c99",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/gain_0_2.npz": "d3e6139072cea8a96af5abdb3e7075ff9ebe1fe1f004f1b0557f8dd5a091be2e",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/gain_0_3.npz": "3935eac45cdd8f508045ea15c48b734bf7ad34da5c93bbdfc1a453524846dc3f",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/gain_0_4.npz": "575a61a2b07caaec5761417eada72ed39361c590abd2ddd704e4448e29d7249b",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/gain_0_5.npz": "c7ead7816082620fcf7cfbd89fbc056c13ea37d68abada8ddd40fb83e4699218",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/gain_0_6.npz": "b6558470a1472cd0ac2153a33ccba7eb81b04a10e2292d59ce096dfd1504bc40",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/gain_1_0.npz": "c7ba2f7c4d9efda041213f51943ffb87ea1d1db52bd9b38a3286bb182f913441",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/gain_1_1.npz": "466006bf253e257c405676ec8d97d350a2f08a5d8c4f50209fa8258728690b6c",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/gain_1_2.npz": "88f945f60b014bd903a43621b136296f482d190fc8de06bcd91dfefa590f2f78",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/gain_1_3.npz": "f09819c37ff6a96628c35956747d7d2c116f1f9073d5286163330df15fd82e8c",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/gain_1_4.npz": "c8c5346b3af33d2c57be69f613cf93adf93d6e4af19e703233d0d349640de768",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/gain_1_5.npz": "b15f11a0d265beafb35ad04e9312f690754d039e395d7ce848580c09fe0f574c",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/gain_1_6.npz": "5a1b7c895118123cbf8452bbc4761ea05f31f9fb403527d8cceba2d6d6ad95ff",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/gain_2_0.npz": "90d363f816a3cb7dc346639561e4508883a7fd08c503c51e173ac191bfa602ba",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/gain_2_1.npz": "f695ee2d1a02cdbeb246cd22230f1024354b1109481c50dd9d918f3195b4fb75",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/gain_2_2.npz": "7678f1ba9849fabe82122503a6d6a3fa6f5f7a2eb4c073e8b9c5821d83e5c002",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/gain_2_3.npz": "dbeba5d70fa1b662d4173e87823918df4e9dbc83655c77fcb1b4feb88a918fad",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/gain_2_4.npz": "6d648952e3bb96b6fed5dd24aa936d110866cb11ec1514db8b27c1b676dd3d39",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/gain_2_5.npz": "f94f2db2b09682fb8090240f181fbf40c1f2af6bab6bb8456a26fe1142b62feb",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/gain_2_6.npz": "460fc155d11090f198307cf20b886dba5f1c6e82cf4409dfb6f04f5441c2fc34",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/gain_3_0.npz": "0344a3b2a7c43e71ba63bf89202b56ecae4c45fc3daf4d7ec4bae6e502c96d4f",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/gain_3_1.npz": "fe855a1542c4b9de36112064cc8d95b743f2663d7abcf724fcd16f91ff31a996",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/gain_3_2.npz": "2ab4de28ad72842f7d7f5e0161fd36c61a9064481f293ac73460adccac7b283c",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/gain_3_3.npz": "dfebd98d2e8ee515a9922463fc9d40a4124762718f7acd61a1dccce34ab0d4ba",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/gain_3_4.npz": "759424141cc49dea2d0864d159e4613d5263d091fbba870ab8e3227c1eff0f40",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/gain_3_5.npz": "df632e5b34e1aad51c4487437102fec92a520f68da7a0f4ef310e75cd4ff6f41",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/gain_3_6.npz": "d40790064abf19d4ebe4233144fad5eb84c4cf539475dbd65fbe9e7e101b96ed",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/gain_4_0.npz": "2b72f0ad1e78718cb6cef74cf42e08e82cc58ea06b3a8a0c8228e2b2f012d627",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/gain_4_1.npz": "d999dc4181a4929fc67aefce98ff65b973a9cb4b5b09e41e10969a358554e208",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/gain_4_2.npz": "f4d67b6b32acfc3935c22d6277e9b36d3889d527ea2c9752087f31b805f75011",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/gain_4_3.npz": "2c35be0285d21e32bd6a74d553305b683335dceb2eaf1979f50d92d65e8e8cab",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/gain_4_4.npz": "6c58b0acc89bc0378d9f9b74ec83aa9c10f92bc72d93825cb81d3d762d340625",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/gain_4_5.npz": "a31e7d51c162575c728356c484d11c08b2cd4b94699b0e04742674cac556ff8a",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/gain_4_6.npz": "9db9312abcf6035ea58c407b52f7c4a86e503732a29e2e0ff331f08db82ac280",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/gain_5_0.npz": "d0a632eecfbdf12ed3a27b13d8383c9d7f0c0f4043061522cced793c758d1ba5",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/gain_5_1.npz": "da014c5ba20d94103dd5f274389d5c2a5e23bffe275297d94a021d592ad47045",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/gain_5_2.npz": "4f9f7ea737fd0409f8574e3343da3d158cb82918f3625030f0d82decf8aaba00",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/gain_5_3.npz": "8a7ead0c2da31bb27e5770a0432ea0cc7322ad2dce7498fa34279c274884792d",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/gain_5_4.npz": "b75177597cf973fa43236a4a6fb8a008f8425872d3a9dbc36753cf7f4ad5c3a8",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/gain_5_5.npz": "086bfbadb5c83406618bc68e8ad4cfee43ca37655887df69f208a9020e171df5",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/gain_5_6.npz": "06b2b600ad03586d6bc71ecfae07b257e648f333e078dd7aacecde808b9545d5",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/gain_6_0.npz": "2d351794a4aaad96aaf9cfd6d45b8ef2cc89b85f6f86956d4bccd01398ff4463",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/gain_6_1.npz": "91cae9b263de05102546d23ad6d46e65f9843348ecfb6531ab3d9174bef273d9",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/gain_6_2.npz": "b7f545d42e50f80c4268e386b76f5bc0462c8d9826e3bd25f02e1897b234d1d2",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/gain_6_3.npz": "15d7c22be33498d388f8129628168e055fd24d84301c01ca5de19ad0bd25d761",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/gain_6_4.npz": "577b0776b0734136ff22ea35a36c639874c7e2023e1a8281dbd15b532a17d2e7",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/gain_6_5.npz": "2cf27efde831d77f00ee5cd7a61f5ca4bf2607b931cf00e2a7bda79c86d4f711",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/gain_6_6.npz": "574d31ea8cffc4e4e9962b3181fcb7555810ff9dc931be2ca4327c66cdedce6f",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/migration.json": "b64d0822c872253cabd6a749167c26931c3388b82a86b16dc5915e7112e99c8f",
+      "benchmarks/lz_ec_measured_bank_v3_20261012/ordinary.npz": "3011d07af18b28ae3ac056c9e91e2676a88b4b64c6cfb9652dfd48d672cdf3fb",
+      "benchmarks/lz_ec_measured_final_v2_20261012/activity_selection/null.json": "19d9fade2cb69f03b94419720cd742e333ca0c92a5528bca27dbb0411bca72a5",
+      "benchmarks/lz_ec_rare_20261012/EC_q0p9/r1_constant_delta300/spec.json": "7a62c58f9eb0643a5f8924617112c22bc48d24e5655586d174b3a1c0aa58f74f",
+      "configs/lz_ec_measured_inputs_20261012.json": "8744721efa9d2140188c2ae8e162c8f439620423734f00eedb1ab2fe80bf4089",
+      "data/acquisition_round5_xenon/source/xenon1t_approximate_nuclear_recoil_likelihood-e4632582c5e17187c29f04f8bede7ed09c10c79d/xe_likelihood/data/xe1t_nr_1ty_result/XENON1T_binwise_NR_LL.json": "26428ceb75979330af26d9fdf34668a5eaa54c49e9b4a373f37028589f48b5b3",
+      "data/acquisition_round5_xenon/source/xenon1t_approximate_nuclear_recoil_likelihood-e4632582c5e17187c29f04f8bede7ed09c10c79d/xe_likelihood/data/xe1t_nr_1ty_result/XENON1T_binwise_NR_MM.json": "11f03bf7841f0839292c183f3899efce5b540006eb57dafa343d9f0e00d2e831",
+      "data/lz_ec_rare_sources_20261012/extracted_inputs.json": "1086988b0687fe0ad79d28d59fab737eb4a2a9793a226cf020cbb7eb64513b02",
+      "data/lz_release_network_20260922T212400Z/HEPData_182472_v1_yaml.tar.gz": "c1191aea9ee7935ca1e7a13368227dea8710f5b3bb0433007f88f886073bc91c"
+    },
+    "local_pvalue": null,
+    "observation_counts": {
+      "AC_UDT": 3,
+      "MSSI_disjoint": 25,
+      "delayed": 55,
+      "prompt": 66,
+      "science": 1710
+    },
+    "official_reproduction": false,
+    "registry": {
+      "control_contamination": {
+        "contamination": true,
+        "evidence": "unknown contamination of disjoint controls ONLY",
+        "extra": 12
+      },
+      "high_charge_0p8": {
+        "evidence": "uncalibrated high-energy EC mean-charge diagnostic",
+        "extra": 0,
+        "high": 0.8
+      },
+      "high_charge_1p0": {
+        "evidence": "uncalibrated high-energy EC mean-charge diagnostic",
+        "extra": 0,
+        "high": 1.0
+      },
+      "reference": {
+        "evidence": "existing measured nuisances; conditional moment response",
+        "extra": 0
+      },
+      "split_selection": {
+        "evidence": "unknown low/high EC selection; no invented prior",
+        "extra": 1,
+        "split": true
+      },
+      "transfer_double": {
+        "evidence": "uncalibrated MSSI control-to-science transfer diagnostic",
+        "extra": 0,
+        "transfer": 2.0
+      },
+      "transfer_half": {
+        "evidence": "uncalibrated MSSI control-to-science transfer diagnostic",
+        "extra": 0,
+        "transfer": 0.5
+      }
+    },
+    "source_hash": "a86126e65d38925faa56d451a776100fa431c5f52ffe0b83d5627967a8c9d586",
+    "version": "lz-explanation-evaluator-1.0.0"
+  },
+  "max_polynomial_degree": 8,
+  "memory": {
+    "candidates": [],
+    "rounds": []
+  },
+  "memory_hash": "90963a796f3332a54cc3255dffe2d61da72a4e7d6290f3bf2cc76c08e1fb73c9",
+  "objective": "Explain LZ with competing mechanisms; DM is optional. Propose next discriminating test.",
+  "reasoning_scope": [
+    "source and external states",
+    "correlated A/F structures",
+    "alternative explanation",
+    "companion signatures",
+    "shared-assumption failure",
+    "next informative computation or missing input"
+  ],
+  "reward": {
+    "complexity_weight": 0.15,
+    "formula": "signed 2 Delta logLik - complexity_weight*C - parameter_weight*extra_parameters",
+    "global_pvalue": null,
+    "parameter_weight": 2.0,
+    "significance": false
+  },
+  "round": 1,
+  "rules": [
+    "No Lagrangian required",
+    "No executable expressions",
+    "No altered observations, masks or covariance",
+    "Use same-background H0 for DM comparison; do not confuse control gains with anomaly explanation",
+    "No unsupported term ignored; numerical failure is not exclusion",
+    "Cannot freely invent fluxes, broaden tails or add a bump centred on the known event",
+    "External checks are applicable-process endpoint diagnostics; missing is not pass",
+    "A changed source needs new evaluator; finite-domain unitarity is not UV certification"
+  ],
+  "schema": {
+    "$defs": {
+      "ContactTerm": {
+        "additionalProperties": false,
+        "properties": {
+          "epsilon": {
+            "default": [],
+            "items": {
+              "type": "integer"
+            },
+            "title": "Epsilon",
+            "type": "array"
+          },
+          "h": {
+            "default": 1.0,
+            "title": "H",
+            "type": "number"
+          },
+          "left": {
+            "enum": [
+              "S",
+              "P",
+              "V",
+              "A",
+              "T"
+            ],
+            "title": "Left",
+            "type": "string"
+          },
+          "momenta": {
+            "default": [],
+            "items": {
+              "enum": [
+                "k",
+                "l",
+                "q"
+              ],
+              "type": "string"
+            },
+            "maxItems": 2,
+            "title": "Momenta",
+            "type": "array"
+          },
+          "pairs": {
+            "default": [],
+            "items": {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            "title": "Pairs",
+            "type": "array"
+          },
+          "right": {
+            "enum": [
+              "S",
+              "P",
+              "V",
+              "A",
+              "T"
+            ],
+            "title": "Right",
+            "type": "string"
+          },
+          "s_power": {
+            "default": 0,
+            "maximum": 1,
+            "minimum": 0,
+            "title": "S Power",
+            "type": "integer"
+          },
+          "t_power": {
+            "default": 0,
+            "maximum": 1,
+            "minimum": 0,
+            "title": "T Power",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "left",
+          "right"
+        ],
+        "title": "ContactTerm",
+        "type": "object"
+      },
+      "Exchange": {
+        "additionalProperties": false,
+        "properties": {
+          "chi": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "title": "Chi",
+            "type": "array"
+          },
+          "intermediate_GeV": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Intermediate Gev"
+          },
+          "kappa_GeV": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Kappa Gev"
+          },
+          "kind": {
+            "enum": [
+              "scalar",
+              "vector",
+              "scalar_self_energy",
+              "scalar_pair_self_energy"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "mass_GeV": {
+            "exclusiveMinimum": 0,
+            "title": "Mass Gev",
+            "type": "number"
+          },
+          "neutron": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "title": "Neutron",
+            "type": "array"
+          },
+          "proton": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "title": "Proton",
+            "type": "array"
+          },
+          "second_intermediate_GeV": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Second Intermediate Gev"
+          }
+        },
+        "required": [
+          "kind",
+          "mass_GeV",
+          "chi",
+          "proton",
+          "neutron"
+        ],
+        "title": "Exchange",
+        "type": "object"
+      },
+      "Explanation": {
+        "additionalProperties": false,
+        "properties": {
+          "amplitude": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/FCandidate"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "companion_prediction": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Companion Prediction",
+            "type": "string"
+          },
+          "mechanism": {
+            "enum": [
+              "known_background",
+              "dm_nuclear",
+              "neutrino_scattering",
+              "source_driven_dark",
+              "neutron_transport",
+              "detector_research"
+            ],
+            "title": "Mechanism",
+            "type": "string"
+          },
+          "name": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,79}$",
+            "title": "Name",
+            "type": "string"
+          },
+          "next_test": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Next Test",
+            "type": "string"
+          },
+          "rationale": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Rationale",
+            "type": "string"
+          },
+          "research": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ResearchSpec"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "scenario": {
+            "default": "reference",
+            "enum": [
+              "reference",
+              "split_selection",
+              "high_charge_0p8",
+              "high_charge_1p0",
+              "transfer_half",
+              "transfer_double",
+              "control_contamination"
+            ],
+            "title": "Scenario",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "mechanism",
+          "rationale",
+          "companion_prediction",
+          "next_test"
+        ],
+        "title": "Explanation",
+        "type": "object"
+      },
+      "Expression": {
+        "additionalProperties": false,
+        "properties": {
+          "args": {
+            "default": [],
+            "items": {
+              "$ref": "#/$defs/Expression"
+            },
+            "title": "Args",
+            "type": "array"
+          },
+          "op": {
+            "enum": [
+              "constant",
+              "x",
+              "y",
+              "add",
+              "multiply",
+              "power"
+            ],
+            "title": "Op",
+            "type": "string"
+          },
+          "power": {
+            "anyOf": [
+              {
+                "maximum": 16,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Power"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Value"
+          }
+        },
+        "required": [
+          "op"
+        ],
+        "title": "Expression",
+        "type": "object"
+      },
+      "FBlock": {
+        "additionalProperties": false,
+        "properties": {
+          "contact": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ContactTerm"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "direction": {
+            "anyOf": [
+              {
+                "maximum": 15,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Direction"
+          },
+          "neutron": {
+            "$ref": "#/$defs/Expression",
+            "default": {
+              "args": [],
+              "op": "constant",
+              "power": null,
+              "value": 1.0
+            }
+          },
+          "proton": {
+            "$ref": "#/$defs/Expression",
+            "default": {
+              "args": [],
+              "op": "constant",
+              "power": null,
+              "value": 1.0
+            }
+          }
+        },
+        "title": "FBlock",
+        "type": "object"
+      },
+      "FCandidate": {
+        "additionalProperties": false,
+        "properties": {
+          "blocks": {
+            "default": [],
+            "items": {
+              "$ref": "#/$defs/FBlock"
+            },
+            "maxItems": 64,
+            "title": "Blocks",
+            "type": "array"
+          },
+          "coefficient_GeV_minus2": {
+            "default": 1e-08,
+            "exclusiveMinimum": 0,
+            "maximum": 1.0,
+            "title": "Coefficient Gev Minus2",
+            "type": "number"
+          },
+          "delta_keV": {
+            "default": 0,
+            "maximum": 400,
+            "minimum": -400,
+            "title": "Delta Kev",
+            "type": "number"
+          },
+          "exchanges": {
+            "default": [],
+            "items": {
+              "$ref": "#/$defs/Exchange"
+            },
+            "maxItems": 8,
+            "title": "Exchanges",
+            "type": "array"
+          },
+          "halo": {
+            "$ref": "#/$defs/Halo",
+            "default": {
+              "rho_GeV_cm3": 0.3,
+              "scenario": "SHM",
+              "v0_kms": 220.0,
+              "vesc_kms": 544.0,
+              "vlab_kms": 232.0
+            }
+          },
+          "mass_GeV": {
+            "default": 1000,
+            "maximum": 5000,
+            "minimum": 500,
+            "title": "Mass Gev",
+            "type": "number"
+          },
+          "max_degree": {
+            "default": 8,
+            "maximum": 16,
+            "minimum": 0,
+            "title": "Max Degree",
+            "type": "integer"
+          },
+          "name": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,79}$",
+            "title": "Name",
+            "type": "string"
+          },
+          "reference_GeV": {
+            "default": 1.0,
+            "exclusiveMinimum": 0,
+            "title": "Reference Gev",
+            "type": "number"
+          },
+          "species": {
+            "default": "Dirac",
+            "enum": [
+              "Dirac",
+              "Majorana"
+            ],
+            "title": "Species",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "FCandidate",
+        "type": "object"
+      },
+      "Halo": {
+        "additionalProperties": false,
+        "properties": {
+          "rho_GeV_cm3": {
+            "default": 0.3,
+            "exclusiveMinimum": 0,
+            "title": "Rho Gev Cm3",
+            "type": "number"
+          },
+          "scenario": {
+            "const": "SHM",
+            "default": "SHM",
+            "title": "Scenario",
+            "type": "string"
+          },
+          "v0_kms": {
+            "default": 220.0,
+            "exclusiveMinimum": 0,
+            "title": "V0 Kms",
+            "type": "number"
+          },
+          "vesc_kms": {
+            "default": 544.0,
+            "exclusiveMinimum": 0,
+            "title": "Vesc Kms",
+            "type": "number"
+          },
+          "vlab_kms": {
+            "default": 232.0,
+            "exclusiveMinimum": 0,
+            "title": "Vlab Kms",
+            "type": "number"
+          }
+        },
+        "title": "Halo",
+        "type": "object"
+      },
+      "ResearchSpec": {
+        "additionalProperties": false,
+        "properties": {
+          "amplitude_or_process": {
+            "maxLength": 2500,
+            "minLength": 1,
+            "title": "Amplitude Or Process",
+            "type": "string"
+          },
+          "external_states": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "External States",
+            "type": "string"
+          },
+          "required_inputs": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 12,
+            "minItems": 1,
+            "title": "Required Inputs",
+            "type": "array"
+          },
+          "source_model": {
+            "maxLength": 1500,
+            "minLength": 1,
+            "title": "Source Model",
+            "type": "string"
+          }
+        },
+        "required": [
+          "external_states",
+          "source_model",
+          "amplitude_or_process",
+          "required_inputs"
+        ],
+        "title": "ResearchSpec",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "candidates": {
+        "items": {
+          "$ref": "#/$defs/Explanation"
+        },
+        "maxItems": 4,
+        "minItems": 1,
+        "title": "Candidates",
+        "type": "array"
+      },
+      "memory_hash": {
+        "pattern": "^[0-9a-f]{64}$",
+        "title": "Memory Hash",
+        "type": "string"
+      },
+      "round": {
+        "maximum": 10,
+        "minimum": 1,
+        "title": "Round",
+        "type": "integer"
+      },
+      "strategy": {
+        "maxLength": 4000,
+        "minLength": 1,
+        "title": "Strategy",
+        "type": "string"
+      }
+    },
+    "required": [
+      "round",
+      "memory_hash",
+      "strategy",
+      "candidates"
+    ],
+    "title": "ExplanationProposal",
+    "type": "object"
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "analysis_id": "dm-pipeline-status-diagram-20260915",
+  "kind": "documentation_not_new_physics_result",
+  "as_of": "2026-09-15",
+  "inference_scope": "synthetic_test; real LZ pipeline incomplete",
+  "evaluator_version": "deterministic-evaluator-0.4.0",
+  "source_hash": "7fd6aa98e2378f671328454fd8450639a285e2ba46ac7bb3533cfb7642b387a7",
+  "dataset_hash": "20b1c2dc2c6c171fffcf455c7bf821ee99a58f9ebc76d7c805a66dec931376ca",
+  "global_pvalue": null,
+  "modules": [
+    {
+      "id": 1,
+      "title": "候选模型提案",
+      "color": "#244ac8",
+      "done": [
+        "有限语法与随机候选",
+        "受控 JSON／固定算符模板"
+      ],
+      "todo": [
+        "LLM 提案、通用理论生成"
+      ],
+      "note": "",
+      "sources": [
+        "src/dm_discovery/grammar.py",
+        "src/dm_discovery/schemas.py"
+      ]
+    },
+    {
+      "id": 2,
+      "title": "LangGraph 编排",
+      "color": "#244ac8",
+      "done": [
+        "合成主搜索的阶段编排",
+        "预算、缓存、断点恢复"
+      ],
+      "todo": [
+        "SM／高能基准统一接入搜索"
+      ],
+      "note": "",
+      "sources": [
+        "src/dm_discovery/search.py",
+        "docs/DETERMINISTIC_PIPELINE.md"
+      ]
+    },
+    {
+      "id": 3,
+      "title": "当前运行 Memory",
+      "color": "#244ac8",
+      "done": [
+        "成功／失败与评分记录",
+        "模型、数据、源码与阶段哈希"
+      ],
+      "todo": [],
+      "note": "记录已完成；策略学习见模块 4",
+      "sources": [
+        "src/dm_discovery/search.py",
+        "src/dm_discovery/storage.py"
+      ]
+    },
+    {
+      "id": 4,
+      "title": "策略更新与闭环",
+      "color": "#244ac8",
+      "done": [],
+      "todo": [
+        "根据结果更新候选分布",
+        "让记忆改变下一轮提案"
+      ],
+      "note": "真实 LLM 调用：0",
+      "sources": [
+        "src/dm_discovery/search.py",
+        "src/dm_discovery/schemas.py"
+      ]
+    },
+    {
+      "id": 5,
+      "title": "语法与对称性",
+      "color": "#22643d",
+      "done": [
+        "schema／固定模板检查",
+        "d5 Higgs portal 表示核对*"
+      ],
+      "todo": [
+        "任意场／规范不变量枚举",
+        "通用 d≤7 生成与检查"
+      ],
+      "note": "已有的是固定模板编译器",
+      "sources": [
+        "src/dm_discovery/schemas.py",
+        "src/dm_discovery/sm_portal.py",
+        "tests/test_round5_connections.py"
+      ]
+    },
+    {
+      "id": 6,
+      "title": "振幅与 matching",
+      "color": "#22643d",
+      "done": [
+        "六类 Dirac 核子模板",
+        "固定 portal：树级＋LO*"
+      ],
+      "todo": [
+        "通用符号振幅／任意模型",
+        "更广 matching、NLO／RG"
+      ],
+      "note": "解析模板已有独立数值检查",
+      "sources": [
+        "src/dm_discovery/matching.py",
+        "src/dm_discovery/sm_portal.py",
+        "tests/test_pipeline.py"
+      ]
+    },
+    {
+      "id": 7,
+      "title": "核响应与反冲谱",
+      "color": "#22643d",
+      "done": [
+        "低能率；固定高能 O1/O4*",
+        "核响应与 halo 数值检查"
+      ],
+      "todo": [
+        "LZ 核输入与高 q 精度验证",
+        "高能 O1 全天然氙同位素"
+      ],
+      "note": "高能 O1/O4 是 NR EFT 对照",
+      "sources": [
+        "src/dm_discovery/physics.py",
+        "src/dm_discovery/nuclear_backend.py",
+        "benchmarks/lz_round10_fixed_forward_verified_20260914/summary.json"
+      ]
+    },
+    {
+      "id": 8,
+      "title": "探测器响应",
+      "color": "#22643d",
+      "done": [
+        "合成响应与计数",
+        "NEST 平均 S1/S2*"
+      ],
+      "todo": [
+        "LZ 完整响应、效率与标定",
+        "实测 NR 分布验证"
+      ],
+      "note": "平均曲线不等于完整响应 PDF",
+      "sources": [
+        "src/dm_discovery/detector.py",
+        "benchmarks/lz_round9_nest_means_verified_20260914/summary.json"
+      ]
+    },
+    {
+      "id": 9,
+      "title": "拟合与数据评分",
+      "color": "#bc353c",
+      "done": [
+        "合成拟合、参数优化与评分",
+        "共享 nuisance 组件*"
+      ],
+      "todo": [
+        "真实 LZ 三样本联合拟合",
+        "LZ 外部约束／全局显著性"
+      ],
+      "note": "global_pvalue = null",
+      "sources": [
+        "src/dm_discovery/likelihoods.py",
+        "src/dm_discovery/joint_likelihood.py",
+        "src/dm_discovery/constraints.py",
+        "benchmarks/lz_round11_readiness_20260914/summary.json"
+      ]
+    }
+  ],
+  "source_files": {
+    "benchmarks/lz_round10_fixed_forward_verified_20260914/summary.json": "e648457c3c105b20a1720f33f779042406e00898950b06bb8bb33d92222db08d",
+    "benchmarks/lz_round11_readiness_20260914/summary.json": "cff92080d497ec5332b9336cf2259d8805128b097e1a9f60f37ee9443e4ebbe8",
+    "benchmarks/lz_round9_nest_means_verified_20260914/summary.json": "11aa9b1f39e99c3a8a709baa5ab601ef0cad004d1bb12ec36ac95625b93706a5",
+    "docs/DETERMINISTIC_PIPELINE.md": "29f58a3012d7be707cc73140cb3782c05000bea439a86e6956938668d127cc0d",
+    "src/dm_discovery/constraints.py": "8a7b8cdcb66a06653156c84728b48f21590734850eae5d8a28192348a2711322",
+    "src/dm_discovery/detector.py": "0b92018cf42e568647c09fcf6e62fd959fd156e72189e58eda27258f8838afe3",
+    "src/dm_discovery/grammar.py": "8ab98fda466ead3bf8919bae8f1fc2c89726c4da1f1f4a4d6c337306434a49ab",
+    "src/dm_discovery/joint_likelihood.py": "8f754517502263e84543ef711ee16a7e740a51ec375a686b3fb05367da739ce6",
+    "src/dm_discovery/likelihoods.py": "441dc16af47bb40deafc56a97b52b066ad0ce55589a6f51ef5e36f09558c5a47",
+    "src/dm_discovery/matching.py": "8dca44bcc416834f834b6600a2557f54e376c0b54dd49fcde1e17790f24d0673",
+    "src/dm_discovery/nuclear_backend.py": "06cec696bde3e65bdbb16c7fc8b893207958d81d82d82ff2dcc4ae3ac975fbcb",
+    "src/dm_discovery/physics.py": "1de87bb22dcf22d397d040536eb3d193d974d98d172ec592efbe5f549183a312",
+    "src/dm_discovery/schemas.py": "b5e4c7977ed85c74b60632b169689cc2dbf29fc4723d7750cc581704d36fc3ec",
+    "src/dm_discovery/search.py": "d852e280c135b7d7b0963a35ea098823df62a93015af83065b1a56029ea42c29",
+    "src/dm_discovery/sm_portal.py": "9bf1f4b22bd6403b7925395dfd0e45abada92bbb839ab33c2ba5522bbdc5d4c1",
+    "src/dm_discovery/storage.py": "d31c5369915690fee2b8d06eb3e62609a959933c694f237fea0612d8dc79c274",
+    "tests/test_pipeline.py": "203090228052a068d75daf74e6af7545c02cb7bba59a301591b83601c5d1d9a3",
+    "tests/test_round5_connections.py": "5b12263dd10cf6fa93508f6671940cbdeeb3bbdcc663f0d856fde2125d111cc8"
+  },
+  "layout_checks": {
+    "card_text_overflow": []
+  },
+  "authoring_source": "benchmarks/draw_dm_pipeline_status.py",
+  "authoring_source_sha256": "8dfba3a6c17701840e6f232a328a5e2d2abe3d96dcdc933769259df6bd4394e6",
+  "figure_files": {
+    "dm_pipeline_status_zh.svg": "f5fdd7d915b8f10c449a005341f9cfed361ec93cf76a3c898cc7608dc3d2a124",
+    "dm_pipeline_status_zh.png": "aa15307fe0013c410d8a2f7045467e7b1be644ddb037f34f2fed28fb2ee2f97d"
+  }
+}

@@ -1,0 +1,228 @@
+{
+  "source_papers": [
+    "https://arxiv.org/html/2609.02823v1",
+    "https://arxiv.org/html/2503.05679v2",
+    "https://arxiv.org/html/2408.17391v2"
+  ],
+  "ec_lines": {
+    "Xe124": [
+      {
+        "mode": "KK",
+        "energy_keV": 64.62,
+        "branch_fraction": 0.7414
+      },
+      {
+        "mode": "KL",
+        "energy_keV": 37.05,
+        "branch_fraction": 0.18795
+      },
+      {
+        "mode": "KM",
+        "energy_keV": 32.98,
+        "branch_fraction": 0.03835
+      },
+      {
+        "mode": "KN",
+        "energy_keV": 32.11,
+        "branch_fraction": 0.0084
+      },
+      {
+        "mode": "KO",
+        "energy_keV": 31.93,
+        "branch_fraction": 0.0013
+      },
+      {
+        "mode": "LL",
+        "energy_keV": 10.04,
+        "branch_fraction": 0.0122,
+        "tib_ions": 680,
+        "tib_coefficient": 0.045
+      },
+      {
+        "mode": "LM",
+        "energy_keV": 6.01,
+        "branch_fraction": 0.0049,
+        "tib_ions": 420,
+        "tib_coefficient": 0.045
+      },
+      {
+        "mode": "LN",
+        "energy_keV": 5.37,
+        "branch_fraction": 0.0027
+      },
+      {
+        "mode": "MM",
+        "energy_keV": 2.05,
+        "branch_fraction": 0.0013,
+        "tib_ions": 150,
+        "tib_coefficient": 0.038
+      }
+    ],
+    "I125": [
+      {
+        "mode": "K",
+        "energy_keV": 67.3,
+        "branch_fraction": 0.8011
+      },
+      {
+        "mode": "L",
+        "energy_keV": 40.4,
+        "branch_fraction": 0.1561
+      },
+      {
+        "mode": "M",
+        "energy_keV": 36.5,
+        "branch_fraction": 0.0349
+      }
+    ]
+  },
+  "ec_provenance": {
+    "Xe124": "2503.05679v2 Table 3, central endpoints for ranges; theoretical fractions not selected fractions",
+    "I125": "2408.17391v2 Table 3; missing N/higher shells 0.79%",
+    "low_energy_TIB": "2503.05679v2 Table 5; Ni and single L/M capture parameters, no science-fit LL constraint",
+    "high_energy": "charge ratio .8/.9/1 and width/tail are unmeasured scenarios; no K-to-KK precision transfer",
+    "energy_discrepancy": "Table3 KK=64.62 versus 2026 analysis text64.3; compare both, no silent substitution"
+  },
+  "ac": {
+    "observed_udt_after_cuts": 3,
+    "expected_udt_after_cuts": 2.4,
+    "quoted_model_sigma": 0.2,
+    "source": "2609.02823v1 supplement section6",
+    "usage": "replacement, never in addition to published AC rate auxiliary",
+    "transfer": "UDT2.4 to science2.7 fixed conditional transfer; validation populations may share rate estimation",
+    "limitation": "selected UDT coordinates, isolated pulses, normalization region and joint transfer uncertainty absent"
+  },
+  "mssi": {
+    "disjoint_controls": [
+      {
+        "region": "WS_ROI",
+        "volume": "outer5p4",
+        "topology": "wall",
+        "sample": "science",
+        "expected": 0.03,
+        "observed": 0
+      },
+      {
+        "region": "WS_ROI",
+        "volume": "outer5p4",
+        "topology": "wall",
+        "sample": "prompt",
+        "expected": 0.1,
+        "observed": 1
+      },
+      {
+        "region": "WS_ROI",
+        "volume": "outer5p4",
+        "topology": "rfr",
+        "sample": "science",
+        "expected": 0.003,
+        "observed": 0
+      },
+      {
+        "region": "WS_ROI",
+        "volume": "outer5p4",
+        "topology": "rfr",
+        "sample": "prompt",
+        "expected": 1.9,
+        "observed": 2
+      },
+      {
+        "region": "HE_SB",
+        "volume": "inner4p7",
+        "topology": "wall",
+        "sample": "science",
+        "expected": 0.1,
+        "observed": 0
+      },
+      {
+        "region": "HE_SB",
+        "volume": "inner4p7",
+        "topology": "wall",
+        "sample": "prompt",
+        "expected": 0.3,
+        "observed": 1
+      },
+      {
+        "region": "HE_SB",
+        "volume": "inner4p7",
+        "topology": "rfr",
+        "sample": "science",
+        "expected": 0.5,
+        "observed": 0
+      },
+      {
+        "region": "HE_SB",
+        "volume": "inner4p7",
+        "topology": "rfr",
+        "sample": "prompt",
+        "expected": 0.5,
+        "observed": 0
+      },
+      {
+        "region": "HE_SB",
+        "volume": "outer5p4",
+        "topology": "wall",
+        "sample": "science",
+        "expected": 0.5,
+        "observed": 0
+      },
+      {
+        "region": "HE_SB",
+        "volume": "outer5p4",
+        "topology": "wall",
+        "sample": "prompt",
+        "expected": 2.2,
+        "observed": 0
+      },
+      {
+        "region": "HE_SB",
+        "volume": "outer5p4",
+        "topology": "rfr",
+        "sample": "science",
+        "expected": 21.5,
+        "observed": 18
+      },
+      {
+        "region": "HE_SB",
+        "volume": "outer5p4",
+        "topology": "rfr",
+        "sample": "prompt",
+        "expected": 5.2,
+        "observed": 3
+      }
+    ],
+    "science_roi_by_topology": {
+      "wall": 0.0048,
+      "rfr": 0.0001
+    },
+    "unrelated_delayed_probability": 0.0286,
+    "main_tag": 0.94,
+    "main_tag_sigma": 0.02,
+    "source": "2609.02823v1 TableS6 and main text",
+    "prompt_discrepancy": {
+      "TableS6_WS_inner": 0.19,
+      "TableS1": 0.077
+    },
+    "limitation": "shared topology scaling across regions is assumed; backgrounds/transfer covariance and raw 2D templates absent"
+  },
+  "calibration_checks": {
+    "M": {
+      "ions": 79,
+      "coefficient": 0.038,
+      "energy_keV": 1.0721,
+      "Qy": 54.59,
+      "stat": 1.61,
+      "sys": 2.49
+    },
+    "L": {
+      "ions": 370,
+      "coefficient": 0.045,
+      "energy_keV": 5.1881,
+      "Qy": 27.81,
+      "stat": 0.22,
+      "sys": 0.98
+    }
+  },
+  "inference_tier": "approximate_recast",
+  "official_reproduction": false
+}

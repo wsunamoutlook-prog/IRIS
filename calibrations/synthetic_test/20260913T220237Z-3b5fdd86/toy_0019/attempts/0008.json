@@ -1,0 +1,605 @@
+{
+  "agent_reward": 0.008138807556463235,
+  "analysis_id": "synthetic-whole-search-calibration-v2",
+  "attempt_id": 8,
+  "background_by_bin": [
+    4.2693340937119855,
+    3.740317707800506,
+    3.28172509424813,
+    2.8841812925709007,
+    2.539559356714241,
+    2.2408142167509784,
+    1.9818386572590507,
+    1.7573384681600608,
+    1.562724215740409,
+    1.39401742134141,
+    1.2477692297392202,
+    1.1209899045608513,
+    1.011087709418482,
+    0.91581592531553
+  ],
+  "best_model": {
+    "abundance_assumption": "conditional_local_fraction_no_relic_prediction",
+    "applicability": "archived_one_body_elastic_low_energy",
+    "basis": "pn_GeV^-2_q_to_target",
+    "cutoff_GeV": 1.0,
+    "dm_nature": "Dirac",
+    "dm_spin": 0.5,
+    "field_content": [
+      "chi",
+      "proton",
+      "neutron"
+    ],
+    "halo": {
+      "rho_GeV_cm3": 0.3,
+      "scenario": "SHM",
+      "v0_kms": 220.0,
+      "vesc_kms": 544.0,
+      "vlab_kms": 232.0
+    },
+    "initial_state_fraction": 1.0,
+    "mass_GeV": 40.83246603439538,
+    "matching_scale_GeV": 1.0,
+    "model_level": "relativistic_EFT",
+    "priors": "bounded_frequentist_fit_no_Bayesian_prior",
+    "provenance": "expanded-elastic-v2",
+    "q_max_GeV": 0.12,
+    "schema_version": "1",
+    "splitting_keV": 0.0,
+    "symmetry": "U1_EM_x_Z2_DM",
+    "terms": [
+      {
+        "neutron": 0.004038083373116997,
+        "operator": "PP",
+        "proton": 0.004038083373116997
+      }
+    ]
+  },
+  "best_parameters": {
+    "background_scale": 0.9847184211039913,
+    "mass_GeV": 40.83246603439538,
+    "strength": 65.22446931297577
+  },
+  "boundary_diagnostics": {
+    "coordinates_near_boundary": [],
+    "mass_identifiable": null,
+    "mass_near_boundary": false,
+    "note": "Mass unidentifiable at zero signal; no Hessian/coverage claim",
+    "signal_at_upper_bound": false,
+    "signal_at_zero": false
+  },
+  "complexity": 1,
+  "constraint_status": "incomplete_coverage",
+  "constraints": [
+    {
+      "assumptions": "one-body, ground state, q guards checked by evaluator",
+      "name": "TheoryValidity",
+      "scope": "archived_one_body_elastic_low_energy",
+      "source": "docs/PHYSICS.md",
+      "status": "pass"
+    },
+    {
+      "assumptions": "Requires experiment-specific data and a compatible full model",
+      "name": "DirectDetection",
+      "scope": "No point or structure exclusion inferred",
+      "source": null,
+      "status": "missing_data"
+    },
+    {
+      "assumptions": "Requires experiment-specific data and a compatible full model",
+      "name": "RelicDensity",
+      "scope": "No point or structure exclusion inferred",
+      "source": null,
+      "status": "unsupported"
+    },
+    {
+      "assumptions": "Requires experiment-specific data and a compatible full model",
+      "name": "SolarCapture_IceCube",
+      "scope": "No point or structure exclusion inferred",
+      "source": null,
+      "status": "unsupported"
+    },
+    {
+      "assumptions": "Requires experiment-specific data and a compatible full model",
+      "name": "IndirectDetection",
+      "scope": "No point or structure exclusion inferred",
+      "source": null,
+      "status": "unsupported"
+    },
+    {
+      "assumptions": "Requires experiment-specific data and a compatible full model",
+      "name": "Collider",
+      "scope": "No point or structure exclusion inferred",
+      "source": null,
+      "status": "unsupported"
+    }
+  ],
+  "converged": false,
+  "dataset_hash": "a0d35ba012238b9099a3dded4cf4d999a10d347b39af17b8be40b7064b170e76",
+  "delta_logL_vs_background": 0.008138807556463235,
+  "elapsed_seconds": 0.04831616599949484,
+  "evaluator_artifact": {
+    "path": "evaluations/0008-886e917583f70b8fb21c54b66c0089f617aa11f2314f5df180a343d9462614ea.json",
+    "result_hash": "886e917583f70b8fb21c54b66c0089f617aa11f2314f5df180a343d9462614ea"
+  },
+  "evaluator_version": "deterministic-evaluator-0.2.0",
+  "finished_at": "2026-09-13T22:03:14.115960+00:00",
+  "fit_parameterization": "fixed_ratios",
+  "global_pvalue": null,
+  "inference_tier": "synthetic_test",
+  "invalid_parameter_points": 0,
+  "matching": {
+    "amplitude": "sum C_N [ubar_chi Gamma_chi u_chi][ubar_N Gamma_N u_N]; Lorentz indices contracted (+---)",
+    "artifact_hash": "91c465004aac7cd04d4770de63081bc322b75b23d464c489afd0ef19e3ade724",
+    "gauge": "nucleon U(1)_EM only, matching scale <= 2 GeV",
+    "hermiticity": "real coefficients; P=i gamma5, A=gamma^mu gamma5",
+    "input_hash": "2760999c09479ec036ebd9db3fcd61c273f38c6e1e0251147b23139602eafa05",
+    "lorentz": "contracted scalar/pseudoscalar/vector/axial bilinears",
+    "mappings": [
+      {
+        "factor": 0.0187783750868,
+        "input_operator": "PP",
+        "output_operator": "O6"
+      }
+    ],
+    "matching": {
+      "O6": {
+        "neutron_GeV^-2": 9.3891875434e-06,
+        "proton_GeV^-2": 9.3891875434e-06
+      }
+    },
+    "neglected_orders": "Leading NONZERO NR order per bilinear. Higher v and q orders, loops, two-body currents omitted; no accuracy near leading-amplitude cancellations.",
+    "nr_hash": "e04c770e937fda92ac2e85b98b17790233a354240052c0e4df9602db8b10aefd",
+    "operator_dimension": 6,
+    "relativistic_eft_hash": "2760999c09479ec036ebd9db3fcd61c273f38c6e1e0251147b23139602eafa05",
+    "source": "https://arxiv.org/abs/1308.6288; independent complex spin-amplitude tests in test_pipeline.py",
+    "stability": "assumed DM Z2; conditional local fraction, no cosmological abundance prediction",
+    "stage": "relativistic_nucleon_EFT",
+    "template_version": "nucleon-bilinear-tree-leading-nonzero-v2",
+    "uv_hash": null
+  },
+  "matching_best": {
+    "amplitude": "sum C_N [ubar_chi Gamma_chi u_chi][ubar_N Gamma_N u_N]; Lorentz indices contracted (+---)",
+    "artifact_hash": "84adb22a63469341ef6771979abd6491f152458460115883944861dd3a973792",
+    "gauge": "nucleon U(1)_EM only, matching scale <= 2 GeV",
+    "hermiticity": "real coefficients; P=i gamma5, A=gamma^mu gamma5",
+    "input_hash": "1dcc50ca11afea4d2504531d15a59529ae8fe6a4c026ea87e92a6fa1a6f4e3cf",
+    "lorentz": "contracted scalar/pseudoscalar/vector/axial bilinears",
+    "mappings": [
+      {
+        "factor": 0.022994417078534966,
+        "input_operator": "PP",
+        "output_operator": "O6"
+      }
+    ],
+    "matching": {
+      "O6": {
+        "neutron_GeV^-2": 9.285337327934956e-05,
+        "proton_GeV^-2": 9.285337327934956e-05
+      }
+    },
+    "neglected_orders": "Leading NONZERO NR order per bilinear. Higher v and q orders, loops, two-body currents omitted; no accuracy near leading-amplitude cancellations.",
+    "nr_hash": "b890edc84fd45087a7ea372cfe4158c623ab1960635ac3e7af0d85b6e53e81b6",
+    "operator_dimension": 6,
+    "relativistic_eft_hash": "1dcc50ca11afea4d2504531d15a59529ae8fe6a4c026ea87e92a6fa1a6f4e3cf",
+    "source": "https://arxiv.org/abs/1308.6288; independent complex spin-amplitude tests in test_pipeline.py",
+    "stability": "assumed DM Z2; conditional local fraction, no cosmological abundance prediction",
+    "stage": "relativistic_nucleon_EFT",
+    "template_version": "nucleon-bilinear-tree-leading-nonzero-v2",
+    "uv_hash": null
+  },
+  "memory_after": {
+    "attempts": 7,
+    "completed": [
+      "6a709d2de608e1b41fbc7726c74f77919f90cfff0b3c1aaebbcac209991e928d",
+      "33dc54cbb9a47a2dbd2a469ceaf1bc35d0dcf3a5fb1bf1f9146929a275bd7e57",
+      "6469f5bc93e0498516fd920a71912983f6cb8bb9ccffe1b540fd214ef95106dc",
+      "409dc23df001381163422328f7b53167e328237bed68757f62845246825dcef5",
+      "fa6a8de0126c27a21bc3e24f40e47d0a15f7c4bbb40a25e50b1ce2d053f24ab6",
+      "a1a6b22da39b0b051f45c3081e2d5327b30b1e4bd79a7430790e1d41861265de",
+      "2421d2b2064f058499cda8b492f71f217153f52d9126e28365ebc37b685645a0"
+    ],
+    "last_status": "completed",
+    "mode": "cold_start",
+    "source": "current run SQLite only"
+  },
+  "model": {
+    "abundance_assumption": "conditional_local_fraction_no_relic_prediction",
+    "applicability": "archived_one_body_elastic_low_energy",
+    "basis": "pn_GeV^-2_q_to_target",
+    "cutoff_GeV": 1.0,
+    "dm_nature": "Dirac",
+    "dm_spin": 0.5,
+    "field_content": [
+      "chi",
+      "proton",
+      "neutron"
+    ],
+    "halo": {
+      "rho_GeV_cm3": 0.3,
+      "scenario": "SHM",
+      "v0_kms": 220.0,
+      "vesc_kms": 544.0,
+      "vlab_kms": 232.0
+    },
+    "initial_state_fraction": 1.0,
+    "mass_GeV": 50.0,
+    "matching_scale_GeV": 1.0,
+    "model_level": "relativistic_EFT",
+    "priors": "bounded_frequentist_fit_no_Bayesian_prior",
+    "provenance": "expanded-elastic-v2",
+    "q_max_GeV": 0.12,
+    "schema_version": "1",
+    "splitting_keV": 0.0,
+    "symmetry": "U1_EM_x_Z2_DM",
+    "terms": [
+      {
+        "neutron": 0.0005,
+        "operator": "PP",
+        "proton": 0.0005
+      }
+    ]
+  },
+  "model_hash": "2760999c09479ec036ebd9db3fcd61c273f38c6e1e0251147b23139602eafa05",
+  "nll_background": 25.80071938704526,
+  "nll_best": 25.792580579488796,
+  "nr_hash": "b890edc84fd45087a7ea372cfe4158c623ab1960635ac3e7af0d85b6e53e81b6",
+  "parameter_bounds": {
+    "mass_GeV": [
+      10.0,
+      300.0
+    ],
+    "strength": [
+      0.0,
+      100.0
+    ]
+  },
+  "parameter_count": 3,
+  "parameter_domain_coverage": "no_invalid_points_encountered_not_exhaustive",
+  "parameter_samples": [
+    {
+      "attempt_id": 8,
+      "background_scale": 0.985843989807255,
+      "cache_key": "fc0a61e271951a5516f289632fc592b0410cd24c55aa30d2cb9d49276ed0a4e8",
+      "coordinates": {
+        "mass_GeV": 50.0,
+        "strength": 0.0
+      },
+      "final_recheck": false,
+      "mass_GeV": 50.0,
+      "nll": 25.80071938704526,
+      "physics_call": 141,
+      "status": "valid",
+      "strength": 0.0
+    },
+    {
+      "attempt_id": 8,
+      "background_scale": 0.985825756249403,
+      "cache_key": "62ee7f6cf008c00488a9348c1037703443b9fcda809f6c22853b197b8893dff8",
+      "coordinates": {
+        "mass_GeV": 252.63149283400372,
+        "strength": 83.17404907477692
+      },
+      "final_recheck": false,
+      "mass_GeV": 252.63149283400372,
+      "nll": 25.800576571865484,
+      "physics_call": 142,
+      "status": "valid",
+      "strength": 83.17404907477692
+    },
+    {
+      "attempt_id": 8,
+      "background_scale": 0.9858347070043405,
+      "cache_key": "8434d1390bae169d2f681ab39646ee15c3dc4827850cda1e0e7245d5cd94a6d1",
+      "coordinates": {
+        "mass_GeV": 184.97937350916155,
+        "strength": 17.338355707664874
+      },
+      "final_recheck": false,
+      "mass_GeV": 184.97937350916155,
+      "nll": 25.800646661905255,
+      "physics_call": 143,
+      "status": "valid",
+      "strength": 17.338355707664874
+    },
+    {
+      "attempt_id": 8,
+      "background_scale": 0.9856212832985245,
+      "cache_key": "e7f6239e0521f22f86145b84ce77a06101d06f808fe7a2c0509d2d1182748787",
+      "coordinates": {
+        "mass_GeV": 85.28860076393705,
+        "strength": 52.16659560416509
+      },
+      "final_recheck": false,
+      "mass_GeV": 85.28860076393705,
+      "nll": 25.798982533132925,
+      "physics_call": 144,
+      "status": "valid",
+      "strength": 52.16659560416509
+    },
+    {
+      "attempt_id": 8,
+      "background_scale": 0.9856782246756807,
+      "cache_key": "3cc6d4477289a39a572b8c643b21e4f1b594615113f7540ee7bf65c7eae5844f",
+      "coordinates": {
+        "mass_GeV": 110.27159618808842,
+        "strength": 74.72616548924053
+      },
+      "final_recheck": false,
+      "mass_GeV": 110.27159618808842,
+      "nll": 25.79942331035798,
+      "physics_call": 145,
+      "status": "valid",
+      "strength": 74.72616548924053
+    },
+    {
+      "attempt_id": 8,
+      "background_scale": 0.985765556150874,
+      "cache_key": "f49ab313399dd0a1ab0aac4c5190dad7f46a1a306df52f1603b35062519b6c2f",
+      "coordinates": {
+        "mass_GeV": 137.04568488129115,
+        "strength": 63.466306345252306
+      },
+      "final_recheck": false,
+      "mass_GeV": 137.04568488129115,
+      "nll": 25.800105196333327,
+      "physics_call": 146,
+      "status": "valid",
+      "strength": 63.466306345252306
+    },
+    {
+      "attempt_id": 8,
+      "background_scale": 0.9858388670175178,
+      "cache_key": "b902cbb83a98a3742cb5da26aba0b32611993d037c767096d3a8a642e9330f85",
+      "coordinates": {
+        "mass_GeV": 168.56638416196475,
+        "strength": 7.361869499692894
+      },
+      "final_recheck": false,
+      "mass_GeV": 168.56638416196475,
+      "nll": 25.80067925101438,
+      "physics_call": 147,
+      "status": "valid",
+      "strength": 7.361869499692894
+    },
+    {
+      "attempt_id": 8,
+      "background_scale": 0.9849304975351825,
+      "cache_key": "1dcf1564177256cfdd212a68979fabfce99fd63e7d74d832da217f6fb7794203",
+      "coordinates": {
+        "mass_GeV": 37.2188605154943,
+        "strength": 48.65798218814731
+      },
+      "final_recheck": false,
+      "mass_GeV": 37.2188605154943,
+      "nll": 25.79431931197025,
+      "physics_call": 148,
+      "status": "valid",
+      "strength": 48.65798218814731
+    },
+    {
+      "attempt_id": 8,
+      "background_scale": 0.9858281462015224,
+      "cache_key": "78a00054cc5fdec04517f4550ca3ae712012152aa6adcee11008e12fb10e2c5e",
+      "coordinates": {
+        "mass_GeV": 275.97998294599057,
+        "strength": 93.37191277061808
+      },
+      "final_recheck": false,
+      "mass_GeV": 275.97998294599057,
+      "nll": 25.80059529543156,
+      "physics_call": 149,
+      "status": "valid",
+      "strength": 93.37191277061808
+    },
+    {
+      "attempt_id": 8,
+      "background_scale": 0.9858344823886943,
+      "cache_key": "4a2c71b40d3570e2af95b092df58c04aa187d5ced9928ef66ad542f7e6669d57",
+      "coordinates": {
+        "mass_GeV": 237.35345638384103,
+        "strength": 36.220612971373015
+      },
+      "final_recheck": false,
+      "mass_GeV": 237.35345638384103,
+      "nll": 25.800644911093634,
+      "physics_call": 150,
+      "status": "valid",
+      "strength": 36.220612971373015
+    },
+    {
+      "attempt_id": 8,
+      "background_scale": 0.9854933233289663,
+      "cache_key": "ea6848314478947e585808e11e3b05ce585480189a929f64fb195a2e089d8490",
+      "coordinates": {
+        "mass_GeV": 44.3165460524105,
+        "strength": 22.373809580108283
+      },
+      "final_recheck": false,
+      "mass_GeV": 44.3165460524105,
+      "nll": 25.79811786059352,
+      "physics_call": 151,
+      "status": "valid",
+      "strength": 22.373809580108283
+    },
+    {
+      "attempt_id": 8,
+      "background_scale": 0.985716916817079,
+      "cache_key": "0b0af81424ab61cbd592ea24c652c87b6db3ebc463b9fe739b0c2b9351be2d8a",
+      "coordinates": {
+        "mass_GeV": 103.60887725436723,
+        "strength": 48.65798218814731
+      },
+      "final_recheck": false,
+      "mass_GeV": 103.60887725436723,
+      "nll": 25.799725820665564,
+      "physics_call": 152,
+      "status": "valid",
+      "strength": 48.65798218814731
+    },
+    {
+      "attempt_id": 8,
+      "background_scale": 0.9851863133097929,
+      "cache_key": "39d0cdbc8ca778a2d39d9c7eea3d5a06060a2f8062ed96694bd28c515b364b89",
+      "coordinates": {
+        "mass_GeV": 59.4873207175894,
+        "strength": 68.76633491500013
+      },
+      "final_recheck": false,
+      "mass_GeV": 59.4873207175894,
+      "nll": 25.795668661197716,
+      "physics_call": 153,
+      "status": "valid",
+      "strength": 68.76633491500013
+    },
+    {
+      "attempt_id": 8,
+      "background_scale": 0.9849530481095194,
+      "cache_key": "6c88923d7c8cd351b585648aca18f8f27895ca1368e71b67a02993cc5ea48f23",
+      "coordinates": {
+        "mass_GeV": 23.476514831479676,
+        "strength": 52.16659560416509
+      },
+      "final_recheck": false,
+      "mass_GeV": 23.476514831479676,
+      "nll": 25.79670467605829,
+      "physics_call": 154,
+      "status": "valid",
+      "strength": 52.16659560416509
+    },
+    {
+      "attempt_id": 8,
+      "background_scale": 0.9844836754934536,
+      "cache_key": "c90c1367531ff374561d80a761449e1843a62b8564745b09d23f2da8451f32d1",
+      "coordinates": {
+        "mass_GeV": 24.969693722144967,
+        "strength": 74.72616548924053
+      },
+      "final_recheck": false,
+      "mass_GeV": 24.969693722144967,
+      "nll": 25.794079862505413,
+      "physics_call": 155,
+      "status": "valid",
+      "strength": 74.72616548924053
+    },
+    {
+      "attempt_id": 8,
+      "background_scale": 0.9855297592209538,
+      "cache_key": "28acb5014fc7f42e59908e9a6c22efbc0276f1da78160b75d60c887e8f47ee99",
+      "coordinates": {
+        "mass_GeV": 77.28377204357832,
+        "strength": 58.10637774063899
+      },
+      "final_recheck": false,
+      "mass_GeV": 77.28377204357832,
+      "nll": 25.798275011709624,
+      "physics_call": 156,
+      "status": "valid",
+      "strength": 58.10637774063899
+    },
+    {
+      "attempt_id": 8,
+      "background_scale": 0.9858193821266114,
+      "cache_key": "794c82a872e722d3bb4a1b233160543dc96ca99e1b791d803ac6eebc540b2085",
+      "coordinates": {
+        "mass_GeV": 231.46166704885803,
+        "strength": 87.20487231524928
+      },
+      "final_recheck": false,
+      "mass_GeV": 231.46166704885803,
+      "nll": 25.800526647389013,
+      "physics_call": 157,
+      "status": "valid",
+      "strength": 87.20487231524928
+    },
+    {
+      "attempt_id": 8,
+      "background_scale": 0.9855877985706556,
+      "cache_key": "0192a06bdb4ae6788b44cb4eeebd4e547aaea00debfdfbd6dde39ae6fd1dfced",
+      "coordinates": {
+        "mass_GeV": 90.46727742922627,
+        "strength": 69.43177224817553
+      },
+      "final_recheck": false,
+      "mass_GeV": 90.46727742922627,
+      "nll": 25.798720637107788,
+      "physics_call": 158,
+      "status": "valid",
+      "strength": 69.43177224817553
+    },
+    {
+      "attempt_id": 8,
+      "background_scale": 0.9847184211039913,
+      "cache_key": "10b011d640a1ab9efadf6a63bd7e0d4cd446cd11e63347df30626f7633dc4013",
+      "coordinates": {
+        "mass_GeV": 40.83246603439538,
+        "strength": 65.22446931297577
+      },
+      "final_recheck": false,
+      "mass_GeV": 40.83246603439538,
+      "nll": 25.792580579488796,
+      "physics_call": 159,
+      "status": "valid",
+      "strength": 65.22446931297577
+    },
+    {
+      "attempt_id": 8,
+      "background_scale": 0.9847184211039913,
+      "cache_key": "10b011d640a1ab9efadf6a63bd7e0d4cd446cd11e63347df30626f7633dc4013",
+      "coordinates": {
+        "mass_GeV": 40.83246603439538,
+        "strength": 65.22446931297577
+      },
+      "final_recheck": true,
+      "mass_GeV": 40.83246603439538,
+      "nll": 25.792580579488796,
+      "physics_call": 160,
+      "status": "valid",
+      "strength": 65.22446931297577
+    }
+  ],
+  "physics_calls": 20,
+  "reflection": {
+    "fact": "completed",
+    "method": "deterministic facts; no LLM call",
+    "proposal_strategy": "finite grammar without replacement; no learned guidance"
+  },
+  "response_hash": "a8f4a5a58cb86e8f04076f8480ca78cc84eb4e399e659fce523bec03ef950ecf",
+  "response_version": "synthetic-gaussian-0.7keV-eff-v1",
+  "seed": 20260921,
+  "signal_by_bin": [
+    0.000538673496248728,
+    0.0017659033429193215,
+    0.002931965904834576,
+    0.003915708045749806,
+    0.004704736536673472,
+    0.005271342147012161,
+    0.005615359881696737,
+    0.005756818018761832,
+    0.005726715652093869,
+    0.0055598486458264835,
+    0.0052903272267540245,
+    0.00494932000915647,
+    0.00456376773561015,
+    0.0041559036288668465
+  ],
+  "signal_total": 0.06074639027220448,
+  "stages": [
+    "load_current_run_memory",
+    "validate_schema_and_grammar",
+    "canonicalize_and_deduplicate",
+    "validate_physics",
+    "compile_amplitude_and_matching",
+    "build_response_cache",
+    "optimize_parameters",
+    "evaluate_applicable_constraints",
+    "score_and_record",
+    "reflect",
+    "update_memory",
+    "checkpoint"
+  ],
+  "status": "completed",
+  "stop_reason": "budget_or_timeout",
+  "structure_hash": "d7306267bde8847ca91e226d3f2e32114b1cdaacb4df326346b62d5f6404bfe4",
+  "uv_hash": null
+}

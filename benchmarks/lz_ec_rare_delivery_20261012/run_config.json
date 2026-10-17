@@ -1,0 +1,38 @@
+{
+  "analysis_id": "lz-ec-rare-background-20261012",
+  "campaign": "benchmarks/amplitude_campaign_20261011",
+  "inputs": "data/lz_ec_rare_sources_20261012/extracted_inputs.json",
+  "candidates": ["r1_constant_delta300", "r1_constant_delta350", "r2_q2_elastic", "r3_vector_3TeV"],
+  "conditions": [
+    {"name":"baseline", "controls":"none"},
+    {"name":"tagged_rates", "controls":"published_rates"},
+    {"name":"control_replacement", "controls":"control_replacement"},
+    {"name":"EC_q1p0", "controls":"control_replacement", "ec_ratio":1.0},
+    {"name":"EC_q0p9", "controls":"control_replacement", "ec_ratio":0.9},
+    {"name":"EC_q0p8", "controls":"control_replacement", "ec_ratio":0.8},
+    {"name":"EC_tail_1pct", "controls":"control_replacement", "ec_ratio":0.9, "ec_tail":0.01},
+    {"name":"EC_energy64p3", "controls":"control_replacement", "ec_ratio":0.9, "energy_convention":"highenergy2026"},
+    {"name":"transfer_half", "controls":"control_replacement", "ec_ratio":0.9, "transfer_scale":0.5},
+    {"name":"transfer_double", "controls":"control_replacement", "ec_ratio":0.9, "transfer_scale":2.0},
+    {"name":"control_contamination", "controls":"control_replacement", "ec_ratio":0.9, "free_control_contamination":true},
+    {"name":"rare_shapes_broad", "controls":"control_replacement", "ec_ratio":0.9, "ac_scale":150.0, "mssi_scale":350.0}
+  ],
+  "max_profile_attempts":3,
+  "max_profile_evaluations":2400,
+  "max_profile_iterations":700,
+  "kkt_tolerance":0.00005,
+  "rank_resolution_delta_nll":0.001,
+  "numerical_L1_tolerance":0.001,
+  "numerical_tail_relative_tolerance":0.01,
+  "inference_tier":"approximate_recast",
+  "official_reproduction":false,
+  "local_pvalue":null,
+  "global_pvalue":null,
+  "notes":[
+    "Fixed cards, mass/splitting/form held unchanged; only strength and background nuisance fits.",
+    "High-energy EC charge ratios are conditional scenarios, not an empirical confidence interval.",
+    "Control replacement is conditional on transfer and contamination assumptions and does not reproduce official likelihood.",
+    "q0 and model rankings are uncalibrated; different auxiliary datasets cannot be ranked by raw total NLL.",
+    "No paid providers or new theory search."
+  ]
+}

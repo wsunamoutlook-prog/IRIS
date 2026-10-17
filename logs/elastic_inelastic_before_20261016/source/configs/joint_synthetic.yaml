@@ -1,0 +1,35 @@
+spec:
+  analysis_id: synthetic-two-sample-correlated-background-v1
+  inference_tier: synthetic_test
+  sample_independence: conditionally_independent_disjoint_event_samples
+  nuisances:
+    - {name: shared_beta, lower: 0.0, upper: 5.0}
+    - {name: local_gamma, lower: 0.0, upper: 5.0}
+  samples:
+    - name: search
+      event_sample_id: synthetic-search-events
+      counts: [8, 3]
+      signal_expected_counts: [2.0, 0.5]
+      backgrounds:
+        - {name: beta, nuisance: shared_beta, expected_counts: [3.0, 1.0]}
+        - {name: gamma, nuisance: local_gamma, expected_counts: [1.0, 2.0]}
+      exposure_kg_day: 1000.0
+      template_convention: expected_counts_including_exposure_and_selection
+      bin_independence: disjoint_poisson_bins
+    - name: control
+      event_sample_id: synthetic-control-events
+      counts: [20]
+      signal_expected_counts: [0.0]
+      backgrounds:
+        - {name: beta, nuisance: shared_beta, expected_counts: [18.0]}
+      exposure_kg_day: 200.0
+      template_convention: expected_counts_including_exposure_and_selection
+      bin_independence: disjoint_poisson_bins
+  auxiliary:
+    names: [shared_beta, local_gamma]
+    observation: [1.0, 1.0]
+    covariance: [[0.04, 0.015], [0.015, 0.09]]
+    independence: independent_of_event_samples
+signal_strengths: [0.0, 0.5, 1.0, 2.0, 4.0]
+max_evaluations: 300
+max_iterations: 200

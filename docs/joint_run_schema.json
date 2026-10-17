@@ -1,0 +1,262 @@
+{
+  "$defs": {
+    "BackgroundComponent": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "nuisance": {
+          "title": "Nuisance",
+          "type": "string"
+        },
+        "expected_counts": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 10000,
+          "minItems": 1,
+          "title": "Expected Counts",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "nuisance",
+        "expected_counts"
+      ],
+      "title": "BackgroundComponent",
+      "type": "object"
+    },
+    "GaussianAuxiliary": {
+      "additionalProperties": false,
+      "description": "One joint auxiliary observation of the named normalization parameters.",
+      "properties": {
+        "names": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "title": "Names",
+          "type": "array"
+        },
+        "observation": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Observation",
+          "type": "array"
+        },
+        "covariance": {
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "title": "Covariance",
+          "type": "array"
+        },
+        "independence": {
+          "const": "independent_of_event_samples",
+          "title": "Independence",
+          "type": "string"
+        }
+      },
+      "required": [
+        "names",
+        "observation",
+        "covariance",
+        "independence"
+      ],
+      "title": "GaussianAuxiliary",
+      "type": "object"
+    },
+    "JointLikelihoodSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "analysis_id": {
+          "title": "Analysis Id",
+          "type": "string"
+        },
+        "inference_tier": {
+          "const": "synthetic_test",
+          "default": "synthetic_test",
+          "title": "Inference Tier",
+          "type": "string"
+        },
+        "samples": {
+          "items": {
+            "$ref": "#/$defs/PoissonSample"
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "title": "Samples",
+          "type": "array"
+        },
+        "nuisances": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/NuisanceNormalization"
+          },
+          "maxItems": 32,
+          "title": "Nuisances",
+          "type": "array"
+        },
+        "auxiliary": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GaussianAuxiliary"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "sample_independence": {
+          "const": "conditionally_independent_disjoint_event_samples",
+          "title": "Sample Independence",
+          "type": "string"
+        }
+      },
+      "required": [
+        "analysis_id",
+        "samples",
+        "sample_independence"
+      ],
+      "title": "JointLikelihoodSpec",
+      "type": "object"
+    },
+    "NuisanceNormalization": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "lower": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Lower",
+          "type": "number"
+        },
+        "upper": {
+          "exclusiveMinimum": 0,
+          "title": "Upper",
+          "type": "number"
+        }
+      },
+      "required": [
+        "name",
+        "upper"
+      ],
+      "title": "NuisanceNormalization",
+      "type": "object"
+    },
+    "PoissonSample": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "event_sample_id": {
+          "title": "Event Sample Id",
+          "type": "string"
+        },
+        "counts": {
+          "items": {
+            "type": "integer"
+          },
+          "maxItems": 10000,
+          "minItems": 1,
+          "title": "Counts",
+          "type": "array"
+        },
+        "signal_expected_counts": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 10000,
+          "minItems": 1,
+          "title": "Signal Expected Counts",
+          "type": "array"
+        },
+        "backgrounds": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/BackgroundComponent"
+          },
+          "maxItems": 32,
+          "title": "Backgrounds",
+          "type": "array"
+        },
+        "exposure_kg_day": {
+          "exclusiveMinimum": 0,
+          "title": "Exposure Kg Day",
+          "type": "number"
+        },
+        "template_convention": {
+          "const": "expected_counts_including_exposure_and_selection",
+          "title": "Template Convention",
+          "type": "string"
+        },
+        "bin_independence": {
+          "const": "disjoint_poisson_bins",
+          "title": "Bin Independence",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "event_sample_id",
+        "counts",
+        "signal_expected_counts",
+        "exposure_kg_day",
+        "template_convention",
+        "bin_independence"
+      ],
+      "title": "PoissonSample",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "spec": {
+      "$ref": "#/$defs/JointLikelihoodSpec"
+    },
+    "signal_strengths": {
+      "items": {
+        "minimum": 0,
+        "type": "number"
+      },
+      "maxItems": 50,
+      "minItems": 1,
+      "title": "Signal Strengths",
+      "type": "array"
+    },
+    "max_evaluations": {
+      "default": 300,
+      "maximum": 1000,
+      "minimum": 3,
+      "title": "Max Evaluations",
+      "type": "integer"
+    },
+    "max_iterations": {
+      "default": 200,
+      "maximum": 1000,
+      "minimum": 1,
+      "title": "Max Iterations",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "spec",
+    "signal_strengths"
+  ],
+  "title": "JointRunConfig",
+  "type": "object"
+}

@@ -1,0 +1,40 @@
+{
+  "task": "ER recombination tail and high-energy NR response, fixed O1 only",
+  "inference_tier": "approximate_recast",
+  "mass_GeV": 1000.0,
+  "primary_delta_keV": 300.0,
+  "paired": [
+    "moment_baseline",
+    "latent_NR_only",
+    "latent_ER_only",
+    "latent_both"
+  ],
+  "extra_cases": [
+    "latent_both_delta200",
+    "latent_both_delta350",
+    "upper_efficiency_width5",
+    "upper_efficiency_width20"
+  ],
+  "acceptance": "Published 5.4/269.9 keV half-efficiency and .96 plateau are INPUTS; no limit-curve tuning.",
+  "numerical": {
+    "ER_panel_width": 0.125,
+    "NR_panel_width": 0.5,
+    "suborder": 6,
+    "bin_order": 24,
+    "tail_relative_tolerance_above_1e_minus12": 0.002,
+    "tail_total_relative_L1": 0.0002,
+    "mc_histogram_L1": 0.05,
+    "probability_sum_tolerance": 1e-08
+  },
+  "mc": "2.4 million existing independent GetQuanta/binomial detector draws; zero statistical calibration toys",
+  "band_sigma": "Paper does not specify conversion of non-Gaussian band separation to sigma. Report quantiles AND CDF-equivalent z; do not equate them.",
+  "gains": "Published g1=.110 +/-.002, g2=34.5 +/-1.1 for response diagnostics, not extra fitted priors.",
+  "raw_roi": "S1c 3--600, log10 S2c 2.75--4.15; raw S2>645 unavailable in proxy",
+  "global_pvalue": null,
+  "local_pvalue": null,
+  "llm_calls": 0,
+  "statistical_calibration_toys": 0,
+  "official_reproduction": false,
+  "source_hash": "57d2d015d3b430713ccdc5529015fce66d4f89564a6becfee689d9af326f037b",
+  "evaluator_version": "deterministic-evaluator-0.6.2"
+}

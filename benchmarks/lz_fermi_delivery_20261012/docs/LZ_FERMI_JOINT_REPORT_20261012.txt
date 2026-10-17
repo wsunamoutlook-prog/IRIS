@@ -1,0 +1,113 @@
+LZ + FERMI-LAT SHARED-AMPLITUDE JOINT FIT — 2026-10-12
+Inference tier: approximate_recast. official_reproduction=false. local/global p-values=null.
+本轮继续现有项目；先写 LZ_FERMI_JOINT_GOALS_20261012.md，保存源码和旧产物，再实现和运行。
+
+结论
+已有 Draco、Sculptor SED 现已真正进入连续联合优化，而不是在 LZ 最优点只附加一个分数。
+八张 elastic Dirac/vector/quark 振幅卡、三个固定背景条件，共24组成对拟合全部完成。
+加入 Fermi 后未出现实质候选或参数变化：数值最优的细小交换低于预先声明 delta NLL=0.001 的报告分辨率。
+这不是所有暗物质模型的结论。此前 delta350 的核子 SS 卡没有 elementary annihilation amplitude，明确标为 unsupported_for_joint。
+
+实际理论对象与自由参数
+M_chi-q(t)=g_chi*g_q/(m_V^2-t) [ubar_chi gamma_mu u_chi][ubar_q gamma^mu u_q].
+同一张 on-shell card 的 physical pole、factorized couplings 和质量决定 spacelike scattering 与 timelike annihilation。
+LO conserved vector charge: c1_p(t)=c1_n(t)=3*g_chi*g_q/(m_V^2-t). [F]=-2,[A_VV]=2,[amplitude]=0.
+不是从任意核子 F 猜 quark crossing；没有构建 Lagrangian，也没有声明 anomaly-free 完整 SM/UV completion。
+保留原来的窄宽度、远离 resonance、mediator-pair closed domain；m_V>m_chi，|m_V^2-4m_chi^2|>=0.2*m_V^2，Gamma/m_V<=0.1。
+质量菜单为500/1000/2000 GeV，mediator为750--12000 GeV；逐卡固定 m_chi、m_V、g_q。
+真正连续拟合的粒子参数为 g_chi（用 selected LZ signal count mu 重新参数化）；同时拟合 LZ nuisance 和两项 log10J。
+没有连续扫描质量/mediator/g_q；没有质量置信区间；这也不是 AI-vs-random 搜索实验。
+每一张卡的 LZ-only 与 LZ+Fermi 使用完全相同的耦合/信号强度边界，包括 g_chi<=1；高质量/大mediator卡可能在这个物理边界达到最优。
+
+联合计算与似然
+令 a=mu/S_ref, g_chi=g_ref*sqrt(a), Gamma(a)=Gamma_q+a*Gamma_chi_ref。
+D(a)=(m_V^2-4m_chi^2)^2 + m_V^2*Gamma(a)^2。相对于参考卡，gamma flux 乘 a*D_ref/D(a)，不简单乘 a。
+sigma_v_f = 3*g_chi^2*g_q^2/(2*pi)*(2*m_chi^2+m_f^2)*sqrt(1-m_f^2/m_chi^2)/D，随后从GeV^-2转换到cm^3/s。
+光子谱使用 PPPC release6 EW-corrected quark yields；symmetric Dirac convention rho=rho_chi+rho_antichi。
+dPhi/dE_GeV=J/(16*pi*m_chi^2)*sum_f sigma_v_f*dN_f/dE；per MeV 再除1000。没有独立gamma signal normalization。
+NLL_joint=NLL_LZ(science,prompt,delayed,prefit auxiliaries)+sum_dwarf[ -sum_bin(logL(flux)-logL(0)) + 0.5*(delta_log10J/sigmaJ)^2 ].
+LZ中的公开ER总量预拟合辅助约束只用一次；各 dwarf J observation只用一次；未相乘 published limits 或 Jprior TS grids。
+对全部44个连续参数作有界联合优化（42个LZ参数+2个J），记录first-order KKT与有限尝试。未认证全局最优。
+采用发布扫描的分段线性插值和解析导数；精确zero-flux subtraction；不外推、不夹断、不将负delta NLL裁零。
+全部预声明 strength/J rectangle 都在扫描内；曲线在零通量附近的微小起伏不被当作新伽马信号。
+
+实际数据
+LZ pinned HEPData v1: science/prompt/delayed=1710/66/55；原有二维响应、NR/ER模板和leading O1核谱均未改。
+Fermi: McDaniel et al. 14-year public products, figshare 24058650 v2；本轮使用Draco、Sculptor各26个能量bin、20个flux scan points。
+Draco log10J=18.82999992 +/-0.12；Sculptor=18.57999992 +/-0.05；中心间距131.0496度。
+明确采用条件独立近似，省略cross-dwarf diffuse/instrument/J correlations与PPPC误差。并非所有55个dwarf的联合。
+通量SED的参考形状和e_ref近似保留；不声称重建完整Fermi photon likelihood。40x60预计算TS数组及其mass-axis争议不进入本轮模型likelihood。
+XENON1T只保留表内评分和表外响应诊断；CMS/IceCube/HESS没有加入。
+
+public_rates 条件：同一候选加入前后（q0为未校准拟合改善，不能换成sigma）
+candidate | q0_LZ | q0_joint | g_chi_before | g_chi_after | mu_before | mu_after | gamma_delta_NLL
+vector_1000_3000 | 1.689618169 | 1.689746838 | 0.0528329739 | 0.0528324519 | 5.084643297 | 5.084542821 | -6.43347383e-05
+vector_1000_6000 | 1.689618172 | 1.689774247 | 0.105665948 | 0.105665948 | 5.084643302 | 5.084643301 | -7.80373171e-05
+vector_500_750 | 1.601851519 | 1.601981892 | 0.0023288605 | 0.0023288605 | 4.945342502 | 4.945342502 | -6.51869712e-05
+vector_500_1500 | 1.601851569 | 1.601981324 | 0.00931544021 | 0.00931544021 | 4.945340651 | 4.945340651 | -6.48778328e-05
+vector_1000_1500 | 1.689618156 | 1.689769218 | 0.0132082425 | 0.0132082424 | 5.084642505 | 5.084642483 | -7.55311546e-05
+vector_2000_3000 | 1.731348089 | 1.731442807 | 0.0748074419 | 0.0748061925 | 5.150752183 | 5.150580136 | -4.73596454e-05
+vector_2000_6000 | 1.731348092 | 1.731346791 | 0.299229768 | 0.299216302 | 5.150752188 | 5.150288610 | 6.45601177e-07
+vector_2000_12000 | 1.610690008 | 1.610822772 | 1 | 1 | 3.595349240 | 3.595349240 | -6.63820133e-05
+
+三个条件的名次和报告分辨率
+ER_broad_tail_1pct: raw numerical best vector_2000_12000 -> vector_2000_12000; equivalent set before=['vector_2000_3000', 'vector_2000_6000', 'vector_2000_12000']; after=['vector_2000_3000', 'vector_2000_6000', 'vector_2000_12000'].
+public_rates: raw numerical best vector_2000_6000 -> vector_2000_3000; equivalent set before=['vector_2000_3000', 'vector_2000_6000']; after=['vector_2000_3000', 'vector_2000_6000'].
+rare_shapes_broad: raw numerical best vector_2000_6000 -> vector_2000_3000; equivalent set before=['vector_2000_3000', 'vector_2000_6000']; after=['vector_2000_3000', 'vector_2000_6000'].
+
+Max |delta q0|=0.00015929592837; max |delta selected signal|=0.000466105557711; max fractional coupling change=9.33697843254e-05 (0.0093369784%).
+public_rates/rare_shapes中的数字第一名从2TeV DM、6TeV mediator换成2TeV DM、3TeV mediator；两者始终落在同一个预声明近等价组，不应声称识别了mediator。
+本轮joint-best湮灭率约4e-31--1.6e-28 cm^3/s；两个dwarf对此范围没有实质区分力。
+ER-tail条件的q0约0.14--0.17，远小于baseline约1.6--1.73；加入Fermi没有消除LZ背景敏感性。
+所试elastic矢量卡在高能候选二维cell只预测约4e-6--2.1e-5个信号计数；其总q0主要不是来自解释这个高能候选。cell计数不是事件起源概率。
+
+真实数据灵敏度对照（不要求这些固定点拟合LZ）
+另在相同已支持vector domain测试8个强耦合点，g_chi=1、g_q=0.05/0.1/0.2/0.3。Fermi确实响应较大的gamma信号。
+例如m_chi=500 GeV,m_V=750 GeV,g_q=0.3，sigma_v=7.8311e-24 cm^3/s，profiled Fermi delta NLL=32.1763。
+它同时预测数千万LZ选后事件，不能当作本轮允许解。此对照证明gamma likelihood没有被忽略；不是校准过的exclusion/significance。
+
+实现和验证
+新实现src/dm_discovery/lz_fermi_joint.py、lz_fermi_runner.py；CLI lz-fermi-joint；严格JSON配置configs/lz_fermi_joint_20261012.json。
+修复共享预算配置漏传analysis_id的启动问题，第一次失败没有物理/拟合调用并保存startup_failure.json。
+真实前向链回归检查覆盖配置、JSON保存/恢复以及numpy数组留存；analytic fixture参考采用字面background边界，未放宽误差容差。
+基线506 tests passed；最终531 passed,0failed,0skipped。25项新增检查覆盖flux/width/SED梯度、辅助项单次计数、analytic joint MLE及真实forward留存。
+主比较51个收敛profile、55个尝试、9675次optimizer objective；四次未收敛尝试在有限预算内复验成功。
+主run33个physics work jobs是复合任务（8个forward、24个fitted audit、1个ER stress）；不能当作低层函数调用数。
+另有9次换初值联合profile、4451次objective；8个固定gamma controls和16项J profile。API calls=0,toys=0。
+72个null/LZ/joint endpoint以独立SciPy Poisson/Gaussian和原始SED插值复算。
+Max independent NLL error=3.41060513165e-13 (tol1e-8); trace rate relative=6.51848464293e-16; flux relative=6.6171049145e-16 (tol1e-12).
+Independent J profile max NLL error=1.40419269365e-11 (tol1e-7); 9 restarts max NLL change=1.11185727292e-10 (tol5e-5).
+--resume后264个产物逐字节不变，新增profile/physics calls=0。880个此前文件核查，874个未变；仅预期的version/CLI/PHYSICS和新validation日志变化，旧日志已保存。
+
+科学边界
+可以：对指定elastic vector/quark子空间，比较LZ-only和LZ+Draco+Sculptor的共享参数条件拟合，并量化敏感性。
+不能：把这八张卡当作全部spin-1/2候选；给Higgsino/伪Dirac/标量portal排身份概率；给此前非弹性SS候选宣称Fermi通过。
+没有全部spin directions核匹配、完整LZ背景/高能NR响应、通用annihilation构造、CMS接受率或IceCube俘获计算。
+原自动SS提案loop没有偷偷扩成高能理论生成器；新增严格联合拟合入口可接收已声明的跨尺度振幅卡。
+缺数据/未实现项保持null/unsupported；all_constraints_satisfied=null；local/global_pvalue=null；数值失败不当作物理排除。
+下一项值得做的是一个明确且一致的非弹性elementary振幅卡及其共湮灭/激发态丰度，才能把高能数据用于真正的高能反冲解释。仍可保持amplitude-first。
+
+命令（实际执行）
+.venv/bin/python -m dm_discovery validate --config configs/validation.yaml
+.venv/bin/python -m dm_discovery lz-fermi-joint --config configs/lz_fermi_joint_20261012.json --output benchmarks/lz_fermi_joint_verified_20261012
+.venv/bin/python benchmarks/lz_fermi_review.py --analysis benchmarks/lz_fermi_joint_verified_20261012 --output benchmarks/lz_fermi_joint_review_20261012
+.venv/bin/python benchmarks/lz_fermi_controls.py --output benchmarks/lz_fermi_controls_20261012
+.venv/bin/python -m dm_discovery lz-fermi-joint --config configs/lz_fermi_joint_20261012.json --output benchmarks/lz_fermi_joint_verified_20261012 --resume
+新计算请换一个未存在的output目录，保留旧结果。
+
+Evidence
+benchmarks/lz_fermi_joint_verified_20261012/{input_contract.json,source_snapshot.zip,summary.json,journal.jsonl}
+benchmarks/lz_fermi_joint_review_20261012/{comparison.csv,checks.json,*restart.json}
+benchmarks/lz_fermi_controls_20261012/controls.json
+benchmarks/lz_fermi_before_20261012/{before_hashes.json,data_audit.json,baseline_validation,initial_new_validation,source}
+benchmarks/lz_fermi_resume_check_20261012.json;benchmarks/lz_fermi_historical_check_20261012.json;logs/validation_summary.json
+Source hash: 95676ac4713b1921eb12ed9a01aeac4a2bc8ab3f4a66f6cee6988decc81c5768
+Combined input hash: 2d35f84dae8f18e29e631e7a4176720ea78511371072da70fe6ac0a1a40d2043
+Evaluator: deterministic-evaluator-0.7.3; likelihood: lz-fermi-shared-amplitude-1.0.0
+
+Primary sources
+https://arxiv.org/abs/2311.04982
+https://figshare.com/articles/dataset/Legacy_Analysis_of_Dark_Matter_Annihilation_from_the_Milky_Way_Dwarf_Spheroidal_Galaxies_with_14_Years_of_Fermi-LAT_Data_Data_Products/24058650
+https://fermipy.readthedocs.io/en/latest/advanced/sed.html
+https://www.marcocirelli.net/PPPC4DMID.html
+https://www.hepdata.net/record/ins3199115?version=1

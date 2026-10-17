@@ -1,0 +1,38 @@
+% Schematic only: no numerical ranks, forecasts, or simulated results.
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,
+ panel/.style={draw=#1,fill=#1!4,rounded corners=2pt,line width=.75pt,
+   minimum width=4.08cm,minimum height=3.40cm,inner sep=0pt},
+ body/.style={font=\fontsize{8}{10}\selectfont,align=center,text width=3.75cm},
+ flow/.style={-{Latex[length=2.6mm]},line width=1pt,draw=muted}]
+\foreach \x/\name/\col in {0/a/physics,4.6/b/physics,9.2/c/data,13.8/d/agent}{
+ \node[panel=\col] (\name) at (\x,0) {};
+}
+\node[body] at (0,0) {\textcolor{physics}{\sffamily\bfseries\fontsize{8.5}{10}\selectfont 1. Relativistic space}\\[9pt]
+ $\boldsymbol F=R\boldsymbol h$\\[7pt]
+ Remove exact identities\\[6pt]
+ \textit{Independent coordinates}};
+\node[body] at (4.6,0) {\textcolor{physics}{\sffamily\bfseries\fontsize{8.5}{10}\selectfont 2. Retained NR image}\\[9pt]
+ $\boldsymbol c_{\rm jet}=\mathsf T_r\boldsymbol h$\\[7pt]
+ Distinct amplitudes, same retained image\\[6pt]
+ \textit{Exact kernel at fixed order}};
+\node[body] at (9.2,0) {\textcolor{data}{\sffamily\bfseries\fontsize{8.5}{10}\selectfont 3. Experimental image}\\[9pt]
+ $s_{ek}=\boldsymbol h^\dagger\mathsf H_{ek}\boldsymbol h$\\[7pt]
+ Spin sums + halo\\Selection + nuisances\\[6pt]
+ \textit{Response information loss}};
+\node[body] at (13.8,0) {\textcolor{agent}{\sffamily\bfseries\fontsize{8.5}{10}\selectfont 4. Discrimination test}\\[9pt]
+ $D(A\Vert B)$; calibrated tests\\[7pt]
+ Competing families + new observables\\[6pt]
+ \textit{Finite-exposure test}};
+\draw[flow] (a.east)--(b.west);
+\draw[flow] (b.east)--(c.west);
+\draw[flow] (c.east)--(d.west);
+\node[draw=muted!60,fill=muted!4,rounded corners=2pt,
+  text width=16.95cm,align=center,font=\small,inner sep=7pt]
+  at (6.9,-2.55) {\textbf{Worked diagnostic:}
+  $SS$ and $VV$ are distinct relativistic contacts, but
+  $c_1=(h_{SS}+h_{VV})/\Lambda_{\rm ref}^{2}$ at leading order.
+  Their difference lies in $\ker\mathsf T_0$.
+  Higher-order terms or separately specified nuclear currents can change this conclusion.};
+\end{tikzpicture}%
+}

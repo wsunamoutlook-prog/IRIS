@@ -1,0 +1,95 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "binning_ids": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Binning Ids",
+      "type": "object"
+    },
+    "convention": {
+      "const": "probability_including_selection_excluding_exposure",
+      "title": "Convention",
+      "type": "string"
+    },
+    "energy_average": {
+      "const": "uniform_within_true_energy_bin",
+      "title": "Energy Average",
+      "type": "string"
+    },
+    "exposure_kg_day": {
+      "exclusiveMinimum": 0,
+      "title": "Exposure Kg Day",
+      "type": "number"
+    },
+    "probability_by_sample": {
+      "additionalProperties": {
+        "items": {
+          "items": {
+            "type": "number"
+          },
+          "type": "array"
+        },
+        "type": "array"
+      },
+      "title": "Probability By Sample",
+      "type": "object"
+    },
+    "provenance": {
+      "title": "Provenance",
+      "type": "string"
+    },
+    "quality": {
+      "enum": [
+        "synthetic",
+        "approximate_recast"
+      ],
+      "title": "Quality",
+      "type": "string"
+    },
+    "response_id": {
+      "title": "Response Id",
+      "type": "string"
+    },
+    "sample_independence": {
+      "const": "exclusive_categories_of_same_exposure",
+      "title": "Sample Independence",
+      "type": "string"
+    },
+    "selection_ids": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Selection Ids",
+      "type": "object"
+    },
+    "target_id": {
+      "title": "Target Id",
+      "type": "string"
+    },
+    "true_energy_edges_keV": {
+      "items": {
+        "type": "number"
+      },
+      "title": "True Energy Edges Kev",
+      "type": "array"
+    }
+  },
+  "required": [
+    "response_id",
+    "target_id",
+    "provenance",
+    "quality",
+    "true_energy_edges_keV",
+    "exposure_kg_day",
+    "probability_by_sample",
+    "selection_ids",
+    "binning_ids",
+    "convention",
+    "energy_average",
+    "sample_independence"
+  ],
+  "title": "SelectedResponse",
+  "type": "object"
+}

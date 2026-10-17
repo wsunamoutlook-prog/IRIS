@@ -1,0 +1,146 @@
+# DM Discovery — amplitude-first scattering
+
+当前物理 evaluator 为 `0.17.0`（2026-10-17）。massive spin-0、spin-1/2、spin-1
+已在明确声明的子空间接通振幅、NR 匹配、核反冲、探测器响应和条件 LZ 似然；
+三者作为替代假设分别拟合。新增 spin-1 包含全部三个物理极化，generic 振幅坐标数为 36，
+但坐标完备不等于所有方向都有核匹配和实验评分。最新版本扩展了五类单核子流、
+rank≤2 响应与部分 pole/loop 构造；精确支持范围和未解决项见下列报告，不能称为全理论空间已完成。
+
+本轮入口：
+
+- [目标和冻结输入](docs/THREE_SPIN_EXTENSION_GOALS_20261017.md)
+- [三自旋扩展的振幅、匹配及验证范围](docs/THREE_SPIN_EXTENSION_PHYSICS_20261017.md)
+- [三自旋有限搜索报告、参数与验证证据](benchmarks/three_spin_extension_delivery_final_20261017/REPORT.md)
+- [当前技术 note 的 LaTeX 主文件](docs/AImplitude_Technical_Note_20261016/main.tex)（目录名保留，正文已更新至 10 月 17 日）
+
+已有完整回归记录为 **962 passed / 0 failed / 0 skipped**。验证及源码哈希见
+`logs/validation_summary.json`。LZ 结果仍为 **approximate_recast**，不是官方完整似然复现；
+本轮不提供局域或全局显著性，也没有真实 API 调用。有限 DE 预算下保留的最佳候选不等于
+已证明的全局最优。历史结果和对应源码快照均保留。
+
+```bash
+.venv/bin/python -m dm_discovery validate --config configs/validation.yaml
+.venv/bin/python benchmarks/irreducible_reference_20261017.py --output benchmarks/irreducible_reference_next
+```
+
+## 仓库与环境
+
+本仓库保留源码、测试、配置、公开数据及其来源/哈希、第三方软件许可、研究说明、
+LaTeX 源文件和插图、历史运行与源码快照。历史结果保持原样；其中记录的旧绝对路径
+仅是运行溯源信息，不能直接当作新机器的路径。旧打包 ZIP/PDF 也不保证与最新 note 源文件同步。
+三自旋汇总目录的 20 个目录链接已改为相对路径，链接目标与研究结果不变，便于在其他机器打开。
+
+`.venv/`、`.venv-wimpydd/`、`.runtime/`、`cache/`、`tmp/`、临时编译文件及凭据
+不纳入 Git；建立仓库不会删除这些本地文件。虚拟环境不是可跨机器复制的安装包，
+新机器需按下方锁定依赖重建。GitHub 仓库默认保持私有；没有为第三方材料重新授予许可。
+
+约 296 MiB 的原始中子数据 ZIP 使用 **Git LFS**。克隆后先运行：
+
+```bash
+git lfs install --local
+git lfs pull
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.lock
+.venv/bin/python -m pip install --no-build-isolation --no-deps -e .
+python3.10 -m venv .venv-wimpydd
+.venv-wimpydd/bin/python -m pip install -r requirements-wimpydd.lock
+.venv/bin/python -m dm_discovery doctor
+```
+
+需要预先安装 Git LFS、Python 3.12 与 Python 3.10。归档后端和特定扩展还需遵守对应
+报告的依赖与输入说明；仅安装主环境不代表每个历史 benchmark 均可直接重跑。
+未通过正式 validator 前不要启动扫描。创建 Git 仓库不新增物理验证，也不改变历史测试结果。
+
+以下保留 v0.4 的原始说明和命令，**其中“当前”、测试数和功能状态均指当时版本**，
+不代表上方 0.17.0 的能力清单。具体科学主张应以相应运行的版本、输入哈希和范围说明为准。
+
+## 历史说明：deterministic pipeline v0.4
+
+已经实现受控模型到解析振幅/NR 匹配、核响应、能谱、合成探测器、似然及有限搜索的计算链，新增一个固定 d5 Dirac Higgs portal 和连续联合物理拟合。主物理搜索仍为 **synthetic_test**；另外完成了 XENON1T 公开固定模板的 **approximate_recast**。完整 LZ 复现仍 blocked。
+
+当前结果见 [第五轮报告](FIFTH_ROUND_REPORT.md)、[能力矩阵](capability_matrix.csv) 和 [逐点基准](benchmark_comparison.csv)。256项完整回归通过；独立物理比较、固定实验模板限制、SM前向链和联合物理拟合分别留档，不能互相替代。历史237项及141份拟合产物已按实际ID复核。接口与范围见 [计算链设计](docs/DETERMINISTIC_PIPELINE.md)、[物理约定](docs/PHYSICS.md) 和 [资料清单](docs/DATA_HANDOFF_CHECKLIST.md)。
+
+## 运行
+
+```bash
+cd '/Users/sunwenrong/Desktop/AI WIMP/dm_discovery'
+.venv/bin/python -m dm_discovery doctor
+.venv/bin/python -m dm_discovery validate --config configs/validation.yaml
+
+# 单个 AA 核子模型：逐阶段计算并保存内容哈希
+.venv/bin/python -m dm_discovery evaluate --model configs/models/axial_nucleon.json --config configs/expanded_xe129.yaml
+
+# 纯 Xe-129 注入、纯 Xe-131 背景基准：各 15 个候选
+.venv/bin/python -m dm_discovery scan --config configs/expanded_xe129.yaml
+.venv/bin/python -m dm_discovery scan --config configs/expanded_xe131.yaml
+
+# 独立有符号 p/n 耦合拟合
+.venv/bin/python -m dm_discovery scan --config configs/expanded_couplings.yaml
+
+# 20 份背景模拟数据，每份重跑整个声明的有限搜索
+.venv/bin/python -m dm_discovery calibrate-search --config configs/search_calibration.yaml
+
+# 独立的双样本统计组件：共享 nuisance、相关高斯辅助观测
+.venv/bin/python -m dm_discovery joint-profile --config configs/joint_synthetic.yaml
+
+# 一个实际SM规范不变模型的完整前向链
+.venv/bin/python -m dm_discovery portal-evaluate --model configs/models/higgs_portal_d5.json --config configs/round5_portal.yaml
+
+# 两个互斥合成样本，连续拟合上游C，最多60次物理调用
+.venv/bin/python -m dm_discovery joint-physical-fit --config configs/round5_joint_physical.yaml
+```
+
+上述本地命令无需 API key、GPU 或付费许可证。`agent` 仍运行 grammar_random，没有真实 LLM 或自适应提案闭环。XENON参考包另外需要 `.runtime/xenon-benchmark` 中锁定的 tqdm 4.67.1，安装记录保留在第五轮日志。
+
+保留的 Helm 天然氙低能基准：`scan --config configs/smoke.yaml`。该后端继续只支持 O1/O11 与特殊 O1 非弹性通道，不因新后端存在而静默切换。
+
+## 数据审计与实验门槛
+
+```bash
+.venv/bin/python -m dm_discovery audit-data
+.venv/bin/python -m dm_discovery reproduce --config configs/reference.yaml
+# 拿到官方 ZIP/tar 后，只读盘点（用实际文件路径替换）
+.venv/bin/python -m dm_discovery inspect-release --archive /path/to/official-release.zip
+```
+
+`reproduce` 当前正确返回退出码 2 和 blocked。数据包盘点不等于身份、响应或似然已验证，也不会自动启用实验拟合。
+
+## 结果和复现
+
+每次扫描在 `runs/synthetic_test/<run_id>/` 创建独立目录，包含背景-only 的排名、全部参数评估、失败与约束覆盖表、不可变 attempt、最佳点阶段产物、诊断图、运行清单和源码 ZIP 快照。单点评估在 `evaluations/synthetic_test/`，完整搜索模拟试验在 `calibrations/synthetic_test/`，独立的联合似然测试在 `joint_runs/synthetic_test/`。
+
+```bash
+.venv/bin/python -m dm_discovery scan --config configs/expanded_xe129.yaml --resume <run_id>
+.venv/bin/python -m dm_discovery report --run-id <run_id>
+```
+
+恢复要求原始配置和源码指纹一致，跳过已提交 attempt，未完成 attempt 保留既有最佳有效点并用剩余预算重新优化；不是恢复优化器内部迭代状态。调用前先写预算账本，完成后另存参数记录，中断但未返回的调用仍计入预算。截断账本、SQLite/JSON 不一致或损坏的源码快照会停止恢复，保留文件供检查。源码指纹包含依赖声明和 lock 文件；仍需使用相同已安装环境。共享核响应缓存会等待正在构建它的任务；同一 run 仍拒绝两个进程同时写入。
+
+旧版本报告可直接阅读；当前代码会拒绝重新生成源码、evaluator 或 likelihood 版本不同的旧报告。请使用对应源码快照和环境复现历史运行。
+
+主拟合的墙钟超时在 evaluator 调用边界检查，不能强制中断一次卡死的本地 C 调用。旧 WimPyDD 的导出工作已放进独立子进程，设 90 秒上限；缓存锁等待上限 95 秒。
+
+## 环境
+
+主 `.venv` 为 Python 3.12，`requirements.lock` 固定依赖。归档工具使用独立 Python 3.10 的 `.venv-wimpydd`，依赖固定在 `requirements-wimpydd.lock`。原出版社 ZIP、提取源及许可位于 data/raw/software 与 vendor，并有哈希核验。复现时需一并保留；源码快照只引用大型归档的哈希。
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.lock
+.venv/bin/python -m pip install --no-build-isolation --no-deps -e .
+python3.10 -m venv .venv-wimpydd
+.venv-wimpydd/bin/python -m pip install -r requirements-wimpydd.lock
+```
+
+DirectDM 保留独立兼容性探针，尚未作为通用夸克匹配/RG 后端启用。
+
+## 边界
+
+- 新归档后端：仅纯 Xe-129/Xe-131、弹性、0–38 keV 内且满足 q/contact guard。不是 LZ 2026 的核响应或探测器。
+- O1/O4/O6/O10/O11 与最多双算符组合；SS/VV/AA/SP/PS/PP 为核子级、Dirac、leading-nonzero-order 模板，非 UV 完备模型。
+- SM实例只支持一个CP-even d5 portal，tree EW/LO QCD，固定hadronic输入；d≤4 mediator和完整d≤7 EFT仍未实现。p/n与质量在拟合中保持上游关系。
+- 15 个候选包含单算符、组合及相对论匹配等价模型，不代表 15 个新理论。
+- 优化器不认证全局最优；不跨配置/靶材/数据合并排名。耦合可按固定比例或独立 pn 有限盒状边界拟合，halo 固定。
+- `joint-profile` 保留固定模板组件；新增 `joint-physical-fit` 已连物理后端、样本选择、连续上游参数及共享背景profile。旧 `scan/agent` 仍是单样本路径；真实实验联合似然未接入。详见 [接口与约定](docs/JOINT_LIKELIHOOD.md)。
+- 归档负响应仍拒绝，正小响应也标 `accuracy_unverified`；不能用它们给出有精度保证的排除或科学排序。
+- 外部约束仍 incomplete_coverage。固定模板 toys 与整套搜索的条件合成 calibration 都不构成 LZ 发现显著性、精确覆盖率或任意理论搜索的全局显著性。

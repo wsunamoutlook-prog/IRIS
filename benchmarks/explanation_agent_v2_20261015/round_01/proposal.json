@@ -1,0 +1,109 @@
+{
+  "candidates": [
+    {
+      "amplitude": null,
+      "companion_prediction": "Science ER, prompt/delayed samples and disjoint controls must share consistent nuisance parameters.",
+      "mechanism": "known_background",
+      "name": "ordinary_background",
+      "next_test": "Locate science versus control improvements.",
+      "rationale": "Anomaly need not be DM; establish the common reference.",
+      "research": null,
+      "scenario": "reference"
+    },
+    {
+      "amplitude": {
+        "blocks": [
+          {
+            "contact": null,
+            "direction": 13,
+            "neutron": {
+              "args": [],
+              "op": "constant",
+              "power": null,
+              "value": 3061572.582311287
+            },
+            "proton": {
+              "args": [
+                {
+                  "args": [],
+                  "op": "constant",
+                  "power": null,
+                  "value": -3077780.9809423317
+                },
+                {
+                  "args": [
+                    {
+                      "args": [],
+                      "op": "x",
+                      "power": null,
+                      "value": null
+                    }
+                  ],
+                  "op": "power",
+                  "power": 0,
+                  "value": null
+                }
+              ],
+              "op": "multiply",
+              "power": null,
+              "value": null
+            }
+          }
+        ],
+        "coefficient_GeV_minus2": 1e-08,
+        "delta_keV": 362.1514346566812,
+        "exchanges": [],
+        "halo": {
+          "rho_GeV_cm3": 0.3,
+          "scenario": "SHM",
+          "v0_kms": 220.0,
+          "vesc_kms": 544.0,
+          "vlab_kms": 232.0
+        },
+        "mass_GeV": 1296.5184541844508,
+        "max_degree": 8,
+        "name": "A14_only",
+        "reference_GeV": 0.25,
+        "species": "Dirac"
+      },
+      "companion_prediction": "Predict other Xe exposures with the same p/n amplitude; no elementary annihilation inference.",
+      "mechanism": "dm_nuclear",
+      "name": "DM_A14_reference",
+      "next_test": "Compare XENON support and alternative ordinary mechanisms.",
+      "rationale": "Re-evaluate the present best amplitude as one competing explanation, not an assumed event identity.",
+      "research": null,
+      "scenario": "reference"
+    },
+    {
+      "amplitude": null,
+      "companion_prediction": "Must preserve the EC spectrum away from the anomalous window.",
+      "mechanism": "known_background",
+      "name": "EC_selection_background",
+      "next_test": "Inspect which sample drives any improvement.",
+      "rationale": "Test whether low/high branch selection correlation is generating the apparent anomaly preference.",
+      "research": null,
+      "scenario": "split_selection"
+    },
+    {
+      "amplitude": null,
+      "companion_prediction": "The same new neutrino amplitude predicts lower-energy recoils and independent neutrino scattering.",
+      "mechanism": "neutrino_scattering",
+      "name": "neutrino_pole_research",
+      "next_test": "Require source flux and matched nuclear response before numerical scoring.",
+      "rationale": "A non-DM scattering source could in principle produce recoils, but must use its own states and flux.",
+      "research": {
+        "amplitude_or_process": "SM amplitude plus factorized neutral mediator exchange, with interference and declared couplings; no Lagrangian required",
+        "external_states": "nu + Xe isotope -> nu + Xe isotope; neutrino helicities and nuclear states specified separately from DM",
+        "required_inputs": [
+          "validated neutrino flux and new-interaction nuclear response",
+          "independent neutrino likelihood mapping"
+        ],
+        "source_model": "Pinned atmospheric-neutrino spectrum would be required; do not float an arbitrary monoenergetic source"
+      },
+      "scenario": "reference"
+    }
+  ],
+  "memory_hash": "90963a796f3332a54cc3255dffe2d61da72a4e7d6290f3bf2cc76c08e1fb73c9",
+  "round": 1,
+  "strategy": "Establish shared H0 and current non-SS A14 amplitude, challenge EC selection, and probe a neutrino hypothesis without borrowing DM scores. All source/physics parameters remain explicitly declared."
+}

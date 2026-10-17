@@ -1,0 +1,240 @@
+\section{Executable scope and verification, 10 October 2026}
+\label{app:executable}
+
+This appendix separates achieved calculations from the research programme
+above. All new numerical artifacts are produced by evaluator version
+0.6.0, with immutable source snapshots and input hashes. The formal
+contact/pole/cut space remains broader than the presently executable
+families. A failure to evaluate a family is not an experimental exclusion.
+
+\subsection{Exact local quotient and correlated functions}
+
+The finite enumerator uses the Clifford alphabet, all metric and one-
+epsilon contractions, at most two explicit momenta from $k,\ell,q$, and
+$s,t$ dressings with $n_{\rm mom}+2(r+j)\le2$. It emits 714 raw terms,
+including zeros and redundancies. The calculation keeps the real and
+imaginary parts of all sixteen spin-matrix entries separately. In a
+symmetric CM frame, multiplying by the common spinor denominator
+$(E+m)(e+n)$ makes the entries polynomials. Exact reduction uses
+\begin{equation}
+ I=\langle E^2-m^2-x^2-z^2,\ e^2-n^2-x^2-z^2\rangle
+ \label{eq:certificateideal}
+\end{equation}
+over the coefficient field $\mathbb Q(m,n)$. Every eliminated column is
+reconstructed from the original retained columns and checked to vanish
+identically modulo $I$. No numerical rank threshold is used.
+
+\begin{table}[b]
+\caption{Cumulative exact ranks of the declared elastic local grammar.
+The target is distinguishable from the dark particle. Coefficients are
+real in the stated Hermitian convention.}
+\label{tab:certifiedranks}
+\begin{ruledtabular}
+\begin{tabular}{ccc}
+$d_{\rm op}$ ceiling & Dirac & Diagonal Majorana\\
+6 & 10 & 6\\
+7 & 18 & 8\\
+8 & 36 & 18
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The symbolic elimination is supplemented by an exact equal-mass
+calculation: the ranks are unchanged. The final reconstruction relations
+have no mass-dependent denominators. Positivity of the other pivot
+factors and common-mass rescaling cover $m,n>0$, including $m=n$;
+massless limits are outside this certificate. Clifford completeness,
+Fierz rearrangement and invariant contractions motivate the spanning
+construction for this four-dimensional local four-fermion sector. The
+certificate is explicitly tied to that inventory and its derivative
+cutoff; it is neither an SM-invariant operator classification nor a
+coverage theorem for arbitrary exchanged particles or loop amplitudes.
+
+For diagonal Majorana DM the dark-leg exchange projector is applied
+before the quotient. A bilinear has charge-conjugation parity
+$\eta_\Gamma=(+,+,-,+,-)$ for $(S,P,V,A,T)$. Dark-leg exchange sends
+$k\to-k$ and $s\leftrightarrow u$. Thus a term's dressing becomes
+\begin{equation}
+ s^r\ \longmapsto\ \tfrac12
+ [s^r+\eta_\Gamma(-1)^{n_k}u^r].
+\end{equation}
+Constant diagonal vector and tensor currents vanish, but their
+derivative-dressed combinations need not. This projector does not
+establish general two-species Majorana transition relations.
+
+The search coordinates are independent real coefficients $h_\beta$ of
+these regular contacts. Their image is a correlated $\boldsymbol F$:
+\begin{equation}
+ \M=\sum_\beta h_\beta\widehat{\mathcal C}_\beta
+ =\sum_a\Bigl[\sum_\beta R_{a\beta}h_\beta\Bigr]\A_a.
+ \label{eq:implementedF}
+\end{equation}
+This is the contact-coordinate construction described in the main text,
+not independent unrestricted invention of sixteen rational functions.
+It preserves the full declared 36-dimensional Dirac stratum; there is no
+theory-level $K\le3$ restriction. Raw term count, active $F_a$ support,
+and independent parameter count remain different quantities.
+
+An analytic chart inverse is now executable. Set
+$x=p\cos(\theta/2)$ and $z=p\sin(\theta/2)$ in the symmetric frame and
+expand each line in $(\mathbf1,\sigma_x,\sigma_y,\sigma_z)$. For the dark
+line, the only nonzero Pauli coefficients of $(S,P,V,A)$ are
+\begin{align}
+ S_0&=2m+\frac{2z^2}{E+m},& S_y&=\frac{2ixz}{E+m},\nonumber\\
+ P_z&=2iz,& A_x&=\frac{2x(E+e)}{n},\nonumber\\
+ V_0&=\frac2n\left(eE-\frac{ez^2}{E+m}+x^2\right),\nonumber\\
+ V_y&=-\frac{2ixz(E+e+m)}{n(E+m)}.
+\end{align}
+The target expressions exchange $(m,E)\leftrightarrow(n,e)$ and reverse
+the signs of $P_z,A_x$. The scalar--vector block has determinant
+$-4ixz(E+e)/n$, so its inverse is explicit. For the full spin matrix,
+\begin{equation}
+ K_{\mu\nu}=\tfrac14\operatorname{Tr}
+ [ (\sigma_\mu\otimes\sigma_\nu)\M_{\rm sym}],\qquad
+ F=B_X^{-1}K(B_N^{-1})^T.
+\end{equation}
+This supplies a finite algebraic conversion, not a fit in a kinematic
+interval. Singular or poorly conditioned charts return no coordinate
+vector; the regular amplitude remains available. The coefficient
+dimension is still $[F_a]=-2$ in this normalization. Unit-rescaling
+checks verify dimension-zero $\M$ for contacts and the added exchanges.
+
+\subsection{A quantitative low-momentum information check}
+
+The first information-loss calculation is a free-spin Taylor map, not
+yet the complete nuclear NR matching map. Expand the exact elastic
+matrix at fixed positive masses in the small symmetric-CM components
+$(x,z)$, retaining total degree at most $r$:
+\begin{equation}
+ \mathsf J_r:\Span\{\widehat{\mathcal C}_\beta\}_{\beta=1}^{36}
+ \longrightarrow \{\M_{\rm spin}\}_{\deg(x,z)\le r}.
+\end{equation}
+The spinor denominators are expanded consistently. With
+$\rho=x^2+z^2$, for example,
+\begin{align}
+ \frac1{E+m}&=\frac1{2m}-\frac{\rho}{8m^3}
+                 +\frac{\rho^2}{16m^5}+O(p^6),\nonumber\\
+ \frac E{E+m}&=\frac12+\frac{\rho}{8m^2}
+                 -\frac{\rho^2}{16m^4}+O(p^6).
+\end{align}
+Exact symbolic elimination gives
+\begin{equation}
+ \rank\mathsf J_{0,1,2,3,4}=(2,8,18,30,36).
+ \label{eq:jet-ranks}
+\end{equation}
+Each null vector is checked against the uneliminated spin entries.
+Independent numerical spinors verify the expected remainder scaling
+when the momentum is halved. In particular, 18 independent directions
+in this stratum are invisible through $p^2$. The scalar--vector
+difference lies in $\ker\mathsf J_0$, as anticipated in Appendix~\ref{app:sv}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/nr_information.pdf}
+\caption{Exact amplitude-space ranks for the stated contact grammar.
+This keeps all spin entries and their kinematic dependence. It is not a
+rank of unpolarized rates, nuclear responses, or experimental data.}
+\label{fig:jetinformation}
+\end{figure}
+
+Full rank at $p^4$ does not imply measurable UV discrimination. Terms
+suppressed by halo velocities can be experimentally inaccessible, and
+spin averaging, nuclear matrix elements and detector response can
+remove further information. Validity requires $p\ll\min(m,n)$; no
+high-energy recoil-response validation follows from Eq.~\eqref{eq:jet-ranks}.
+
+\subsection{Additional amplitude witnesses and unitarity tests}
+
+Executable witnesses now include mixed scalar/pseudoscalar exchange;
+massive vector/axial exchange with the complete longitudinal numerator
+$J_\chi\cdot J_N-(q\cdot J_\chi)(q\cdot J_N)/M^2$; and diagonal neutral
+Dirac magnetic dipole, electric dipole and anapole photon vertices.
+Their Ward contractions are checked. A pure anapole numerator cancels
+the photon pole and is evaluated regularly at $t=0$. A surviving
+massless forward pole is reported as requiring an infrared prescription,
+not mistaken for a removable chart singularity. These photon examples
+use a conserved point-fermion target current; realistic nucleon form
+factors and an electroweak completion are additional inputs.
+
+Unequal-mass Dirac spinors, thresholds and inverse-channel Hermitian
+relations are tested for the explicit current amplitudes. This does not
+extend the elastic contact quotient or nuclear evaluator automatically.
+
+One constructive loop witness is complete at coupling order
+$g_\chi g_N\kappa^2$: a real scalar $X$ with three-point vertex $\kappa$
+dresses a scalar-exchange propagator. Write
+$\Delta B_0(t)=B_0(t;m_X,m_X)-B_0(0;m_X,m_X)$ and define
+\begin{align}
+ \Pi_R(t)&=\frac{\kappa^2}{32\pi^2}
+ \left[\Delta B_0(t)-\frac{t}{6m_X^2}\right],\nonumber\\
+ F_{SS}(t)&=\frac{g_\chi g_N}{M^2-t}
+        +\frac{g_\chi g_N\Pi_R(t)}{(M^2-t)^2}.
+\end{align}
+The mass parameter is defined by subtraction at zero, with
+$\Pi_R(0)=\Pi_R'(0)=0$ and a zero tadpole. The physical cut obeys
+\begin{equation}
+ 2\operatorname{Im}\Pi_R(s)=\frac{\kappa^2}{16\pi}
+ \sqrt{1-4m_X^2/s}\,\Theta(s-4m_X^2).
+\end{equation}
+The factor includes identical-particle phase space. The code enforces
+$|\Pi_R/(M^2-t)|\le0.1$ and rejects the resonance; it does not resum or
+claim the other coupling orders of a full one-loop model. Generic box,
+triangle, rational-term and coupled-channel construction remain open.
+
+The Jacob--Wick projector of the main text is implemented with
+$S_J=1+2ia_J$ and $a_J=\beta\int\dd z\,d^J\M_{\rm hel}/(32\pi)$.
+All 36 normalized contact directions pass the declared tree elastic
+bound at the tested momenta $0.05,2\GeV$, with $J\le4$, doubled
+quadrature and off-grid amplitude reconstruction. An excessively large
+coefficient fails the bound. An unresolved forward pole fails numerical
+convergence instead. These are necessary checks of the elastic block at
+discrete energies, not a certificate of the full S matrix or all energies.
+
+\subsection{Public-data evidence and bounded search}
+
+The v2 Fermi dwarf release is used through its explicit SED axes. Its
+web metadata describe a precomputed $1$--$1000\GeV$ mass grid, whereas
+the supplied notebook uses $1$--$10^4\GeV$. Comparing independent SED
+evaluation with the released Draco $b\bar b$ fixed-$J$ arrays gives
+260 in-domain comparisons consistent with the notebook convention at
+the predeclared tolerance
+$|\delta(\Delta\mathrm{TS})|\le0.05+0.03|\Delta\mathrm{TS}_{\rm ref}|$.
+The other 100 points exceed the released SED scan support and are not
+extrapolated. The alternative mass-axis hypothesis fails 140 of its
+203 in-domain comparisons. This identifies a strongly supported
+interpretation, not author-confirmed metadata. These model-specific TS
+arrays are not used to score new candidates.
+
+A conditional joint likelihood now uses Draco and Sculptor, separated
+by $131.05^\circ$, with the same particle card and one independent
+$\log_{10}J$ auxiliary per dwarf. The adapter rejects separations below
+$30^\circ$ to avoid ROI overlap. Diffuse, instrument and yield
+correlations remain an explicit approximation, so this is not the
+collaboration's full joint event likelihood. For $m_\chi=1\,\mathrm{TeV}$,
+the cards $(M,g_\chi,g_q)=(3\,\mathrm{TeV},0.2,0.05)$ and
+$(6\,\mathrm{TeV},0.4,0.1)$ have the same
+$\sigma_p=1.2101\times10^{-45}\,\mathrm{cm}^2$. Their annihilation
+rates are $2.6751\times10^{-28}$ and $1.0449\times10^{-28}\,
+\mathrm{cm}^3\mathrm{s}^{-1}$, but their joint NLL shifts relative to
+the null are only $4.10\times10^{-4}$ and $8.47\times10^{-5}$.
+These data therefore barely distinguish these particular witnesses.
+They are not LZ-fitted models or claims of direct-detection viability.
+
+Fresh CMS/LZ HEPData requests returned HTTP 403; that is an access
+failure, not evidence of nonrelease. Public CMS recast metadata and
+the ATLAS disappearing-track auxiliary page were obtained. CMS signal
+acceptance has not been reproduced; a reusable H.E.S.S./ATLAS likelihood
+and the full LZ response/background workspace are not available in this
+verified local input set. No corresponding missing likelihood returns
+``pass.''
+
+Finally, a bounded synthetic free-fermion angular-scattering exercise
+uses the 36-direction alphabet, a trial budget of at most two free
+coefficients, and differential evolution. Six residual-guided and six
+random structural proposals give 12 fits and 1272 objective evaluations;
+history genuinely changes the heuristic's next proposal. This is an
+integration/self-consistency test, not a provider-based AI result or an
+independent experimental validation. There are zero LLM calls and zero
+calibration toys; the global $p$ value remains undefined. A real-provider
+comparison, full NR/nuclear matching, high-energy signal validation and
+a physical discrimination result are still required for the proposed paper.

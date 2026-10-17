@@ -1,0 +1,184 @@
+AImplitude 第二次可执行性补缺报告 — 2026-10-10
+================================================
+
+项目：/Users/sunwenrong/Desktop/AI WIMP/dm_discovery
+评估器：deterministic-evaluator-0.6.0
+源码/测试哈希：c1e2ef26e2bd887ab7da159266909f4e813965800c9cd791b9da88b4addd04b4
+
+结论
+----
+本轮把上一轮未完成的局域商空间、解析 F 转换、若干 species/pole/loop
+实例、弹性分波检查、最小反馈搜索和多矮星系 likelihood 推进到了可运行、
+有证据的状态。额外完成了一项直接针对科学问题的计算：相对论 contact
+空间在低动量截断下的信息损失及其精确核。
+
+没有做完完整 UV/SM 理论生成、全部 one-loop、完整耦合道幺正性、通用 NR/核
+匹配、CMS 信号接受率、完整 LZ 二维 likelihood 或真实 LLM 发现搜索。
+这些不能因为已有接口或别的测试通过而写成完成。
+
+一、旧缺口 -> 实际结果 -> 剩余边界
+----------------------------------
+
+1. 714 个冗余 contact 的独立性/覆盖
+   完成：对明确枚举的四维弹性四费米子局域 grammar，逐自旋精确约化。
+   Dirac 到 d_op=6/7/8 的累计秩为 10/18/36；对角 Majorana 为 6/8/18。
+   使用 Q(m,n) 符号质量，所有 714 条关系重新组合后严格为零；等质量另外检查。
+   Clifford 完备性、Fierz 及 g/epsilon 收缩给出该局域枚举的构造依据。
+   结论限于这套枚举和动量截断，不是 SM-invariant basis，也不是全部已知 UV。
+   源码：benchmarks/contact_certificate_v2.py
+   证据：benchmarks/contact_certificate_v2_dirac_certified/certificate.json
+         benchmarks/contact_certificate_v2_majorana_certified/certificate.json
+         benchmarks/contact_certificate_v2_equal_mass/certificate.json
+         benchmarks/contact_certificate_v2_majorana_equal/certificate.json
+   运行时：src/dm_discovery/certified_contacts.py；固定 SHA、grammar hash，读取安全
+   rational AST，不 eval/exec 符号字符串。Majorana 的结果必须用 Majorana projector 求值。
+
+2. F 的实际生成/投影
+   完成：独立局域系数 h -> 整组相关 F；解析 Pauli-frame 逆变换，无需每点做
+   16x16 数值线性求解。输入不是四个固定 seeds，也没有 theory-level K<=3。
+   这是透明的 route B/contact coordinates，不能声称是无限自由函数的直接搜索。
+   源码：src/dm_discovery/analytic_chart.py、amplitude_space.py。
+   36 个独立方向 x 3 个运动学点最大重建相对误差 1.3923535e-14。
+   threshold/forward/backward chart 失效时保留 regular M；不将坐标失败当物理排除。
+   当前有可执行的解析转换算法，不是手写列出全部 36 列协变 rational R 的论文目录。
+
+3. 非弹性和 Majorana
+   完成：不同进出质量的 Dirac 自旋器、精确 CM 运动学、开闭道、SS 独立 trace、
+   反向过程 Hermitian 关系；对角 Majorana 的 crossing/projector 和局域商空间。
+   关键点：不能把所有带 V/T 的项删除；k 导数或 s-u 的奇系数可使其保留。
+   未完成：非弹性局域 quotient、任意双 Majorana species 关系、population 模型
+   和全部 NR/nuclear response。schema 支持没有被当作计算支持。
+
+4. 已知 amplitude 家族
+   完成：SS/SP/PS/PP/VV/VA/AV/AA/TT、各类到 d8 的局域 dressing；混合 scalar/
+   pseudoscalar exchange；含纵向项的 massive vector/axial exchange；对守恒
+   point-target current 的 Dirac magnetic/electric dipole、anapole photon exchange。
+   Ward 恒等式和量纲缩放已检查。anapole 的 photon pole 解析抵消；dipole 的真正
+   前向奇点被明确拒绝，要求 IR prescription。
+   未完成：一般 s/u 交换图、colored-partner 生产/辐射、Higgsino/wino 全多重态
+   编译器、核子 EM Pauli form factors 和 generic electroweak completion。
+   因而不能量化声称“覆盖大部分所有已知 spin-1/2 UV models”。
+
+5. Loop
+   完成一个 constructive 实例：scalar mediator 的 XX 自能，在 g_chi*g_N*kappa^2
+   这个指定耦合阶下完整。Pi_R(0)=Pi_R'(0)=0，tadpole 置零，M 为零点减法质量。
+   2 Im Pi_R = kappa^2 beta/(16 pi)，含 identical-real-X 的 1/2!。
+   检查 spacelike/threshold/timelike cut、减法和近零稳定展开。
+   |Pi_R/(M^2-t)|>0.1 或 resonance 返回 unsupported，不偷偷 resum。
+   未完成：通用 boxes/triangles/rational pieces，或任意 UV 模型全部 coupling orders。
+   源码：src/dm_discovery/amplitude_extensions.py；产物 loop_cut.json。
+
+6. Unitarity
+   完成：真正 Jacob-Wick 分波投影；S=1+2ia，检查树级 elastic Herm(a_J) 特征值
+   <=1/2，双倍积分精度和额外角点的振幅重建。
+   测过全部 36 个独立方向，在指定归一化、p=.05/2 GeV、J<=4；大耦合失败用例
+   和不足分波数的轻 pole 不收敛用例都测试了。
+   未完成：全部能量、遗漏的产生/非弹性 channels、完整 S 矩阵幺正性。
+   不能把有限域必要检查说成 full unitarity certificate。
+   源码：src/dm_discovery/partial_waves.py。
+
+7. NR 信息损失
+   新完成：在完整 36 维弹性 Dirac 空间计算逐自旋低空间动量 Taylor jet。
+   保留到 p^r，r=0,1,2,3,4 时 rank=2,8,18,30,36；nullity=34,28,18,6,0。
+   质量是符号，核关系逐项严格为零，等质量及另一有理质量另行检查。
+   独立数值 spinors 的余项随 p 减半，分别约缩小 2、4、8、16、32 倍。
+   这首次定量回答：这个特定 contact 空间有多少方向在指定 NR 截断中丢失。
+   不是 nuclear NR basis matching，也不是 data Fisher rank；p^4 满秩并不说明
+   实验可见这些极小修正。适用 p << min(m_chi,m_N)。
+   源码：benchmarks/nr_information_v2.py
+   最终证据：benchmarks/nr_information_v2_final_20261010/
+
+8. 搜索集成与 memory
+   完成独立 CLI 分支 amplitude-smoke-search：36 方向 alphabet，bounded DE，
+   保存每次拟合/失败/PW 检查，residual-guided heuristic 读 history 改变下次提案。
+   有单独 random baseline，两个 policy 各 6 次：共 12 fits、11 个不同 supports、
+   1272 objective calls；1080 初始化 spin-matrix calls，1872 分波 spin-matrix calls。
+   每次 trial 最多两个自由 h 是这次 smoke 的预算，不是完整 theory-space 限制。
+   这是 free-fermion angular synthetic experiment，保留完整振幅干涉，非 LZ。
+   一个合成数据集，0 calibration toys，0 LLM calls。没有宣称 heuristic 优于 AI
+   或随机方法；一个 seed 的结果不能支持这种结论。global_pvalue=null。
+   未启动付费 provider：没有已授权 provider 与明确预算。
+   旧 NR 主搜索的 ModelSpec 没有自动扩成 generic F。
+
+9. Fermi 真实输入和参考核查
+   使用已 hash-pinned 的 authors' 14-year dwarf v2 SED/J archive 和 PPPC Release 6。
+   公布 notebook 的 precomputed mass axis 是 1--10000 GeV，网页却写 1--1000。
+   比较 Draco fixed-J bb 数组：notebook axis 下 260 个域内点全部通过
+       |delta(DeltaTS)| <= 0.05 + 0.03 |DeltaTS_ref|。
+   最大容差占用 .34757，最大绝对 DeltaTS 误差 .36862（强惩罚尾部）。
+   另外 100 个点超过 SED flux scan 范围，被明确跳出比较，未外推/裁零。
+   网页 axis 下 203 个可比点有 140 个失败。这是强经验识别，不是作者正式更正。
+   新模型只使用轴明确的 FITS SED，不用这个有元数据歧义的 model-specific TS array。
+   参考自共轭 flux 的 1/(8 pi) 和本文 symmetric Dirac 1/(16 pi) 已分开。
+
+10. 多样本共享理论参数 likelihood
+   完成 Draco+Sculptor：角距 131.0496 度；adapter 拒绝 <30 度的样本对。
+   采用同一 VectorBenchmark card，J auxiliary 每个 dwarf 只加一次。
+   instrument/diffuse/PPPC 和 J 的独立性是条件近似，显式记录。
+   两张 m_chi=1 TeV 的固定卡：
+      M=3 TeV,g_chi=.2,g_q=.05：sigma_v=2.6751324e-28 cm3/s，DeltaNLL=.0004100837。
+      M=6 TeV,g_chi=.4,g_q=.1 ：sigma_v=1.0448823e-28 cm3/s，DeltaNLL=.0000846696。
+   两者 sigma_p 都为1.2101064e-45 cm2；不是 LZ 拟合结果或 DD 可行性声明。
+   数据对这两个 witness 几乎无区分力；不能把能算出不同谱说成已有强约束。
+   inference_tier=approximate_recast；没有 event-level official reproduction。
+
+11. CMS / ATLAS / HESS / LZ 未解决的真实障碍
+   重试 LZ、CMS HEPData metadata/payload 得到 HTTP403；是 access failure，不能据此
+   声称 data 没 release。
+   取得 CMS recast Dataverse v2.0 metadata；四个本地文件的 MD5 全匹配。
+   已有 66-bin observed/background/covariance、C++ selection、Delphes card。
+   仍没有把本项目的 shared-partonic amplitude -> generated events -> detector
+   acceptance 对照 final publication 完成验证，不能返回 CMS model likelihood。
+   ATLAS 2026 disappearing-track auxiliary page 已取得；该页提供图和表，在所检索
+   页面未找到 ROOT/JSON/YAML/CSV workspace/效率网格链接。不是证明世界上没有别的包。
+   HESS paper 和附录可读，未取得本项目可验证的完整 numerical likelihood。
+   旧 LZ v1 结果表仍可用；本地未验证到任意信号所需的完整 2D response/background/
+   nuisance workspace。已有近似 LZ 分支的 inference tier 保持不变。
+   数据缺口不能用 Gaussian 假设/随意 efficiency 或 pass 填补。
+
+二、测试与证据强度
+------------------
+完整工程回归：410 passed，0 failed，0 skipped。
+历史 364 到本轮 410 是 46 个新增测试，不是 46 项独立实验验证。
+
+独立/代数层：
+- exact relation ideal + symbolic masses + recomposition：解析证据；非 numerical rank。
+- unequal-mass SS 与独立 trace，VV annihilation 与 Lorentz trace：独立公式检验。
+- cut 与二体相空间，Wigner 正交性/J=0 归一化：独立公式检验。
+- 4284 逐点 contact 重建：数值 adapter 验证；最大绝对误差9.0949470e-13。
+- F 解析转换与逐自旋 reconstruction：最大相对误差1.3923535e-14。
+- 原 cross_scale_v1 回归也重跑通过；历史结果目录不覆盖。
+- Fermi released reference array：外部作者参考对照，含 axis 和 within-bin 谱形局限。
+- Synthetic fitting：仅集成/自洽，不冒充独立物理或实验验证。
+
+保留失败：第一次符号证书在报告输出阶段变量名冲突，目录留有 FAILED.txt；修复后
+输出到新的 canonical 目录。双 dwarf 测试曾把角距错误预期成>150度，实际为131.0496，
+更正测试断言后重跑。没有修改原始数据、reference arrays 或旧结果数字。
+
+三、主要执行命令（输出目录必须是新的）
+--------------------------------------
+.venv/bin/python -m dm_discovery validate --config configs/validation.yaml
+.venv/bin/python benchmarks/contact_certificate_v2.py --symbolic-masses --output benchmarks/contact_dirac_next
+.venv/bin/python benchmarks/contact_certificate_v2.py --symbolic-masses --majorana --output benchmarks/contact_majorana_next
+.venv/bin/python benchmarks/nr_information_v2.py --output benchmarks/nr_information_next
+.venv/bin/python benchmarks/gap_closure_v2.py --output benchmarks/gap_closure_v2_next
+.venv/bin/python -m dm_discovery amplitude-smoke-search --output benchmarks/amplitude_search_next --proposals 6 --iterations 20
+.venv/bin/python benchmarks/cross_scale_v1.py --output benchmarks/cross_scale_regression_next
+
+SymPy 1.14.0、mpmath 1.3.0 已安装在本项目 .venv；pyproject 的 algebra extra 固定了版本。
+不需要复用临时目录中的 SymPy。数据 acquisition 单独记载每个 URL、时间、hash/403。
+
+四、交付与下一项科学工作
+------------------------
+新版 proposal：docs/proposal_prd_20261010_v3/。
+正文修正旧状态并增加可执行性附录、exact rank/Taylor map、边界与实际数据结果。
+原有图完整保留，新增 NR-information 图；bib 文件名不变，也没有新增 bib keys。
+PDF 19页，编译成功，未定义引用和 overfull box 为零；逐页栅格预览检查。
+
+最重要的下一步是把一套明确的共享 partonic/mediator 模型接到经过独立验证的
+collider signal acceptance，并与实际适用的低能模型联合使用。Fermi 当前 witness
+本身说明“有 high-energy calculation”不等于“数据已经具有辨别力”。
+与此同时，新得到的 J_r kernels 可用于安排完整 NR operator matching/response
+information map；不要在核响应尚不支持时把全部36方向硬送进LZ likelihood。
+
+完整结果包与 proposal 依然是一个有实质进展的研究项目，不是已经完成的 PRD 结果。

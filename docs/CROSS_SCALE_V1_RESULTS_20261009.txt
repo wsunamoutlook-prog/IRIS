@@ -1,0 +1,95 @@
+AImplitude：F 的可执行性与真实数据就绪核查
+2026-10-09（当地时间）；计算记录使用 UTC
+
+结论
+已经得到一个可执行的有限版本，并跑通一个真实数据上的固定模型基准。
+不能据此声称“已覆盖大部分已知 spin-1/2 模型”，也不能声称所有实验输入齐全。
+此次修改继续使用现有工程，没有改动 modified-gravity 或覆盖历史结果。
+
+理论端实际新增
+1. elastic、可区分 massive Dirac 外态的 Lorentz 收缩 grammar。
+   包含 S/P/V/A/T、混合结构、最多两个显式动量和符合总阶数的 s/t dressing。
+   当前枚举 714 个原始项，含零项、重复和 on-shell 相关项，不能叫 714 个独立理论。
+   这是 d_op<=8 的冗余构造候选；独立维数与完整覆盖证书尚未完成。
+2. 保留 M=sum F_a A_a。代码用 regular contact coordinates 构造相关 F，
+   并逐自旋重建 M；不是让 agent 分别任意编造 16 个函数，也不是四-seed 菜单。
+3. AA 的六个相关 F、VA/AV、tensor 和其余旧模板通过核查。
+   阈值、前向和后向坐标退化会返回坐标失败状态；完整振幅继续由 regular
+   表示计算，不能将此当作排除。未施加旧的 K<=3。
+4. 一个因子化标量 pole，以及有正确实部/支割的 subtracted bubble master integral。
+   后者不是一个完整 one-loop amplitude。全 loop grammar、一般 pole 家族、
+   部分波/耦合通道幺正性认证、Majorana/inelastic、通用 SM 完成均未补齐。
+5. 新 grammar 尚未接入主 AI/随机搜索，也未自动扩展旧 NR matching 支持范围。
+
+数据端实际状态
+Fermi：作者公开的 14 年 dwarf SED 包、v2 J-factor CSV、示例 notebook 已取得；
+       与发布元数据 MD5 一致，计算时另有 SHA256 固定。实际用了 Draco 26 个
+       能量 bin，每个 bin 20 个 likelihood 采样点，以及其 J 辅助约束。
+PPPC：光子产额表已取得，实际解析 62 个质量、179 个 log10x 节点、28 个通道。
+      这是理论输入，不是观测数据；当前 adapter 只开放 quark continuum。
+CMS：公开 recast 包的 66 个 monojet 计数、背景和 66x66 协方差已取得并验证。
+     最小协方差特征值为 8.0694174466。仍缺信号接受率验证及官方背景条件核对；
+     likelihood=null，不纳入联合评分。
+LZ：现有本地 v1 结果表保留。本轮最新 metadata/payload 请求返回 HTTP403，
+    无法确认是否有更新；不能把网络访问失败写成“尚未 release”。未核实完整
+    二维响应、背景、nuisance workspace，故没有新增完整 LZ likelihood。
+HESS/消失径迹：未取得并验证足够的数值输入，本轮不算约束、不返回 pass。
+
+对上一版数据审计的明确更正
+Fermi 预计算 TS 数组的发布页写 1--1000 GeV，而示例 notebook 使用
+np.logspace(0,4,40)，即 1--10000 GeV。此前把轴信息视作就绪过于乐观。
+此次完全不使用这些 TS 数组，而直接使用带明确能量轴的 SED FITS。
+旧报告保留，用此记录更正，不改写历史文件。
+
+真正跑通的共享参数链
+一张 Dirac DM + vector mediator + universal quark vector coupling 模型卡
+同时决定 spacelike partonic F、核子 vector-charge matching、mediator width、
+chi anti-chi -> q anti-q 湮灭率、PPPC 光子谱、Draco 似然和 J profile。
+没有独立任意调节 gamma-ray normalization，也没有把核子直接 crossing 成 quark。
+这是一个 simplified-model witness，不是 anomaly-free UV completion/Higgsino。
+
+两张预先固定的验证模型卡
+模型 A：m_chi=1000 GeV, M=3000 GeV, g_chi=0.2, g_q=0.05。
+模型 B：m_chi=1000 GeV, M=5000 GeV, g_chi=0.2, g_q=0.1388888889。
+两者 sigma_p=1.2101063933e-45 cm^2，相等到相对 6.66e-16。
+总 sigma v 分别为 2.6751323693e-28、1.1699935458e-28 cm^3/s，比值 2.28645。
+这里只因总体归一化而区别，不能声称这两张卡产生不同的谱形。
+相对无信号的 profiled Delta NLL 分别约 0.000382064、0.000105149，差异很弱。
+因此已证明额外 observable 可以有不同预言，尚未证明当前数据足以区分它们。
+模型卡没有拟合 LZ，不能当作已通过 direct-detection 限制的可行模型。
+
+验证与版本
+全项目 364 tests passed，其中新定向测试 45 项。
+固定 benchmark：27 个一般运动学比较 + 4 个奇异极限检查 + 2 个 partonic F，
+2 张固定卡、2 次 J nuisance profile、0 次理论参数拟合、0 次 LLM、0 个 toys。
+相对旧独立 spinor 实现的最大误差：2.5963e-16。
+AA 解析六-F 重建最大相对误差：1.7257e-14。
+一般 F 重建最大相对误差：3.1786e-15。
+bubble 对独立解析式的绝对误差：1.1102e-15。
+容差在 benchmark 执行前写入 predeclared_tolerances.json。
+这些不是完整核响应/实验模型/SM 或 S-matrix 验证。
+
+evaluator 升为 deterministic-evaluator-0.5.0；现有 source/version 缓存键使旧
+缓存不被当作当前计算。旧运行及新的中间运行都保留，最终 source snapshot 已存档。
+物理检查标为 synthetic_test；Draco 评分标为 approximate_recast；
+没有 official_reproduction 或发现声明，global_pvalue=null。
+
+入口
+src/dm_discovery/amplitude_space.py
+src/dm_discovery/cross_scale.py
+tests/test_amplitude_space.py
+tests/test_cross_scale.py
+docs/CROSS_SCALE_V1_README.txt（英文公式、约定、边界与数据来源）
+benchmarks/cross_scale_v1_final_20261009/summary.json
+benchmarks/cross_scale_v1_final_20261009/pointwise_physics.csv
+benchmarks/cross_scale_v1_final_20261009/F_examples.json
+benchmarks/cross_scale_v1_final_20261009/fixed_card_results.json
+benchmarks/cross_scale_v1_final_20261009/data_readiness.json
+
+复现（从 dm_discovery 项目根目录执行；输出目录必须不存在）
+.venv/bin/python benchmarks/cross_scale_v1.py --output benchmarks/cross_scale_v1_next
+
+下一步最重要的工作
+先完成局域空间的独立计数/恒等式和已知模型覆盖台账，而非先扩大 agent 搜索。
+数据上的首个可继续分支是 Draco SED 的独立参考复现；CMS 要先验证信号接受率。
+完整 LZ likelihood 保留输入接口，不能以假定的二维模板补空。

@@ -1,0 +1,22 @@
+{"key": "spin0_elastic_20265016", "evaluations": 81, "valid_screens": 80, "best_screen_q": 6.746857695737617}
+{"key": "spin0_elastic_20265017", "evaluations": 82, "valid_screens": 82, "best_screen_q": 6.746857696770121}
+{"key": "spin0_endothermic_20265016", "evaluations": 83, "valid_screens": 78, "best_screen_q": 8.415254136372596}
+{"key": "spin0_endothermic_20265017", "evaluations": 84, "valid_screens": 79, "best_screen_q": 8.41525413654631}
+{"key": "spin0_exothermic_20265016", "evaluations": 81, "valid_screens": 81, "best_screen_q": 6.69257928641855}
+Traceback (most recent call last):
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/benchmarks/scattering_search_20261016.py", line 197, in <module>
+    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--mode',choices=['legacy','extended'],required=True);a=p.parse_args();Search(a.output,a.mode).run()
+                                                                                                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/benchmarks/scattering_search_20261016.py", line 193, in run
+    for seed in (20265016,20265017):x=self.cell(spin,branch,seed,x)
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/benchmarks/scattering_search_20261016.py", line 179, in cell
+    for x in anchors:objective(x)
+                     ^^^^^^^^^^^^
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/benchmarks/scattering_search_20261016.py", line 172, in objective
+    c=co.make(x);m=match(c);sig,audit,_=f(c);replace_signal(self.engine,sig)
+                                        ^^^^
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/src/dm_discovery/scalar_search.py", line 61, in __call__
+    sums=(w@self.scaled).reshape(49,17,56)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

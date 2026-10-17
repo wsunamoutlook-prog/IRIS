@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dm-discovery"
+version = "0.1.0"
+description = "Auditable, bounded dark-matter EFT search research prototype"
+requires-python = ">=3.12"
+dependencies = ["numpy", "scipy", "pydantic>=2", "PyYAML", "matplotlib", "langgraph"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+matching = ["directdm"]
+crossscale = ["astropy>=6,<8"]
+algebra = ["sympy==1.14.0"]
+
+[project.scripts]
+dm-discovery = "dm_discovery.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+

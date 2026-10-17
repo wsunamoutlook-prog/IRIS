@@ -1,0 +1,726 @@
+{
+  "candidate_budget": 1,
+  "capabilities": {
+    "amplitude": "existing full 16-direction FCandidate; only validated matching/nuclear subset scores",
+    "research_only": {
+      "detector_research": [
+        "calibrated response/topology distribution",
+        "selection-matched control data and transfer uncertainty"
+      ],
+      "neutrino_scattering": [
+        "declared on-shell external states and SM/new interference",
+        "validated nuclear/atomic matching and full source spectrum",
+        "mapped independent neutrino constraints"
+      ],
+      "neutron_transport": [
+        "source spectrum/rate and evaluated nuclear scattering data",
+        "validated geometry/transport and veto/multiple-scatter transfer"
+      ],
+      "source_driven_dark": [
+        "production amplitude and constrained incident flux",
+        "non-SHM recoil and detector calculation",
+        "source-specific cross-check data"
+      ]
+    },
+    "scenarios": {
+      "control_contamination": {
+        "contamination": true,
+        "evidence": "unknown contamination of disjoint controls ONLY",
+        "extra": 12
+      },
+      "high_charge_0p8": {
+        "evidence": "uncalibrated high-energy EC mean-charge diagnostic",
+        "extra": 0,
+        "high": 0.8
+      },
+      "high_charge_1p0": {
+        "evidence": "uncalibrated high-energy EC mean-charge diagnostic",
+        "extra": 0,
+        "high": 1.0
+      },
+      "reference": {
+        "evidence": "existing measured nuisances; conditional moment response",
+        "extra": 0
+      },
+      "split_selection": {
+        "evidence": "unknown low/high EC selection; no invented prior",
+        "extra": 1,
+        "split": true
+      },
+      "transfer_double": {
+        "evidence": "uncalibrated MSSI control-to-science transfer diagnostic",
+        "extra": 0,
+        "transfer": 2.0
+      },
+      "transfer_half": {
+        "evidence": "uncalibrated MSSI control-to-science transfer diagnostic",
+        "extra": 0,
+        "transfer": 0.5
+      }
+    },
+    "scored": [
+      "known_background",
+      "dm_nuclear"
+    ]
+  },
+  "data_contract": {
+    "dataset_hash": "analytic_mock_no_experiment",
+    "inference_tier": "synthetic_test"
+  },
+  "max_polynomial_degree": 8,
+  "memory": {
+    "candidates": [
+      {
+        "hypothesis": {
+          "amplitude": null,
+          "companion_prediction": "All control counts must remain consistent",
+          "mechanism": "known_background",
+          "name": "mock_background",
+          "next_test": "Inspect sample-resolved feedback",
+          "rationale": "Deterministic mock policy; not an LLM science result",
+          "research": null,
+          "scenario": "reference"
+        },
+        "identity": "14d343dffd4de4fcc351235935a282dc7c43919093ddb3a489d81df39d56df6e",
+        "result": {
+          "physical_evaluator_used": false,
+          "reward": 0.0,
+          "status": "lz_conditional_scored"
+        },
+        "round": 1
+      }
+    ],
+    "rounds": [
+      {
+        "context_hash": "05974e6534817e6ea055404b243263b16c6872048113acd4ab8261e7545cfaf6",
+        "round": 1,
+        "strategy": "Respond to actual previous best mechanism"
+      }
+    ]
+  },
+  "memory_hash": "2dbbc25f8d815510163260a33b1118b4b0bde94e9696aa44bda76c858fc68ec3",
+  "objective": "Explain LZ with competing mechanisms; DM is optional. Propose next discriminating test.",
+  "reasoning_scope": [
+    "source and external states",
+    "correlated A/F structures",
+    "alternative explanation",
+    "companion signatures",
+    "shared-assumption failure",
+    "next informative computation or missing input"
+  ],
+  "reward": {
+    "complexity_weight": 0.15,
+    "formula": "signed 2 Delta logLik - complexity_weight*C - parameter_weight*extra_parameters",
+    "global_pvalue": null,
+    "parameter_weight": 2.0,
+    "significance": false
+  },
+  "round": 2,
+  "rules": [
+    "No Lagrangian required",
+    "No executable expressions",
+    "No altered observations, masks or covariance",
+    "Use same-background H0 for DM comparison; do not confuse control gains with anomaly explanation",
+    "No unsupported term ignored; numerical failure is not exclusion",
+    "Cannot freely invent fluxes, broaden tails or add a bump centred on the known event",
+    "External checks are applicable-process endpoint diagnostics; missing is not pass",
+    "A changed source needs new evaluator; finite-domain unitarity is not UV certification"
+  ],
+  "schema": {
+    "$defs": {
+      "ContactTerm": {
+        "additionalProperties": false,
+        "properties": {
+          "epsilon": {
+            "default": [],
+            "items": {
+              "type": "integer"
+            },
+            "title": "Epsilon",
+            "type": "array"
+          },
+          "h": {
+            "default": 1.0,
+            "title": "H",
+            "type": "number"
+          },
+          "left": {
+            "enum": [
+              "S",
+              "P",
+              "V",
+              "A",
+              "T"
+            ],
+            "title": "Left",
+            "type": "string"
+          },
+          "momenta": {
+            "default": [],
+            "items": {
+              "enum": [
+                "k",
+                "l",
+                "q"
+              ],
+              "type": "string"
+            },
+            "maxItems": 2,
+            "title": "Momenta",
+            "type": "array"
+          },
+          "pairs": {
+            "default": [],
+            "items": {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            "title": "Pairs",
+            "type": "array"
+          },
+          "right": {
+            "enum": [
+              "S",
+              "P",
+              "V",
+              "A",
+              "T"
+            ],
+            "title": "Right",
+            "type": "string"
+          },
+          "s_power": {
+            "default": 0,
+            "maximum": 1,
+            "minimum": 0,
+            "title": "S Power",
+            "type": "integer"
+          },
+          "t_power": {
+            "default": 0,
+            "maximum": 1,
+            "minimum": 0,
+            "title": "T Power",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "left",
+          "right"
+        ],
+        "title": "ContactTerm",
+        "type": "object"
+      },
+      "Exchange": {
+        "additionalProperties": false,
+        "properties": {
+          "chi": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "title": "Chi",
+            "type": "array"
+          },
+          "intermediate_GeV": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Intermediate Gev"
+          },
+          "kappa_GeV": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Kappa Gev"
+          },
+          "kind": {
+            "enum": [
+              "scalar",
+              "vector",
+              "scalar_self_energy",
+              "scalar_pair_self_energy"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "mass_GeV": {
+            "exclusiveMinimum": 0,
+            "title": "Mass Gev",
+            "type": "number"
+          },
+          "neutron": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "title": "Neutron",
+            "type": "array"
+          },
+          "proton": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "title": "Proton",
+            "type": "array"
+          },
+          "second_intermediate_GeV": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Second Intermediate Gev"
+          }
+        },
+        "required": [
+          "kind",
+          "mass_GeV",
+          "chi",
+          "proton",
+          "neutron"
+        ],
+        "title": "Exchange",
+        "type": "object"
+      },
+      "Explanation": {
+        "additionalProperties": false,
+        "properties": {
+          "amplitude": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/FCandidate"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "companion_prediction": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Companion Prediction",
+            "type": "string"
+          },
+          "mechanism": {
+            "enum": [
+              "known_background",
+              "dm_nuclear",
+              "neutrino_scattering",
+              "source_driven_dark",
+              "neutron_transport",
+              "detector_research"
+            ],
+            "title": "Mechanism",
+            "type": "string"
+          },
+          "name": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,79}$",
+            "title": "Name",
+            "type": "string"
+          },
+          "next_test": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Next Test",
+            "type": "string"
+          },
+          "rationale": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Rationale",
+            "type": "string"
+          },
+          "research": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ResearchSpec"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "scenario": {
+            "default": "reference",
+            "enum": [
+              "reference",
+              "split_selection",
+              "high_charge_0p8",
+              "high_charge_1p0",
+              "transfer_half",
+              "transfer_double",
+              "control_contamination"
+            ],
+            "title": "Scenario",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "mechanism",
+          "rationale",
+          "companion_prediction",
+          "next_test"
+        ],
+        "title": "Explanation",
+        "type": "object"
+      },
+      "Expression": {
+        "additionalProperties": false,
+        "properties": {
+          "args": {
+            "default": [],
+            "items": {
+              "$ref": "#/$defs/Expression"
+            },
+            "title": "Args",
+            "type": "array"
+          },
+          "op": {
+            "enum": [
+              "constant",
+              "x",
+              "y",
+              "add",
+              "multiply",
+              "power"
+            ],
+            "title": "Op",
+            "type": "string"
+          },
+          "power": {
+            "anyOf": [
+              {
+                "maximum": 16,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Power"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Value"
+          }
+        },
+        "required": [
+          "op"
+        ],
+        "title": "Expression",
+        "type": "object"
+      },
+      "FBlock": {
+        "additionalProperties": false,
+        "properties": {
+          "contact": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ContactTerm"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "direction": {
+            "anyOf": [
+              {
+                "maximum": 15,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Direction"
+          },
+          "neutron": {
+            "$ref": "#/$defs/Expression",
+            "default": {
+              "args": [],
+              "op": "constant",
+              "power": null,
+              "value": 1.0
+            }
+          },
+          "proton": {
+            "$ref": "#/$defs/Expression",
+            "default": {
+              "args": [],
+              "op": "constant",
+              "power": null,
+              "value": 1.0
+            }
+          }
+        },
+        "title": "FBlock",
+        "type": "object"
+      },
+      "FCandidate": {
+        "additionalProperties": false,
+        "properties": {
+          "blocks": {
+            "default": [],
+            "items": {
+              "$ref": "#/$defs/FBlock"
+            },
+            "maxItems": 64,
+            "title": "Blocks",
+            "type": "array"
+          },
+          "coefficient_GeV_minus2": {
+            "default": 1e-08,
+            "exclusiveMinimum": 0,
+            "maximum": 1.0,
+            "title": "Coefficient Gev Minus2",
+            "type": "number"
+          },
+          "delta_keV": {
+            "default": 0,
+            "maximum": 400,
+            "minimum": -400,
+            "title": "Delta Kev",
+            "type": "number"
+          },
+          "exchanges": {
+            "default": [],
+            "items": {
+              "$ref": "#/$defs/Exchange"
+            },
+            "maxItems": 8,
+            "title": "Exchanges",
+            "type": "array"
+          },
+          "halo": {
+            "$ref": "#/$defs/Halo",
+            "default": {
+              "rho_GeV_cm3": 0.3,
+              "scenario": "SHM",
+              "v0_kms": 220.0,
+              "vesc_kms": 544.0,
+              "vlab_kms": 232.0
+            }
+          },
+          "mass_GeV": {
+            "default": 1000,
+            "maximum": 5000,
+            "minimum": 500,
+            "title": "Mass Gev",
+            "type": "number"
+          },
+          "max_degree": {
+            "default": 8,
+            "maximum": 16,
+            "minimum": 0,
+            "title": "Max Degree",
+            "type": "integer"
+          },
+          "name": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,79}$",
+            "title": "Name",
+            "type": "string"
+          },
+          "reference_GeV": {
+            "default": 1.0,
+            "exclusiveMinimum": 0,
+            "title": "Reference Gev",
+            "type": "number"
+          },
+          "species": {
+            "default": "Dirac",
+            "enum": [
+              "Dirac",
+              "Majorana"
+            ],
+            "title": "Species",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "FCandidate",
+        "type": "object"
+      },
+      "Halo": {
+        "additionalProperties": false,
+        "properties": {
+          "rho_GeV_cm3": {
+            "default": 0.3,
+            "exclusiveMinimum": 0,
+            "title": "Rho Gev Cm3",
+            "type": "number"
+          },
+          "scenario": {
+            "const": "SHM",
+            "default": "SHM",
+            "title": "Scenario",
+            "type": "string"
+          },
+          "v0_kms": {
+            "default": 220.0,
+            "exclusiveMinimum": 0,
+            "title": "V0 Kms",
+            "type": "number"
+          },
+          "vesc_kms": {
+            "default": 544.0,
+            "exclusiveMinimum": 0,
+            "title": "Vesc Kms",
+            "type": "number"
+          },
+          "vlab_kms": {
+            "default": 232.0,
+            "exclusiveMinimum": 0,
+            "title": "Vlab Kms",
+            "type": "number"
+          }
+        },
+        "title": "Halo",
+        "type": "object"
+      },
+      "ResearchSpec": {
+        "additionalProperties": false,
+        "properties": {
+          "amplitude_or_process": {
+            "maxLength": 2500,
+            "minLength": 1,
+            "title": "Amplitude Or Process",
+            "type": "string"
+          },
+          "external_states": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "External States",
+            "type": "string"
+          },
+          "required_inputs": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 12,
+            "minItems": 1,
+            "title": "Required Inputs",
+            "type": "array"
+          },
+          "source_model": {
+            "maxLength": 1500,
+            "minLength": 1,
+            "title": "Source Model",
+            "type": "string"
+          }
+        },
+        "required": [
+          "external_states",
+          "source_model",
+          "amplitude_or_process",
+          "required_inputs"
+        ],
+        "title": "ResearchSpec",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "candidates": {
+        "items": {
+          "$ref": "#/$defs/Explanation"
+        },
+        "maxItems": 4,
+        "minItems": 1,
+        "title": "Candidates",
+        "type": "array"
+      },
+      "memory_hash": {
+        "pattern": "^[0-9a-f]{64}$",
+        "title": "Memory Hash",
+        "type": "string"
+      },
+      "round": {
+        "maximum": 10,
+        "minimum": 1,
+        "title": "Round",
+        "type": "integer"
+      },
+      "strategy": {
+        "maxLength": 4000,
+        "minLength": 1,
+        "title": "Strategy",
+        "type": "string"
+      }
+    },
+    "required": [
+      "round",
+      "memory_hash",
+      "strategy",
+      "candidates"
+    ],
+    "title": "ExplanationProposal",
+    "type": "object"
+  }
+}

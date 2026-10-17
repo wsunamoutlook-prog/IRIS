@@ -1,0 +1,297 @@
+{
+  "$defs": {
+    "CountComponent": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_counts": {
+          "additionalProperties": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "title": "Expected Counts",
+          "type": "object"
+        },
+        "fractions": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Fraction"
+          },
+          "title": "Fractions",
+          "type": "object"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "normalization": {
+          "title": "Normalization",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "normalization",
+        "expected_counts",
+        "source"
+      ],
+      "title": "CountComponent",
+      "type": "object"
+    },
+    "Fraction": {
+      "additionalProperties": false,
+      "properties": {
+        "coefficients": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Coefficients",
+          "type": "object"
+        },
+        "offset": {
+          "title": "Offset",
+          "type": "number"
+        }
+      },
+      "required": [
+        "offset"
+      ],
+      "title": "Fraction",
+      "type": "object"
+    },
+    "GaussianAuxiliary": {
+      "additionalProperties": false,
+      "description": "One joint auxiliary observation of the named normalization parameters.",
+      "properties": {
+        "covariance": {
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "title": "Covariance",
+          "type": "array"
+        },
+        "independence": {
+          "const": "independent_of_event_samples",
+          "title": "Independence",
+          "type": "string"
+        },
+        "names": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "title": "Names",
+          "type": "array"
+        },
+        "observation": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Observation",
+          "type": "array"
+        }
+      },
+      "required": [
+        "names",
+        "observation",
+        "covariance",
+        "independence"
+      ],
+      "title": "GaussianAuxiliary",
+      "type": "object"
+    },
+    "ObservedBins": {
+      "additionalProperties": false,
+      "properties": {
+        "binning_id": {
+          "title": "Binning Id",
+          "type": "string"
+        },
+        "counts": {
+          "items": {
+            "type": "integer"
+          },
+          "maxItems": 100000,
+          "minItems": 1,
+          "title": "Counts",
+          "type": "array"
+        },
+        "event_sample_id": {
+          "title": "Event Sample Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "selection_id": {
+          "title": "Selection Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "event_sample_id",
+        "counts",
+        "selection_id",
+        "binning_id"
+      ],
+      "title": "ObservedBins",
+      "type": "object"
+    },
+    "Parameter": {
+      "additionalProperties": false,
+      "properties": {
+        "initial": {
+          "title": "Initial",
+          "type": "number"
+        },
+        "lower": {
+          "minimum": 0,
+          "title": "Lower",
+          "type": "number"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "signal",
+            "background",
+            "tagging"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "upper": {
+          "exclusiveMinimum": 0,
+          "title": "Upper",
+          "type": "number"
+        }
+      },
+      "required": [
+        "name",
+        "lower",
+        "upper",
+        "initial",
+        "role"
+      ],
+      "title": "Parameter",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "analysis_id": {
+      "title": "Analysis Id",
+      "type": "string"
+    },
+    "assumptions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Assumptions",
+      "type": "array"
+    },
+    "auxiliary": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/GaussianAuxiliary"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "components": {
+      "items": {
+        "$ref": "#/$defs/CountComponent"
+      },
+      "maxItems": 64,
+      "minItems": 1,
+      "title": "Components",
+      "type": "array"
+    },
+    "count_convention": {
+      "const": "bin_integrated_counts_exposure_and_selection_applied_once",
+      "title": "Count Convention",
+      "type": "string"
+    },
+    "data_source_hash": {
+      "title": "Data Source Hash",
+      "type": "string"
+    },
+    "inference_tier": {
+      "enum": [
+        "synthetic_test",
+        "approximate_recast"
+      ],
+      "title": "Inference Tier",
+      "type": "string"
+    },
+    "observations_kind": {
+      "enum": [
+        "synthetic",
+        "real"
+      ],
+      "title": "Observations Kind",
+      "type": "string"
+    },
+    "parameters": {
+      "items": {
+        "$ref": "#/$defs/Parameter"
+      },
+      "maxItems": 64,
+      "minItems": 1,
+      "title": "Parameters",
+      "type": "array"
+    },
+    "representation": {
+      "enum": [
+        "sample_totals",
+        "binned_s1_log10_s2"
+      ],
+      "title": "Representation",
+      "type": "string"
+    },
+    "sample_independence": {
+      "const": "conditionally_independent_disjoint_event_samples",
+      "title": "Sample Independence",
+      "type": "string"
+    },
+    "samples": {
+      "items": {
+        "$ref": "#/$defs/ObservedBins"
+      },
+      "maxItems": 32,
+      "minItems": 1,
+      "title": "Samples",
+      "type": "array"
+    }
+  },
+  "required": [
+    "analysis_id",
+    "inference_tier",
+    "observations_kind",
+    "representation",
+    "data_source_hash",
+    "samples",
+    "parameters",
+    "components",
+    "sample_independence",
+    "count_convention",
+    "assumptions"
+  ],
+  "title": "ExperimentSpec",
+  "type": "object"
+}

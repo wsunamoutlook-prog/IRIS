@@ -1,0 +1,19 @@
+{"key": "round5/spin0_endothermic", "calls": 32, "valid": 15, "q": 8.415254135512214, "mass": 870.3121691748038, "delta": 350.0}
+{"key": "round5/spin0_exothermic", "calls": 48, "valid": 16, "q": 6.692579287108856, "mass": 2027.5365937551626, "delta": -160.79615410316057}
+{"key": "round6/spin0_elastic", "calls": 64, "valid": 16, "q": 6.746857696775805, "mass": 1823.5059515458545, "delta": 0.0}
+{"key": "round6/spin0_endothermic", "calls": 80, "valid": 16, "q": 8.415254135512214, "mass": 870.3121691748038, "delta": 350.0}
+{"key": "round6/spin0_exothermic", "calls": 96, "valid": 16, "q": 6.692579287108856, "mass": 2027.5365937551626, "delta": -160.79615410316057}
+Traceback (most recent call last):
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/benchmarks/three_spin_extension_worker_20261017.py", line 70, in <module>
+    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--spin',type=float,required=True);p.add_argument('--parent',type=Path,required=True);a=p.parse_args();Worker(a.output,a.spin,a.parent).run()
+                                                                                                                                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/benchmarks/three_spin_extension_worker_20261017.py", line 44, in run
+    c=cls(name='real_scalar_current',mass_GeV=m,delta_keV=delta,species='real_transition' if delta else 'real_elastic',terms=(t(),))
+                                                                                                                              ^^^
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/.venv/lib/python3.12/site-packages/pydantic/main.py", line 263, in __init__
+    validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pydantic_core._pydantic_core.ValidationError: 1 validation error for ScalarTerm
+direction
+  Field required [type=missing, input_value={}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing

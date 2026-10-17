@@ -1,0 +1,50 @@
+{
+  "LZ_source": "https://arxiv.org/html/2609.02823v1",
+  "section": ".8 Neutrons",
+  "multiscatter_estimate": {
+    "selected_SS_mean": 0.02,
+    "sigma": 0.02,
+    "use": "alternative Gaussian summary approximation, not multiplied with potentially overlapping neutron-veto auxiliary"
+  },
+  "muon_induced_bound": {
+    "confidence_level": 0.9,
+    "SS_any_energy_upper": 0.00046,
+    "use": "external published bound only; no invented Gaussian likelihood"
+  },
+  "muon_neutron_veto": {
+    "incident_energy_MeV": [
+      50,
+      1000
+    ],
+    "efficiency": 0.8,
+    "sigma": 0.04,
+    "use": "not assigned to radiogenic source or extrapolated beyond validated transport"
+  },
+  "solar_endpoint": {
+    "hep_MeV": 18.8,
+    "source": "https://lss.fnal.gov/archive/2024/pub/fermilab-pub-24-1045-ppd.pdf",
+    "xenon_true_elastic_recoil_max_keV": {
+      "124": 6.12254660884371,
+      "126": 6.0254337821862665,
+      "128": 5.93128342415286,
+      "129": 5.885164939270774,
+      "130": 5.839939425771011,
+      "131": 5.795269772761528,
+      "132": 5.751454154730679,
+      "134": 5.6652689727022425,
+      "136": 5.582042744581177
+    },
+    "formula": "2 E_nu^2/(m_A+2 E_nu); atomic-mass convention of evaluated neutron library",
+    "caveat": "true recoil kinematics only, not a certificate for gross detector misreconstruction"
+  },
+  "unavailable_channels": [
+    "source-specific alpha,n energy/location spectrum after transport",
+    "fission neutron/gamma multiplicity and selected transport",
+    "muon/rock 20 MeV--GeV nuclear cascades",
+    "neutrino inelastic nuclear response, secondary propagation and veto",
+    "surface alpha and 206Pb nuclear recoil selection-matched position/charge-loss response",
+    "non-Gaussian EC/beta/gamma tails conditioned on selection",
+    "AC waveform-level and MSSI position-dependent transfer covariance"
+  ],
+  "raw_data_download_note": "JAEA and IAEA single-file endpoints returned challenge HTML or HTTP 403; those responses are not numeric inputs. NNDC ENDF/B-VIII.0 official archive downloaded and its published MD5 verified."
+}
