@@ -171,6 +171,8 @@ def report():
     check=json.loads(controls_path.read_text()) if controls_path.exists() else None
     resume_path=scan.BASE/'verification/resume.json'
     resume=json.loads(resume_path.read_text()) if resume_path.exists() else None
+    grid_replay_path=scan.BASE/'verification/full_grid_replay.json'
+    grid_replay=json.loads(grid_replay_path.read_text()) if grid_replay_path.exists() else None
     transport_path=scan.BASE/'transport_pilot_20261018/summary.json'
     transport=json.loads(transport_path.read_text()) if transport_path.exists() else None
     interrupted_path=scan.BASE/'interrupted_attempts_20261018/manifest.json'
@@ -191,6 +193,7 @@ def report():
         source_hash=rows[0]['contract']['source_hash'],evaluator_version=rows[0]['contract']['evaluator_version'],
         independent_controls={k:check[k] for k in ('q_tolerance','all_passed','maximum_absolute_q_difference')} if check else None,
         resume_check=resume,interrupted_work_separate=interrupted,
+        full_grid_replay_check=None if grid_replay is None else {k:v for k,v in grid_replay.items() if k!='records'},
         neighbor_transport_controls=None if transport is None else dict(
             counters=transport['counters'],
             rows=[dict(source_mass_GeV=r['source_mass_GeV'],target_mass_GeV=r['target_mass_GeV'],
@@ -199,6 +202,28 @@ def report():
     summary['status']=('scan_in_progress' if len(rows)<len(scan.MASSES)*3 else
                        'scan_complete_controls_pending' if check is None else
                        'completed_with_passed_controls' if check['all_passed'] else 'controls_need_investigation')
+    summary['branch_winner_checks']=dict(
+        largest_free_nucleon_matching_error=max((r['free_nucleon_matching_error'] for r in records if r['free_nucleon_matching_error'] is not None),default=None),
+        largest_fitted_partial_wave=max((r['fitted_partial_wave'] for r in records if r['fitted_partial_wave'] is not None),default=None),
+        profile_limit_active_count=sum(bool(r['profile_limit_active']) for r in records))
+    if check:
+        summary['independent_controls'].update(
+            native_q_comparisons=len(check['rows']),
+            common_coordinate_comparisons=len(check['common_coordinates']),
+            maximum_common_coordinate_spin_spread=max(r['q_spread'] for r in check['spin_spreads'] if r['q_spread'] is not None),
+            endpoint_comparisons=len(check['endpoint_controls']),
+            endpoint_unscored=sum(r['result'].get('q') is None for r in check['endpoint_controls']),
+            endpoints_better_than_scan_best=sum(r['better_than_scan_best'] for r in check['endpoint_controls']),
+            separate_work_counters=check['counters'])
+    summary['mass_comparison']={}
+    for spin,rr in byspin.items():
+        good=[r for r in rr if r['best']]
+        best=max(good,key=lambda r:r['best']['q'])
+        high=[r['best']['q'] for r in good if r['mass_GeV']>=500]
+        summary['mass_comparison'][spin]=dict(
+            best_evaluated_mass_GeV=best['mass_GeV'],q=best['best']['q'],
+            sampled_500_to_5000_GeV_q_spread=max(high)-min(high),
+            interpretation='Finite conditional family: broad high-mass plateau, not a calibrated interval or a global optimum.')
     (delivery/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     with (delivery/'mass_profiles.csv').open('w') as f:
         writer=csv.DictWriter(f,fieldnames=list(records[0]),lineterminator='\n');writer.writeheader();writer.writerows(records)
@@ -262,6 +287,7 @@ def report():
     text=['# Fixed-mass scan of the three winning amplitude families','',
           f'Status: **{summary["status"]}**.','',
           'Frozen LZ approximate_recast; global_pvalue=null. This is a finite optimization in P/SP/I*P with linear t dressing, not a profile over all theories.','',
+          f'The best evaluated grid mass in the scalar family is {summary["mass_comparison"]["s0"]["best_evaluated_mass_GeV"]:g} GeV. Across the sampled 500–5000 GeV masses, its best-found q changes by only {summary["mass_comparison"]["s0"]["sampled_500_to_5000_GeV_q_spread"]:.6f}. The result supports a broad conditional mass/splitting degeneracy, rather than a sharply measured TeV mass. The other spins and native checks are detailed below. This does not establish a continuous optimum or exclude masses outside the finite search domain.','',
           f'Completed {len(rows)}/36 mass/spin cells, three branches each. Counts: {counts}. Scored DE points: {summary["scored_DE"]}.',
           f'Optimizer/objective and execution counters: {counters}. Independent numerical controls are counted separately.',
           f'DE termination convergence: {summary["DE_converged_stages"]}/{len(stages)} stages. A converged background fit does not imply converged DE.',
@@ -273,7 +299,7 @@ def report():
             text.append(f'| {spin} | {r["mass_GeV"]:.4f} | '+ ' | '.join(q)+f' | {delta} |')
     if common:
         text+=['','## Common-coordinate native checks','',
-            'For each mass, take the best coordinates found by any of the three independent DE runs and evaluate those same coordinates in each native spin family. These are additional physical evaluations, not copied scores. The original independent DE results above remain unchanged.',
+            'For each mass, take the best coordinates found by any of the three independent DE runs and evaluate those same coordinates in each native spin family. Each score comes from its own spin-family evaluation; it is never transferred from another spin. The ledger reuses an identical card if that native evaluation was already completed, so these comparisons need not create additional physics calls. Work counts distinguish comparisons from new evaluations. The original independent DE results above remain unchanged.',
             '', '| Mass (GeV) | q, spin 0 | q, spin 1/2 | q, spin 1 | Branch | delta (keV) |', '|---|---:|---:|---:|---|---:|']
         for mass in scan.MASSES:
             group=[next(r for r in common if r['mass']==mass and r['spin']==spin) for spin in scan.SPINS]
@@ -307,17 +333,21 @@ def report():
            '', 'F/G: proton 1+b_p x; neutron a_n+b_n x+i c_n, x=-t/(0.25 GeV)^2. Elastic c_n=0. Bounds and exclusions are in the predeclared goals file. Generic population fraction is conditional, especially for exothermic heavy incoming states.',
            '', f'Native independent-control summary: `{summary["independent_controls"]}`. The predeclared tolerance is |delta q| <= 1e-4. See controls/summary.json for original/native q values, all fits, and separate work counts.',
            '', f'Completed-cell replay check: `{resume}`.',
+           '', f'Completed-grid replay check: `{summary["full_grid_replay_check"]}`.',
            '', f'Interrupted local work, counted separately from the completed scan: `{interrupted}`. The original four incomplete ledgers are retained byte-for-byte with a checksum manifest. Their outstanding reservations remain unknown; fresh deterministic reruns use new ledgers rather than replacing unknown results. The completed-cell replay test above is not a claim of arbitrary mid-call recovery.',
            '', 'Before the scan: full repository validation 1053 passed (logs/mass_profile_validation_20261018.log). Targeted recheck: 20 passed (logs/mass_profile_targeted_recheck_20261018.log). These are software/physics regression tests, not independent experimental validation.',
            '', 'All branch-winner nuisance values are in delivery/profiled_parameters.csv; all F coordinates and fitted normalizations are in delivery/mass_profiles.csv. Bound hits (within 1e-5 of coordinate range) are recorded in delivery/summary.json. A nuisance profile converging does not prove that DE located the global optimum.',
            'The same summary also lists the actual distances of every optimized coordinate to both bounds. A point can be scientifically sensitive to the finite domain without meeting the strict numerical bound-hit threshold. In particular, the exothermic range ends at -400 keV; this run cannot exclude stronger splittings or lower masses outside its stated domain.',
+           'The 200 GeV winner has delta approximately -399.897 keV, close to that boundary; the 100 GeV winner is approximately -394.200 keV. Their lower q does not exclude models with a broader splitting range. The 50 GeV winner mainly fits lower-S1 observations and does not improve the original high-S1 bin.',
            '', '## Why a mass/splitting degeneracy is possible', '',
            r'At fixed nuclear recoil E, v_min = |m_T E / mu_chiT + delta| / sqrt(2 m_T E), and m_T/mu_chiT = 1 + m_T/m_chi. On the same sign branch, delta(m) = delta(m0) + m_T E (1/m0 - 1/m) preserves v_min at that E. This identity is a starting guess, not equality of entire recoil spectra. The F coefficients and profiled normalization can partly compensate remaining spectral/rate changes. At large mass the reduced mass saturates, further weakening mass information.',
            '', f'Two additional native scalar evaluations transport the 500 GeV winner to 400 and 300 GeV at the illustrative E=248 keV with m_T=122 GeV, holding the F shape fixed and re-profiling background and normalization: `{summary["neighbor_transport_controls"]}`. These are independently counted controls, not extra DE results or a claim of full-spectrum equivalence. They do not replace the immutable mass scans. The algebraic identity check is recorded in verification/kinematic_identity.json.',
            '', 'These curves are conditional on the frozen halo, incoming population, leading nuclear responses, detector response, and background constraints. They neither measure a Higgsino relic mass nor certify a UV particle identity. A thermal-relic prior was not imposed. Low-mass exothermic solutions require an available heavy incoming population, which is assumed here rather than cosmologically predicted.',
            '', 'The matching checks compare the exact free-nucleon amplitude to its implemented NR truncation. They are not accuracy bounds on xenon nuclear many-body response or high-energy detector response. The unitarity checks impose the existing finite-energy partial-wave ceiling, not a full S-matrix or UV-completion certificate.',
+           f'Aggregate checks over all branch winners: `{summary["branch_winner_checks"]}`.',
            '', '## Failures', '', '```json',json.dumps(failures,indent=2),'```','',
            '## Provenance','',f'Dataset: `{summary["dataset_hash"]}`',f'Background: `{summary["background_hash"]}`',
+           f'Evaluator: `{summary["evaluator_version"]}`; core source hash: `{summary["source_hash"]}`.',
            'Event, kernel, nuclear and auxiliary hashes exactly match the previous 60-round campaign. Domain-only evaluator update 0.20.1; fresh journals; no historical score edits.',
            '', 'Reproducible command: `.venv/bin/python benchmarks/mass_profile_20261018.py --workers 2` (completed cells are integrity-checked and reused).',
            'Independent control command: `.venv/bin/python benchmarks/mass_profile_report_20261018.py --controls`.',

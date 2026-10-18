@@ -1,0 +1,67 @@
+{"spin": "s0", "mass": 400.0, "branch": "elastic", "stage": "coarse", "calls": 8, "best_q": 6.411547631376834}
+{"spin": "s0", "mass": 400.0, "branch": "elastic", "stage": "coarse", "calls": 16, "best_q": 6.411547631376834}
+{"spin": "s0", "mass": 400.0, "branch": "elastic", "stage": "coarse", "calls": 24, "best_q": 6.411547631376834}
+{"spin": "s0", "mass": 400.0, "branch": "elastic", "stage": "coarse", "calls": 32, "best_q": 6.411547631376834}
+{"spin": "s0", "mass": 400.0, "branch": "endothermic", "stage": "coarse", "calls": 8, "best_q": 6.394997729855049}
+{"spin": "s0", "mass": 400.0, "branch": "endothermic", "stage": "coarse", "calls": 16, "best_q": 7.7417398731627145}
+{"spin": "s0", "mass": 400.0, "branch": "endothermic", "stage": "coarse", "calls": 24, "best_q": 7.7417398731627145}
+{"spin": "s0", "mass": 400.0, "branch": "endothermic", "stage": "coarse", "calls": 32, "best_q": 7.7417398731627145}
+{"spin": "s0", "mass": 400.0, "branch": "exothermic", "stage": "coarse", "calls": 8, "best_q": 6.4408105428331055}
+{"spin": "s0", "mass": 400.0, "branch": "exothermic", "stage": "coarse", "calls": 16, "best_q": 7.1031853271554155}
+{"spin": "s0", "mass": 400.0, "branch": "exothermic", "stage": "coarse", "calls": 24, "best_q": 7.1031853271554155}
+{"spin": "s0", "mass": 400.0, "branch": "exothermic", "stage": "coarse", "calls": 32, "best_q": 7.1031853271554155}
+Traceback (most recent call last):
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/benchmarks/mass_profile_20261018.py", line 238, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/benchmarks/mass_profile_20261018.py", line 230, in main
+    result=run_cell(a.cell[0],float(a.cell[1]));print(json.dumps(dict(status='completed',spin=result['spin'],mass=result['mass_GeV'],best_q=result['best']['q'] if result['best'] else None)),flush=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/benchmarks/mass_profile_20261018.py", line 205, in run_cell
+    stages.append(de_stage(spin,mass,coarse['branch'],'refine',evaluator,ledger,out,anchor=coarse['best']['x']))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/benchmarks/mass_profile_20261018.py", line 172, in de_stage
+    de=differential_evolution(objective,bounds(mass,branch),init=pop,rng=np.random.default_rng(seed),
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/.venv/lib/python3.12/site-packages/scipy/_lib/_util.py", line 306, in wrapper
+    return fun(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/.venv/lib/python3.12/site-packages/scipy/optimize/_differentialevolution.py", line 533, in differential_evolution
+    ret = solver.solve()
+          ^^^^^^^^^^^^^^
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/.venv/lib/python3.12/site-packages/scipy/optimize/_differentialevolution.py", line 1219, in solve
+    self._calculate_population_energies(
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/.venv/lib/python3.12/site-packages/scipy/optimize/_differentialevolution.py", line 1395, in _calculate_population_energies
+    calc_energies = list(
+                    ^^^^^
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/.venv/lib/python3.12/site-packages/scipy/_lib/_util.py", line 529, in __call__
+    return self.f(x, *self.args)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/benchmarks/mass_profile_20261018.py", line 164, in objective
+    r=ledger.perform('de',identity,calculate)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/src/dm_discovery/unified_ledger.py", line 48, in perform
+    raise IncompleteWork('Unknown '+kind+' outcome; no automatic retry: '+key)
+dm_discovery.amplitude_agent.IncompleteWork: Unknown de outcome; no automatic retry: 361a3b33a1cf11f6ef931f9216156d26c809c69970eecc1b2cc52498504a63fb
+{"spin": "s0", "mass": 400.0, "branch": "elastic", "stage": "coarse", "calls": 8, "best_q": 6.411547631376834}
+{"spin": "s0", "mass": 400.0, "branch": "elastic", "stage": "coarse", "calls": 16, "best_q": 6.411547631376834}
+{"spin": "s0", "mass": 400.0, "branch": "elastic", "stage": "coarse", "calls": 24, "best_q": 6.411547631376834}
+{"spin": "s0", "mass": 400.0, "branch": "elastic", "stage": "coarse", "calls": 32, "best_q": 6.411547631376834}
+{"spin": "s0", "mass": 400.0, "branch": "endothermic", "stage": "coarse", "calls": 8, "best_q": 6.394997729855049}
+{"spin": "s0", "mass": 400.0, "branch": "endothermic", "stage": "coarse", "calls": 16, "best_q": 7.7417398731627145}
+{"spin": "s0", "mass": 400.0, "branch": "endothermic", "stage": "coarse", "calls": 24, "best_q": 7.7417398731627145}
+{"spin": "s0", "mass": 400.0, "branch": "endothermic", "stage": "coarse", "calls": 32, "best_q": 7.7417398731627145}
+{"spin": "s0", "mass": 400.0, "branch": "exothermic", "stage": "coarse", "calls": 8, "best_q": 6.4408105428331055}
+{"spin": "s0", "mass": 400.0, "branch": "exothermic", "stage": "coarse", "calls": 16, "best_q": 7.1031853271554155}
+{"spin": "s0", "mass": 400.0, "branch": "exothermic", "stage": "coarse", "calls": 24, "best_q": 7.1031853271554155}
+{"spin": "s0", "mass": 400.0, "branch": "exothermic", "stage": "coarse", "calls": 32, "best_q": 7.1031853271554155}
+{"spin": "s0", "mass": 400.0, "branch": "endothermic", "stage": "refine", "calls": 12, "best_q": 7.7417398731627145}
+{"spin": "s0", "mass": 400.0, "branch": "endothermic", "stage": "refine", "calls": 24, "best_q": 7.772367785738879}
+{"spin": "s0", "mass": 400.0, "branch": "endothermic", "stage": "refine", "calls": 36, "best_q": 7.772367785738879}
+{"spin": "s0", "mass": 400.0, "branch": "endothermic", "stage": "refine", "calls": 48, "best_q": 7.810038204936518}
+{"spin": "s0", "mass": 400.0, "branch": "endothermic", "stage": "refine", "calls": 60, "best_q": 7.810038204936518}
+{"spin": "s0", "mass": 400.0, "branch": "endothermic", "stage": "refine", "calls": 72, "best_q": 7.810038204936518}
+{"spin": "s0", "mass": 400.0, "branch": "endothermic", "stage": "refine", "calls": 84, "best_q": 7.810038204936518}
+{"spin": "s0", "mass": 400.0, "branch": "endothermic", "stage": "refine", "calls": 96, "best_q": 8.10457150525076}
+{"status": "completed", "spin": "s0", "mass": 400.0, "best_q": 8.10457150525076}
+{"status": "completed", "spin": "s0", "mass": 400.0, "best_q": 8.10457150525076}
