@@ -32,3 +32,18 @@ data, background model, parameter space, or DE settings.
 
 No calibrated mass confidence intervals, sigma values, or global p-values are
 derived from this finite optimization. The likelihood remains approximate_recast.
+
+## Interruption recovery record
+
+The original execution ended with four cells holding incomplete local DE/physics
+reservations: s1/500, s1/300, s0/400, and s05/5000. The ledger correctly refused
+automatic retry. Their original files were moved, without content changes, to
+`benchmarks/mass_profile_20261018/interrupted_attempts_20261018/`; the checksum
+manifest records 436 DE reservations, 423 physics reservations and eight unknown
+outcomes. These costs are separate from the completed production campaign.
+
+The bounded recovery launcher `benchmarks/mass_profile_interruption_replay_20261018.py`
+runs exactly these four cells afresh (at most 768 additional DE evaluations),
+using the identical frozen driver, source, data, seeds and per-cell settings.
+It verifies the archived hashes before starting. No unknown prior score is filled
+in, no completed historical result is overwritten, and no free retry is claimed.

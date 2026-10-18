@@ -117,15 +117,19 @@ def controls(anchors_only=False):
         group=[r for r in paired if r['mass']==mass]
         values=[r['result']['q'] for r in group if r['result'].get('q') is not None]
         if group:spreads.append(dict(mass=mass,all_scored=len(values)==3,q_spread=max(values)-min(values) if len(values)==3 else None))
-    immutable(out/('anchors.json' if anchors_only else 'summary.json'),dict(rows=rows,common_coordinates=paired,spin_spreads=spreads,endpoint_controls=endpoint,counters=ledger.counters(),contract=ev.contract,
+    output=dict(rows=rows,common_coordinates=paired,spin_spreads=spreads,endpoint_controls=endpoint,counters=ledger.counters(),contract=ev.contract,
         q_tolerance=Q_TOLERANCE,all_passed=all(r['passed'] for r in rows),
-        maximum_absolute_q_difference=max((abs(r['q_difference']) for r in rows if r['q_difference'] is not None),default=None)))
+        maximum_absolute_q_difference=max((abs(r['q_difference']) for r in rows if r['q_difference'] is not None),default=None))
+    if not anchors_only:
+        output['common_coordinate_checks_passed']=all(r['all_scored'] and r['q_spread']<=Q_TOLERANCE for r in spreads) and len(spreads)==len(scan.MASSES)
+        output['all_passed']=output['all_passed'] and output['common_coordinate_checks_passed']
+    immutable(out/('anchors.json' if anchors_only else 'summary.json'),output)
 
 
 def report():
     rows=summaries();delivery=scan.BASE/'delivery';delivery.mkdir(parents=True,exist_ok=True)
     old=json.loads((ROOT/'benchmarks/assistant60_20261018/s0/contract.json').read_text())
-    records=[];counts=dict(de=0,physics=0,profile=0);failures={};stages=[];nuisances=[];bound_hits=[]
+    records=[];counts=dict(de=0,physics=0,profile=0);failures={};stages=[];nuisances=[];bound_hits=[];bound_distances=[]
     counters=dict(optimizer_evaluations=0,unresolved=0,real_api_calls=0,mock_calls=0,toys=0)
     contract_fingerprints=set()
     for r in rows:
@@ -151,6 +155,9 @@ def report():
                 for name,value in w['fit']['parameters'].items():
                     nuisances.append(dict(spin=r['spin'],mass_GeV=r['mass_GeV'],branch=b,parameter=name,value=value))
                 for i,(value,(lo,hi)) in enumerate(zip(w['x'],scan.bounds(r['mass_GeV'],b))):
+                    bound_distances.append(dict(spin=r['spin'],mass_GeV=r['mass_GeV'],branch=b,
+                        coordinate=i,value=value,bounds=[lo,hi],distance_to_lower=value-lo,
+                        distance_to_upper=hi-value,fraction_of_range=min(value-lo,hi-value)/(hi-lo)))
                     if min(value-lo,hi-value)<=1e-5*(hi-lo):
                         bound_hits.append(dict(spin=r['spin'],mass_GeV=r['mass_GeV'],branch=b,coordinate=i,value=value,bounds=[lo,hi]))
         stages+=r['stages']
@@ -164,18 +171,39 @@ def report():
     check=json.loads(controls_path.read_text()) if controls_path.exists() else None
     resume_path=scan.BASE/'verification/resume.json'
     resume=json.loads(resume_path.read_text()) if resume_path.exists() else None
-    summary=dict(completed_cells=len(rows),expected_cells=len(scan.MASSES)*3,counts=counts,counters=counters,failures=failures,bound_hits=bound_hits,
+    transport_path=scan.BASE/'transport_pilot_20261018/summary.json'
+    transport=json.loads(transport_path.read_text()) if transport_path.exists() else None
+    interrupted_path=scan.BASE/'interrupted_attempts_20261018/manifest.json'
+    interrupted=None
+    if interrupted_path.exists():
+        original=json.loads(interrupted_path.read_text())
+        interrupted=dict(cells=len(original['cells']),reserved={k:0 for k in counts},unresolved=0,
+            method='Original interrupted files preserved; four bounded fresh runs with identical inputs/seeds. No unknown work result is fabricated.')
+        for item in original['cells']:
+            for name,sha in item['file_sha256'].items():
+                assert scan.hashlib.sha256((ROOT/item['archive_path']/name).read_bytes()).hexdigest()==sha
+            for k in counts:interrupted['reserved'][k]+=item['counters']['reserved'][k]
+            interrupted['unresolved']+=item['counters']['unresolved']
+        interrupted['fresh_replays_completed']=(interrupted_path.parent/'replay_summary.json').exists()
+    summary=dict(completed_cells=len(rows),expected_cells=len(scan.MASSES)*3,counts=counts,counters=counters,failures=failures,bound_hits=bound_hits,bound_distances=bound_distances,
         scored_DE=sum(s['scored'] for s in stages),DE_converged_stages=sum(s['DE_converged'] for s in stages),total_stages=len(stages),
         dataset_hash=old['experiment']['dataset_hash'],background_hash=old['experiment']['background_hash'],inference_tier='approximate_recast',global_pvalue=None,
         source_hash=rows[0]['contract']['source_hash'],evaluator_version=rows[0]['contract']['evaluator_version'],
         independent_controls={k:check[k] for k in ('q_tolerance','all_passed','maximum_absolute_q_difference')} if check else None,
-        resume_check=resume,
+        resume_check=resume,interrupted_work_separate=interrupted,
+        neighbor_transport_controls=None if transport is None else dict(
+            counters=transport['counters'],
+            rows=[dict(source_mass_GeV=r['source_mass_GeV'],target_mass_GeV=r['target_mass_GeV'],
+                       delta_keV=r['x'][0],q=r['result'].get('q'),status=r['result']['status']) for r in transport['rows']]),
         best={s:max((r['best'] for r in rr if r['best']),key=lambda w:w['q'],default=None) for s,rr in byspin.items()})
+    summary['status']=('scan_in_progress' if len(rows)<len(scan.MASSES)*3 else
+                       'scan_complete_controls_pending' if check is None else
+                       'completed_with_passed_controls' if check['all_passed'] else 'controls_need_investigation')
     (delivery/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     with (delivery/'mass_profiles.csv').open('w') as f:
-        writer=csv.DictWriter(f,fieldnames=list(records[0]));writer.writeheader();writer.writerows(records)
+        writer=csv.DictWriter(f,fieldnames=list(records[0]),lineterminator='\n');writer.writeheader();writer.writerows(records)
     with (delivery/'profiled_parameters.csv').open('w') as f:
-        writer=csv.DictWriter(f,fieldnames=list(nuisances[0]));writer.writeheader();writer.writerows(nuisances)
+        writer=csv.DictWriter(f,fieldnames=list(nuisances[0]),lineterminator='\n');writer.writeheader();writer.writerows(nuisances)
     decomposition=q_decomposition(rows)
     (delivery/'q_decomposition.json').write_text(json.dumps(decomposition,indent=2)+'\n')
     common=[] if check is None else check.get('common_coordinates',[])
@@ -188,7 +216,14 @@ def report():
                 G_GeV_minus2=w['card']['coefficient_GeV_minus2']*w['amplitude_scale'] if w.get('q') is not None else None,
                 F_coordinates=json.dumps(r['x'])))
         with (delivery/'common_coordinates.csv').open('w') as f:
-            writer=csv.DictWriter(f,fieldnames=list(common_records[0]));writer.writeheader();writer.writerows(common_records)
+            writer=csv.DictWriter(f,fieldnames=list(common_records[0]),lineterminator='\n');writer.writeheader();writer.writerows(common_records)
+        valid_common=[r for r in common_records if r['spin']=='s0' and r['q'] is not None]
+        if valid_common:
+            peak=max(valid_common,key=lambda r:r['q'])
+            contrasts=[dict(**r,q_loss_from_best_evaluated=peak['q']-r['q']) for r in valid_common]
+            (delivery/'mass_contrasts.json').write_text(json.dumps(dict(
+                reference_mass_GeV=peak['mass_GeV'],reference_q=peak['q'],rows=contrasts,
+                note='Native evaluations of shared coordinates in scalar family; each spin independently checked. Descriptive finite-search contrasts, not calibrated mass intervals.'),indent=2)+'\n')
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
@@ -219,10 +254,13 @@ def report():
         axes[0,col].legend(fontsize=8)
     axes[0,0].set_ylabel(r'$q=2(\mathrm{NLL}_{0}-\mathrm{NLL}_{\mathrm{fit}})$')
     axes[1,0].set_ylabel(r'Best evaluated $\delta$ [keV]')
-    fig.suptitle('Frozen LZ approximate recast: conditional P / SP / I×P mass profiles')
+    title='Frozen LZ approximate recast: conditional P / SP / I×P mass profiles'
+    if len(rows)<len(scan.MASSES)*3:title+=f' — in progress ({len(rows)}/36)'
+    fig.suptitle(title)
     fig.text(.5,.01,'Finite DE: all branches coarse; best coarse branch refined. No calibrated intervals or significance. Dotted: old mass floor.',ha='center',fontsize=8.5)
     fig.tight_layout(rect=(0,.035,1,.95));fig.savefig(delivery/'mass_profiles.png',dpi=180);fig.savefig(delivery/'mass_profiles.pdf');plt.close(fig)
     text=['# Fixed-mass scan of the three winning amplitude families','',
+          f'Status: **{summary["status"]}**.','',
           'Frozen LZ approximate_recast; global_pvalue=null. This is a finite optimization in P/SP/I*P with linear t dressing, not a profile over all theories.','',
           f'Completed {len(rows)}/36 mass/spin cells, three branches each. Counts: {counts}. Scored DE points: {summary["scored_DE"]}.',
           f'Optimizer/objective and execution counters: {counters}. Independent numerical controls are counted separately.',
@@ -242,6 +280,14 @@ def report():
             qq=[f'{r["result"]["q"]:.8f}' if r['result'].get('q') is not None else 'unscored' for r in group]
             text.append(f'| {mass:.4f} | '+' | '.join(qq)+f' | {group[0]["branch"]} | {group[0]["result"]["card"]["delta_keV"]:.6f} |')
         text+=['','This shared-candidate envelope is a lower bound on the best possible fit in the declared domain, not a proof of the exact profile likelihood. It controls a finite-DE source of apparent spin dependence.']
+        if valid_common:
+            high=[r['q'] for r in valid_common if r['mass_GeV']>=500]
+            high_text=(f'q ranges from {min(high):.8f} to {max(high):.8f} (spread {max(high)-min(high):.8f})' if high else 'native scores remain unresolved')
+            text+=['','### Descriptive mass contrast','',
+                f'Among these evaluated shared candidates, the largest native q is {peak["q"]:.8f} at {peak["mass_GeV"]:.6g} GeV. For the sampled masses at or above 500 GeV, {high_text}. This is not a confidence interval or a claim that the continuous mass optimum has been located.',
+                '', '| Mass (GeV) | Native q | Loss relative to the best evaluated q | delta (keV) |', '|---|---:|---:|---:|']
+            for r in contrasts:
+                text.append(f'| {r["mass_GeV"]:.4f} | {r["q"]:.8f} | {r["q_loss_from_best_evaluated"]:.8f} | {r["delta_keV"]:.6f} |')
     text+=['','## Best evaluated amplitudes','',
            'Scalar: M_N = F_N (m_a+m_b) ubar_N i gamma5 u_N. Fermion: M_N = F_N (ubar_b u_a)(ubar_N i gamma5 u_N). Vector: M_N = F_N (-epsilon_out* dot epsilon_in)(m_a+m_b) ubar_N i gamma5 u_N. These are the historical winning covariants, not the entire 4/16/36-dimensional spin alphabets.',
            '', '| Spin | Mass | delta | G [GeV^-2] | b_p | a_n | b_n | c_n | fitted signal count |', '|---|---:|---:|---:|---:|---:|---:|---:|---:|']
@@ -261,10 +307,13 @@ def report():
            '', 'F/G: proton 1+b_p x; neutron a_n+b_n x+i c_n, x=-t/(0.25 GeV)^2. Elastic c_n=0. Bounds and exclusions are in the predeclared goals file. Generic population fraction is conditional, especially for exothermic heavy incoming states.',
            '', f'Native independent-control summary: `{summary["independent_controls"]}`. The predeclared tolerance is |delta q| <= 1e-4. See controls/summary.json for original/native q values, all fits, and separate work counts.',
            '', f'Completed-cell replay check: `{resume}`.',
+           '', f'Interrupted local work, counted separately from the completed scan: `{interrupted}`. The original four incomplete ledgers are retained byte-for-byte with a checksum manifest. Their outstanding reservations remain unknown; fresh deterministic reruns use new ledgers rather than replacing unknown results. The completed-cell replay test above is not a claim of arbitrary mid-call recovery.',
            '', 'Before the scan: full repository validation 1053 passed (logs/mass_profile_validation_20261018.log). Targeted recheck: 20 passed (logs/mass_profile_targeted_recheck_20261018.log). These are software/physics regression tests, not independent experimental validation.',
            '', 'All branch-winner nuisance values are in delivery/profiled_parameters.csv; all F coordinates and fitted normalizations are in delivery/mass_profiles.csv. Bound hits (within 1e-5 of coordinate range) are recorded in delivery/summary.json. A nuisance profile converging does not prove that DE located the global optimum.',
+           'The same summary also lists the actual distances of every optimized coordinate to both bounds. A point can be scientifically sensitive to the finite domain without meeting the strict numerical bound-hit threshold. In particular, the exothermic range ends at -400 keV; this run cannot exclude stronger splittings or lower masses outside its stated domain.',
            '', '## Why a mass/splitting degeneracy is possible', '',
            r'At fixed nuclear recoil E, v_min = |m_T E / mu_chiT + delta| / sqrt(2 m_T E), and m_T/mu_chiT = 1 + m_T/m_chi. On the same sign branch, delta(m) = delta(m0) + m_T E (1/m0 - 1/m) preserves v_min at that E. This identity is a starting guess, not equality of entire recoil spectra. The F coefficients and profiled normalization can partly compensate remaining spectral/rate changes. At large mass the reduced mass saturates, further weakening mass information.',
+           '', f'Two additional native scalar evaluations transport the 500 GeV winner to 400 and 300 GeV at the illustrative E=248 keV with m_T=122 GeV, holding the F shape fixed and re-profiling background and normalization: `{summary["neighbor_transport_controls"]}`. These are independently counted controls, not extra DE results or a claim of full-spectrum equivalence. They do not replace the immutable mass scans. The algebraic identity check is recorded in verification/kinematic_identity.json.',
            '', 'These curves are conditional on the frozen halo, incoming population, leading nuclear responses, detector response, and background constraints. They neither measure a Higgsino relic mass nor certify a UV particle identity. A thermal-relic prior was not imposed. Low-mass exothermic solutions require an available heavy incoming population, which is assumed here rather than cosmologically predicted.',
            '', 'The matching checks compare the exact free-nucleon amplitude to its implemented NR truncation. They are not accuracy bounds on xenon nuclear many-body response or high-energy detector response. The unitarity checks impose the existing finite-energy partial-wave ceiling, not a full S-matrix or UV-completion certificate.',
            '', '## Failures', '', '```json',json.dumps(failures,indent=2),'```','',
@@ -274,7 +323,7 @@ def report():
            'Independent control command: `.venv/bin/python benchmarks/mass_profile_report_20261018.py --controls`.',
            'Report command: `.venv/bin/python benchmarks/mass_profile_report_20261018.py`.']
     (ROOT/'docs/MASS_PROFILE_REPORT_20261018.md').write_text('\n'.join(text)+'\n')
-    print(json.dumps({k:v for k,v in summary.items() if k not in ('best','failures')},indent=2))
+    print(json.dumps({k:v for k,v in summary.items() if k not in ('best','failures','bound_distances')},indent=2))
 
 
 if __name__=='__main__':
