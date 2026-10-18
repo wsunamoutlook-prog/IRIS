@@ -1,0 +1,53 @@
+........................................................................ [  6%]
+........................................................................ [ 13%]
+........................................................................ [ 20%]
+........................................................................ [ 27%]
+........................................................................ [ 34%]
+........................................................................ [ 41%]
+........................................................................ [ 47%]
+........................................................................ [ 54%]
+........................................................................ [ 61%]
+........................F............................................... [ 68%]
+........................................................................ [ 75%]
+........................................................................ [ 82%]
+........................................................................ [ 88%]
+........................................................................ [ 95%]
+.............................................                            [100%]
+=================================== FAILURES ===================================
+___________________ test_raw_q_objective_failures_and_resume ___________________
+
+tmp_path = PosixPath('/private/var/folders/kd/45zs93s16ms778dxf8805w2w0000gn/T/pytest-of-sunwenrong/pytest-42/test_raw_q_objective_failures_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x118c35d60>
+
+    def test_raw_q_objective_failures_and_resume(tmp_path,monkeypatch):
+        class Fixture:
+            last_nuisance=None
+            calls=0
+            def evaluate(self,item,card):
+                self.calls+=1
+                if self.calls==2:return dict(status='unresolved',q=None,reason='fixture failure')
+                return dict(status='scored',q=float(self.calls),reward=-100.,fit={'parameters':{}},card=card.model_dump(mode='json'))
+        objective_values=[]
+        def fake_de(fun,bounds,**kw):
+            for x in kw['init'][:3]:objective_values.append(fun(x))
+            return SimpleNamespace(success=False,message='finite fixture')
+        monkeypatch.setattr(scan,'differential_evolution',fake_de)
+        ledger=WorkLedger(tmp_path,UnifiedConfig(analysis_id='fixture'));fixture=Fixture()
+        r=scan.de_stage('s0',100.,'endothermic','coarse',fixture,ledger,tmp_path)
+        assert objective_values==[-1.,1e100,-3.]
+        assert r['best']['q']==3. and len(r['failures'])==1
+        old=ledger.counters()
+        again=scan.de_stage('s0',100.,'endothermic','coarse',fixture,ledger,tmp_path)
+>       assert again==r and ledger.counters()==old and fixture.calls==3
+E       AssertionError: assert ({'DE_converge...0, 2.0]], ...} == {'spin': 's0'...'coarse', ...}
+E         
+E         Omitting 14 identical items, use -vv to show
+E         Differing items:
+E         {'bounds': [[0.01, 187.1454024619358], [-3.0, 3.0], [-5.0, 5.0], [-5.0, 5.0], [-2.0, 2.0]]} != {'bounds': [(0.01, 187.1454024619358), (-3.0, 3.0), (-5.0, 5.0), (-5.0, 5.0), (-2.0, 2.0)]}
+E         Use -v to get more diff)
+
+tests/test_mass_profile.py:68: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_mass_profile.py::test_raw_q_objective_failures_and_resume
+1 failed, 1052 passed in 130.28s (0:02:10)
+

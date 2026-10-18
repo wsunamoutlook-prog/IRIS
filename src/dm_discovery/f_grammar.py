@@ -10,13 +10,15 @@ from typing import Literal
 from types import SimpleNamespace
 import numpy as np
 from pydantic import Field, model_validator
+from .incoming_population import IncomingPopulation
 from .schemas import Strict, Halo, digest
 from .amplitude_space import ContactTerm, ContactSpec, ElasticPoint, chart, regular_term, ScalarPole
 from .analytic_chart import analytic_f
 from .amplitude_extensions import VectorPole, ScalarBubbleExchange, majorana_contact_matrix
 from .partial_waves import tree_elastic_check
+from .amplitude_numerics import coherent_sum
 
-VERSION='correlated-f-grammar-1.1.0'
+VERSION='correlated-f-grammar-1.2.0'
 
 class Expression(Strict):
     op: Literal['constant','x','y','add','multiply','power']
@@ -49,35 +51,12 @@ class Expression(Strict):
     @property
     def uses_s(self):return self.op=='y' or any(a.uses_s for a in self.args)
     def evaluate(self,x,y=0.):
-        if self.op=='constant':return self.value
-        if self.op=='x':return x
-        if self.op=='y':return y
-        a=[v.evaluate(x,y) for v in self.args]
-        with np.errstate(over='raise',invalid='raise'):
-            if self.op=='add':return sum(a)
-            if self.op=='multiply':
-                r=1.
-                for v in a:r=r*v
-                return r
-            return a[0]**self.power
+        from .polynomial_numerics import evaluate
+        return evaluate(self,x,y)
     def polynomial(self):
-        """Canonical exact-in-expression polynomial coefficients; no arbitrary cancellation tolerance."""
-        if self.op=='constant':return {(0,0):self.value} if self.value else {}
-        if self.op=='x':return {(1,0):1.}
-        if self.op=='y':return {(0,1):1.}
-        def mul(a,b):
-            out={}
-            for (i,j),v in a.items():
-                for (k,l),w in b.items():out[i+k,j+l]=out.get((i+k,j+l),0.)+v*w
-            return {k:v for k,v in out.items() if v!=0}
-        if self.op=='add':
-            out={}
-            for a in self.args:
-                for k,v in a.polynomial().items():out[k]=out.get(k,0.)+v
-            return {k:v for k,v in out.items() if v!=0}
-        out={(0,0):1.}
-        for a in (self.args if self.op=='multiply' else self.args*self.power):out=mul(out,a.polynomial())
-        return out
+        """Round exact canonical IEEE-input coefficients once, rejecting range loss."""
+        from .polynomial_numerics import exact_polynomial, rounded
+        return {k:rounded(v) for k,v in exact_polynomial(self)}
 
 ONE=Expression(op='constant',value=1.)
 class FBlock(Strict):
@@ -133,14 +112,15 @@ class Exchange(Strict):
 
 class FCandidate(Strict):
     name: str=Field(pattern=r'^[A-Za-z][A-Za-z0-9_-]{0,79}$')
-    mass_GeV: float=Field(default=1000,ge=500,le=5000)
+    mass_GeV: float=Field(default=1000,ge=50,le=5000)
     delta_keV: float=Field(default=0,ge=-400,le=400)
-    species: Literal['Dirac','Majorana']='Dirac'
+    species: Literal['Dirac','Majorana','MajoranaTransition']='Dirac'
     reference_GeV: float=Field(default=1.,gt=0)
     coefficient_GeV_minus2: float=Field(default=1e-8,gt=0,le=1.)
     blocks: tuple[FBlock,...]=Field(default=(),max_length=64)
     exchanges: tuple[Exchange,...]=Field(default=(),max_length=8)
     halo: Halo=Halo()
+    population: IncomingPopulation=Field(default_factory=IncomingPopulation)
     max_degree: int=Field(default=8,ge=0,le=16,strict=True)
     @model_validator(mode='after')
     def valid(self):
@@ -148,6 +128,14 @@ class FCandidate(Strict):
         if any(max(b.proton.degree,b.neutron.degree)>self.max_degree for b in self.blocks):raise ValueError('Run degree budget exceeded')
         if self.species=='Majorana' and (self.delta_keV or self.exchanges or any(b.direction is not None or b.proton.uses_s or b.neutron.uses_s for b in self.blocks)):
             raise ValueError('Majorana currently requires elastic regular covariants with t-only dressing; crossing projection is mandatory')
+        if self.species=='MajoranaTransition':
+            # Finite off-diagonal C-odd vector sector. Its coefficient is pure
+            # imaginary and antisymmetric in the two self-conjugate species.
+            # No diagonal-vector Majorana coupling or arbitrary C-even mixture.
+            if not self.delta_keV or self.blocks or not self.exchanges:
+                raise ValueError('MajoranaTransition requires two distinct nondegenerate states and vector exchanges only')
+            if any(e.kind!='vector' or e.chi[1]!=0 for e in self.exchanges):
+                raise ValueError('MajoranaTransition currently registers only the off-diagonal dark vector current')
         return self
     @property
     def identity(self):return digest(self.model_dump(mode='json',exclude={'name'}))
@@ -155,13 +143,19 @@ class FCandidate(Strict):
         if nucleon not in ('proton','neutron'):raise ValueError('Unknown nucleon')
         mean_mass=(point.m_chi+getattr(point,'m_chi_out',point.m_chi))/2
         x=-point.t/self.reference_GeV**2;y=(point.s-(mean_mass+point.m_target)**2)/self.reference_GeV**2
-        out=np.zeros((4,4),complex)
+        pieces=[]
         for b in self.blocks:
             if self.species=='Majorana':
                 mat=majorana_contact_matrix(ContactSpec(reference_GeV=self.reference_GeV,terms=(b.contact,)),point)*self.reference_GeV**2
             else:mat=b.spin_matrix(point,self.reference_GeV)
-            out+=self.coefficient_GeV_minus2*getattr(b,nucleon).evaluate(x,y)*mat
-        for e in self.exchanges:out+=e.matrix(point,nucleon)
+            pieces.append(self.coefficient_GeV_minus2*getattr(b,nucleon).evaluate(x,y)*mat)
+        phase=1.
+        if self.species=='MajoranaTransition':
+            difference=getattr(point,'m_chi_out',point.m_chi)-point.m_chi
+            if difference==0:raise ValueError('Degenerate transition needs explicit species orientation; diagonal vector forbidden')
+            phase=1j*np.sign(difference)
+        pieces.extend(phase*e.matrix(point,nucleon) for e in self.exchanges)
+        out=coherent_sum(pieces,(4,4))
         if not np.isfinite(out).all():raise ArithmeticError('Nonfinite spin amplitude')
         return out
     def f_vector(self,point,nucleon='proton'):
@@ -183,7 +177,8 @@ class FCandidate(Strict):
             key=digest(dict(direction=b.direction,contact=b.contact.model_dump() if b.contact else None))
             g=groups.setdefault(key,{'proton':{},'neutron':{}})
             for n in g:
-                for k,v in getattr(b,n).polynomial().items():g[n][k]=g[n].get(k,0.)+v
+                from .polynomial_numerics import exact_polynomial
+                for k,v in exact_polynomial(getattr(b,n)):g[n][k]=g[n].get(k,0)+v
         groups={k:{n:{a:v for a,v in p.items() if v} for n,p in g.items()} for k,g in groups.items()}
         groups={k:g for k,g in groups.items() if any(g.values())}
         coefficients=sum(len(p) for g in groups.values() for p in g.values())

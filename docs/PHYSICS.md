@@ -1027,3 +1027,107 @@ nuclearly scorable. General s dependence and additional intrinsic currents
 remain unsupported. Historical 0.16.1 outputs are preserved; source and
 version guards invalidate them for resume under 0.17.0. Frozen LZ inputs and
 backgrounds remain unchanged and approximate_recast.
+
+## Known-model numerical repair: evaluator 0.18.0 (2026-10-18)
+
+See [the scope, formulas, independent references and limitations](KNOWN_MODEL_VALIDATION_REPORT_20261018.md)
+and [predeclared validation goals](KNOWN_MODEL_VALIDATION_GOALS_20261018.md).
+`amplitude_numerics.py` separates declared pole locations from unresolved
+floating-point denominators, uses on-shell mass-difference identities for s/u
+fermion exchange, and gates inter-block cancellation without clipping.
+Exact opposite scalar residues use a factored propagator difference in both
+the scalar/vector amplitude and matching paths. General internal cancellations
+remain unsupported unless separately constructed and validated.
+
+`derivative_born.py` supplies a registered elastic point-nucleon derivative Born
+amplitude with local 80/110-digit refinement. Its independent 120-digit reference
+uses pseudoscalar poles plus the correlated contact in a different gamma basis.
+It is not complete QCD axion matching and is not a new scored light-DM branch.
+
+`known_models.py` supplies scalar/Dirac/massive-vector portal control cards and a
+finite `MajoranaTransition` Higgsino Z-exchange card. Only a nondegenerate,
+off-diagonal dark vector current with nucleon V/A is registered for the latter.
+The pure-imaginary antisymmetric species phase is carried through matching;
+diagonal Majorana vector couplings remain forbidden. The vector-like current
+normalization is Gn=GF/sqrt(2); the older factor-four reference discrepancy is
+preserved and documented, not used to tune the amplitude. Optional fixed axial
+charges do not supply missing induced-pseudoscalar or finite-q hadronic inputs.
+
+Legacy `amplitude_lz_evaluator` retains historical data/response/source manifests
+and adds explicit reviewed source compatibility pins for the changed numerical
+helpers. Unreviewed changes still fail integrity checks; current fingerprints
+invalidate old score/resume caches. Latest data/background/nuclear/detector
+inputs are unchanged. New forward checks compare the species-phase convention
+without fitting observations or producing a new candidate ranking.
+
+
+## Incoming-state population and polynomial reliability (2026-10-18, evaluator 0.19.0)
+
+The finite Expression grammar now canonicalizes polynomial coefficients exactly
+as rational numbers representing stored binary64 inputs. It evaluates benign
+points in binary64, with exact rational evaluation at ill-conditioned points.
+Nonzero range loss raises NumericalAmplitudeError; this is not a general cure
+for arbitrary functions, nuclear cancellations or every spin-tensor product.
+
+Active ScalarSpace, FCandidate/FermionSpace and VectorSpace cards have a separate
+IncomingPopulation. Conditional local mass fraction 1 preserves historical rates;
+a smaller fraction multiplies rates once, never the invariant amplitude. The
+hybrid and contact all-current nuclear routes propagate the population audit.
+The source-free two-state option solves f2(t)=f2(0) exp(-t/tau), f1=1-f2, then
+converts number to local mass fractions using the actual daughter masses. The
+total PRESENT local mass density is specified, not predicted. Stable cases can
+use conditional populations; arbitrary regeneration is unsupported. Extreme
+survival is retained logarithmically; underflow is explicitly unscorable by the
+free-amplitude evaluator and cannot be compensated with an infinite coupling.
+
+The registered pure-Higgsino W-loop decay uses the exact expression of Fan and
+Reece, arXiv:2609.01504v1 Eqs.47-48, leading in delta/mu, with alpha=1/128 and
+g^2=4 sqrt(2) GF mW^2. It is a radiative partial-width benchmark, not a full
+supersymmetric lifetime calculation. Only the fixed Z-transition amplitude is
+eligible for this decay label. Within LatestFEvaluator its particle-normalized
+count is fixed; the likelihood difference may be negative because this model
+is not the free-signal nested alternative. No extra amplitude fit is allowed.
+Generic nucleon amplitudes do not predict a lifetime or relic abundance.
+Radiative/exchange/annihilation amplitudes need additional declared on-shell
+vertices and intermediate states, without requiring a Lagrangian search.
+
+### Unified LangGraph integration (2026-10-18)
+
+The new `unified-agent` entry point uses existing ScalarSpace, FermionSpace /
+FCandidate and VectorSpace amplitudes with one FrozenExperiment(neutron_tagged).
+This integration changes orchestration/policy and bumps the evaluator contract to
+0.20.0; it does not change the previous scattering or detector formulas. Full
+native cards are locally validated after provider JSON parsing. DE coordinates
+cannot mutate halo, species, population metadata or experimental inputs.
+
+The incoming population is audited before the expensive forward model. Registered
+pure-Higgsino decay requires fixed particle normalization. An unrepresentably
+small source-free heavy-state population retains its logarithm and has no search
+reward. Other profiled amplitudes have a finite-energy partial-wave ceiling on
+normalization; the ceiling and any active fit boundary are recorded. This remains
+a necessary finite-domain check, not an all-channel S-matrix certificate. Existing
+registered scalar-pair loop discontinuities are checked in the scalar/vector
+adapters as well as the native fermion audit; no generic loop grammar is added.
+
+Every candidate uses the same event, measured-EC, neutron-tag and atmospheric
+constraints. Unsupported nuclear matching or failed nuisance convergence yields
+no reward. Signed likelihood improvement minus a documented coordinate-dependent
+complexity cost is an optimization heuristic, not a significance or spin Bayes
+factor. Mock-provider runs use real frozen approximate_recast inputs; unit-test
+physics fixtures remain synthetic. `global_pvalue=null`, and no live provider is
+called without an explicit model, finite budget, environment credential and live
+opt-in. See LANGGRAPH_UNIFIED_AGENT_USAGE_20261018.md.
+
+### Fixed-mass profiles below 500 GeV (2026-10-18, evaluator 0.20.1)
+
+The native ScalarSpace, FCandidate/FermionSpace, VectorSpace and unified DE mass
+coordinate floor is now 50 GeV (upper bound remains 5000 GeV). Scattering,
+matching, nuclear, halo and detector/background formulas are unchanged. New
+low-mass tests exercise the P/SP/I*P local families in elastic and both transition
+branches. This is not certification of every existing exchange/loop at every new
+mass. Legacy search-policy bounds remain explicit and are not silently expanded.
+The separate mass-profile driver fixes mass, reoptimizes the declared linear F
+coordinates and splitting with DE, and profiles the original background model.
+New source/version contracts prevent old score-cache reuse. Nuisance warm starts
+are an optimizer policy only; selected results require independent-start checks.
+See MASS_PROFILE_GOALS_20261018.md for the exact finite space and interpretation.

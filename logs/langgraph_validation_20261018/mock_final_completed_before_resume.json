@@ -1,0 +1,948 @@
+{
+  "contract": {
+    "config": {
+      "analysis_id": "unified-three-spin-mock-20261018",
+      "background": "neutron_tagged",
+      "candidates_per_round": 1,
+      "complexity_weight": 0.05,
+      "de_generations": 1,
+      "de_population": 5,
+      "max_de_calls": 80,
+      "max_physics_calls": 100,
+      "max_polynomial_degree": 8,
+      "max_profile_calls": 250,
+      "max_profile_evaluations": 5000,
+      "max_rounds": 5,
+      "max_total_reserved_evaluations": 1250000,
+      "provider": {
+        "key_env": "OPENAI_API_KEY",
+        "kind": "mock",
+        "max_api_calls": 0,
+        "max_context_bytes": 100000,
+        "max_output_tokens": 4096,
+        "model": null,
+        "timeout_seconds": 45
+      },
+      "seed": 20261018
+    },
+    "dependencies": {
+      "langgraph": "1.2.11",
+      "langgraph-checkpoint": "4.3.0",
+      "langgraph-checkpoint-sqlite": "3.1.2",
+      "numpy": "2.5.3",
+      "scipy": "1.18.1"
+    },
+    "evaluator_version": "deterministic-evaluator-0.20.0",
+    "experiment": {
+      "auxiliary_and_template_hash": "7dfec95c1607c7a5c354d5c92b9b91e5b5099c2c36b73ae8fcc7d7b82b333df0",
+      "background_hash": "bd75c5955c60dd88396f02c56bc99796d818665c9963a9aaa6979fe0d4de2e3d",
+      "background_scenario": "neutron_tagged",
+      "background_scope": "latest EC measurement/efficiency bank + tagged neutron constraint + DUNE atmospheric template; no invented tail broadening",
+      "dataset_hash": "7a59d16e50a64c24278c0e408ab5174a55b9c7e81a5903e5ae9c1e4580b3685e",
+      "event_hash": "77ee32d20a94dae39bb97e89ea7791acf0f45734a02383f5e50351ee1e4e0429",
+      "global_pvalue": null,
+      "inference_tier": "approximate_recast",
+      "kernel_hash": "5d711ec334d58c3021a64e2b55bdf469a2c9bad2c2ada0b32c64cf8051bae77d",
+      "nuclear_manifest_hash": "fc571b9e1c5672f90c7b8e6dcc6bb27b6cd1f2244d80881728e290197db228d5",
+      "official_reproduction": false,
+      "spec_data_source_hash": "c1191aea9ee7935ca1e7a13368227dea8710f5b3bb0433007f88f886073bc91c"
+    },
+    "provider_evidence": "mock",
+    "source_hash": "85040f3f1bab15be60da7f009d45df4d6128e8a16687bebd160390ed567ef162",
+    "version": "unified-amplitude-proposal-1"
+  },
+  "counters": {
+    "assistant_calls": 0,
+    "completed": 146,
+    "converged_profiles": 41,
+    "mock_calls": 5,
+    "optimizer_evaluations": 3281,
+    "real_api_calls": 0,
+    "reported_tokens": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0
+    },
+    "reserved": {
+      "de": 50,
+      "physics": 50,
+      "profile": 41,
+      "provider": 5
+    },
+    "reserved_api_calls": 0,
+    "reserved_output_tokens": 0,
+    "reserved_profile_evaluations": 205000,
+    "successful_api_responses": 0,
+    "toys": 0,
+    "unresolved": 0
+  },
+  "error": null,
+  "global_pvalue": null,
+  "inference_tier": "approximate_recast",
+  "live_quality_validated": false,
+  "memory": [
+    {
+      "best": {
+        "amplitude_scale": 0.008338553089298857,
+        "card": {
+          "coefficient_GeV_minus2": 1e-06,
+          "delta_keV": 0.0,
+          "exchanges": [],
+          "halo": {
+            "rho_GeV_cm3": 0.3,
+            "scenario": "SHM",
+            "v0_kms": 220.0,
+            "vesc_kms": 544.0,
+            "vlab_kms": 232.0
+          },
+          "mass_GeV": 1835.892582414295,
+          "max_dimension": 8,
+          "name": "mock_feedback",
+          "population": {
+            "age_seconds": 0.0,
+            "decay_model": "specified_lifetime",
+            "incoming_mass_fraction": 1.0,
+            "initial_excited_number_fraction": 0.5,
+            "lifetime_seconds": null,
+            "mode": "conditional",
+            "total_mass_fraction": 1.0
+          },
+          "reference_GeV": 0.25,
+          "species": "complex_elastic",
+          "terms": [
+            {
+              "direction": "S",
+              "neutron": {
+                "args": [
+                  {
+                    "args": [],
+                    "op": "x",
+                    "power": null,
+                    "value": null
+                  },
+                  {
+                    "args": [],
+                    "op": "constant",
+                    "power": null,
+                    "value": -0.048909971222058785
+                  }
+                ],
+                "op": "add",
+                "power": null,
+                "value": null
+              },
+              "neutron_imag": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.0
+              },
+              "proton": {
+                "args": [
+                  {
+                    "args": [],
+                    "op": "x",
+                    "power": null,
+                    "value": null
+                  },
+                  {
+                    "args": [],
+                    "op": "constant",
+                    "power": null,
+                    "value": 0.05
+                  }
+                ],
+                "op": "add",
+                "power": null,
+                "value": null
+              },
+              "proton_imag": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.0
+              }
+            },
+            {
+              "direction": "P",
+              "neutron": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.05
+              },
+              "neutron_imag": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.0
+              },
+              "proton": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.05
+              },
+              "proton_imag": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.0
+              }
+            }
+          ]
+        },
+        "family": "scalar",
+        "normalization": "profiled_amplitude",
+        "population": {
+          "fixed_particle_normalization": false,
+          "incoming_mass_fraction": 1.0,
+          "log_incoming_mass_fraction": 0.0,
+          "mode": "conditional",
+          "relic_density_predicted": false,
+          "status": "conditional_assumption"
+        },
+        "profile_limit_active": false,
+        "q": 1.6521859158287953,
+        "reward": 1.3021859158287952,
+        "selected_signal_count": 2.9283216489581783,
+        "spin": 0.0,
+        "status": "scored"
+      },
+      "candidate_id": "mock_r1",
+      "evaluations": 10,
+      "failures": [],
+      "family": "scalar",
+      "round": 1
+    },
+    {
+      "best": {
+        "amplitude_scale": 11.777411924854675,
+        "card": {
+          "blocks": [
+            {
+              "contact": {
+                "epsilon": [],
+                "h": 1.0,
+                "left": "S",
+                "momenta": [],
+                "pairs": [],
+                "right": "S",
+                "s_power": 0,
+                "t_power": 0
+              },
+              "direction": null,
+              "neutron": {
+                "args": [
+                  {
+                    "args": [],
+                    "op": "x",
+                    "power": null,
+                    "value": null
+                  },
+                  {
+                    "args": [],
+                    "op": "constant",
+                    "power": null,
+                    "value": -0.06666642394047587
+                  }
+                ],
+                "op": "add",
+                "power": null,
+                "value": null
+              },
+              "neutron_imag": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.0
+              },
+              "proton": {
+                "args": [
+                  {
+                    "args": [],
+                    "op": "x",
+                    "power": null,
+                    "value": null
+                  },
+                  {
+                    "args": [],
+                    "op": "constant",
+                    "power": null,
+                    "value": 0.1
+                  }
+                ],
+                "op": "add",
+                "power": null,
+                "value": null
+              },
+              "proton_imag": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.0
+              }
+            },
+            {
+              "contact": {
+                "epsilon": [],
+                "h": 1.0,
+                "left": "S",
+                "momenta": [],
+                "pairs": [],
+                "right": "P",
+                "s_power": 0,
+                "t_power": 0
+              },
+              "direction": null,
+              "neutron": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.05
+              },
+              "neutron_imag": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.0
+              },
+              "proton": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.05
+              },
+              "proton_imag": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.0
+              }
+            }
+          ],
+          "coefficient_GeV_minus2": 1e-08,
+          "delta_keV": 0.0,
+          "exchanges": [],
+          "halo": {
+            "rho_GeV_cm3": 0.3,
+            "scenario": "SHM",
+            "v0_kms": 220.0,
+            "vesc_kms": 544.0,
+            "vlab_kms": 232.0
+          },
+          "mass_GeV": 1789.5997540820103,
+          "max_degree": 8,
+          "max_dimension": 8,
+          "name": "mock_feedback",
+          "population": {
+            "age_seconds": 0.0,
+            "decay_model": "specified_lifetime",
+            "incoming_mass_fraction": 1.0,
+            "initial_excited_number_fraction": 0.5,
+            "lifetime_seconds": null,
+            "mode": "conditional",
+            "total_mass_fraction": 1.0
+          },
+          "reference_GeV": 1.0,
+          "species": "Dirac"
+        },
+        "family": "fermion_local",
+        "normalization": "profiled_amplitude",
+        "population": {
+          "fixed_particle_normalization": false,
+          "incoming_mass_fraction": 1.0,
+          "log_incoming_mass_fraction": 0.0,
+          "mode": "conditional",
+          "relic_density_predicted": false,
+          "status": "conditional_assumption"
+        },
+        "profile_limit_active": false,
+        "q": 1.4964923920865658,
+        "reward": 1.1464923920865657,
+        "selected_signal_count": 3.8322305168780657,
+        "spin": 0.5,
+        "status": "scored"
+      },
+      "candidate_id": "mock_r2",
+      "evaluations": 10,
+      "failures": [],
+      "family": "fermion_local",
+      "round": 2
+    },
+    {
+      "best": {
+        "amplitude_scale": 0.018782433247829352,
+        "card": {
+          "coefficient_GeV_minus2": 1e-06,
+          "delta_keV": 0.0,
+          "exchanges": [],
+          "halo": {
+            "rho_GeV_cm3": 0.3,
+            "scenario": "SHM",
+            "v0_kms": 220.0,
+            "vesc_kms": 544.0,
+            "vlab_kms": 232.0
+          },
+          "mass_GeV": 1789.4712050860066,
+          "max_dimension": 8,
+          "name": "mock_feedback",
+          "population": {
+            "age_seconds": 0.0,
+            "decay_model": "specified_lifetime",
+            "incoming_mass_fraction": 0.2,
+            "initial_excited_number_fraction": 0.5,
+            "lifetime_seconds": null,
+            "mode": "conditional",
+            "total_mass_fraction": 1.0
+          },
+          "reference_GeV": 0.25,
+          "species": "complex_elastic",
+          "terms": [
+            {
+              "contact": null,
+              "direction": "S",
+              "neutron": {
+                "args": [
+                  {
+                    "args": [],
+                    "op": "x",
+                    "power": null,
+                    "value": null
+                  },
+                  {
+                    "args": [],
+                    "op": "constant",
+                    "power": null,
+                    "value": -0.09896489774689768
+                  }
+                ],
+                "op": "add",
+                "power": null,
+                "value": null
+              },
+              "neutron_imag": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.0
+              },
+              "proton": {
+                "args": [
+                  {
+                    "args": [],
+                    "op": "x",
+                    "power": null,
+                    "value": null
+                  },
+                  {
+                    "args": [],
+                    "op": "constant",
+                    "power": null,
+                    "value": 0.1
+                  }
+                ],
+                "op": "add",
+                "power": null,
+                "value": null
+              },
+              "proton_imag": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.0
+              },
+              "tensor": "I"
+            },
+            {
+              "contact": null,
+              "direction": "P",
+              "neutron": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.05
+              },
+              "neutron_imag": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.0
+              },
+              "proton": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.05
+              },
+              "proton_imag": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.0
+              },
+              "tensor": "I"
+            }
+          ]
+        },
+        "family": "vector",
+        "normalization": "profiled_amplitude",
+        "population": {
+          "fixed_particle_normalization": false,
+          "incoming_mass_fraction": 0.2,
+          "log_incoming_mass_fraction": -1.6094379124341003,
+          "mode": "conditional",
+          "relic_density_predicted": false,
+          "status": "conditional_assumption"
+        },
+        "profile_limit_active": false,
+        "q": 1.6655017420741842,
+        "reward": 1.3155017420741841,
+        "selected_signal_count": 2.7104306989569538,
+        "spin": 1.0,
+        "status": "scored"
+      },
+      "candidate_id": "mock_r3",
+      "evaluations": 10,
+      "failures": [],
+      "family": "vector",
+      "round": 3
+    },
+    {
+      "best": {
+        "amplitude_scale": 1.0,
+        "card": {
+          "blocks": [],
+          "coefficient_GeV_minus2": 1e-08,
+          "delta_keV": 354.90695562710295,
+          "exchanges": [
+            {
+              "chi": [
+                0.3703506186686998,
+                0.0
+              ],
+              "intermediate_GeV": null,
+              "kappa_GeV": null,
+              "kind": "vector",
+              "mass_GeV": 91.1876,
+              "neutron": [
+                0.1851753093343499,
+                0.0
+              ],
+              "proton": [
+                -0.013910369237196357,
+                0.0
+              ],
+              "second_intermediate_GeV": null
+            }
+          ],
+          "halo": {
+            "rho_GeV_cm3": 0.3,
+            "scenario": "SHM",
+            "v0_kms": 220.0,
+            "vesc_kms": 544.0,
+            "vlab_kms": 232.0
+          },
+          "mass_GeV": 1172.3047810180333,
+          "max_degree": 8,
+          "name": "Higgsino_Z_transition",
+          "population": {
+            "age_seconds": 4.35e+17,
+            "decay_model": "pure_higgsino_W_loop",
+            "incoming_mass_fraction": null,
+            "initial_excited_number_fraction": 0.5,
+            "lifetime_seconds": null,
+            "mode": "source_free_two_state",
+            "total_mass_fraction": 1.0
+          },
+          "reference_GeV": 1.0,
+          "species": "MajoranaTransition"
+        },
+        "family": "fermion",
+        "normalization": "fixed_particle",
+        "population": {
+          "age_seconds": 4.35e+17,
+          "assumptions": "source-free one-to-one NR decay; present total density specified; exact daughter mass weighting; no regeneration",
+          "decay": {
+            "alpha": 0.0078125,
+            "approximation": "pure-doublet radiative partial width; leading delta/m; no regeneration or full SUSY spectrum",
+            "ctau_km": 7995.9688671817285,
+            "lifetime_seconds": 0.026671681204140662,
+            "loop_function": -1.8252460109482702,
+            "mW_GeV": 80.379,
+            "source": "https://arxiv.org/html/2609.01504v1#S6.SS2 (47)-(48)",
+            "width_GeV": 2.4678307747537694e-23
+          },
+          "decay_model": "pure_higgsino_W_loop",
+          "excited_number_fraction": 0.0,
+          "fixed_particle_normalization": true,
+          "ground_number_fraction": 1.0,
+          "incoming_mass_fraction": 1.0,
+          "incoming_state": "light",
+          "lifetime_seconds": 0.026671681204140662,
+          "log_excited_number_fraction": -1.6309433090122123e+19,
+          "log_incoming_mass_fraction": 0.0,
+          "mode": "source_free_two_state",
+          "relic_density_predicted": false,
+          "status": "resolved",
+          "total_mass_fraction": 1.0
+        },
+        "profile_limit_active": false,
+        "q": 6.51598464940389,
+        "reward": 6.21598464940389,
+        "selected_signal_count": 0.8410781431890396,
+        "spin": 0.5,
+        "status": "scored"
+      },
+      "candidate_id": "mock_r4",
+      "evaluations": 10,
+      "failures": [],
+      "family": "fermion",
+      "round": 4
+    },
+    {
+      "best": null,
+      "candidate_id": "mock_r5",
+      "evaluations": 10,
+      "failures": [
+        {
+          "card": {
+            "blocks": [],
+            "coefficient_GeV_minus2": 1e-08,
+            "delta_keV": -350.0,
+            "exchanges": [
+              {
+                "chi": [
+                  0.3703506186686998,
+                  0.0
+                ],
+                "intermediate_GeV": null,
+                "kappa_GeV": null,
+                "kind": "vector",
+                "mass_GeV": 91.1876,
+                "neutron": [
+                  0.1851753093343499,
+                  0.0
+                ],
+                "proton": [
+                  -0.013910369237196357,
+                  0.0
+                ],
+                "second_intermediate_GeV": null
+              }
+            ],
+            "halo": {
+              "rho_GeV_cm3": 0.3,
+              "scenario": "SHM",
+              "v0_kms": 220.0,
+              "vesc_kms": 544.0,
+              "vlab_kms": 232.0
+            },
+            "mass_GeV": 1080.0,
+            "max_degree": 8,
+            "name": "Higgsino_Z_transition",
+            "population": {
+              "age_seconds": 4.35e+17,
+              "decay_model": "pure_higgsino_W_loop",
+              "incoming_mass_fraction": null,
+              "initial_excited_number_fraction": 0.5,
+              "lifetime_seconds": null,
+              "mode": "source_free_two_state",
+              "total_mass_fraction": 1.0
+            },
+            "reference_GeV": 1.0,
+            "species": "MajoranaTransition"
+          },
+          "family": "fermion",
+          "normalization": "fixed_particle",
+          "population": {
+            "age_seconds": 4.35e+17,
+            "assumptions": "source-free one-to-one NR decay; present total density specified; exact daughter mass weighting; no regeneration",
+            "decay": {
+              "alpha": 0.0078125,
+              "approximation": "pure-doublet radiative partial width; leading delta/m; no regeneration or full SUSY spectrum",
+              "ctau_km": 7657.258549632421,
+              "lifetime_seconds": 0.025541865198064527,
+              "loop_function": -1.754579609331665,
+              "mW_GeV": 80.379,
+              "source": "https://arxiv.org/html/2609.01504v1#S6.SS2 (47)-(48)",
+              "width_GeV": 2.576992525001177e-23
+            },
+            "decay_model": "pure_higgsino_W_loop",
+            "excited_number_fraction": 0.0,
+            "fixed_particle_normalization": true,
+            "ground_number_fraction": 1.0,
+            "incoming_mass_fraction": 0.0,
+            "incoming_state": "heavy",
+            "lifetime_seconds": 0.025541865198064527,
+            "log_excited_number_fraction": -1.7030862727791813e+19,
+            "log_incoming_mass_fraction": -1.7030862727791813e+19,
+            "mode": "source_free_two_state",
+            "relic_density_predicted": false,
+            "status": "below_float_range",
+            "total_mass_fraction": 1.0
+          },
+          "q": null,
+          "reason": "No representable incoming flux under declared population; preserve log survival. No compensating fit normalization or physical exclusion.",
+          "reward": null,
+          "spin": 0.5,
+          "status": "population_unavailable"
+        },
+        {
+          "card": {
+            "blocks": [],
+            "coefficient_GeV_minus2": 1e-08,
+            "delta_keV": -351.869405189164,
+            "exchanges": [
+              {
+                "chi": [
+                  0.3703506186686998,
+                  0.0
+                ],
+                "intermediate_GeV": null,
+                "kappa_GeV": null,
+                "kind": "vector",
+                "mass_GeV": 91.1876,
+                "neutron": [
+                  0.1851753093343499,
+                  0.0
+                ],
+                "proton": [
+                  -0.013910369237196357,
+                  0.0
+                ],
+                "second_intermediate_GeV": null
+              }
+            ],
+            "halo": {
+              "rho_GeV_cm3": 0.3,
+              "scenario": "SHM",
+              "v0_kms": 220.0,
+              "vesc_kms": 544.0,
+              "vlab_kms": 232.0
+            },
+            "mass_GeV": 1075.273605856679,
+            "max_degree": 8,
+            "name": "Higgsino_Z_transition",
+            "population": {
+              "age_seconds": 4.35e+17,
+              "decay_model": "pure_higgsino_W_loop",
+              "incoming_mass_fraction": null,
+              "initial_excited_number_fraction": 0.5,
+              "lifetime_seconds": null,
+              "mode": "source_free_two_state",
+              "total_mass_fraction": 1.0
+            },
+            "reference_GeV": 1.0,
+            "species": "MajoranaTransition"
+          },
+          "family": "fermion",
+          "normalization": "fixed_particle",
+          "population": {
+            "age_seconds": 4.35e+17,
+            "assumptions": "source-free one-to-one NR decay; present total density specified; exact daughter mass weighting; no regeneration",
+            "decay": {
+              "alpha": 0.0078125,
+              "approximation": "pure-doublet radiative partial width; leading delta/m; no regeneration or full SUSY spectrum",
+              "ctau_km": 7502.137876995718,
+              "lifetime_seconds": 0.025024438329918623,
+              "loop_function": -1.7508230187803746,
+              "mW_GeV": 80.379,
+              "source": "https://arxiv.org/html/2609.01504v1#S6.SS2 (47)-(48)",
+              "width_GeV": 2.6302766448630235e-23
+            },
+            "decay_model": "pure_higgsino_W_loop",
+            "excited_number_fraction": 0.0,
+            "fixed_particle_normalization": true,
+            "ground_number_fraction": 1.0,
+            "incoming_mass_fraction": 0.0,
+            "incoming_state": "heavy",
+            "lifetime_seconds": 0.025024438329918623,
+            "log_excited_number_fraction": -1.738300753307715e+19,
+            "log_incoming_mass_fraction": -1.738300753307715e+19,
+            "mode": "source_free_two_state",
+            "relic_density_predicted": false,
+            "status": "below_float_range",
+            "total_mass_fraction": 1.0
+          },
+          "q": null,
+          "reason": "No representable incoming flux under declared population; preserve log survival. No compensating fit normalization or physical exclusion.",
+          "reward": null,
+          "spin": 0.5,
+          "status": "population_unavailable"
+        },
+        {
+          "card": {
+            "blocks": [],
+            "coefficient_GeV_minus2": 1e-08,
+            "delta_keV": -347.88117134667203,
+            "exchanges": [
+              {
+                "chi": [
+                  0.3703506186686998,
+                  0.0
+                ],
+                "intermediate_GeV": null,
+                "kappa_GeV": null,
+                "kind": "vector",
+                "mass_GeV": 91.1876,
+                "neutron": [
+                  0.1851753093343499,
+                  0.0
+                ],
+                "proton": [
+                  -0.013910369237196357,
+                  0.0
+                ],
+                "second_intermediate_GeV": null
+              }
+            ],
+            "halo": {
+              "rho_GeV_cm3": 0.3,
+              "scenario": "SHM",
+              "v0_kms": 220.0,
+              "vesc_kms": 544.0,
+              "vlab_kms": 232.0
+            },
+            "mass_GeV": 1004.1628569051134,
+            "max_degree": 8,
+            "name": "Higgsino_Z_transition",
+            "population": {
+              "age_seconds": 4.35e+17,
+              "decay_model": "pure_higgsino_W_loop",
+              "incoming_mass_fraction": null,
+              "initial_excited_number_fraction": 0.5,
+              "lifetime_seconds": null,
+              "mode": "source_free_two_state",
+              "total_mass_fraction": 1.0
+            },
+            "reference_GeV": 1.0,
+            "species": "MajoranaTransition"
+          },
+          "family": "fermion",
+          "normalization": "fixed_particle",
+          "population": {
+            "age_seconds": 4.35e+17,
+            "assumptions": "source-free one-to-one NR decay; present total density specified; exact daughter mass weighting; no regeneration",
+            "decay": {
+              "alpha": 0.0078125,
+              "approximation": "pure-doublet radiative partial width; leading delta/m; no regeneration or full SUSY spectrum",
+              "ctau_km": 7244.691941102391,
+              "lifetime_seconds": 0.02416569112323163,
+              "loop_function": -1.692527917908447,
+              "mW_GeV": 80.379,
+              "source": "https://arxiv.org/html/2609.01504v1#S6.SS2 (47)-(48)",
+              "width_GeV": 2.723745634020909e-23
+            },
+            "decay_model": "pure_higgsino_W_loop",
+            "excited_number_fraction": 0.0,
+            "fixed_particle_normalization": true,
+            "ground_number_fraction": 1.0,
+            "incoming_mass_fraction": 0.0,
+            "incoming_state": "heavy",
+            "lifetime_seconds": 0.02416569112323163,
+            "log_excited_number_fraction": -1.8000726640994505e+19,
+            "log_incoming_mass_fraction": -1.8000726640994505e+19,
+            "mode": "source_free_two_state",
+            "relic_density_predicted": false,
+            "status": "below_float_range",
+            "total_mass_fraction": 1.0
+          },
+          "q": null,
+          "reason": "No representable incoming flux under declared population; preserve log survival. No compensating fit normalization or physical exclusion.",
+          "reward": null,
+          "spin": 0.5,
+          "status": "population_unavailable"
+        },
+        {
+          "card": {
+            "blocks": [],
+            "coefficient_GeV_minus2": 1e-08,
+            "delta_keV": -353.7313652264362,
+            "exchanges": [
+              {
+                "chi": [
+                  0.3703506186686998,
+                  0.0
+                ],
+                "intermediate_GeV": null,
+                "kappa_GeV": null,
+                "kind": "vector",
+                "mass_GeV": 91.1876,
+                "neutron": [
+                  0.1851753093343499,
+                  0.0
+                ],
+                "proton": [
+                  -0.013910369237196357,
+                  0.0
+                ],
+                "second_intermediate_GeV": null
+              }
+            ],
+            "halo": {
+              "rho_GeV_cm3": 0.3,
+              "scenario": "SHM",
+              "v0_kms": 220.0,
+              "vesc_kms": 544.0,
+              "vlab_kms": 232.0
+            },
+            "mass_GeV": 1049.9506776641472,
+            "max_degree": 8,
+            "name": "Higgsino_Z_transition",
+            "population": {
+              "age_seconds": 4.35e+17,
+              "decay_model": "pure_higgsino_W_loop",
+              "incoming_mass_fraction": null,
+              "initial_excited_number_fraction": 0.5,
+              "lifetime_seconds": null,
+              "mode": "source_free_two_state",
+              "total_mass_fraction": 1.0
+            },
+            "reference_GeV": 1.0,
+            "species": "MajoranaTransition"
+          },
+          "family": "fermion",
+          "normalization": "fixed_particle",
+          "population": {
+            "age_seconds": 4.35e+17,
+            "assumptions": "source-free one-to-one NR decay; present total density specified; exact daughter mass weighting; no regeneration",
+            "decay": {
+              "alpha": 0.0078125,
+              "approximation": "pure-doublet radiative partial width; leading delta/m; no regeneration or full SUSY spectrum",
+              "ctau_km": 7207.325997252795,
+              "lifetime_seconds": 0.024041051750717475,
+              "loop_function": -1.730451767562697,
+              "mW_GeV": 80.379,
+              "source": "https://arxiv.org/html/2609.01504v1#S6.SS2 (47)-(48)",
+              "width_GeV": 2.7378667278163336e-23
+            },
+            "decay_model": "pure_higgsino_W_loop",
+            "excited_number_fraction": 0.0,
+            "fixed_particle_normalization": true,
+            "ground_number_fraction": 1.0,
+            "incoming_mass_fraction": 0.0,
+            "incoming_state": "heavy",
+            "lifetime_seconds": 0.024041051750717475,
+            "log_excited_number_fraction": -1.809405031487518e+19,
+            "log_incoming_mass_fraction": -1.809405031487518e+19,
+            "mode": "source_free_two_state",
+            "relic_density_predicted": false,
+            "status": "below_float_range",
+            "total_mass_fraction": 1.0
+          },
+          "q": null,
+          "reason": "No representable incoming flux under declared population; preserve log survival. No compensating fit normalization or physical exclusion.",
+          "reward": null,
+          "spin": 0.5,
+          "status": "population_unavailable"
+        }
+      ],
+      "family": "fermion",
+      "round": 5
+    }
+  ],
+  "next_nodes": [],
+  "rounds_completed": 5,
+  "status": "completed"
+}

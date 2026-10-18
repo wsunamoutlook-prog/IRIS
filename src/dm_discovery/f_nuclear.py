@@ -156,4 +156,6 @@ def recoil_rate(card,energy,bank,*,return_audit=False):
         maximum_loop_rate_correction=max_rate_correction,
         assumptions=['Leading one-body NR amplitudes','Helm M for all isotopes','GCN odd-Xe spin/current densities',
                      'No calibrated high-q nuclear error','1..700 keV energy window; no claim outside it'])
+    from .incoming_population import apply_population
+    result=apply_population(card,result,audit)
     return (result,audit) if return_audit else result

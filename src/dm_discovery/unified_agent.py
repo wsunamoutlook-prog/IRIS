@@ -1,0 +1,172 @@
+"""Executed LangGraph + SQLite checkpoints + immutable budgeted work journal."""
+import json
+import sqlite3
+from pathlib import Path
+from typing import TypedDict
+import numpy as np
+from scipy.optimize import differential_evolution
+from langgraph.graph import StateGraph,START,END
+from langgraph.checkpoint.sqlite import SqliteSaver
+from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+from langgraph.types import interrupt,Command
+from .schemas import digest
+from .storage import write_json,run_lock
+from langsmith import tracing_context
+from importlib.metadata import version
+from .search import source_fingerprint,snapshot_sources
+from .amplitude_agent import immutable,BudgetExceeded,IncompleteWork
+from .unified_schema import UnifiedCandidate,parse_proposal
+from .unified_ledger import WorkLedger
+from .unified_provider import grammar,make_provider,GRAMMAR_VERSION
+from .unified_evaluator import UnifiedEvaluator
+from . import EVALUATOR_VERSION
+
+
+class State(TypedDict,total=False):
+    round:int
+    memory:list
+    context:dict
+    response:dict
+    candidates:list
+    results:list
+    candidate_index:int
+    validation_error:str
+
+
+def compact(row):
+    keys=('status','reward','q','reason','family','spin','card','selected_signal_count','amplitude_scale','population','normalization','profile_limit_active')
+    return {k:row[k] for k in keys if k in row}
+
+
+def optimize(item,config,ledger,evaluator,round_index):
+    initial,bounds=item.optimizer_coordinates();rows=[]
+    def objective(x):
+        x=np.asarray(x).tolist()
+        ident=dict(round=round_index,candidate=item.identity,index=len(rows),x=x)
+        def calculate():
+            try:card=item.at(x)
+            except (ValueError,KeyError,TypeError) as e:return dict(status='invalid_parameter_point',reward=None,q=None,reason=str(e)[:500])
+            return evaluator.evaluate(item,card)
+        result=ledger.perform('de',ident,calculate)
+        row=result['value'] if result['status']=='returned' else dict(status='unresolved',reward=None,q=None,reason=result.get('reason',result['error_type']))
+        rows.append(dict(x=x,**row))
+        # An optimizer sentinel is never saved as a physical score/reward.
+        return -row['reward'] if row.get('reward') is not None else 1e100
+    success=False
+    if bounds:
+        rng=np.random.default_rng(config.seed+round_index*100+int(item.identity[:8],16))
+        bb=np.asarray(bounds);pop=rng.uniform(bb[:,0],bb[:,1],size=(config.de_population,len(bounds)));pop[0]=initial
+        de=differential_evolution(objective,bounds,init=pop,rng=rng,maxiter=config.de_generations,polish=False,tol=0,atol=0,workers=1,updating='immediate')
+        success=bool(de.success)
+    else:objective([])
+    valid=[r for r in rows if r.get('reward') is not None]
+    best=max(valid,key=lambda r:r['reward']) if valid else None
+    return dict(candidate_id=item.id,proposal=item.model_dump(mode='json'),evaluations=len(rows),scored=sum(r.get('reward') is not None for r in rows),
+        best=compact(best) if best else None,best_coordinates=best['x'] if best else None,DE_converged=success,global_optimum_certified=False,
+        failures=[compact(r) for r in rows if r.get('reward') is None],point_hashes=[digest(r) for r in rows])
+
+
+def build_graph(config,ledger,evaluator,provider,out):
+    def node(name,fn):
+        def execute(s):
+            value=fn(s)
+            with (out/'graph_trace.jsonl').open('a') as f:f.write(json.dumps(dict(node=name,round=s['round']))+'\n')
+            return value
+        return execute
+    def context(s):
+        memory=s['memory'];ctx=dict(round=s['round'],memory=memory,memory_hash=digest(memory),candidate_budget=config.candidates_per_round,
+            grammar=grammar(),reward=dict(formula='signed q minus complexity_weight * coordinate_complexity',complexity_weight=config.complexity_weight),
+            frozen_experiment=evaluator.contract,budgets=ledger.counters(),run_bounds=config.model_dump(exclude={'provider'}))
+        if len(json.dumps(ctx).encode())>config.provider.max_context_bytes:raise ValueError('Context budget exceeded; start a declared shorter run')
+        immutable(out/'contexts'/f'round_{s["round"]}.json',ctx)
+        return dict(context=ctx,candidates=[],results=[],candidate_index=0,validation_error='')
+    def propose(s):
+        # If work completed before a checkpoint was written, ledger reuse must
+        # precede the file-provider availability check.
+        identity=dict(round=s['round'],context_hash=digest(s['context']))
+        reserved=('provider',digest(identity)) in ledger.reserved
+        if not reserved and provider.kind=='assistant_file' and not provider.available():
+            interrupt(dict(status='awaiting_assistant_proposal',context=str(out/'contexts'/f'round_{s["round"]}.json')))
+            if not provider.available():raise ValueError('Resume requires --proposal')
+        r=ledger.perform('provider',identity,lambda:provider.propose(s['context']),units=config.provider.max_output_tokens)
+        return dict(response=r)
+    def validate(s):
+        r=s['response']
+        if r['status']!='returned':return dict(validation_error='provider_failed:'+r['error_type'])
+        try:p=parse_proposal(r['value']['text'],s['context'],config)
+        except (ValueError,KeyError,TypeError) as e:return dict(validation_error=str(e)[:1500])
+        return dict(candidates=[c.model_dump(mode='json') for c in p.candidates])
+    def evaluate(s):
+        item=UnifiedCandidate.model_validate(s['candidates'][s['candidate_index']])
+        result=optimize(item,config,ledger,evaluator,s['round'])
+        immutable(out/'rounds'/f'{s["round"]}_{item.id}.json',result)
+        return dict(results=s['results']+[result],candidate_index=s['candidate_index']+1)
+    def remember(s):
+        entries=[dict(round=s['round'],candidate_id=r['candidate_id'],family=r['proposal']['family'],best=r['best'],evaluations=r['evaluations'],
+            failures=r['failures'][:4]) for r in s['results']]
+        if s['validation_error']:entries.append(dict(round=s['round'],best=None,validation_error=s['validation_error']))
+        memory=s['memory']+entries
+        immutable(out/'memory'/f'round_{s["round"]}.json',dict(memory=memory,memory_hash=digest(memory)))
+        return dict(memory=memory)
+    graph=StateGraph(State)
+    for name,fn in [('context',context),('propose',propose),('validate',validate),('evaluate',evaluate),('remember',remember),('advance',lambda s:dict(round=s['round']+1))]:
+        graph.add_node(name,node(name,fn))
+    graph.add_edge(START,'context');graph.add_edge('context','propose');graph.add_edge('propose','validate')
+    graph.add_conditional_edges('validate',lambda s:'evaluate' if s['candidates'] else 'remember')
+    graph.add_conditional_edges('evaluate',lambda s:'evaluate' if s['candidate_index']<len(s['candidates']) else 'remember')
+    graph.add_conditional_edges('remember',lambda s:END if s['round']>=config.max_rounds else 'advance')
+    graph.add_edge('advance','context')
+    return graph
+
+
+def _run(root,config,out,*,resume=False,proposal_path=None,allow_live=False,pause_after_round=False,evaluator_factory=UnifiedEvaluator,provider=None):
+    root=Path(root);out=Path(out)
+    source=source_fingerprint(root)
+    if evaluator_factory is UnifiedEvaluator:
+        validated=json.loads((root/'logs/validation_summary.json').read_text())
+        if validated['status']!='passed' or validated['source_hash']!=source:raise ValueError('Run full validate for current source before scanning')
+        if resume and not (out/'contract.json').exists():raise ValueError('Cannot resume missing contract')
+    out.mkdir(parents=True,exist_ok=True)
+    # Exact model/call budget and opt-in are checked before any provider work.
+    provider=provider or make_provider(config.provider,proposal_path,allow_live)
+    ledger=WorkLedger(out,config);evaluator=evaluator_factory(root,config,ledger)
+    contract=dict(version=GRAMMAR_VERSION,source_hash=source,evaluator_version=EVALUATOR_VERSION,
+        config=config.model_dump(mode='json'),experiment=evaluator.contract,
+        dependencies={name:version(name) for name in ('langgraph','langgraph-checkpoint','langgraph-checkpoint-sqlite','numpy','scipy')},
+        provider_evidence='offline_transport' if getattr(provider,'offline',False) else config.provider.kind)
+    if resume and json.loads((out/'contract.json').read_text())!=contract:raise ValueError('Resume source/config/data/provider contract mismatch')
+    immutable(out/'contract.json',contract)
+    snapshot_sources(root,out)
+    graph=build_graph(config,ledger,evaluator,provider,out)
+    with sqlite3.connect(out/'checkpoints.sqlite',check_same_thread=False) as conn:
+        # Checkpoints contain plain JSON state only, not imported Python objects.
+        saver=SqliteSaver(conn,serde=JsonPlusSerializer(allowed_msgpack_modules=[]))
+        app=graph.compile(checkpointer=saver)
+        options=dict(configurable={'thread_id':config.analysis_id},recursion_limit=500)
+        before=app.get_state(options)
+        if resume and before.values:
+            inp=Command(resume=True) if any(t.interrupts for t in before.tasks) else None
+        else:inp=dict(round=1,memory=[])
+        error=None
+        try:
+            if not (resume and before.values and not before.next):
+                app.invoke(inp,options,interrupt_after=['remember'] if pause_after_round else None,durability='sync')
+        except (BudgetExceeded,IncompleteWork) as e:error=dict(type=type(e).__name__,reason=str(e))
+        after=app.get_state(options);state=after.values
+        interrupted=any(t.interrupts for t in after.tasks)
+        status='blocked' if error else ('awaiting_assistant_proposal' if interrupted else ('paused' if after.next else 'completed'))
+        summary=dict(status=status,contract=contract,rounds_completed=len({r['round'] for r in state.get('memory',[])}),
+            memory=state.get('memory',[]),next_nodes=list(after.next),counters=ledger.counters(),error=error,
+            inference_tier=evaluator.contract.get('inference_tier'),global_pvalue=None,live_quality_validated=False)
+        if getattr(provider,'offline',False):
+            summary['counters']['offline_api_transport_calls']=summary['counters']['reserved_api_calls'];summary['counters']['real_api_calls']=0
+        write_json(out/'summary.json',summary)
+    return summary
+
+
+def run(root,config,out,**kwargs):
+    out=Path(out)
+    if out.exists() and not kwargs.get('resume',False):raise ValueError('Output exists; use --resume or a new directory')
+    out.mkdir(parents=True,exist_ok=True)
+    with run_lock(out),tracing_context(enabled=False):
+        return _run(root,config,out,**kwargs)

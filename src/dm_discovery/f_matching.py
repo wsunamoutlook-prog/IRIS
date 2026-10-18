@@ -104,9 +104,10 @@ def components(card):
             return np.array([np.broadcast_to(b.proton.evaluate(x),x.shape),np.broadcast_to(b.neutron.evaluate(x),x.shape)]).T*card.coefficient_GeV_minus2
         out.append((b,fn))
     for e in card.exchanges:
+        phase=1j*np.sign(card.delta_keV) if card.species=='MajoranaTransition' else 1.
         pairs=('VV','VA','AV','AA') if e.kind=='vector' else ('SS','SP','PS','PP')
         for j,name in enumerate(pairs):
-            a,b=divmod(j,2);weights=np.array([e.chi[a]*getattr(e,n)[b] for n in ('proton','neutron')])
+            a,b=divmod(j,2);weights=phase*np.array([e.chi[a]*getattr(e,n)[b] for n in ('proton','neutron')])
             if np.any(weights):
                 def fn(t,e=e,w=weights):
                     t=np.asarray(t);correction=np.array([e.correction(z) for z in t.ravel()]).reshape(t.shape)
@@ -117,9 +118,9 @@ def components(card):
             # q.J_chi,V=-delta*S, q.J_chi,A=i*(m_a+m_b)*P,
             # q.J_N,V=0, q.J_N,A=-2i*mN*P, with P=i gamma5.
             delta=card.delta_keV*1e-6
-            weights=np.array([-2*(2*card.mass_GeV+delta)*MN_GEV*e.chi[1]*getattr(e,n)[1]/e.mass_GeV**2 for n in ('proton','neutron')])
+            weights=phase*np.array([-2*(2*card.mass_GeV+delta)*MN_GEV*e.chi[1]*getattr(e,n)[1]/e.mass_GeV**2 for n in ('proton','neutron')])
             if np.any(weights):out.append((FBlock(contact=term('PP')),lambda t,e=e,w=weights:w/(e.mass_GeV**2-np.asarray(t)[...,None])))
-            weights=np.array([-2j*delta*MN_GEV*e.chi[0]*getattr(e,n)[1]/e.mass_GeV**2 for n in ('proton','neutron')])
+            weights=phase*np.array([-2j*delta*MN_GEV*e.chi[0]*getattr(e,n)[1]/e.mass_GeV**2 for n in ('proton','neutron')])
             if np.any(weights):out.append((FBlock(contact=term('SP')),lambda t,e=e,w=weights:w/(e.mass_GeV**2-np.asarray(t)[...,None])))
     return out
 

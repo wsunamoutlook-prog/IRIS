@@ -9,14 +9,16 @@ from itertools import combinations
 from typing import Literal
 import numpy as np
 from pydantic import Field, model_validator
+from .incoming_population import IncomingPopulation
 from .schemas import Strict, Halo, digest
 from .amplitude_space import GAMMA,G5,METRIC,EPSILON,spinors,current,SIGMA
 from .spin_zero import scalar_chart,project_scalar,scalar_helicity,wigner_half
 from .f_grammar import Expression,ONE
 from .f_loops import ScalarPairSelfEnergy
 from .physics import MN_GEV
+from .amplitude_numerics import fermion_denominator,t_denominator,coherent_sum
 
-VERSION='scalar-space-1.0.1'
+VERSION='scalar-space-1.1.0'
 LABELS=('S','P','V','A','DV','DA','DT')
 DIMENSIONS=dict(zip(LABELS,(5,5,6,6,8,8,9)))
 CROSSING=dict(zip(LABELS,(1,1,-1,-1,-1,-1,1)))
@@ -104,23 +106,57 @@ class ScalarExchange(Strict):
             # u: absorption/emission vertex order is opposite to s.
             numerator=(Go@(slash(r)+self.mass_GeV*np.eye(4))@Gi if self.kind=='fermion_s'
                        else Gi@(slash(r)+self.mass_GeV*np.eye(4))@Go)
-            den=self.mass_GeV**2-dot(r,r)
+            den=fermion_denominator(point,self.mass_GeV,self.kind[-1])
         else:
-            den=self.mass_GeV**2-point.t
+            den=t_denominator(self.mass_GeV,point.t)
             if self.kind=='vector_t':
                 numerator=slash(k)@(g*np.eye(4)+h*G5)-d/self.mass_GeV**2*slash(q)@(g*np.eye(4)+h*G5)
             else:numerator=ms*(g*np.eye(4)+1j*h*G5)
-        if abs(den)<1e-13*max(self.mass_GeV**2,1):raise ValueError('At physical pole; no invented width or resonance continuation')
         factor=1/den
         if self.kind=='scalar_pair_loop_t' and not tree:factor=self.loop().coefficients(point.t)['total']
         dark=complex(self.dark,self.dark_imag)
         if inverse:dark=dark.conjugate()
         return reference**2*dark*factor*current(no,numerator,ni)
 
+def _paired_scalar_exchanges(exchanges):
+    """Exact structural pairing, shared by the amplitude and matching routes."""
+    used=set()
+    for i,e in enumerate(exchanges):
+        if i in used:continue
+        pair=None
+        if e.kind=='scalar_t':
+            key=e.model_dump(exclude={'mass_GeV','dark','dark_imag'})
+            for j in range(i+1,len(exchanges)):
+                f=exchanges[j]
+                if j not in used and f.kind=='scalar_t' and f.model_dump(exclude={'mass_GeV','dark','dark_imag'})==key and f.dark==-e.dark and f.dark_imag==-e.dark_imag:
+                    pair=j;break
+        if pair is not None:used.add(pair)
+        yield e,None if pair is None else exchanges[pair]
+
+
+def scalar_exchange_blocks(exchanges,point,n,reference,*,inverse=False,tree=False):
+    """Sew scalar poles using the exact correlated propagator difference.
+
+    1/(M1²-t)-1/(M2²-t)=(M2-M1)(M2+M1)/[(M1²-t)(M2²-t)].
+    Unregistered correlations still use the numerical resolution guard.
+    """
+    pieces=[]
+    for e,f in _paired_scalar_exchanges(exchanges):
+        if f is None:
+            pieces.append(e.matrix(point,n,reference,inverse=inverse,tree=tree))
+        else:
+            if e.mass_GeV==f.mass_GeV:
+                pieces.append(np.zeros((2,2),complex)) # Exact canceled residue, not clipping.
+            else:
+                ratio=(f.mass_GeV-e.mass_GeV)*(f.mass_GeV+e.mass_GeV)/t_denominator(f.mass_GeV,point.t)
+                pieces.append(e.matrix(point,n,reference,inverse=inverse,tree=tree)*ratio)
+    return pieces
+
+
 class ScalarSpace(Strict):
     name: str
     species: Literal['complex_elastic','real_elastic','complex_transition','real_transition']='complex_elastic'
-    mass_GeV: float=Field(ge=500,le=5000)
+    mass_GeV: float=Field(ge=50,le=5000)
     delta_keV: float=Field(ge=-400,le=400,default=0.)
     reference_GeV: float=Field(gt=0,default=.25)
     coefficient_GeV_minus2: float=Field(gt=0,default=1e-6)
@@ -128,6 +164,7 @@ class ScalarSpace(Strict):
     terms: tuple[ScalarTerm,...]=Field(default=(),max_length=128)
     exchanges: tuple[ScalarExchange,...]=Field(default=(),max_length=8)
     halo: Halo=Field(default_factory=Halo)
+    population: IncomingPopulation=Field(default_factory=IncomingPopulation)
     @model_validator(mode='after')
     def valid(self):
         if not self.terms and not self.exchanges:raise ValueError('Empty scalar amplitude')
@@ -168,8 +205,10 @@ class ScalarSpace(Strict):
         for term in self.terms:out[LABELS.index(term.direction)]+=term.value(n,x,y,inverse)
         return out*self.coefficient_GeV_minus2
     def matrix(self,point,n='proton',*,inverse=False,tree=False):
-        out=(regular_matrices(point,self.reference_GeV)@self.coefficients(point,n,inverse)).reshape(2,2)
-        for e in self.exchanges:out+=self.coefficient_GeV_minus2*e.matrix(point,n,self.reference_GeV,inverse=inverse,tree=tree)
+        matrices=regular_matrices(point,self.reference_GeV)
+        pieces=[(matrices[:,i]*c).reshape(2,2) for i,c in enumerate(self.coefficients(point,n,inverse)) if c!=0]
+        pieces.extend(self.coefficient_GeV_minus2*m for m in scalar_exchange_blocks(self.exchanges,point,n,self.reference_GeV,inverse=inverse,tree=tree))
+        out=coherent_sum(pieces,(2,2))
         if not np.isfinite(out).all():raise ArithmeticError('Nonfinite full scalar spin matrix')
         return out
     def f_vector(self,point,n='proton',*,inverse=False):
@@ -218,8 +257,11 @@ def compile_space(card,*,tree=False):
             elif term.direction=='A':c[:,6]-=2*h;c[:,9]+=2j*delta*n/(-t[:,None])*h
             elif term.direction=='DV':c[:,6]+=-2*t[:,None]/card.reference_GeV**2*h
             elif term.direction=='DA':c[:,2]+=4*n*n/card.reference_GeV**2*h
-        for e in card.exchanges:
-            den=e.mass_GeV**2-t;f=1/den
+        for e,paired in _paired_scalar_exchanges(card.exchanges):
+            if paired is not None and e.mass_GeV==paired.mass_GeV:continue
+            den=np.array([t_denominator(e.mass_GeV,float(z)) for z in t]);f=1/den
+            if paired is not None:
+                f*=(paired.mass_GeV-e.mass_GeV)*(paired.mass_GeV+e.mass_GeV)/np.array([t_denominator(paired.mass_GeV,float(z)) for z in t])
             if e.kind=='scalar_pair_loop_t' and not tree:f=np.array([e.loop().coefficients(float(z))['total'] for z in t])
             f=f*card.coefficient_GeV_minus2*card.reference_GeV**2*complex(e.dark,e.dark_imag)
             for j,N in enumerate(('proton','neutron')):
@@ -286,6 +328,8 @@ def rate(card,energy,bank,return_audit=False):
     if np.any(result<0) or not np.isfinite(result).all():raise ArithmeticError('Invalid scalar spectrum; no clipping')
     audit=dict(version=VERSION,operators=sorted(ops),nuclear_bank_hash=bank.hash,maximum_loop_rate_correction=maxcorrection,
         nuclear_complete=False,assumptions=['leading one-body currents','old Helm density and odd-Xe spin bank','uncertified high-q accuracy'])
+    from .incoming_population import apply_population
+    result=apply_population(card,result,audit)
     return (result,audit) if return_audit else result
 
 

@@ -1,19 +1,37 @@
 # DM Discovery — amplitude-first scattering
 
-当前物理 evaluator 为 `0.17.0`（2026-10-17）。massive spin-0、spin-1/2、spin-1
+当前 evaluator 合约为 `0.20.1`（2026-10-18）。massive spin-0、spin-1/2、spin-1
 已在明确声明的子空间接通振幅、NR 匹配、核反冲、探测器响应和条件 LZ 似然；
 三者作为替代假设分别拟合。新增 spin-1 包含全部三个物理极化，generic 振幅坐标数为 36，
 但坐标完备不等于所有方向都有核匹配和实验评分。最新版本扩展了五类单核子流、
 rank≤2 响应与部分 pole/loop 构造；精确支持范围和未解决项见下列报告，不能称为全理论空间已完成。
 
+新增统一 LangGraph 闭环：三种自旋的振幅提案 → DE → 寿命/入射占比与
+物理检查 → 同一套最新背景似然 → reward/反馈 → 下一轮。SQLite 支持跨进程恢复；
+Responses API 接口采用显式 opt-in，本轮仅使用 mock 与离线 API 传输测试。
+
+当前正在进行固定质量扫描：50–5000 GeV，三种自旋分别优化质量分裂与有限 F 系数，
+并 profile 同一套背景参数。尚未完成的质量点不属于最终结论；云端先保存已完成单元，
+运行中的账本在该单元结束后同步。数据和背景版本保持不变。
+
+- [质量扫描目标与固定搜索范围](docs/MASS_PROFILE_GOALS_20261018.md)
+- [质量扫描报告（进行中，包含完成数量与局限）](docs/MASS_PROFILE_REPORT_20261018.md)
+- [质量扫描独立优化器检查与验证方案](docs/MASS_PROFILE_VERIFICATION_20261018.md)
+- [每种自旋 20 轮有限搜索报告](docs/ASSISTANT_60_ROUND_REPORT_20261018.md)
+
 本轮入口：
+
+- [统一 LangGraph 目标](docs/LANGGRAPH_UNIFIED_AGENT_GOALS_20261018.md)
+- [运行、断点恢复与 API 接口说明](docs/LANGGRAPH_UNIFIED_AGENT_USAGE_20261018.md)
+- [统一闭环交付报告](docs/LANGGRAPH_UNIFIED_AGENT_REPORT_20261018.md)
+- [上一轮寿命、占比与 F 数值可靠性报告](docs/POPULATION_RELIABILITY_REPORT_20261018.md)
 
 - [目标和冻结输入](docs/THREE_SPIN_EXTENSION_GOALS_20261017.md)
 - [三自旋扩展的振幅、匹配及验证范围](docs/THREE_SPIN_EXTENSION_PHYSICS_20261017.md)
 - [三自旋有限搜索报告、参数与验证证据](benchmarks/three_spin_extension_delivery_final_20261017/REPORT.md)
 - [当前技术 note 的 LaTeX 主文件](docs/AImplitude_Technical_Note_20261016/main.tex)（目录名保留，正文已更新至 10 月 17 日）
 
-已有完整回归记录为 **962 passed / 0 failed / 0 skipped**。验证及源码哈希见
+已有完整回归记录为 **1053 passed / 0 failed / 0 skipped**。验证及源码哈希见
 `logs/validation_summary.json`。LZ 结果仍为 **approximate_recast**，不是官方完整似然复现；
 本轮不提供局域或全局显著性，也没有真实 API 调用。有限 DE 预算下保留的最佳候选不等于
 已证明的全局最优。历史结果和对应源码快照均保留。
@@ -52,7 +70,7 @@ python3.10 -m venv .venv-wimpydd
 未通过正式 validator 前不要启动扫描。创建 Git 仓库不新增物理验证，也不改变历史测试结果。
 
 以下保留 v0.4 的原始说明和命令，**其中“当前”、测试数和功能状态均指当时版本**，
-不代表上方 0.17.0 的能力清单。具体科学主张应以相应运行的版本、输入哈希和范围说明为准。
+不代表上方当前版本的能力清单。具体科学主张应以相应运行的版本、输入哈希和范围说明为准。
 
 ## 历史说明：deterministic pipeline v0.4
 

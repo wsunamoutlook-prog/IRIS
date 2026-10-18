@@ -135,4 +135,4 @@ def transition_audit(card):
     status='numerical_unresolved' if 'numerical_unresolved' in states else 'physical_rejection' if 'violates_tested_tree_bound' in states else 'passed_finite_domain'
     from .f_loops import loop_checks
     return dict(status=status,spin_checks=checks,partial_waves=waves,active_chart_directions=sorted(active),
-                full_s_matrix_certificate=False,P_C_CP_imposed=False,cut_checks=loop_checks(card),scope='Dirac transition block, finite energies, exact kinematics')
+                full_s_matrix_certificate=False,P_C_CP_imposed=False,cut_checks=loop_checks(card),scope=f'{card.species} transition block, finite energies, exact kinematics')

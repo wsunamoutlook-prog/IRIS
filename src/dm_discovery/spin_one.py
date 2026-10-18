@@ -12,15 +12,17 @@ from types import SimpleNamespace
 from typing import Literal
 import numpy as np
 from pydantic import Field, model_validator
+from .incoming_population import IncomingPopulation
 from .schemas import Strict, Halo, digest
 from .amplitude_space import (METRIC, EPSILON, CLIFFORD, RANK, _pairings,
                               current, spinors)
 from .spin_zero import scalar_chart, wigner_half
-from .scalar_space import ScalarSpace, ScalarTerm, ScalarExchange, compile_space, nr_matrix
+from .scalar_space import ScalarSpace, ScalarTerm, ScalarExchange, compile_space, nr_matrix, scalar_exchange_blocks
 from .f_grammar import Expression, ONE
 from .physics import MN_GEV
+from .amplitude_numerics import coherent_sum
 
-VERSION = 'massive-vector-1.2.0'
+VERSION = 'massive-vector-1.3.0'
 ZERO = Expression(op='constant', value=0.)
 
 
@@ -177,7 +179,7 @@ def crossing_parity(term):
 class VectorSpace(Strict):
     name: str
     species: Literal['complex_elastic','complex_transition','real_elastic','real_transition']='complex_elastic'
-    mass_GeV: float=Field(ge=500,le=5000)
+    mass_GeV: float=Field(ge=50,le=5000)
     delta_keV: float=Field(ge=-400,le=400,default=0.)
     reference_GeV: float=Field(gt=0,default=.25)
     coefficient_GeV_minus2: float=Field(gt=0,default=1e-6)
@@ -185,6 +187,7 @@ class VectorSpace(Strict):
     terms: tuple[VectorTerm,...]=Field(default=(),max_length=128)
     exchanges: tuple[VectorExchange,...]=Field(default=(),max_length=8)
     halo: Halo=Field(default_factory=Halo)
+    population: IncomingPopulation=Field(default_factory=IncomingPopulation)
     @model_validator(mode='after')
     def valid(self):
         if not self.terms and not self.exchanges:raise ValueError('Empty vector amplitude')
@@ -211,7 +214,7 @@ class VectorSpace(Strict):
         if n not in ('proton','neutron'):raise ValueError('Unknown nucleon')
         p1,p2,p3,p4=point.vectors();x=-point.t/self.reference_GeV**2
         y=np.dot(METRIC*(p1+p3),p2+p4)/self.reference_GeV**2
-        d=vector_factors(point,self.reference_GeV);nc=scalar_chart(point);out=np.zeros((6,6),complex)
+        d=vector_factors(point,self.reference_GeV);nc=scalar_chart(point);pieces=[]
         for t in self.terms:
             if t.tensor in ('JA','JV','TA','TV'):
                 ms=point.m_chi+getattr(point,'m_chi_out',point.m_chi)
@@ -225,11 +228,11 @@ class VectorSpace(Strict):
                 tensor=ms*np.einsum('m,mab,mij->aibj',METRIC,J,N).reshape(6,6)
             else:
                 tensor=t.contact.matrix(point,self.reference_GeV) if t.contact else np.kron(d['IRQ'.index(t.tensor)],nc[:,'SPVA'.index(t.direction)].reshape(2,2))
-            out+=t.value(n,x,y,inverse)*tensor
-        for e in self.exchanges:
-            scalar=ScalarExchange(**e.model_dump(exclude={'tensor'}))
-            out+=np.kron(d['IRQ'.index(e.tensor)],scalar.matrix(point,n,self.reference_GeV,inverse=inverse,tree=tree))
-        out*=self.coefficient_GeV_minus2
+            pieces.append(t.value(n,x,y,inverse)*tensor)
+        for tensor in ('I','Q'):
+            scalar=[ScalarExchange(**e.model_dump(exclude={'tensor'})) for e in self.exchanges if e.tensor==tensor]
+            pieces.extend(np.kron(d['IRQ'.index(tensor)],m) for m in scalar_exchange_blocks(scalar,point,n,self.reference_GeV,inverse=inverse,tree=tree))
+        out=coherent_sum(pieces,(6,6))*self.coefficient_GeV_minus2
         if not np.isfinite(out).all():raise ArithmeticError('Nonfinite vector amplitude')
         return out
     def f_vector(self,point,n='proton'):
@@ -428,6 +431,8 @@ def rate(card,energy,bank,return_audit=False):
         standard_spin_current_operators=sorted(spin_ops),irreducible_currents=sorted(currents),
         quadrupole_present=any(key[1]==2 for key in currents),maximum_loop_rate_correction=maxcorrection,
         assumptions=['restricted matched rank 0/1/2 five one-body currents including JA/JV/TA/TV','unchanged hybrid Helm/odd-Xe responses','no high-q nuclear-error certificate'])
+    from .incoming_population import apply_population
+    out=apply_population(card,out,audit)
     return (out,audit) if return_audit else out
 
 

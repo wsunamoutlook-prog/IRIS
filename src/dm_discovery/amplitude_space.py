@@ -221,9 +221,10 @@ class ScalarPole(Strict):
     target_pseudo: float = 0
 
     def f(self, point):
+        from .amplitude_numerics import t_denominator
         f = np.zeros(16, complex)
         f[[0, 1, 4, 5]] = np.outer([self.chi_scalar, self.chi_pseudo],
-                                   [self.target_scalar, self.target_pseudo]).ravel() / (self.mass_GeV**2-point.t)
+                                   [self.target_scalar, self.target_pseudo]).ravel() / t_denominator(self.mass_GeV,point.t)
         return f
 
     def matrix(self, point):

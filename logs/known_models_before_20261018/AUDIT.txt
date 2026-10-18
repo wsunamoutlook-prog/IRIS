@@ -1,0 +1,92 @@
+只读已知模型振幅核查 — 2026-10-17
+
+结论
+现有实现通过了明确限定的 SS WIMP、Higgsino 主导非弹性矢量通道、暗光子媒介的核子级树振幅检查；不能声称已完整构造 QCD axion、完整 Higgsino 模型或以暗光子为入射 DM 的模型。发现了轻轴子强相消数值失稳与误触发近极点保护，以及自共轭跃迁/交换拓扑的注册缺口。
+
+项目保持不变
+路径：/Users/sunwenrong/Desktop/AI WIMP/dm_discovery
+提交：5e77dee1d472962c7eca8e13ffb8d535f87714a7
+Evaluator：deterministic-evaluator-0.17.0
+src/tests/configs 的 173 个文件前后 SHA256 无变化；Git 工作区保持干净。
+全部核查脚本、日志与结果仅存本临时目录。未修改理论、数据、背景、论文；没有运行拟合、搜索或付费 API。
+数据：未使用实验数据。dataset_hash=null；inference_tier=synthetic_test；本轮不产生物理显著性。
+
+核查方法及事先容差
+原始 protocol.json 在计算前声明：逐自旋矩阵相对误差 1e-10；解析自旋平均平方振幅 1e-10；NR 系数 2e-7；良态 F 坐标重建 1e-8；文献截面归一化 1%。
+独立参考使用 Weyl 表象 gamma 矩阵和正能量旋量的 Hermitian 平方根构造；生产代码使用 Dirac 表象。旋量采用 ubar u=2m，度规 (+---)。比较完整逐自旋复矩阵，另以不变量解析式检查 SS/VV 的自旋平均平方振幅。点位有限，不是完备性或全部微扰阶的证明。
+原始失败测试保存在 results.json，没有改变容差或删除失败记录。后续分析单独保存。
+
+1. 一个明确的 WIMP 基准
+WIMP 不是唯一模型。选择 Dirac 自旋 1/2、mχ=1000 GeV，标量媒介 mh=125.1 GeV，gχ=.1；固定核子标量输入 gp=.30*mN/246，gn=.32*mN/246。
+M_N = gχ*gN/(mh²-t) [ubarχ' uχ][ubarN' uN]。
+这是核子级标量交换基准，不声称自动生成电弱规范完成、核子标量矩阵元或热遗迹丰度。
+50 个逐自旋比较最大相对误差 9.86e-16；50 个解析平方振幅比较最大 6.66e-16。
+独立解析式：<|M|²> = [gχ*gN/(mh²-t)]²(4mχ²-t)(4mN²-t)。
+12 个良态坐标点 F 重建最大误差 9.28e-16；奇异/病态坐标有显式状态，正常协变矩阵仍可求值。
+NR O1 系数检查误差 4.51e-13。现有物理网格上领先 NR 截断的最大矩阵余项为 2.75%；不能把机器精度的相对论矩阵验证误称为 NR/核响应也有机器精度。
+
+2. Higgsino：已验证的是主导 coherent transition block
+输入 mχ=1080 GeV、delta=350 keV，现有 fixed_higgsino_1080 给出 cn=GF/sqrt(2)，cp/cn=-(1-4sin²θW)。
+用现有 vector exchange 构造 chi1+N -> chi2+N 的矩阵（核子矢量流）：
+M_N = cn 或 cp 乘 mZ²/(mZ²-t) [ubar2 gamma^mu u1][ubarN' gamma_mu uN]，整体可有 Majorana 相位。
+一般 Proca 分子中的纵向项也纳入独立比较；守恒的核子矢量流使它在该通道消失。
+30 个逐自旋比较最大 5.75e-16；10 个良态 F 坐标重建最大 1.21e-14；NR O1 系数误差 2.34e-12。现有物理网格领先 NR 截断余项最大 0.246%。
+这张可执行卡使用 Dirac transition 的单个旋量块。尝试 species=Majorana、delta!=0 时，现有 FCandidate 明确拒绝。
+所以不能把这次结果描述为两 Majorana 态、所有自共轭/反过程关系、轴向核子流、弹性 EW loops 与带电伴态均已完整实现。
+
+归一化审计发现文献中的因子四差异：
+现有 cn=GF/sqrt(2) 给出参考 sigma_n=mu_n² cn²/pi=7.41948e-39 cm²（零分裂、零动量参考截面，不是有限分裂下的实际总截面）。
+Nagata-Shirai 1410.4549 Eq.43、Krall-Reece 1705.04843 Eq.10 的 GF² mu²/(8pi) 给出 1.85487e-39 cm²；Fan-Reece 2609.01504 引用约 2e-39。
+原始“复现旧式”的测试因此失败，差异不能归于数值误差。固定其他输入，将系数减半，现有 recoil rate 正好降为四分之一。
+后续查到 Pospelov-Ramani 2609.02775 Eq.4 后的说明，明确指出 vector-like Higgsino 截面是 GF² mu²/(2pi)，比若干旧文献大四倍。2609.02608v2 Appendix G.3 也给出相同推导。
+独立检查：将双 Weyl 态的电荷矩阵 diag(1,-1) 旋转至质量基底，非对角矩阵元模为 1；gχZ=g/(2cw)，gnZ=-g/(4cw)，故 |gχZ gnZ|/mZ²=GF/sqrt(2)。这支持当前系数；不能为了匹配旧公式把它减半。
+这不是完整 Majorana 代码验证，原始参考复现失败仍保留，见 higgsino_normalization_followup.json。
+
+3. 暗光子媒介与暗光子 DM 分开
+已测试：Dirac χ 的散射由 kinetically mixed A' 交换，mχ=1000 GeV，mA'=.3 GeV，gD=.3，epsilon=1e-4。
+点核子电荷近似：
+M_p = gD*epsilon*e/(mA'²-t) [ubarχ' gamma^mu uχ][ubarp' gamma_mu up]。
+在这项近似下 neutron charge coupling=0；实际核子的 Pauli/磁矩与电荷半径项不因总电荷为零而自动为零。
+25 个逐自旋点最大误差 8.31e-16；解析 VV 平方振幅最大 1.19e-13；6 个 F 重建点最大 4.54e-15；NR O1 系数误差 2.34e-12。领先 NR 网格余项最大 0.0249%。
+这不等于暗光子本身是入射 DM：
+(a) 轻暗光子质量被 VectorSpace 的 500–5000 GeV 区间拒绝；
+(b) VectorExchange 只登记 scalar_t、scalar_pair_loop_t，没有 A'+N -> A'+N 所需的核子 s/u 交换组合；
+(c) 暗光子吸收 A'+Xe -> Xe+ + e- 需要电磁流、原子/介质响应，外态与现有 2->2 核散射不同，未实现。
+
+4. QCD axion
+选 KSVZ 常用中心值 fa=1e12 GeV，ma=5.7e-15 GeV=5.7 micro-eV，Cp=-.47，Cn=-.02。参数来源 Grilli di Cortona et al., 1511.02867；这里只检查指定参数，不传播其不确定度。
+导数核子顶点为 C_N/(2fa) slash(k) gamma5。
+在点核子 Born 子空间中，现有底层 scalar fermion_s/u 交换可配以 pseudoscalar 顶点 g_aN=C_N*mN/fa。必须同时补上由导数/赝标量表示转换要求的相关 contact：
+M_derivative_Born = M_ps,s + M_ps,u + (g_aN²/mN) ubarN' uN。
+仅将导数顶点用外壳方程替成 i g_aN gamma5 并放进内部 off-shell 核子传播子，漏掉 contact，会是物理错误。
+此次在临时测试中显式构造这一相关组合；主搜索的 real-scalar 卡目前不接受该 s/u 组合。
+
+在 p=.01,.03,.1 GeV 的相对论轴子束点位，18 个非共线点的独立参考/4坐标重建最大误差 3.83e-13。
+这不是银河晕轴子速度的验证。
+12 个共线端点未通过原始浮点相对误差检查。后续 80 位计算在质子 15 个点验证上述恒等关系：最大相对残差约 1.15e-25；共线点真实 Born 振幅模约 1e-78--1e-80，而单独项约 1e-24。双精度相减会残留约 1e-40 或直接零，不能可靠保持真实极小总振幅。按单图尺度是舍入误差，但按完整振幅尺度不能算通过。未用取绝对值/裁零掩盖。
+银河晕 p=ma*1e-3 的测试触发现有 pole guard。高精度证明 s-mN²=1.07037e-14 GeV² 非零，小于代码固定保护尺度 1e-13 GeV²。这里不能宣称遇到真正物理极点或物理排除。
+另外存在独立缺口：ScalarSpace 只允许 500–5000 GeV；real-scalar s/u crossing 未登记；完整 QCD/chiral 接触与 pion/EM 贡献未构造。
+因此只有底层点核子 Born 表达能力的有限检查，没有完整 QCD axion 模型或可搜索的核信号。
+
+现有回归测试
+选择与 vector/scalar pole、exchange、Higgsino、Ward/crossing 相关的测试：24 passed, 107 deselected，2.17 s。
+命令见 pytest.log 和对话执行记录。它们不能代替上面的独立参照，也不能消除明确记录的失败。
+
+源码位置
+src/dm_discovery/f_grammar.py:136,150：质量区间、Majorana 限制。
+src/dm_discovery/lz_de.py:103：fixed_higgsino_1080 归一化。
+src/dm_discovery/scalar_space.py:72,113,123,160：标量交换类型、近极点保护、质量、自共轭 s/u 限制。
+src/dm_discovery/spin_one.py:159,166,180：vector 交换类型与质量区间。
+
+主要原始文献
+https://arxiv.org/html/1511.02867v2 — The QCD axion, precisely.
+https://arxiv.org/html/1412.8378v2 — Direct Detection Constraints on Dark Photon Dark Matter; absorption process.
+https://arxiv.org/html/2609.01504v1 — Higgsino Above the Sea of Fog.
+https://arxiv.org/pdf/1410.4549 — Higgsino Dark Matter in High-Scale Supersymmetry.
+https://arxiv.org/html/1705.04843v2 — Last Electroweak WIMP Standing.
+https://arxiv.org/html/2609.02775v1 — Strong Constraints on Higgsino Dark Matter from Solar Capture; normalization discussion.
+https://arxiv.org/html/2609.02608v2 — Dark Matter at the Kinematic Edge; Appendix G.3.
+
+审计范围的结论
+基底在一般运动学下能容纳某个 spin，并不保证现有 F grammar、species 条件、质量区域、匹配与信号计算完整包含那个 spin 的所有已知模型。
+本次已验证子空间没有发现普遍性的矩阵代数错误；轻轴子区域明确存在数值与登记缺口。Higgsino 主导块通过，但完整模型不应标成已实现。暗光子媒介通过，不应冒充暗光子 DM 通过。

@@ -58,6 +58,9 @@ def main(argv=None):
     q=sub.add_parser("amplitude-agent");q.add_argument("--config",required=True);q.add_argument("--output",required=True)
     q.add_argument("--resume",action='store_true');q.add_argument("--proposal",default=None)
     q.add_argument("--allow-live-api",action='store_true')
+    q=sub.add_parser("unified-agent");q.add_argument("--config",required=True);q.add_argument("--output",required=True)
+    q.add_argument("--resume",action="store_true");q.add_argument("--proposal",default=None)
+    q.add_argument("--allow-live-api",action="store_true");q.add_argument("--pause-after-round",action="store_true")
     q=sub.add_parser("amplitude-f-agent");q.add_argument("--config",required=True);q.add_argument("--output",required=True)
     q.add_argument("--resume",action="store_true");q.add_argument("--proposal",default=None)
     q=sub.add_parser("lz-fermi-joint");q.add_argument("--config",required=True);q.add_argument("--output",required=True)
@@ -89,6 +92,14 @@ def main(argv=None):
                 proposal_path=args.proposal,allow_live=args.allow_live_api)
             print(json.dumps(result,indent=2,allow_nan=False))
             return 0 if result['status'] in ('completed','awaiting_assistant_proposal') else 2
+        elif args.command=="unified-agent":
+            from .unified_schema import UnifiedConfig
+            from .unified_agent import run
+            cfg=UnifiedConfig.model_validate(yaml.safe_load(Path(args.config).read_text()))
+            result=run(root,cfg,Path(args.output).resolve(),resume=args.resume,proposal_path=args.proposal,
+                allow_live=args.allow_live_api,pause_after_round=args.pause_after_round)
+            print(json.dumps({k:v for k,v in result.items() if k not in ('memory','contract')},indent=2,allow_nan=False))
+            return 0 if result['status'] in ('completed','paused','awaiting_assistant_proposal') else 2
         elif args.command=="amplitude-f-agent":
             from .f_agent import FSearchConfig,run
             cfg=FSearchConfig.model_validate(yaml.safe_load(Path(args.config).read_text()))

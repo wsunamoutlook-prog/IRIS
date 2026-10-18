@@ -14,6 +14,7 @@ from .f_matching import block_match,transition_block_check,matching_audit
 from .f_transitions import inelastic_coefficients
 from .physics import MN_GEV
 from .on_shell_contacts import reduce_contact
+from .amplitude_numerics import coherent_sum
 
 ZERO=Expression(op='constant',value=0.)
 
@@ -52,7 +53,7 @@ class FermionSpace(FCandidate):
         mb=getattr(point,'m_chi_out',point.m_chi);mean=(point.m_chi+mb)/2
         reverse=self.delta_keV*(mb-point.m_chi)<0
         x=-point.t/self.reference_GeV**2;y=(point.s-(mean+point.m_target)**2)/self.reference_GeV**2
-        out=np.zeros((4,4),complex)
+        pieces=[]
         for b in self.blocks:
             f=self.factor(b)
             if b.contact:
@@ -60,7 +61,8 @@ class FermionSpace(FCandidate):
                 f*=ward
                 bmat=FBlock(contact=reduced).spin_matrix(point,self.reference_GeV) if f else np.zeros((4,4),complex)
             else:bmat=b.spin_matrix(point,self.reference_GeV)
-            out+=self.coefficient_GeV_minus2*f*b.coupling(nucleon,x,y,reverse)*bmat
+            pieces.append(self.coefficient_GeV_minus2*f*b.coupling(nucleon,x,y,reverse)*bmat)
+        out=coherent_sum(pieces,(4,4))
         if not np.isfinite(out).all():raise ArithmeticError('Nonfinite full spin amplitude')
         return out
     def f_vector(self,point,nucleon='proton'):

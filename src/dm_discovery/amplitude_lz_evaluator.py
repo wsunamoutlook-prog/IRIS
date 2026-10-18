@@ -23,9 +23,18 @@ from .xenon_likelihood import Xenon1TLikelihood
 from .search import source_fingerprint
 from .amplitude_agent import immutable, BudgetExceeded, IncompleteWork
 
-VERSION='amplitude-conditional-evaluator-1.0.1'
+VERSION='amplitude-conditional-evaluator-1.0.2'
 CAMPAIGN='benchmarks/amplitude_campaign_20261011'
 HELPER_SHA='0737088a8592952c363dc160ab0c77671042973705d14aff74ad241c15e71d3d'
+# Explicit reviewed compatibility pins; the historical source manifest and
+# response files remain immutable. These revisions change pole diagnostics only
+# in helpers unused by the legacy scalar-density forward formula. The full
+# source fingerprint still invalidates old score/resume caches.
+NUMERICAL_REVISION_20261018={
+ 'amplitude_space.py':'be10a794bfcd86e8921822ce01c71382d896e39d05f31a358896828c116820b9',
+ 'amplitude_extensions.py':'be914729233a59170888a4bd634cfd2df88140924614fcddf88d2bcfbf39f0e9',
+ 'amplitude_numerics.py':'1af7994d19521aa257350413fd4780fe7e05fc6ebf0a2f2c7eb393ebff79af4c',
+}
 CONDITIONS={
  'public_rates': {},
  'ER_broad_tail_1pct': {'er_tail_fraction':.01},
@@ -127,9 +136,20 @@ def verified_inputs(root):
     manifest=json.loads((campaign/'source_snapshot_manifest.json').read_text())['files']
     dependencies=['amplitude_observables.py','amplitude_space.py','amplitude_extensions.py',
                   'partial_waves.py','external_o1.py','lz_2d_approx.py','lz_response_latent.py','physics.py','lz_recast.py']
+    numerical_revision=False
     for name in dependencies:
         relative='src/dm_discovery/'+name
-        if sha(root/relative)!=manifest[relative]:raise ValueError('Response/amplitude dependency changed: '+name)
+        actual=sha(root/relative)
+        if actual!=manifest[relative]:
+            if actual!=NUMERICAL_REVISION_20261018.get(name):
+                raise ValueError('Response/amplitude dependency changed: '+name)
+            numerical_revision=True
+    if numerical_revision:
+        # Do not allow a pinned wrapper to import an unreviewed numerical helper.
+        for name,expected in NUMERICAL_REVISION_20261018.items():
+            if sha(root/'src/dm_discovery'/name)!=expected:
+                raise ValueError('Numerical compatibility dependency changed: '+name)
+        dependencies.append('amplitude_numerics.py')
     xenon=Xenon1TLikelihood(root)
     from .xenon_likelihood import FILES
     files={name:sha(root/name) for name in old['files']}
@@ -138,6 +158,7 @@ def verified_inputs(root):
     for name in FILES:files[str((xenon.directory/name).relative_to(root))]=sha(xenon.directory/name)
     return dict(version=VERSION,files=files,dataset_hash=old['dataset_hash'],
         response_dependencies={name:sha(root/'src/dm_discovery'/name) for name in dependencies},
+        numerical_compatibility_revision='20261018' if numerical_revision else None,
         inference_tier='approximate_recast',official_reproduction=False,
         baseline_response='moment_baseline; preserved selected-response anchors/proxy',
         external='XENON1T released table and explicit omitted-response bound; diagnostic only')

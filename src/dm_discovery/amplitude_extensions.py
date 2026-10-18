@@ -6,6 +6,7 @@ compiler. No experiment inherits support merely because its free amplitude exist
 import numpy as np
 from pydantic import Field, model_validator
 from .schemas import Strict
+from .amplitude_numerics import t_denominator
 from .amplitude_space import (ElasticPoint, METRIC, GAMMA, G5, CLIFFORD, current,
                               _external, regular_term, ScalarPole, subtracted_bubble)
 
@@ -72,7 +73,7 @@ class VectorPole(Strict):
         longitudinal = np.kron(np.einsum("m,mij->ij", METRIC*q, jc),
                                np.einsum("m,mij->ij", METRIC*q, jn))
         transverse = sum(g*np.kron(c, n) for g, c, n in zip(METRIC, jc, jn))
-        return (transverse-longitudinal/self.mass_GeV**2)/(self.mass_GeV**2-point.t)
+        return (transverse-longitudinal/self.mass_GeV**2)/t_denominator(self.mass_GeV,point.t)
 
 
 CHARGE_PARITY = {"S": 1, "P": 1, "V": -1, "A": 1, "T": -1}

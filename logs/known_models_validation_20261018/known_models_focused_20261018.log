@@ -1,0 +1,77 @@
+.................................................F...................... [ 35%]
+........................................................................ [ 70%]
+.....F.....................................................              [100%]
+=================================== FAILURES ===================================
+_________________ test_fermion_s_residue_is_physical_spin_sum __________________
+
+    def test_fermion_s_residue_is_physical_spin_sum():
+        c=card();M=1001.1;e=ScalarExchange(kind='fermion_s',mass_GeV=M,proton=(.7,.3),proton_out=(.2,-.4),neutron_out=(1.,0.))
+        # Evaluate numerator at the pole independently; don't evaluate singular M.
+        p=TransitionPoint(m_chi=1000,m_chi_out=1000,m_target=MN_GEV,sqrt_s=M,cos_theta=.31);v=p.vectors();r=v[0]+v[1]
+        u=spinors(r,M);completeness=u@u.conj().T@GAMMA[0]
+        np.testing.assert_allclose(completeness,slash(r)+M*np.eye(4),rtol=1e-12,atol=1e-10)
+        Gi=.7*np.eye(4)+.3j*G5;Go=.2*np.eye(4)-.4j*G5
+        ni,no=spinors(v[1],MN_GEV),spinors(v[3],MN_GEV)
+        left=no.conj().T@GAMMA[0]@Go@u;right=u.conj().T@GAMMA[0]@Gi@ni
+        np.testing.assert_allclose(left@right,current(no,Go@(slash(r)+M*np.eye(4))@Gi,ni),rtol=1e-11,atol=1e-10)
+>       with pytest.raises(ValueError,match='physical pole'):e.matrix(p,'proton',.25)
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'physical pole'
+E         Actual message: 'Physical pole at declared invariant; no width supplied'
+
+tests/test_scalar_space.py:117: AssertionError
+_______ test_cancelled_leading_amplitude_never_receives_fake_zero_signal _______
+
+    def test_cancelled_leading_amplitude_never_receives_fake_zero_signal():
+        c=card(blocks=(FBlock(contact=term('SS')),FBlock(contact=term('VV'),proton=const(-1),neutron=const(-1))))
+        coef,_=compile_nr(c)
+>       with pytest.raises(NotImplementedError,match='remainder'):matching_audit(c,coef)
+                                                                  ^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_f_search.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/dm_discovery/f_matching.py:188: in matching_audit
+    ex=card.matrix(p,name)/(4*card.mass_GeV*MN_GEV)
+       ^^^^^^^^^^^^^^^^^^^
+src/dm_discovery/f_grammar.py:179: in matrix
+    out=coherent_sum(pieces,(4,4))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+matrices = [array([[ 3.75568833e-05+0.j,  2.49765032e-11+0.j,  2.20186151e-17+0.j,
+         1.46430684e-23+0.j],
+       [-2.49765...234051e-11-0.j],
+       [-1.46430651e-23+0.j, -4.69239192e-14+0.j, -2.50234051e-11+0.j,
+        -3.75567549e-05+0.j]])]
+shape = (4, 4), relative_budget = 1e-10
+
+    def coherent_sum(matrices, shape, *, relative_budget=1e-10):
+        """Compensated entry sums plus a conservative inter-block roundoff gate.
+    
+        This gate does not certify cancellation *inside* an individual matrix.
+        A symmetry zero must be eliminated algebraically before this routine;
+        unrelated floating-point blocks summing to zero are not a certified zero.
+        """
+        pieces = [np.asarray(m, complex) for m in matrices]
+        if not pieces:
+            return np.zeros(shape, complex)
+        if any(m.shape != shape or not np.isfinite(m).all() for m in pieces):
+            raise NumericalAmplitudeError('Invalid coherent amplitude block')
+        scale = sum(float(np.max(np.abs(m))) for m in pieces)
+        if scale == 0:
+            return np.zeros(shape, complex)
+        out = np.empty(shape, complex)
+        for idx in np.ndindex(shape):
+            out[idx] = complex(math.fsum(m[idx].real for m in pieces),
+                               math.fsum(m[idx].imag for m in pieces))
+        error = 16*np.finfo(float).eps*scale
+        total = float(np.max(np.abs(out)))
+        if len(pieces)>1 and error > relative_budget*total:
+>           raise NumericalAmplitudeError('Coherent cancellation unresolved at declared precision; use a correlated stable construction')
+E           dm_discovery.amplitude_numerics.NumericalAmplitudeError: Coherent cancellation unresolved at declared precision; use a correlated stable construction
+
+src/dm_discovery/amplitude_numerics.py:80: NumericalAmplitudeError
+=========================== short test summary info ============================
+FAILED tests/test_scalar_space.py::test_fermion_s_residue_is_physical_spin_sum
+FAILED tests/test_f_search.py::test_cancelled_leading_amplitude_never_receives_fake_zero_signal
+2 failed, 201 passed in 25.50s

@@ -73,7 +73,10 @@ def test_generic_nr_pauli_basis_and_unsupported_velocity_current():
 def test_cancelled_leading_amplitude_never_receives_fake_zero_signal():
     c=card(blocks=(FBlock(contact=term('SS')),FBlock(contact=term('VV'),proton=const(-1),neutron=const(-1))))
     coef,_=compile_nr(c)
-    with pytest.raises(NotImplementedError,match='remainder'):matching_audit(c,coef)
+    from dm_discovery.amplitude_numerics import NumericalAmplitudeError
+    # The precision guard may now reject before the leading-NR remainder gate.
+    # Neither result is a zero signal or a physical exclusion.
+    with pytest.raises((NotImplementedError,NumericalAmplitudeError),match='remainder|cancellation'):matching_audit(c,coef)
 
 
 def test_tree_bound_and_loop_physical_metadata():

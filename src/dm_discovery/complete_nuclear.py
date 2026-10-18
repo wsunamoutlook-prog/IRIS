@@ -111,8 +111,10 @@ def rate(card,energy,bank):
         vm=vmin(e,card.mass_GeV,n,card.delta_keV)
         result+=iso['nuclei_per_kg']*card.halo.rho_GeV_cm3/card.mass_GeV*C_CMS*DAY_SECONDS*GEV2_CM2*KEV_GEV*n/(2*np.pi)*(a0*eta(vm,card.halo)+a1*velocity_moment(vm,card.halo))
     if np.any(result<0) or not np.isfinite(result).all():raise ArithmeticError('Invalid all-current recoil spectrum')
-    return result,dict(version=VERSION,nuclear_bank_hash=bank.hash,nuclear_model=bank.manifest['nuclear_model'],operators=sorted(operators),isotopes=states,
+    audit=dict(version=VERSION,nuclear_bank_hash=bank.hash,nuclear_model=bank.manifest['nuclear_model'],operators=sorted(operators),isotopes=states,
         approximation='leading matched one-body NR amplitude squared; no systematic full D8 rate expansion',physical_nuclear_error_certified=False)
+    from .incoming_population import apply_population
+    return apply_population(card,result,audit),audit
 
 
 class Forward(SharedForward):

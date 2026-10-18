@@ -137,6 +137,11 @@ class LatestFEvaluator:
 
     def evaluate(self,card,out,penalty=.15,*,ledger=None):
         out=Path(out);out.mkdir(parents=True,exist_ok=False);write(out/'candidate.json',card.model_dump(mode='json'))
+        from .incoming_population import population_audit
+        population=population_audit(card);write(out/'population.json',population)
+        if population['status'] in ('below_float_range','exact_zero_population'):
+            return dict(status='population_unavailable',reward=None,reason='No representable incoming population under declared assumptions',population=population,**self.contract)
+        fixed_particle=population['fixed_particle_normalization']
         theory=candidate_audit(card);write(out/'theory.json',theory)
         if theory['status']=='numerical_unresolved':return dict(status=theory['status'],reward=None,reason='Finite-domain amplitude check did not pass')
         # Preserve a calculable free-amplitude jet even if the nuclear evaluator
@@ -156,26 +161,30 @@ class LatestFEvaluator:
         self.validated_null(profile,out)
         e=self.make(signal);attempts=[];warm=self.null['evaluation']['parameters']
         largest=max(r['max_abs_eigenvalue'] for n in theory['partial_waves'].values() for r in n['points'])
+        if fixed_particle and largest>.5:
+            return dict(status='physical_rejection',reward=None,reason='Fixed particle amplitude violates tested partial-wave bound')
         # Constrain the fit itself; do not discard a structure merely because
         # its unconstrained best normalization would violate unitarity.
         bound=(.5/largest)**2*forward['reference_selected_count'] if largest>0 else float(e.upper[e.index['signal_strength']])
+        if fixed_particle:e.upper[e.index['signal_strength']]=max(e.upper[e.index['signal_strength']],forward['reference_selected_count']*1.01)
         e.upper[e.index['signal_strength']]=min(e.upper[e.index['signal_strength']],bound)
         e.likelihood_hash=digest(dict(original=e.likelihood_hash,signal_upper=float(e.upper[e.index['signal_strength']]),unitarity='finite_domain'))
         for start in (None,1.,3.):
             w=dict(warm)
             if start is not None:w['signal_strength']=min(start,float(e.upper[e.index['signal_strength']])/2)
-            best=profile(e,warm=w);attempts.append(best)
+            best=profile(e,{'signal_strength':forward['reference_selected_count']} if fixed_particle else None,warm=w);attempts.append(best)
             if best['converged']:break
         write(out/'fits.json',attempts)
         if not best['converged']:raise ArithmeticError('Measured alternative fit unresolved')
         difference=self.null['evaluation']['nll']-best['evaluation']['nll']
-        if difference < -1e-6:raise ArithmeticError('Alternative worse than nested null')
+        if difference < -1e-6 and not fixed_particle:raise ArithmeticError('Alternative worse than nested null')
         mu=best['evaluation']['parameters']['signal_strength'];scale=np.sqrt(mu/forward['reference_selected_count'])
         # Partial waves scale linearly with a common amplitude normalization.
         largest=max(r['max_abs_eigenvalue'] for n in theory['partial_waves'].values() for r in n['points'])
         if largest*scale>.5:return dict(status='physical_rejection',reward=None,reason='Fitted normalization violates tested partial-wave bound',fitted_eigenvalue=largest*scale)
-        complexity=card.complexity();improvement=2*max(0.,difference);cost=penalty*complexity['score']
+        complexity=card.complexity();improvement=2*(difference if fixed_particle else max(0.,difference));cost=penalty*complexity['score']
         result=dict(status='scored',reward=improvement-cost,likelihood_improvement=improvement,complexity=complexity,penalty_weight=penalty,complexity_penalty=cost,
+            population=population,normalization='fixed_particle' if fixed_particle else 'profiled_amplitude',
             fitted_signal_count=mu,amplitude_scale=float(scale),fitted_coefficient_GeV_minus2=float(scale*card.coefficient_GeV_minus2) if card.blocks else None,
             fitted_max_partial_wave=float(largest*scale),signal_upper_from_unitarity=float(bound),best_nll=best['evaluation']['nll'],null_nll=self.null['evaluation']['nll'],
             active_chart_directions=theory['active_chart_directions'],nr_operators=forward['operators'],
