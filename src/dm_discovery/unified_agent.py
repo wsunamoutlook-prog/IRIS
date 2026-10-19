@@ -3,6 +3,7 @@ import json
 import sqlite3
 from pathlib import Path
 from typing import TypedDict
+from collections import Counter
 import numpy as np
 from scipy.optimize import differential_evolution
 from langgraph.graph import StateGraph,START,END
@@ -18,6 +19,8 @@ from .amplitude_agent import immutable,BudgetExceeded,IncompleteWork
 from .unified_schema import UnifiedCandidate,parse_proposal
 from .unified_ledger import WorkLedger
 from .unified_provider import grammar,make_provider,GRAMMAR_VERSION
+from .unified_context import bounded_context
+from .fit_feedback import latest_feedback,check_feedback_budget
 from .unified_evaluator import UnifiedEvaluator
 from . import EVALUATOR_VERSION
 
@@ -31,11 +34,27 @@ class State(TypedDict,total=False):
     results:list
     candidate_index:int
     validation_error:str
+    provider_failure:dict
 
 
 def compact(row):
-    keys=('status','reward','q','reason','family','spin','card','selected_signal_count','amplitude_scale','population','normalization','profile_limit_active')
+    keys=('status','reward','q','reason','family','spin','card','selected_signal_count','amplitude_scale','population','normalization','profile_limit_active',
+          'failure_class','failure','optimizer_action','unitarity_summary','normalization_cap','fitted_partial_wave',
+          'fit_feedback_summary','fit_feedback_ref')
     return {k:row[k] for k in keys if k in row}
+
+
+def failure_memory(rows,limit=6):
+    # Do not let repeated early numerical failures hide a later physical one.
+    distinct={}
+    for row in rows:
+        failure=row.get('failure',{});witness=failure.get('witness') or failure
+        key=(row.get('status'),failure.get('code'),witness.get('nucleon'))
+        distinct.setdefault(key,compact(row))
+    # Multiple distinct numerical codes must not crowd a physical witness out
+    # of the finite context. Every full failure remains in the round artifact.
+    priority={'physical_rejection':0,'numerical_unresolved':1,'unsupported_physics':2}
+    return sorted(distinct.values(),key=lambda r:priority.get(r.get('status'),3))[:limit]
 
 
 def optimize(item,config,ledger,evaluator,round_index):
@@ -51,7 +70,7 @@ def optimize(item,config,ledger,evaluator,round_index):
         row=result['value'] if result['status']=='returned' else dict(status='unresolved',reward=None,q=None,reason=result.get('reason',result['error_type']))
         rows.append(dict(x=x,**row))
         # An optimizer sentinel is never saved as a physical score/reward.
-        return -row['reward'] if row.get('reward') is not None else 1e100
+        return -row['reward'] if row.get('status')=='scored' and row.get('reward') is not None else 1e100
     success=False
     if bounds:
         rng=np.random.default_rng(config.seed+round_index*100+int(item.identity[:8],16))
@@ -59,11 +78,12 @@ def optimize(item,config,ledger,evaluator,round_index):
         de=differential_evolution(objective,bounds,init=pop,rng=rng,maxiter=config.de_generations,polish=False,tol=0,atol=0,workers=1,updating='immediate')
         success=bool(de.success)
     else:objective([])
-    valid=[r for r in rows if r.get('reward') is not None]
+    valid=[r for r in rows if r.get('status')=='scored' and r.get('reward') is not None]
     best=max(valid,key=lambda r:r['reward']) if valid else None
-    return dict(candidate_id=item.id,proposal=item.model_dump(mode='json'),evaluations=len(rows),scored=sum(r.get('reward') is not None for r in rows),
+    return dict(candidate_id=item.id,proposal=item.model_dump(mode='json'),evaluations=len(rows),scored=len(valid),
         best=compact(best) if best else None,best_coordinates=best['x'] if best else None,DE_converged=success,global_optimum_certified=False,
-        failures=[compact(r) for r in rows if r.get('reward') is None],point_hashes=[digest(r) for r in rows])
+        outcome_counts=dict(Counter(r['status'] for r in rows)),
+        failures=[compact(r) for r in rows if r.get('status')!='scored' or r.get('reward') is None],point_hashes=[digest(r) for r in rows])
 
 
 def build_graph(config,ledger,evaluator,provider,out):
@@ -75,11 +95,15 @@ def build_graph(config,ledger,evaluator,provider,out):
         return execute
     def context(s):
         memory=s['memory'];ctx=dict(round=s['round'],memory=memory,memory_hash=digest(memory),candidate_budget=config.candidates_per_round,
-            grammar=grammar(),reward=dict(formula='signed q minus complexity_weight * coordinate_complexity',complexity_weight=config.complexity_weight),
+            grammar=grammar(),reward=dict(formula='Only feasible scored candidates: signed q minus complexity_weight * coordinate_complexity',complexity_weight=config.complexity_weight,
+                hard_gate='Physical rejection, numerical failure and unsupported physics cannot buy acceptance with fit improvement',
+                unitarity_policy=config.unitarity.model_dump(mode='json')),
             frozen_experiment=evaluator.contract,budgets=ledger.counters(),run_bounds=config.model_dump(exclude={'provider'}))
-        if len(json.dumps(ctx).encode())>config.provider.max_context_bytes:raise ValueError('Context budget exceeded; start a declared shorter run')
+        diagnostics=latest_feedback(memory,out)
+        if diagnostics is not None:ctx['fit_diagnostics']=diagnostics
+        ctx=bounded_context(ctx,config.provider.max_context_bytes)
         immutable(out/'contexts'/f'round_{s["round"]}.json',ctx)
-        return dict(context=ctx,candidates=[],results=[],candidate_index=0,validation_error='')
+        return dict(context=ctx,candidates=[],results=[],candidate_index=0,validation_error='',provider_failure={})
     def propose(s):
         # If work completed before a checkpoint was written, ledger reuse must
         # precede the file-provider availability check.
@@ -92,7 +116,11 @@ def build_graph(config,ledger,evaluator,provider,out):
         return dict(response=r)
     def validate(s):
         r=s['response']
-        if r['status']!='returned':return dict(validation_error='provider_failed:'+r['error_type'])
+        if r['status']!='returned':
+            return dict(validation_error='provider_failed:'+r['error_type'],provider_failure=dict(code='adapter_exception',
+                action='Inspect the saved provider result; no automatic retry.',outcome_unknown=True))
+        if r['value'].get('provider_failure'):
+            return dict(validation_error='provider_failed:'+r['value']['provider_failure']['code'],provider_failure=r['value']['provider_failure'])
         try:p=parse_proposal(r['value']['text'],s['context'],config)
         except (ValueError,KeyError,TypeError) as e:return dict(validation_error=str(e)[:1500])
         return dict(candidates=[c.model_dump(mode='json') for c in p.candidates])
@@ -103,8 +131,11 @@ def build_graph(config,ledger,evaluator,provider,out):
         return dict(results=s['results']+[result],candidate_index=s['candidate_index']+1)
     def remember(s):
         entries=[dict(round=s['round'],candidate_id=r['candidate_id'],family=r['proposal']['family'],best=r['best'],evaluations=r['evaluations'],
-            failures=r['failures'][:4]) for r in s['results']]
-        if s['validation_error']:entries.append(dict(round=s['round'],best=None,validation_error=s['validation_error']))
+            failures=failure_memory(r['failures']),outcome_counts=r['outcome_counts']) for r in s['results']]
+        if s['validation_error']:
+            entry=dict(round=s['round'],best=None,validation_error=s['validation_error'])
+            if s.get('provider_failure'):entry['provider_failure']=s['provider_failure']
+            entries.append(entry)
         memory=s['memory']+entries
         immutable(out/'memory'/f'round_{s["round"]}.json',dict(memory=memory,memory_hash=digest(memory)))
         return dict(memory=memory)
@@ -114,7 +145,7 @@ def build_graph(config,ledger,evaluator,provider,out):
     graph.add_edge(START,'context');graph.add_edge('context','propose');graph.add_edge('propose','validate')
     graph.add_conditional_edges('validate',lambda s:'evaluate' if s['candidates'] else 'remember')
     graph.add_conditional_edges('evaluate',lambda s:'evaluate' if s['candidate_index']<len(s['candidates']) else 'remember')
-    graph.add_conditional_edges('remember',lambda s:END if s['round']>=config.max_rounds else 'advance')
+    graph.add_conditional_edges('remember',lambda s:END if s.get('provider_failure') or s['round']>=config.max_rounds else 'advance')
     graph.add_edge('advance','context')
     return graph
 
@@ -123,6 +154,7 @@ def _run(root,config,out,*,resume=False,proposal_path=None,allow_live=False,paus
     root=Path(root);out=Path(out)
     source=source_fingerprint(root)
     if evaluator_factory is UnifiedEvaluator:
+        check_feedback_budget(config.provider.max_context_bytes)
         validated=json.loads((root/'logs/validation_summary.json').read_text())
         if validated['status']!='passed' or validated['source_hash']!=source:raise ValueError('Run full validate for current source before scanning')
         if resume and not (out/'contract.json').exists():raise ValueError('Cannot resume missing contract')
@@ -130,6 +162,12 @@ def _run(root,config,out,*,resume=False,proposal_path=None,allow_live=False,paus
     # Exact model/call budget and opt-in are checked before any provider work.
     provider=provider or make_provider(config.provider,proposal_path,allow_live)
     ledger=WorkLedger(out,config);evaluator=evaluator_factory(root,config,ledger)
+    if evaluator_factory is UnifiedEvaluator and config.provider.kind=='openai_responses':
+        # Verify lazy detector/nuclear assets before a provider can incur cost.
+        evaluator.load_forward()
+        warm=json.loads((root/'benchmarks/sm_comparison_v1_20261015/neutron_tagged/null/fit.json').read_text())['evaluation']['parameters']
+        if not isinstance(warm,dict) or set(warm)!=set(evaluator.exp.make(evaluator.dummy,config.background).names):
+            raise ValueError('Saved null-profile names differ from frozen likelihood; run unified-preflight')
     contract=dict(version=GRAMMAR_VERSION,source_hash=source,evaluator_version=EVALUATOR_VERSION,
         config=config.model_dump(mode='json'),experiment=evaluator.contract,
         dependencies={name:version(name) for name in ('langgraph','langgraph-checkpoint','langgraph-checkpoint-sqlite','numpy','scipy')},
@@ -154,10 +192,15 @@ def _run(root,config,out,*,resume=False,proposal_path=None,allow_live=False,paus
         except (BudgetExceeded,IncompleteWork) as e:error=dict(type=type(e).__name__,reason=str(e))
         after=app.get_state(options);state=after.values
         interrupted=any(t.interrupts for t in after.tasks)
+        if state.get('provider_failure'):error=dict(type='ProviderFailure',**state['provider_failure'])
         status='blocked' if error else ('awaiting_assistant_proposal' if interrupted else ('paused' if after.next else 'completed'))
         summary=dict(status=status,contract=contract,rounds_completed=len({r['round'] for r in state.get('memory',[])}),
             memory=state.get('memory',[]),next_nodes=list(after.next),counters=ledger.counters(),error=error,
             inference_tier=evaluator.contract.get('inference_tier'),global_pvalue=None,live_quality_validated=False)
+        memory=state.get('memory',[])
+        summary['scored_candidates']=sum(bool(r.get('best')) for r in memory)
+        summary['has_scored_result']=summary['scored_candidates']>0
+        summary['proposal_validation_failures']=sum(bool(r.get('validation_error')) and not r.get('provider_failure') for r in memory)
         if getattr(provider,'offline',False):
             summary['counters']['offline_api_transport_calls']=summary['counters']['reserved_api_calls'];summary['counters']['real_api_calls']=0
         write_json(out/'summary.json',summary)
@@ -167,6 +210,9 @@ def _run(root,config,out,*,resume=False,proposal_path=None,allow_live=False,paus
 def run(root,config,out,**kwargs):
     out=Path(out)
     if out.exists() and not kwargs.get('resume',False):raise ValueError('Output exists; use --resume or a new directory')
+    provider=kwargs.get('provider') or make_provider(config.provider,kwargs.get('proposal_path'),kwargs.get('allow_live',False))
+    if hasattr(provider,'check_ready'):provider.check_ready()
+    kwargs['provider']=provider
     out.mkdir(parents=True,exist_ok=True)
     with run_lock(out),tracing_context(enabled=False):
         return _run(root,config,out,**kwargs)

@@ -1,0 +1,48 @@
+{
+  "analysis_id": "unified-live-smoke-20261018",
+  "provider": {
+    "kind": "openai_responses",
+    "model": "REPLACE_WITH_EXACT_MODEL_ID",
+    "key_env": "OPENAI_API_KEY",
+    "max_api_calls": 3,
+    "max_output_tokens": 8192,
+    "max_context_bytes": 300000,
+    "timeout_seconds": 120
+  },
+  "max_rounds": 3,
+  "candidates_per_round": 1,
+  "de_population": 5,
+  "de_generations": 1,
+  "max_de_calls": 30,
+  "max_physics_calls": 35,
+  "max_profile_calls": 110,
+  "max_profile_evaluations": 5000,
+  "max_total_reserved_evaluations": 550000,
+  "complexity_weight": 0.05,
+  "max_polynomial_degree": 8,
+  "seed": 20261018,
+  "background": "neutron_tagged",
+  "unitarity": {
+    "version": "finite-coupled-tree-1",
+    "channels": "minimal_nucleon_tree",
+    "energies_GeV": [
+      0.00001,
+      0.0001,
+      0.001,
+      0.003,
+      0.01,
+      0.03,
+      0.06,
+      0.1,
+      0.2,
+      0.3,
+      0.5
+    ],
+    "geometric_midpoints": true,
+    "limit": 0.5,
+    "comparison_rtol": 1e-10,
+    "quadrature_rtol": 2e-8,
+    "hermiticity_rtol": 2e-8,
+    "reconstruction_rtol": 2e-7
+  }
+}

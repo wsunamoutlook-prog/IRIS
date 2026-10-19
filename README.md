@@ -1,6 +1,6 @@
 # DM Discovery — amplitude-first scattering
 
-当前 evaluator 合约为 `0.20.1`（2026-10-18）。massive spin-0、spin-1/2、spin-1
+当前 evaluator 合约为 `0.21.1`（2026-10-18）。massive spin-0、spin-1/2、spin-1
 已在明确声明的子空间接通振幅、NR 匹配、核反冲、探测器响应和条件 LZ 似然；
 三者作为替代假设分别拟合。新增 spin-1 包含全部三个物理极化，generic 振幅坐标数为 36，
 但坐标完备不等于所有方向都有核匹配和实验评分。最新版本扩展了五类单核子流、
@@ -9,6 +9,21 @@ rank≤2 响应与部分 pole/loop 构造；精确支持范围和未解决项见
 新增统一 LangGraph 闭环：三种自旋的振幅提案 → DE → 寿命/入射占比与
 物理检查 → 同一套最新背景似然 → reward/反馈 → 下一轮。SQLite 支持跨进程恢复；
 Responses API 接口采用显式 opt-in，本轮仅使用 mock 与离线 API 传输测试。
+
+最新检查将有限能区的 unitarity 作为硬约束：物理失败、数值未解决和不支持的
+物理均不进入排名，并把原因传回 memory。真实 API 接入前使用 `unified-preflight`
+核验环境和输入；API 超时/报错停止，不自动重试，长历史使用保留完整哈希的有界摘要。
+启动预检不调用 API；真实模型权限与推理质量仍未实测。
+
+反馈现含完整 2,869 个 bin 的观测/预测、Poisson deviance 残差与逐 bin 的
+likelihood 改善/恶化，辅助约束单独计入并重建总 q。三种 spin 共用搜索历史；
+反馈不改变评分或背景。原精度数组留在不可变产物，下一轮接收显式舍入的完整数组。
+新配置使用 300 kB 上下文预算，不能把残差当显著性或独立验证。
+
+- [硬约束能区、耦合通道与验证范围](docs/UNITARITY_HARD_GATE_REPORT_20261018.md)
+- [Agent 整条链路接入审计](docs/AGENT_READINESS_REPORT_20261018.md)
+- [二维反馈目标与冻结范围](docs/BIN_FEEDBACK_GOALS_20261018.md)
+- [二维反馈、六轮混合 mock 与逐 bin 验证报告](docs/BIN_FEEDBACK_REPORT_20261018.md)
 
 固定质量扫描已完成 36 个质量/自旋单元：50–5000 GeV，三种自旋分别优化质量分裂
 与有限 F 系数，并 profile 同一套背景参数。数据和背景版本保持不变。本轮仅扫描此前
@@ -34,13 +49,14 @@ Responses API 接口采用显式 opt-in，本轮仅使用 mock 与离线 API 传
 - [三自旋有限搜索报告、参数与验证证据](benchmarks/three_spin_extension_delivery_final_20261017/REPORT.md)
 - [当前技术 note 的 LaTeX 主文件](docs/AImplitude_Technical_Note_20261016/main.tex)（目录名保留，正文已更新至 10 月 17 日）
 
-已有完整回归记录为 **1053 passed / 0 failed / 0 skipped**。验证及源码哈希见
+已有完整回归记录为 **1116 passed / 0 failed / 0 skipped**。验证及源码哈希见
 `logs/validation_summary.json`。LZ 结果仍为 **approximate_recast**，不是官方完整似然复现；
 本轮不提供局域或全局显著性，也没有真实 API 调用。有限 DE 预算下保留的最佳候选不等于
 已证明的全局最优。历史结果和对应源码快照均保留。
 
 ```bash
 .venv/bin/python -m dm_discovery validate --config configs/validation.yaml
+.venv/bin/python -m dm_discovery unified-preflight --config configs/unified_agent_mock_20261018.json
 .venv/bin/python benchmarks/irreducible_reference_20261017.py --output benchmarks/irreducible_reference_next
 ```
 

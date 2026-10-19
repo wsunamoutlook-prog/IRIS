@@ -1131,3 +1131,48 @@ coordinates and splitting with DE, and profiles the original background model.
 New source/version contracts prevent old score-cache reuse. Nuisance warm starts
 are an optimizer policy only; selected results require independent-start checks.
 See MASS_PROFILE_GOALS_20261018.md for the exact finite space and interpretation.
+
+### Finite-domain coupled-channel hard gate (2026-10-18, evaluator 0.21.0)
+
+The unified agent now uses `unitarity_gate.py` in addition to the existing
+matching/chart and registered cut checks. The run contract specifies 11 energies
+from 10 keV to 500 MeV above the heavier nucleon threshold and their 10 geometric
+midpoints. Each helicity projection uses doubled quadrature and angular
+reconstruction, with bounded J/order refinement. This is a finite-node necessary
+test, not a continuous-energy supremum or proof about all omitted partial waves.
+
+The channel hypothesis is explicit. Elastic cards supply one complete helicity
+block. Transition cards supply the forward and inverse blocks in a two-dark-state
+matrix with both diagonal elastic amplitudes zero **at tree level by hypothesis**.
+The reverse is evaluated independently; it is not silently replaced by the
+adjoint. The coupled matrix norm equals the transition singular norm in this
+minimal sector. Different proton/neutron charge sectors are checked separately.
+Additional diagonal interactions, species, production/crossed/radiative channels
+and loop-induced elastic pieces are not certified by this choice. No Lagrangian
+or full S-matrix completion is inferred. The extension to high momentum is a
+predeclared model-acceptance condition, not independent validation of point-
+nucleon dynamics or nuclear/detector responses there.
+
+The threshold max(abs(eigenvalues)) <= 1/2 is a hard constraint. Fixed-particle
+violations terminate before the likelihood. Free overall amplitude is profiled
+only in the feasible normalization interval and checked again afterwards; its
+active cap is recorded. A good likelihood cannot compensate a failed gate.
+Resolved violations, numerical nonconvergence and unsupported physics have
+distinct statuses, no valid reward and structured feedback in LangGraph memory.
+DE can try new coefficients of the same structure. Memory does not train model
+weights or replace future checks. The 1 GeV continuation test is reported
+separately and does not change the primary fit contract after seeing results.
+
+Dataset/background/halo/nuclear/detector inputs and population conventions are
+unchanged. New version/source/policy identities invalidate old score and resume
+caches without overwriting historical records. See
+UNITARITY_HARD_GATE_GOALS_20261018.md for budgets and acceptance requirements.
+
+The subsequent 0.21.1 repair distinguishes mass-degenerate transition species
+from a single elastic species: scalar/vector `*_transition` labels retain both
+blocks even when delta=0. This prevents a spurious inverse-channel rejection of
+complex transition coefficients. Both forward and inverse angular reconstructions
+are checked. The completed 0.21.0 campaign contains only nonzero-splitting cards;
+its records remain unchanged and its finalists are replayed under fresh source
+identities. Physical failures are prioritized in bounded memory without dropping
+any full failure record from the round artifacts.

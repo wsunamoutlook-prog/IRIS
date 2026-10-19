@@ -15,6 +15,7 @@ from .scalar_space import ScalarSpace
 from .fermion_space import FermionSpace
 from .f_grammar import FCandidate
 from .spin_one import VectorSpace
+from .unitarity_gate import UnitarityPolicy
 
 FAMILIES = {'scalar': ScalarSpace, 'fermion_local': FermionSpace,
             'fermion': FCandidate, 'vector': VectorSpace}
@@ -81,7 +82,10 @@ class UnifiedCandidate(Strict):
                 raise ValueError('Coordinate is not an approved amplitude parameter: ' + x.path)
             if registered and x.path not in ('mass_GeV', 'delta_keV'):
                 raise ValueError('Registered Higgsino gauge couplings are fixed')
-            obj, key = leaf(data, x.path)
+            try:
+                obj, key = leaf(data, x.path)
+            except (IndexError,KeyError,TypeError) as exc:
+                raise ValueError('Coordinate does not resolve to an existing numeric leaf: ' + x.path) from exc
             if not x.lower <= obj[key] <= x.upper:
                 raise ValueError('Initial amplitude must lie inside coordinate bounds')
             if x.path == 'mass_GeV' and not 50 <= x.lower < x.upper <= 5000:
@@ -132,7 +136,7 @@ class UnifiedProposal(Strict):
 
 class UnifiedConfig(Strict):
     analysis_id: str = Field(pattern=r'^[A-Za-z][A-Za-z0-9_-]{0,79}$')
-    provider: ProviderConfig = ProviderConfig(kind='mock', max_output_tokens=4096, max_context_bytes=100000)
+    provider: ProviderConfig = ProviderConfig(kind='mock', max_output_tokens=4096, max_context_bytes=300000)
     max_rounds: int = Field(default=5, ge=1, le=20)
     candidates_per_round: int = Field(default=1, ge=1, le=4)
     de_population: int = Field(default=5, ge=5, le=32)
@@ -146,6 +150,7 @@ class UnifiedConfig(Strict):
     max_polynomial_degree: int = Field(default=8, ge=0, le=16)
     seed: int = Field(default=20261018, ge=0, le=2**31-1)
     background: Literal['neutron_tagged'] = 'neutron_tagged'
+    unitarity: UnitarityPolicy = Field(default_factory=UnitarityPolicy)
 
 
 def parse_proposal(text, context, config):

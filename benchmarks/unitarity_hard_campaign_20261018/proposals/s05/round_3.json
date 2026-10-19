@@ -1,0 +1,55 @@
+{
+  "round": 3,
+  "memory_hash": "005503a5ce92af79707c92cf50641ed672f8def17a984f4bf2e80ac204d597ae",
+  "strategy": "Round 3 feedback: {\"s05_r2_constant_P\": 8.314056987821004, \"s05_r2_P_plus_axial\": 8.835753105729736}. Compare a bounded spacelike coefficient built from declared physical pieces with a local refinement of the better linear shape. Keep domain, background and DE budget unchanged.",
+  "candidates": [
+    {
+      "id": "s05_r3_bounded_growth",
+      "family": "fermion",
+      "amplitude_json": "{\"name\":\"bounded_growth\",\"mass_GeV\":750.0,\"delta_keV\":346.958510970564,\"species\":\"Dirac\",\"reference_GeV\":0.25,\"coefficient_GeV_minus2\":1e-6,\"blocks\":[{\"direction\":null,\"contact\":{\"left\":\"S\",\"right\":\"P\",\"momenta\":[],\"pairs\":[],\"epsilon\":[],\"s_power\":0,\"t_power\":0,\"h\":1.0},\"proton\":{\"op\":\"constant\",\"value\":1.0,\"power\":null,\"args\":[]},\"neutron\":{\"op\":\"constant\",\"value\":-1.55,\"power\":null,\"args\":[]}}],\"exchanges\":[{\"kind\":\"scalar\",\"mass_GeV\":2.0,\"chi\":[-3.96e-6,0.0],\"proton\":[0.0,1.0],\"neutron\":[0.0,-1.55],\"intermediate_GeV\":null,\"second_intermediate_GeV\":null,\"kappa_GeV\":null}],\"halo\":{\"scenario\":\"SHM\",\"rho_GeV_cm3\":0.3,\"v0_kms\":220.0,\"vesc_kms\":544.0,\"vlab_kms\":232.0},\"population\":{\"mode\":\"conditional\",\"incoming_mass_fraction\":1.0,\"total_mass_fraction\":1.0,\"initial_excited_number_fraction\":0.5,\"age_seconds\":0.0,\"lifetime_seconds\":null,\"decay_model\":\"specified_lifetime\"},\"max_degree\":8}",
+      "rationale": "Constant F lost likelihood and the linear winner saturates the gate. Try a local P/SP/I-P term plus a registered factorized scalar pole: Fp/G=1-0.99 M^2/(M^2-t), M=2 GeV. It rises over spacelike q and stays bounded. Avoid a zero in each coefficient on the checked spacelike domain. DE adjusts splitting and the neutron contact offset. No complete mediator/UV claim.",
+      "coordinates": [
+        {
+          "path": "delta_keV",
+          "lower": 338.0,
+          "upper": 352.0,
+          "scale": "linear"
+        },
+        {
+          "path": "blocks.0.neutron.value",
+          "lower": -1.57,
+          "upper": -1.54,
+          "scale": "linear"
+        }
+      ],
+      "normalization": "profiled_amplitude"
+    },
+    {
+      "id": "s05_r3_linear_mass_refine",
+      "family": "fermion_local",
+      "amplitude_json": "{\"name\":\"mass_profile\",\"mass_GeV\":750.0,\"delta_keV\":346.958510970564,\"species\":\"Dirac\",\"reference_GeV\":0.25,\"coefficient_GeV_minus2\":1e-6,\"blocks\":[{\"direction\":null,\"contact\":{\"left\":\"S\",\"right\":\"P\",\"momenta\":[],\"pairs\":[],\"epsilon\":[],\"s_power\":0,\"t_power\":0,\"h\":1.0},\"proton\":{\"op\":\"add\",\"value\":null,\"power\":null,\"args\":[{\"op\":\"constant\",\"value\":1.0,\"power\":null,\"args\":[]},{\"op\":\"multiply\",\"value\":null,\"power\":null,\"args\":[{\"op\":\"constant\",\"value\":-0.6999999999999998,\"power\":null,\"args\":[]},{\"op\":\"x\",\"value\":null,\"power\":null,\"args\":[]}]}]},\"neutron\":{\"op\":\"add\",\"value\":null,\"power\":null,\"args\":[{\"op\":\"constant\",\"value\":-1.5473044118666357,\"power\":null,\"args\":[]},{\"op\":\"multiply\",\"value\":null,\"power\":null,\"args\":[{\"op\":\"constant\",\"value\":1.424744058084213,\"power\":null,\"args\":[]},{\"op\":\"x\",\"value\":null,\"power\":null,\"args\":[]}]}]},\"proton_imag\":{\"op\":\"constant\",\"value\":0.0,\"power\":null,\"args\":[]},\"neutron_imag\":{\"op\":\"constant\",\"value\":0.012602804456284478,\"power\":null,\"args\":[]}}],\"exchanges\":[],\"halo\":{\"scenario\":\"SHM\",\"rho_GeV_cm3\":0.3,\"v0_kms\":220.0,\"vesc_kms\":544.0,\"vlab_kms\":232.0},\"population\":{\"mode\":\"conditional\",\"incoming_mass_fraction\":1.0,\"total_mass_fraction\":1.0,\"initial_excited_number_fraction\":0.5,\"age_seconds\":0.0,\"lifetime_seconds\":null,\"decay_model\":\"specified_lifetime\"},\"max_degree\":8,\"max_dimension\":8}",
+      "rationale": "Neither the constant-F nor the extra axial-current candidates beat the round-1 winner. Retain that structure and let DE vary mass, splitting and the neutron t coefficient near it under the same hard domain. Preserve the initial point and report finite-budget limitations.",
+      "coordinates": [
+        {
+          "path": "mass_GeV",
+          "lower": 700.0,
+          "upper": 900.0,
+          "scale": "linear"
+        },
+        {
+          "path": "delta_keV",
+          "lower": 342.0,
+          "upper": 352.0,
+          "scale": "linear"
+        },
+        {
+          "path": "blocks.0.neutron.args.1.args.0.value",
+          "lower": 1.38,
+          "upper": 1.48,
+          "scale": "linear"
+        }
+      ],
+      "normalization": "profiled_amplitude"
+    }
+  ]
+}

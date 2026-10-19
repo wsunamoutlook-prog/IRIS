@@ -13,9 +13,11 @@ from .f_grammar import candidate_audit
 from .f_matching import compile_nr,matching_audit
 from .fermion_space import compile_space
 from .unified_schema import SPINS
+from .unitarity_gate import audit as unitarity_audit, enforce, GateFailure
+from .fit_feedback import build_feedback, grid_metadata, VERSION as FEEDBACK_VERSION
 
 
-def audits(family,card):
+def audits(family,card,policy=None):
     if family=='scalar':
         from .scalar_space import matching_check,unitarity_check
         matching=matching_check(card);wave=unitarity_check(card)
@@ -38,6 +40,12 @@ def audits(family,card):
                     raise ValueError('Registered loop cut failed')
                 checks.append(check)
         wave['cut_checks']=checks
+    if policy is not None:
+        # Retain the existing matching/chart and registered loop checks. The
+        # shared gate replaces the normalization envelope, not those checks.
+        extended=unitarity_audit(card,family,policy)
+        extended['cut_checks']=wave.get('cut_checks',[])
+        wave=extended
     return matching,wave
 
 
@@ -54,6 +62,8 @@ class UnifiedEvaluator:
     def __init__(self,root,config,ledger):
         self.root=Path(root);self.config=config;self.ledger=ledger
         self.exp=FrozenExperiment(root);self.forwards={};self.null=None
+        with np.load(self.root/'benchmarks/amplitude_campaign_20261011/moment_baseline.npz') as z:
+            self.feedback_grid=grid_metadata(z['x_edges'],z['y_edges'])
         with np.load(self.root/'benchmarks/f_de_metadata_verified_20261013/candidate_01/signal.npz') as z:
             self.dummy=LogTensor.from_coefficients(z['coefficients'],2)
         kernel=json.loads((self.root/'benchmarks/f_signal_kernels_20261013/manifest.json').read_text())
@@ -62,6 +72,8 @@ class UnifiedEvaluator:
             spec_data_source_hash=self.exp.spec.data_source_hash,kernel_hash=digest(kernel),nuclear_manifest_hash=digest(nuclear),event_hash=self.exp.event_hash,
             background_hash=self.exp.background_hash,background_scenario=config.background,
             auxiliary_and_template_hash=digest(dict(manifests=self.exp.manifests,spec=self.exp.spec.model_dump(mode='json'),cfg=self.exp.cfg)),
+            unitarity_policy=config.unitarity.model_dump(mode='json'),
+            feedback_version=FEEDBACK_VERSION,
             inference_tier='approximate_recast',official_reproduction=False,global_pvalue=None,
             background_scope='latest EC measurement/efficiency bank + tagged neutron constraint + DUNE atmospheric template; no invented tail broadening')
     def load_forward(self):
@@ -88,27 +100,50 @@ class UnifiedEvaluator:
             self.null=self.profile(engine,{'signal_strength':0.},warm,'shared_null')
         return self.null
     def evaluate(self,item,card):
-        identity=dict(family=item.family,card=card.identity,normalization=item.normalization)
-        result=self.ledger.perform('physics',identity,lambda:self._evaluate(item,card))
+        identity=dict(family=item.family,card=card.identity,normalization=item.normalization,
+            unitarity_policy=self.config.unitarity.model_dump(mode='json'),feedback_version=FEEDBACK_VERSION)
+        def calculate():
+            try:return self._evaluate(item,card)
+            except GateFailure as e:
+                return dict(status=e.status,failure_class=e.status,failure=e.feedback,reason=str(e),reward=None,q=None,
+                    card=card.model_dump(mode='json'),family=item.family,spin=SPINS[item.family],optimizer_action='reject_parameter_point')
+            except NotImplementedError as e:
+                return dict(status='unsupported_physics',failure_class='unsupported_physics',reward=None,q=None,reason=str(e),
+                    failure=dict(stage='physics',code='unsupported_physics',reason=str(e)),card=card.model_dump(mode='json'),family=item.family)
+            except (ArithmeticError,np.linalg.LinAlgError) as e:
+                return dict(status='numerical_unresolved',failure_class='numerical_unresolved',reward=None,q=None,reason=str(e),
+                    failure=dict(stage='physics_or_profile',code='numerical_unresolved',reason=str(e)),card=card.model_dump(mode='json'),family=item.family)
+            except ValueError as e:
+                # An untyped domain/schema/physics exception is NOT evidence of
+                # physical exclusion. Known resolved violations use GateFailure.
+                return dict(status='unsupported_physics',failure_class='unsupported_physics',reward=None,q=None,reason=str(e),
+                    failure=dict(stage='physics',code='unclassified_domain_error',reason=str(e)),card=card.model_dump(mode='json'),family=item.family)
+        result=self.ledger.perform('physics',identity,calculate)
         if result['status']!='returned':
             return dict(status='unresolved',reward=None,q=None,reason=result.get('reason',result['error_type']),card=card.model_dump(mode='json'),family=item.family)
         row=dict(result['value']);cost=complexity(item);row['complexity']=cost
         row['reward']=row['q']-self.config.complexity_weight*cost['score'] if row['status']=='scored' else None
+        if 'fit_feedback' in row:
+            feedback=row.pop('fit_feedback')
+            row['fit_feedback_summary']=feedback['summary']
+            row['fit_feedback_ref']=dict(path=str(self.ledger.result_path('physics',digest(identity)).relative_to(self.ledger.out)),hash=digest(feedback))
         return row
+    def feedback(self,engine,null,fit):
+        return build_feedback(engine,null['evaluation'],fit['evaluation'],self.feedback_grid)
     def _evaluate(self,item,card):
         population=population_audit(card)
         common=dict(card=card.model_dump(mode='json'),family=item.family,spin=SPINS[item.family],population=population,normalization=item.normalization)
         if population['status'] in ('below_float_range','exact_zero_population'):
             return dict(common,status='population_unavailable',q=None,reward=None,
                 reason='No representable incoming flux under declared population; preserve log survival. No compensating fit normalization or physical exclusion.')
-        matching,wave=audits(item.family,card)
+        matching,wave=audits(item.family,card,self.config.unitarity)
+        fixed=item.normalization=='fixed_particle'
+        if fixed:enforce(wave,1.,self.config.unitarity)
         null=self.ensure_null();self.load_forward()
         tensor,audit,_=self.forwards[item.family](card)
         count=audit['reference_selected_count'];bound=wave['largest']
         if count<=0 or not math.isfinite(count):raise ArithmeticError('Unresolved selected count')
         cap=count*(.5/bound)**2 if bound else 1e100
-        fixed=item.normalization=='fixed_particle'
-        if fixed and bound>.5:raise ValueError('Fixed particle violates tested finite-energy partial-wave bound')
         upper=max(count*1.001,1.) if fixed else min(100.,cap)
         if not math.isfinite(upper) or upper<=0:raise ArithmeticError('Invalid signal bound')
         engine=self.exp.make(tensor,self.config.background);engine.upper[engine.index['signal_strength']]=upper
@@ -116,10 +151,21 @@ class UnifiedEvaluator:
         warm=dict(null['evaluation']['parameters'],signal_strength=count if fixed else min(.8,upper))
         fit=self.profile(engine,{'signal_strength':count} if fixed else None,warm,card.identity)
         selected=fit['evaluation']['parameters']['signal_strength'];factor=1. if fixed else math.sqrt(selected/count)
-        if bound*factor>.5*(1+1e-10):raise ArithmeticError('Fitted amplitude violates tested bound')
+        gate=enforce(wave,factor,self.config.unitarity)
         q=2*(null['evaluation']['nll']-fit['evaluation']['nll'])
+        try:feedback=self.feedback(engine,null,fit)
+        except (ValueError,ArithmeticError) as e:
+            return dict(common,status='numerical_unresolved',reward=None,q=None,
+                reason=str(e),failure_class='numerical_unresolved',
+                failure=dict(stage='fit_feedback',code='likelihood_reconstruction_failed',reason=str(e)),
+                optimizer_action='inspect_diagnostics_not_physical_exclusion')
         return dict(common,status='scored',q=q,reward=None,selected_signal_count=selected,amplitude_scale=factor,
+            fit_feedback=feedback,
             reference_selected_count=count,matching=matching,unitarity=wave,forward=audit,
             fitted_partial_wave=bound*factor,fit=dict(nll=fit['evaluation']['nll'],parameters=fit['evaluation']['parameters'],converged=fit['converged']),
+            unitarity_summary=gate,normalization_cap=dict(selected_count=cap,profile_upper=upper,
+                active=(not fixed and cap<=100 and selected>=cap*(1-1e-6)),
+                maximum_amplitude_scale=.5/bound if bound else None,
+                meaning='Hard feasible interval, not a penalty or repair of fixed-particle normalization'),
             global_pvalue=None,local_pvalue=None,inference_tier='approximate_recast',full_s_matrix_certificate=False,
             profile_limit_active=selected>=upper*(1-1e-6))

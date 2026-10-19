@@ -15,6 +15,13 @@ def project_root():
     return Path(__file__).resolve().parents[2]
 
 
+def load_config_file(path):
+    path=Path(path)
+    # YAML 1.1 reads JSON numbers such as 1e-10 as strings. Preserve JSON
+    # numeric types, including hard-gate tolerances, for JSON configurations.
+    return json.loads(path.read_text()) if path.suffix.lower()=='.json' else yaml.safe_load(path.read_text())
+
+
 def validate(root, config_path):
     from .search import source_fingerprint
     cfg=yaml.safe_load(Path(config_path).read_text())
@@ -61,6 +68,7 @@ def main(argv=None):
     q=sub.add_parser("unified-agent");q.add_argument("--config",required=True);q.add_argument("--output",required=True)
     q.add_argument("--resume",action="store_true");q.add_argument("--proposal",default=None)
     q.add_argument("--allow-live-api",action="store_true");q.add_argument("--pause-after-round",action="store_true")
+    q=sub.add_parser("unified-preflight");q.add_argument("--config",required=True)
     q=sub.add_parser("amplitude-f-agent");q.add_argument("--config",required=True);q.add_argument("--output",required=True)
     q.add_argument("--resume",action="store_true");q.add_argument("--proposal",default=None)
     q=sub.add_parser("lz-fermi-joint");q.add_argument("--config",required=True);q.add_argument("--output",required=True)
@@ -92,10 +100,16 @@ def main(argv=None):
                 proposal_path=args.proposal,allow_live=args.allow_live_api)
             print(json.dumps(result,indent=2,allow_nan=False))
             return 0 if result['status'] in ('completed','awaiting_assistant_proposal') else 2
+        elif args.command=="unified-preflight":
+            from .unified_schema import UnifiedConfig
+            from .unified_preflight import preflight
+            result=preflight(root,UnifiedConfig.model_validate(load_config_file(args.config)))
+            print(json.dumps(result,indent=2,allow_nan=False))
+            return 0 if result['status']=='ready_for_declared_offline_checks' else 2
         elif args.command=="unified-agent":
             from .unified_schema import UnifiedConfig
             from .unified_agent import run
-            cfg=UnifiedConfig.model_validate(yaml.safe_load(Path(args.config).read_text()))
+            cfg=UnifiedConfig.model_validate(load_config_file(args.config))
             result=run(root,cfg,Path(args.output).resolve(),resume=args.resume,proposal_path=args.proposal,
                 allow_live=args.allow_live_api,pause_after_round=args.pause_after_round)
             print(json.dumps({k:v for k,v in result.items() if k not in ('memory','contract')},indent=2,allow_nan=False))

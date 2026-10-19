@@ -199,6 +199,7 @@ def test_profiled_and_fixed_normalization_have_distinct_scores():
         called.append(fixed)
         return dict(converged=True,evaluation=dict(nll=8. if fixed is None else 11.,parameters=dict(signal_strength=1. if fixed is None else fixed['signal_strength'])))
     e.profile=profile
+    e.feedback=lambda *args: {}  # This fixture tests normalization, not bin diagnostics.
     item=card()
     with patch('dm_discovery.unified_evaluator.audits',return_value=({},dict(largest=.1))):
         a=e._evaluate(item,item.card())

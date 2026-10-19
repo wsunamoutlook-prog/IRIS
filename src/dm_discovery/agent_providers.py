@@ -89,8 +89,8 @@ class ProviderConfig(Strict):
     key_env: str = Field(default='OPENAI_API_KEY',pattern=r'^[A-Z][A-Z0-9_]{0,63}$')
     max_api_calls: int = Field(default=0,ge=0,le=20,strict=True)
     max_output_tokens: int = Field(default=1800,ge=256,le=8192,strict=True)
-    max_context_bytes: int = Field(default=50000,ge=2000,le=100000,strict=True)
-    timeout_seconds: int = Field(default=45,ge=1,le=60,strict=True)
+    max_context_bytes: int = Field(default=50000,ge=2000,le=300000,strict=True)
+    timeout_seconds: int = Field(default=45,ge=1,le=300,strict=True)
 
     @model_validator(mode='after')
     def declaration(self):
@@ -102,7 +102,7 @@ class ProviderConfig(Strict):
         return self
 
 
-def strict_json(text):
+def strict_json(text, *, max_bytes=65536):
     """Reject duplicate keys and non-JSON numbers before schema validation."""
     def pairs(items):
         d={}
@@ -111,7 +111,7 @@ def strict_json(text):
             d[k]=v
         return d
     def invalid(_):raise ValueError('Nonfinite JSON number')
-    if not isinstance(text,str) or len(text.encode())>65536:
+    if not isinstance(text,str) or len(text.encode())>max_bytes:
         raise ValueError('Proposal must be bounded JSON text')
     return json.loads(text,object_pairs_hook=pairs,parse_constant=invalid)
 
@@ -187,7 +187,7 @@ def http_transport(payload,key,timeout):
     with build_opener(_NoRedirect).open(request,timeout=timeout) as r:
         raw=r.read(1048577)
     if len(raw)>1048576:raise ValueError('API response too large')
-    return strict_json(raw.decode())
+    return strict_json(raw.decode(),max_bytes=1048576)
 
 
 class OpenAIResponsesProvider:

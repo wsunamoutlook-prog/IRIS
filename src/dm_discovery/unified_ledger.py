@@ -79,14 +79,20 @@ class WorkLedger:
             if pair[0]=='provider':replies.append(r)
             if pair[0]=='profile' and r['status']=='returned':profiles.append(r['value'])
         live=self.config.provider.kind=='openai_responses'
-        ok=sum(r['status']=='returned' for r in replies)
+        ok=sum(r['status']=='returned' and not r['value'].get('provider_failure') for r in replies)
+        received=sum(r['status']=='returned' and r['value'].get('response_received',False) for r in replies)
+        attempted=sum(r['status']=='returned' and r['value'].get('transport_attempted',False) for r in replies)
+        provider_failures=sum(r['status']!='returned' or bool(r['value'].get('provider_failure')) for r in replies)
         usage=[r['value'].get('usage') or {} for r in replies if r['status']=='returned']
         return dict(reserved=counts,completed=len(self.completed),unresolved=len(self.reserved)-len(self.completed),
             mock_calls=counts['provider'] if self.config.provider.kind=='mock' else 0,
             assistant_calls=counts['provider'] if self.config.provider.kind=='assistant_file' else 0,
             reserved_api_calls=counts['provider'] if live else 0,
             successful_api_responses=ok if live else 0,
-            real_api_calls=(ok if ok==counts['provider'] else None) if live else 0,
+            received_api_responses=received if live else 0,transport_attempts=attempted if live else 0,
+            provider_failures=provider_failures,
+            real_api_calls=(received if received==counts['provider'] else None) if live else 0,
+            usage_incomplete=live and (len(usage)!=counts['provider'] or any(not {'input_tokens','output_tokens','total_tokens'}<=set(u) for u in usage)),
             reported_tokens={k:sum(u.get(k,0) for u in usage) for k in ('input_tokens','output_tokens','total_tokens')},
             reserved_output_tokens=sum(v['units'] for (k,_),v in self.reserved.items() if k=='provider') if live else 0,
             reserved_profile_evaluations=sum(v['units'] for (k,_),v in self.reserved.items() if k=='profile'),
