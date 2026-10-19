@@ -18,6 +18,11 @@ def _small_failure(row):
 
 def _small_entry(row, *, keep_card=True):
     out=copy.deepcopy(row)
+    if not keep_card and 'optimization_feedback' in out:
+        feedback=out['optimization_feedback']
+        feedback.pop('coordinates',None)
+        feedback.pop('progress',None)
+        feedback['details_omitted']=True
     if out.get('best'):
         # Population audit and amplitude are stored in the complete artifact.
         out['best'].pop('population',None)

@@ -15,6 +15,7 @@ from .fermion_space import compile_space
 from .unified_schema import SPINS
 from .unitarity_gate import audit as unitarity_audit, enforce, GateFailure
 from .fit_feedback import build_feedback, grid_metadata, VERSION as FEEDBACK_VERSION
+from .splitting_domain import kinematic_screen, splitting_search_policy
 
 
 def audits(family,card,policy=None):
@@ -74,6 +75,7 @@ class UnifiedEvaluator:
             auxiliary_and_template_hash=digest(dict(manifests=self.exp.manifests,spec=self.exp.spec.model_dump(mode='json'),cfg=self.exp.cfg)),
             unitarity_policy=config.unitarity.model_dump(mode='json'),
             feedback_version=FEEDBACK_VERSION,
+            splitting_search=splitting_search_policy(),
             inference_tier='approximate_recast',official_reproduction=False,global_pvalue=None,
             background_scope='latest EC measurement/efficiency bank + tagged neutron constraint + DUNE atmospheric template; no invented tail broadening')
     def load_forward(self):
@@ -101,7 +103,8 @@ class UnifiedEvaluator:
         return self.null
     def evaluate(self,item,card):
         identity=dict(family=item.family,card=card.identity,normalization=item.normalization,
-            unitarity_policy=self.config.unitarity.model_dump(mode='json'),feedback_version=FEEDBACK_VERSION)
+            unitarity_policy=self.config.unitarity.model_dump(mode='json'),feedback_version=FEEDBACK_VERSION,
+            splitting_search=splitting_search_policy())
         def calculate():
             try:return self._evaluate(item,card)
             except GateFailure as e:
@@ -131,8 +134,14 @@ class UnifiedEvaluator:
     def feedback(self,engine,null,fit):
         return build_feedback(engine,null['evaluation'],fit['evaluation'],self.feedback_grid)
     def _evaluate(self,item,card):
+        kinematics=kinematic_screen(card)
+        if kinematics['status']!='passed_necessary_screen':
+            return dict(status='unsupported_physics',failure_class='unsupported_physics',q=None,reward=None,
+                card=card.model_dump(mode='json'),family=item.family,spin=SPINS[item.family],
+                reason=kinematics['reason'],failure=dict(stage='kinematic_screen',code=kinematics['code'],witness=kinematics),
+                optimizer_action='Retain as unsupported; select a covered point or extend validated physics/response. Not a physical exclusion.')
         population=population_audit(card)
-        common=dict(card=card.model_dump(mode='json'),family=item.family,spin=SPINS[item.family],population=population,normalization=item.normalization)
+        common=dict(card=card.model_dump(mode='json'),family=item.family,spin=SPINS[item.family],population=population,normalization=item.normalization,kinematics=kinematics)
         if population['status'] in ('below_float_range','exact_zero_population'):
             return dict(common,status='population_unavailable',q=None,reward=None,
                 reason='No representable incoming flux under declared population; preserve log survival. No compensating fit normalization or physical exclusion.')

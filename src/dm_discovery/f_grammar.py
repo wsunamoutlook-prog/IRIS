@@ -11,6 +11,8 @@ from types import SimpleNamespace
 import numpy as np
 from pydantic import Field, model_validator
 from .incoming_population import IncomingPopulation
+from .mass_domain import MASS_MIN_GEV, MASS_MAX_GEV
+from .splitting_domain import DELTA_MIN_KEV, DELTA_MAX_KEV
 from .schemas import Strict, Halo, digest
 from .amplitude_space import ContactTerm, ContactSpec, ElasticPoint, chart, regular_term, ScalarPole
 from .analytic_chart import analytic_f
@@ -112,8 +114,8 @@ class Exchange(Strict):
 
 class FCandidate(Strict):
     name: str=Field(pattern=r'^[A-Za-z][A-Za-z0-9_-]{0,79}$')
-    mass_GeV: float=Field(default=1000,ge=50,le=5000)
-    delta_keV: float=Field(default=0,ge=-400,le=400)
+    mass_GeV: float=Field(default=1000,ge=MASS_MIN_GEV,le=MASS_MAX_GEV)
+    delta_keV: float=Field(default=0,ge=DELTA_MIN_KEV,le=DELTA_MAX_KEV)
     species: Literal['Dirac','Majorana','MajoranaTransition']='Dirac'
     reference_GeV: float=Field(default=1.,gt=0)
     coefficient_GeV_minus2: float=Field(default=1e-8,gt=0,le=1.)
@@ -124,6 +126,7 @@ class FCandidate(Strict):
     max_degree: int=Field(default=8,ge=0,le=16,strict=True)
     @model_validator(mode='after')
     def valid(self):
+        if self.mass_GeV+self.delta_keV*1e-6 <= 0:raise ValueError('Outgoing mass must be positive')
         if not self.blocks and not self.exchanges:raise ValueError('Empty candidate')
         if any(max(b.proton.degree,b.neutron.degree)>self.max_degree for b in self.blocks):raise ValueError('Run degree budget exceeded')
         if self.species=='Majorana' and (self.delta_keV or self.exchanges or any(b.direction is not None or b.proton.uses_s or b.neutron.uses_s for b in self.blocks)):

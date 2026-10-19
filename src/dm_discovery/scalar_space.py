@@ -10,6 +10,8 @@ from typing import Literal
 import numpy as np
 from pydantic import Field, model_validator
 from .incoming_population import IncomingPopulation
+from .mass_domain import MASS_MIN_GEV, MASS_MAX_GEV
+from .splitting_domain import DELTA_MIN_KEV, DELTA_MAX_KEV
 from .schemas import Strict, Halo, digest
 from .amplitude_space import GAMMA,G5,METRIC,EPSILON,spinors,current,SIGMA
 from .spin_zero import scalar_chart,project_scalar,scalar_helicity,wigner_half
@@ -156,8 +158,8 @@ def scalar_exchange_blocks(exchanges,point,n,reference,*,inverse=False,tree=Fals
 class ScalarSpace(Strict):
     name: str
     species: Literal['complex_elastic','real_elastic','complex_transition','real_transition']='complex_elastic'
-    mass_GeV: float=Field(ge=50,le=5000)
-    delta_keV: float=Field(ge=-400,le=400,default=0.)
+    mass_GeV: float=Field(ge=MASS_MIN_GEV,le=MASS_MAX_GEV)
+    delta_keV: float=Field(ge=DELTA_MIN_KEV,le=DELTA_MAX_KEV,default=0.)
     reference_GeV: float=Field(gt=0,default=.25)
     coefficient_GeV_minus2: float=Field(gt=0,default=1e-6)
     max_dimension: int=Field(ge=5,le=12,default=8,strict=True)
@@ -167,6 +169,7 @@ class ScalarSpace(Strict):
     population: IncomingPopulation=Field(default_factory=IncomingPopulation)
     @model_validator(mode='after')
     def valid(self):
+        if self.mass_GeV+self.delta_keV*1e-6 <= 0:raise ValueError('Outgoing mass must be positive')
         if not self.terms and not self.exchanges:raise ValueError('Empty scalar amplitude')
         if self.species.endswith('_elastic') and self.delta_keV:raise ValueError('Diagonal scalar requires delta=0')
         for term in self.terms:

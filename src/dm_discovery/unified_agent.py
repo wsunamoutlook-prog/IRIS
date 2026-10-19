@@ -22,6 +22,7 @@ from .unified_provider import grammar,make_provider,GRAMMAR_VERSION
 from .unified_context import bounded_context
 from .fit_feedback import latest_feedback,check_feedback_budget
 from .unified_evaluator import UnifiedEvaluator
+from .optimization_feedback import summarize as optimization_summary
 from . import EVALUATOR_VERSION
 
 
@@ -72,16 +73,19 @@ def optimize(item,config,ledger,evaluator,round_index):
         # An optimizer sentinel is never saved as a physical score/reward.
         return -row['reward'] if row.get('status')=='scored' and row.get('reward') is not None else 1e100
     success=False
+    solver=dict(success=False,generations=0,evaluations=0,message='Fixed point; DE not run')
     if bounds:
         rng=np.random.default_rng(config.seed+round_index*100+int(item.identity[:8],16))
         bb=np.asarray(bounds);pop=rng.uniform(bb[:,0],bb[:,1],size=(config.de_population,len(bounds)));pop[0]=initial
         de=differential_evolution(objective,bounds,init=pop,rng=rng,maxiter=config.de_generations,polish=False,tol=0,atol=0,workers=1,updating='immediate')
         success=bool(de.success)
+        solver=dict(success=success,generations=int(de.nit),evaluations=int(de.nfev),message=str(de.message))
     else:objective([])
     valid=[r for r in rows if r.get('status')=='scored' and r.get('reward') is not None]
     best=max(valid,key=lambda r:r['reward']) if valid else None
     return dict(candidate_id=item.id,proposal=item.model_dump(mode='json'),evaluations=len(rows),scored=len(valid),
         best=compact(best) if best else None,best_coordinates=best['x'] if best else None,DE_converged=success,global_optimum_certified=False,
+        optimization_feedback=optimization_summary(item,rows,best,config,solver),
         outcome_counts=dict(Counter(r['status'] for r in rows)),
         failures=[compact(r) for r in rows if r.get('status')!='scored' or r.get('reward') is None],point_hashes=[digest(r) for r in rows])
 
@@ -131,6 +135,7 @@ def build_graph(config,ledger,evaluator,provider,out):
         return dict(results=s['results']+[result],candidate_index=s['candidate_index']+1)
     def remember(s):
         entries=[dict(round=s['round'],candidate_id=r['candidate_id'],family=r['proposal']['family'],best=r['best'],evaluations=r['evaluations'],
+            optimization_feedback=r['optimization_feedback'],
             failures=failure_memory(r['failures']),outcome_counts=r['outcome_counts']) for r in s['results']]
         if s['validation_error']:
             entry=dict(round=s['round'],best=None,validation_error=s['validation_error'])
@@ -180,7 +185,11 @@ def _run(root,config,out,*,resume=False,proposal_path=None,allow_live=False,paus
         # Checkpoints contain plain JSON state only, not imported Python objects.
         saver=SqliteSaver(conn,serde=JsonPlusSerializer(allowed_msgpack_modules=[]))
         app=graph.compile(checkpointer=saver)
-        options=dict(configurable={'thread_id':config.analysis_id},recursion_limit=500)
+        # Each round has context/propose/validate/remember/advance plus at most
+        # candidates_per_round evaluate nodes. The former constant 500 stopped
+        # otherwise valid long campaigns before their declared budgets.
+        options=dict(configurable={'thread_id':config.analysis_id},
+            recursion_limit=max(500,config.max_rounds*(6+config.candidates_per_round)+10))
         before=app.get_state(options)
         if resume and before.values:
             inp=Command(resume=True) if any(t.interrupts for t in before.tasks) else None

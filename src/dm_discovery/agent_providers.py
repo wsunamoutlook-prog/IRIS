@@ -87,10 +87,12 @@ class ProviderConfig(Strict):
     kind: Literal['mock','assistant_file','openai_responses'] = 'mock'
     model: str | None = Field(default=None,min_length=1,max_length=100)
     key_env: str = Field(default='OPENAI_API_KEY',pattern=r'^[A-Z][A-Z0-9_]{0,63}$')
-    max_api_calls: int = Field(default=0,ge=0,le=20,strict=True)
+    max_api_calls: int = Field(default=0,ge=0,le=500,strict=True)
     max_output_tokens: int = Field(default=1800,ge=256,le=8192,strict=True)
     max_context_bytes: int = Field(default=50000,ge=2000,le=300000,strict=True)
     timeout_seconds: int = Field(default=45,ge=1,le=300,strict=True)
+    reasoning_effort: Literal['low','medium','high','xhigh','max'] | None = None
+    service_tier: Literal['default'] | None = None
 
     @model_validator(mode='after')
     def declaration(self):

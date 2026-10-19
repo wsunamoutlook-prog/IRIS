@@ -1,6 +1,6 @@
 % !TEX program = pdflatex
 % Overleaf: main document = main.tex; compiler = pdfLaTeX.
-% Technical note revision: October 17, 2026; compile with pdfLaTeX + BibTeX.
+% Technical note revision: October 19, 2026; parameter-contract audit; pdfLaTeX + BibTeX.
 % Self-contained text and tables; no external .tex files, scripts or shell escape.
 % The original bibliography filename is preserved. Six cited references added; bibliography filename unchanged.
 \documentclass[11pt]{article}
@@ -35,7 +35,7 @@
 \title{AImplitude for Dark Matter Search}
 \author{Wenrong Sun}
 % Author list and affiliations are intentionally left for author confirmation.
-\date{Technical working note --- October 17, 2026}
+\date{Technical working note --- October 19, 2026}
 \maketitle
 \begin{abstract}
 This working note specifies an amplitude-first search for massive spin-0,
@@ -45,11 +45,14 @@ is the full spin-resolved amplitude $\M_N=\sum_aF_a^N\A_a$, with respectively
 from a finite local construction grammar, its correlated coefficient
 functions, and the smaller space presently connected to nuclear predictions.
 Contact, physical-pole and constrained loop sectors are retained, with
-explicit implementation limits. We document the 0.17.0 three-spin search,
+explicit implementation limits. We retain the historical 0.17.0 three-spin search,
 its actual coefficient priors, inverse/species and partial-wave checks,
 leading nuclear matching, fixed conditional LZ likelihood, and numerical
-validation. Historical campaigns and their amplitude tables are preserved
-separately. An independently constructed spin-1 amplitude reproduces a
+validation. A separate October 19 audit specifies the parameter domains,
+normalization, population assumptions and hard feasibility checks of the
+0.21.1 unified API configuration. It does not relabel historical fits as
+results of that configuration. Historical campaigns and their amplitude
+tables are preserved separately. An independently constructed spin-1 amplitude reproduces a
 leading spin-$1/2$ detector template within the retained response model;
 this is an explicit identifiability limitation, not equal sensitivity to
 every interaction or a measurement of dark-matter spin. The likelihood
@@ -58,13 +61,15 @@ This is a methods and evidence note, not a claim of a UV completion,
 exhaustive theory coverage, autonomous AI superiority, or particle discovery.
 \end{abstract}
 \begin{center}\small
-Reading guide: Sec.~\ref{sec:Fproposal} collects the general coefficient
+Reading guide: Sec.~\ref{sec:parametercontract} specifies the current parameter
+domains and who chooses or fits each quantity. Sec.~\ref{sec:Fproposal}
+collects the general coefficient
 formula, symbol definitions and the actual searched specialization in one
 place; Sec.~\ref{sec:vectorgrammar} supplies the vector construction;
-Secs.~\ref{sec:threepolicy}--\ref{sec:threeresults} specify the current
+Secs.~\ref{sec:threepolicy}--\ref{sec:threeresults} specify the October 17
 search, results, checks and missing inputs. Section~\ref{sec:degeneracy}
 explains the cross-spin comparison and related literature. Every retained
-current amplitude and its coefficient polynomial is tabulated in
+October 17 amplitude and its coefficient polynomial is tabulated in
 Appendix~\ref{app:threecards}. Sections~\ref{sec:currentpolicy}--\ref{sec:currentresults}
 and \ref{sec:results} retain the October 16 and October 13 records.
 \end{center}
@@ -125,7 +130,9 @@ exhaustive structural search.
 The note develops the amplitude language in Sec.~\ref{sec:space}, its
 consistency and nuclear interfaces in Secs.~\ref{sec:consistency}
 and \ref{sec:forward}, and the conditional LZ analysis in
-Sec.~\ref{sec:likelihood}. Sections~\ref{sec:threepolicy}--\ref{sec:degeneracy} describe the current
+Sec.~\ref{sec:likelihood}. Section~\ref{sec:parametercontract} first separates
+the current search contract from historical settings.
+Sections~\ref{sec:threepolicy}--\ref{sec:degeneracy} describe the October 17
 three-spin calculation and its interpretation. The subsequent dated sections
 preserve earlier searches and their numerical evidence. Detailed coordinate
 identities, an illustrative loop construction, and reproducibility information
@@ -139,14 +146,405 @@ support, coefficient expressions, and bounded parameter domains. DE updates
 continuous coordinates; the deterministic evaluator supplies all physical
 predictions and scores. The upper inner feedback updates numerical parameters; the lower return
 path updates structural proposals using verified results and explicit failures.
-Partial-wave and independent folding checks are applied to finalists before
-their scores enter verified memory. Missing inputs retain an unscored status. The diagram describes the proposal/evaluation architecture; the latest
-DE search varies only the stated contact subset and uses LZ only; separate
-real-species, pole/bubble and counterpart controls are identified explicitly. The color scheme follows the organizational convention of
-Ref.~\cite{CosmoAgentDraft}; no Lagrangian generation or LangGraph stage is
-assumed in this implementation.}
+The October 17 pilot deferred full partial-wave checks to finalists; the
+current unified evaluator applies the hard finite-domain gate to each
+evaluated parameter point. Missing inputs retain an unscored status.
+This diagram illustrates the proposal/evaluation architecture, not a
+complete list of current parameter domains or available exchange blocks;
+those are specified in Sec.~\ref{sec:parametercontract}. The current
+LangGraph runner orchestrates proposals, validation, DE and saved feedback;
+it does not replace a physics calculation. The color scheme follows
+Ref.~\cite{CosmoAgentDraft}; no Lagrangian generation is required.}
 \label{fig:workflow}
 \end{figure*}
+
+
+\clearpage
+\section{Current parameter domains and ownership (October 19)}
+\label{sec:parametercontract}
+This section records the locally updated parameter policy, evaluator
+\texttt{deterministic-evaluator-0.21.3}. The paused campaign
+\texttt{unified-live500-sol61-20261018} retains its original
+\texttt{0.21.1} source, $50$--$5000$ GeV mass domain and saved results;
+it has not been resumed or migrated. Other budgets below are those of that
+declared configuration. The mass/splitting-policy update supersedes historical uses of
+``current'' for \emph{search settings}, not their saved results. In
+particular, the October 17 $500$--$5000$ GeV, affine-$x$, $[-1,1]$
+coefficient scan is not the present API search. This audit does not assert
+that 500 proposals have completed, that the search has converged, or that
+old fits have passed the newer gate.
+
+Four different restrictions must be kept separate: the native amplitude
+schema's domain, the campaign's complexity budget, the bounded intervals
+chosen for one proposal, and the subset that passes physical and numerical
+checks. A value inside a parameter box is not automatically a scorable
+amplitude. The search remains conditional on the frozen LZ inputs;
+\texttt{inference\_tier=approximate\_recast} and
+\texttt{global\_pvalue=null}.
+
+\subsection{Masses, spins, channels and the incident velocity distribution}
+\begin{longtable}{@{}p{.20\textwidth}p{.29\textwidth}p{.45\textwidth}@{}}
+\caption{Current kinematic and halo contract. Bounds are implementation or
+search choices unless explicitly identified as physical conditions.}\label{tab:currentkinematics}\\
+\toprule Quantity & Domain or value & Ownership and interpretation\\\midrule
+\endfirsthead
+\toprule Quantity & Domain or value & Ownership and interpretation\\\midrule
+\endhead
+\bottomrule\endfoot
+Dark spin $j_\chi$ & $0,1/2,1$ & Agent selects a discrete single-species hypothesis. The mixed search has no enforced quota per spin. It does not sum three DM populations.\\
+Incoming mass $m_a$ & $1\le m_a/\GeV\le10^5$ & For new proposals, DE uses $x_m=\log_{10}(m_a/\GeV)\in[0,5]$, or a declared subinterval. Fixed-mass controls omit this coordinate. The $100$ TeV ceiling is a search choice, not thermal-relic certification; a boundary optimum is not a mass measurement.\\
+Splitting $\delta=m_b-m_a$ & $-200000\le\delta/\keV\le1000$ & Candidate envelope: $[-200\,\mathrm{MeV},+1\,\mathrm{MeV}]$. Elastic, endothermic and exothermic branches are selected separately. Nonzero branches may use zero as an interval endpoint, but do not evaluate the zero point as a transition. The full envelope is not certified for NR scoring.\\
+Outgoing mass $m_b$ & $m_a+10^{-6}\delta_{\keV}\,\GeV$ & Derived, not another independent mass coordinate. A splitting changes the dark state, not the xenon nuclear level.\\
+Target $N$, $m_N$ & $N=p,n$; $m_N=0.93891875434\,\GeV$ & Fixed common nucleon mass in the spin/matching conventions. Independent p/n coefficients do not create independent target masses.\\
+Scalar/vector species & Complex or real; elastic or transition labels & Discrete choice with native crossing and inverse-channel restrictions. Availability of a label does not establish complete nuclear coverage. Mass-degenerate transition labels, when allowed, remain distinct from diagonal elastic states.\\
+Fermion species & Dirac; restricted Majorana sectors & Diagonal Majorana contacts use the implemented crossing projection. The registered Majorana-transition family currently permits off-diagonal dark-vector exchange, not every possible Majorana interaction.\\
+Halo density $\rho_{\rm halo}$ & $0.3\,\GeV\,\mathrm{cm}^{-3}$ & Fixed total local DM density. The incoming component is $\rho_a=f_{\rm in}\rho_{\rm halo}$, with population assumptions below.\\
+Halo speeds & $(v_0,v_{\rm esc},v_{\rm lab})=(220,544,232)\,\mathrm{km\,s}^{-1}$ & All fixed across candidates; neither the agent nor DE profiles them in this run.\\
+Incident lab speed $v$ & Distribution support $0\le v\le776\,\mathrm{km\,s}^{-1}$ & Integrated in the rate. There is no independently fitted event-by-event ``initial velocity.'' The lower contributing speed is $v_{\min}(E_R,\delta)$.\\
+\end{longtable}
+
+Explicitly, the fixed Standard Halo Model used in Eq.~\eqref{eq:rate} is
+\begin{align}
+ f_{\rm gal}(\boldsymbol u)&=
+ \frac{e^{-u^2/v_0^2}\,\Theta(v_{\rm esc}-u)}
+ {\mathcal N_{\rm esc}\pi^{3/2}v_0^3},&
+ \mathcal N_{\rm esc}&=\operatorname{erf}z-\frac{2z}{\sqrt\pi}e^{-z^2},
+ \quad z=\frac{v_{\rm esc}}{v_0},\nonumber\\
+ f_{\rm lab}(\boldsymbol v)&=f_{\rm gal}(\boldsymbol v+\boldsymbol v_{\rm lab}),&
+ v_{\rm max}&=v_{\rm esc}+v_{\rm lab}=776\,\mathrm{km\,s}^{-1}.
+ \label{eq:currenthalo}
+\end{align}
+The shift makes the lab distribution anisotropic even though the Galactic
+one is isotropic. Speeds in natural-unit amplitude calculations are divided
+by $c=299792.458\,\mathrm{km\,s}^{-1}$. The scale $v_0$ is not a speed
+cutoff. If $v_{\min}>v_{\rm max}$, that recoil has no halo support under
+this assumption. Annual modulation and halo uncertainty are not profiled.
+
+\subsection{Splitting coordinates, kinematic support and validity}
+The three branches are discrete choices; they are not allocated resources in
+proportion to their interval lengths. An exact-zero elastic or allowed
+mass-degenerate control omits the splitting coordinate. For endothermic
+scattering define, for each xenon isotope of mass $M_T$,
+\begin{align}
+ E_a^{\max}&=\frac{m_a}{\sqrt{1-v_{\max}^2}},\nonumber\\
+ \delta_{T,\max}(m_a)&=
+ \sqrt{m_a^2+M_T^2+2M_TE_a^{\max}}-m_a-M_T,\nonumber\\
+ \delta_+(m_a)&=\min\bigl(\delta_{\rm declared}^+,\,
+                   \max_T\delta_{T,\max}(m_a)\bigr),\nonumber\\
+ \delta(z;m_a)&=\delta_{\rm declared}^-+
+ z\,[\delta_+(m_a)-\delta_{\rm declared}^-],\qquad z\in[0,1].
+ \label{eq:splittingendo}
+\end{align}
+Here velocities are in units of $c$ and all masses and splittings are in
+consistent energy units. The implementation evaluates the threshold through
+its rationalized difference to avoid subtracting large nearby masses.
+Full-envelope endothermic proposals have declared bounds $[0,1000]$ keV;
+nonzero subintervals remain possible. The upper endpoint is recomputed at
+\emph{each trial mass}, even if the proposal lists splitting before mass.
+A closed declared interval is an invalid trial, not a likelihood penalty.
+The threshold is a necessary condition; it does not ensure detectable recoil
+support or finite selected event counts. For the fixed halo, the upper
+endpoint is about $3.324$ keV at $m_a=1$ GeV and $423.48$ keV at
+$m_a=10^5$ GeV. The declared $+1$ MeV ceiling does not override this condition.
+
+For the exothermic branch the optimizer instead uses
+\begin{equation}
+ z_\delta=\operatorname{arsinh}(\delta/\delta_0),\qquad
+ \delta=\delta_0\sinh z_\delta,\qquad \delta_0=1\,\keV,
+ \label{eq:splittingexo}
+\end{equation}
+with full-envelope bounds $[-\operatorname{arsinh}(200000),0]$.
+This is approximately linear for $|\delta|\ll\delta_0$ and logarithmic
+in magnitude for $|\delta|\gg\delta_0$; it imposes no positive minimum
+splitting. The scale $\delta_0$ sets numerical resolution, not a physical
+threshold. Exact zero is evaluated in the separate control, not by silently
+changing a nonzero transition into an elastic card. Uniform initialization
+in this coordinate is an optimization policy, not a Bayesian prior or an
+extra likelihood factor. No branch quota or global optimization guarantee
+follows from it.
+
+Before NR scoring, exact two-body kinematics provide a separate support
+screen. For lab recoil energy $E_R$ and angle $\vartheta$ between the
+incident dark momentum and the nuclear recoil,
+\begin{equation}
+ m_b^2=m_a^2-2(E_a+M_T)E_R
+      +2|\boldsymbol p_a|\sqrt{E_R(E_R+2M_T)}\cos\vartheta.
+ \label{eq:exactrecoilmass}
+\end{equation}
+The exact recoil endpoints are intersected with the frozen $1$--$700$ keV
+true-recoil response window. No overlap returns unsupported status, with
+no score: migration from unmodeled true energies has not been supplied.
+Even with overlap, the present leading-NR evaluator conservatively requires
+\begin{equation}
+ \frac{|\delta|}{\min(m_a,m_b)}\le10^{-3},\qquad
+ v_{b,\rm bound}\le0.1c.
+ \label{eq:expansionscreen}
+\end{equation}
+The final-speed bound follows from $E_b\le E_a(v_{\max})-E_{R,\min}$
+over the isotope/window overlaps. These are implementation screening
+thresholds, not universal error bounds or additional laws of nature.
+Passing them still requires the existing amplitude/NR matching, nuclear,
+population and unitarity checks. Failure requests extended validation and
+does not exclude a physical theory. For example, $m_a=1$ GeV and
+$\delta=-31$ MeV can yield $v_b\simeq0.25c$; widening the parameter box
+does not justify applying the old NR spectrum there. The registered
+Higgsino lifetime window below is unchanged. Historical fits retain their
+original splitting bounds and have not been recomputed under this policy.
+
+\subsection{Which functions and coefficients the agent can choose}
+The general correlated form is Eq.~\eqref{eq:Funified}. In the present
+implementation its contact dressings are finite expressions constructed
+from real constants, $x$, $y$, addition, multiplication and nonnegative
+integer powers. After polynomial collection they have the form
+\begin{equation}
+ h_b^N(x,y)=\sum_{r,\ell\ge0}c^N_{b,r\ell}x^ry^\ell,
+ \qquad \deg h_b^N\le8,
+ \label{eq:currentpoly}
+\end{equation}
+with separate imaginary polynomials only in families/channels that support
+them. This is a budget on the \emph{dressing}, not a proof of locality of
+an arbitrary chart coefficient or a universal operator-dimension cutoff.
+Native dimension and species restrictions may be substantially stronger.
+Each expression has at most 128 syntax-tree nodes. The agent selects
+support, expression topology and integer powers; DE changes approved
+numeric leaves, not the topology. An arbitrary denominator, logarithm,
+exponential or complex function is not admitted as a new primitive.
+Coordinate denominators are fixed by the tensor conversion, and physical
+poles/cuts come only from registered constructions.
+
+\begin{longtable}{@{}p{.20\textwidth}p{.29\textwidth}p{.45\textwidth}@{}}
+\caption{Coefficient domains of the current API interface. ``No universal
+box'' means no common finite magnitude bound beyond finite numbers and the
+subsequent checks; every quantity actually varied by DE still has a finite
+proposal-specific interval.}\label{tab:currentcoefficients}\\
+\toprule Quantity & Native/run restriction & Ownership and caveat\\\midrule
+\endfirsthead
+\toprule Quantity & Native/run restriction & Ownership and caveat\\\midrule
+\endhead
+\bottomrule\endfoot
+Polynomial constants & Finite real values; no universal $[-1,1]$ box & Agent supplies values and bounds for selected leaves. DE optimizes those leaves. Others remain fixed for that proposal. Imaginary parts, where allowed, are separate real coordinates.\\
+Proton/neutron coefficients & Independent unless the chosen construction relates them & There is no compulsory common $r_{np}$. For a particular nonzero coefficient one may define $r_{np}=c^n/c^p$; this ratio is undefined at $c^p=0$ and is not a universal extra parameter.\\
+Reference scale $\Lambda_{\rm ref}$ & Positive, finite; default $0.25$ GeV for scalar/vector and $1$ GeV for fermion families & Specified in the card and fixed during its DE stage; not an approved DE coordinate. It is neither a mediator mass nor an EFT-validity scale. No common finite interval is currently imposed.\\
+Contact reference $C_{\rm ref}$ & Fermion families: $0<C_{\rm ref}\le1\,\GeV^{-2}$, default $10^{-8}\,\GeV^{-2}$. Scalar/vector: positive finite, default $10^{-6}\,\GeV^{-2}$ & Fixed numerical card normalization, not a DE coordinate. Scalar/vector schemas have no common finite upper bound. These reference values are not bounds on the finally profiled coupling.\\
+Scalar local grade $D$ & Integer $5\le D\le12$, default 8 & Native schema allowance, with $d_b+2(r+\ell)\le D$. The live configuration does not force all proposals to $D=8$. Higher allowed grade is not certified complete nuclear coverage.\\
+Fermion-local grade $D$ & Integer $6\le D\le8$, default 8 & $6+d_{\rm derivative}+2\deg h_b\le D$. The separate \texttt{fermion} polynomial/exchange family is degree-budgeted; it does not impose this same local $D\le8$ restriction.\\
+Vector local grade $D$ & Integer $5\le D\le8$, default 8 & Each block and dressing must obey its native grade. Generic dimension-36 spin representation does not imply that all directions are scorable.\\
+Block budgets & Scalar/vector: at most 128 terms; \texttt{fermion}: 64; \texttt{fermion\_local}: 714 & Representation-size ceilings, not independent parameter or theory counts. No universal $K\le3$ restriction. At most 32 numeric leaves are DE coordinates per proposal.\\
+Exchange multiplicity & At most 8; none in \texttt{fermion\_local} & Agent selects registered exchange kinds and channel labels. More general poles/loops remain unsupported even if formally consistent.\\
+Mediator and loop-state masses & Positive finite values in GeV; no universal finite mass window & Agent supplies them, and may give finite DE intervals. $m_a\in[1,10^5]$ GeV is an incoming-DM search bound, not a mediator-mass bound. Physical poles and applicability are checked separately.\\
+Vertex coefficients; loop cubic $\kappa$ & Finite native coefficients; $\kappa\ge0$ in GeV & Optimizable only through approved existing exchange fields. No universal vertex-coupling box or automatic $|g|<\sqrt{4\pi}$ rule. The full amplitude and registered loop checks supply joint restrictions.\\
+\end{longtable}
+
+The default $D=8$ construction documented later and the higher-degree
+\texttt{fermion} search interface are therefore different declarations.
+Likewise, permitting $y$ in an amplitude expression does not guarantee a
+scorable general-$s$ nuclear match. A proposal requiring an unavailable
+current or matching map remains unsupported. No claim of a complete search
+of all functions, all spins' interactions, or all $d\le8$ theories follows
+from these bounds.
+
+For each optimized leaf $\theta_i$, the proposal records
+\begin{equation}
+ \theta_i\in[\theta_i^-,\theta_i^+],\qquad
+ \theta_i^-<\theta_i^+,
+ \quad z_i=\theta_i\ \text{or}\ \log_{10}\theta_i
+ \quad\text{for nonsplitting leaves}.
+ \label{eq:currentbox}
+\end{equation}
+The endpoints are supplied in the leaf's native units. A logarithmic
+coordinate requires $\theta_i^->0$; signed couplings use a linear coordinate.
+For incoming mass the logarithmic choice is mandatory in new unified
+proposals. Splitting uses Eqs.~\eqref{eq:splittingendo} and
+\eqref{eq:splittingexo}. Uniform initialization in $x_m$ gives equal expected initial
+coverage per decade, apart from the fixed seed; adaptive DE does not preserve
+that allocation. No likelihood Jacobian or Bayesian prior is introduced.
+Existing lifetime, matching and detector-response validity domains remain
+independent restrictions: the wider mass box alone does not validate them.
+The supplied initial value must lie inside the interval. Every DE trial is
+revalidated against the native schema and physics gates. Different choices
+of $\Lambda_{\rm ref}$, block scales, or coefficient boxes change the search
+prior and numerical conditioning; they need not change the set of physical
+amplitudes if all related coordinates are transformed consistently. The
+present lack of a universal coefficient/mediator box must be reported; it
+must not be replaced in the note by invented bounds.
+
+\subsection{Normalization: what ``coupling strength'' means here}
+A dimensionless shape coefficient, $C_{\rm ref}$, a vertex coupling and the
+fitted common amplitude scale are different quantities. For the generic
+\texttt{profiled\_amplitude} mode, let $S_{\rm ref}>0$ be the predicted
+selected science-sample signal count for the complete reference card,
+including its declared incoming population. The fit uses
+\begin{align}
+ \M_{\rm fit}&=\alpha\M_{\rm ref},&
+ S&=\alpha^2S_{\rm ref},&\alpha&=\sqrt{S/S_{\rm ref}},\nonumber\\
+ 0\le S&\le\min\left(100,\frac{S_{\rm ref}}{4a_*^2}\right),
+ && a_*\alpha\le\frac12.
+ \label{eq:currentstrength}
+\end{align}
+Here $a_*$ is the largest tested Born partial-wave eigenvalue magnitude
+of the reference amplitude. The unitarity term is absent if $a_*=0$;
+zero or unresolved $S_{\rm ref}$ is not made scorable by an infinite
+rescaling. The cap of 100 selected events is a computational search bound,
+not an experimental confidence limit. Boundary fits require a separate
+range-sensitivity study.
+
+For a pure contact card, $C_{\rm fit}=\alpha C_{\rm ref}$ multiplies the
+same shape coefficients. For an exchange, $\alpha$ rescales the amplitude's
+residue, not each individual vertex coupling by that factor. In the native
+fermion exchange implementation $C_{\rm ref}$ multiplies contacts only;
+scalar/vector cards also apply their reference normalization to their
+registered exchange blocks. A physical comparison must therefore use the
+complete $\M_{\rm ref}$, not equate card fields across families. The fit
+alone does not separately determine two vertex couplings whose product
+sets an exchange residue, or determine an incident fraction independently
+of an otherwise free common scattering strength.
+
+The alternative \texttt{fixed\_particle} mode uses $\alpha=1$ and
+$S=S_{\rm ref}$; it is rejected if its physical normalization fails the
+hard gate. It is not rescaled into compliance and is not subject to the
+generic 100-event profile ceiling. The registered pure-Higgsino radiative
+population benchmark requires this mode, its fixed off-diagonal $Z$
+amplitude, and only mass/splitting DE coordinates. Its lifetime formula
+is registered for approximately $500$--$5000$ GeV and
+$0<|\delta|\le400$ keV, not the whole generic $1$--$10^5$ GeV mass domain.
+
+\subsection{Incoming-state fraction, age and lifetime}
+These quantities are declared population assumptions, not approved DE
+coordinates. In conditional mode, $f_{\rm in}\in[0,1]$ is fixed by the
+proposal (default 1), with $\rho_a=f_{\rm in}\rho_{\rm halo}$. No lifetime
+or evolution is inferred from that choice. In source-free two-state mode,
+$\delta\ne0$, a total present mass fraction $f_{\rm tot}\in[0,1]$, initial
+heavy-state number fraction $f_{H,0}\in[0,1]$, age $t_{\rm age}\ge0$ in
+seconds, and either $\tau>0$ in seconds or a registered decay prescription
+are supplied. Finite ages/lifetimes have no common upper bound. The code
+computes, rather than independently fits,
+\begin{equation}
+ n_H=f_{H,0}e^{-t_{\rm age}/\tau},\qquad n_L=1-n_H,\qquad
+ f_{\rm in}=f_{\rm tot}\frac{m_a n_{\rm in}}{m_Ln_L+m_Hn_H}.
+ \label{eq:currentpopulation}
+\end{equation}
+Here $n_{\rm in}=n_H$ for exothermic and $n_L$ for endothermic scattering.
+The evolution assumes one heavy particle produces one light daughter,
+no regeneration, and a specified present total density; it is not a relic
+abundance calculation. Exact-zero or numerically unrepresentable incoming
+flux is recorded as unavailable, without a compensating free normalization
+or a claim of experimental exclusion. A conditional exothermic fit with
+$f_{\rm in}=1$ is not evidence that a named short-lived excited state
+survives in today's halo.
+
+\subsection{Background and detector parameters profiled at each point}
+The campaign fixes the \texttt{neutron\_tagged} background scenario and the
+measured-EC response bank. The agent cannot change these inputs. The
+likelihood profiler, not amplitude DE, varies the nuisance parameters in
+Table~\ref{tab:currentnuisance}, with the same auxiliary terms for all spins.
+The boxes below are optimizer bounds; Gaussian constraints and disjoint
+control counts remain inside the likelihood and are not replaced by boxes.
+
+\begin{longtable}{@{}p{.28\textwidth}p{.18\textwidth}p{.48\textwidth}@{}}
+\caption{Actual nuisance domains instantiated from the frozen likelihood.
+Template multipliers are dimensionless and must not be read as event counts.}
+\label{tab:currentnuisance}\\
+\toprule Quantity & Profile range & Constraint or meaning\\\midrule
+\endfirsthead
+\toprule Quantity & Profile range & Constraint or meaning\\\midrule
+\endhead
+\bottomrule\endfoot
+ER science yields, 17 bins & Each $[0,3000]$ events & Independent S1-bin normalizations of the fixed conditional ER shape.\\
+ER prompt yields, 17 bins & Each $[0,300]$ events & Profiled jointly with all samples; not a freely invented S2-tail function.\\
+AC, atmospheric NR, solar NR, $^{125}$I, wall/RFR MSSI scales & Each $[0,30]$ & Multipliers of their specified reference templates. Atmospheric, solar and iodine scales have Gaussian constraints $1\pm0.02/0.11$, $1\pm0.006/0.057$ and $1\pm2.7/8.9$, respectively. AC/MSSI also use the disjoint control samples.\\
+Nine neutron mixture yields & Each $[0,200]$ events & Totals across the three exclusive science/prompt/delayed samples, with fixed spectral templates. They are not inferred physical neutron-source fluxes.\\
+Neutron tag fractions $\lambda_{PN},\lambda_{DN}$ & Each $[0,1]$; sum $\le1$ & Gaussian constraints $0.05\pm0.01$ and $0.87\pm0.02$; science fraction $1-\lambda_{PN}-\lambda_{DN}$.\\
+MSSI tag fraction & $[0,1]$ & Gaussian $0.94\pm0.02$, with the declared sample transfers.\\
+EC selection survival & $[0,1]$ & One common unmeasured survival probability for the declared $^{124}$Xe selection model; no invented Gaussian prior. The separate low/high survival variant is not used here.\\
+$z_{g_1},z_{g_2},z_L,z_M,z_{IK},z_{IL},z_{IM},z_T$ & Each $[-4,4]$ & Eight standardized calibration/branching/half-life coordinates with unit Gaussian auxiliaries; the reference implementation assumes their covariance is the identity. Additional probability constraints are retained.\\
+Compatibility slots & Fixed, not fitted & Legacy $^{124}$Xe multiplier fixed to 1 because its source normalization is now computed; legacy neutron yield fixed to 0 because the nine-template mixture replaces it.\\
+\end{longtable}
+
+To make the standardized coordinates unambiguous, their transformations are
+\begin{align}
+ g_1&=0.110+0.002z_{g_1},&g_2&=34.5+1.1z_{g_2},\nonumber\\
+ r_L&=0.877+\sqrt{0.007^2+0.034^2}\,z_L,&
+ r_M&=0.913+\sqrt{0.027^2+0.031^2}\,z_M,\nonumber\\
+ (b_K,b_L,b_M)&=(0.8011,0.1561,0.0349)
+ +(0.0017z_{IK},0.0013z_{IL},0.0007z_{IM}),\nonumber\\
+ T_{1/2}/(10^{22}\,\mathrm{yr})&=1.09+\sqrt{0.14^2+0.05^2}\,z_T.
+ \label{eq:currentcalibration}
+\end{align}
+The gain conventions are the inherited detected-S1 and S2 gains per photon
+and electron. The $r_L,r_M$ quantities are measured charge-yield ratios;
+their transfer to double capture is an explicit response assumption, not a
+measurement of the high-energy EC tail. The residual iodine branching
+fraction $1-b_K-b_L-b_M$ must remain nonnegative. The reference covariance
+assumption and unmeasured selection survival are limitations, not new
+experimental measurements. This section changes none of those assumptions.
+
+\subsection{Hard feasibility domain, finite search budget and provenance}
+The current gate tests separate proton and neutron charge sectors. For an
+elastic candidate it uses the supplied elastic amplitude. For a transition
+it evaluates both directions and constructs the coupled Born matrix,
+with diagonal tree amplitudes explicitly zero by the run hypothesis.
+Their loop corrections are not assumed zero. The tested excess energies
+are defined by
+\begin{align}
+ \sqrt{s}&=\max(m_a,m_b)+m_N+\epsilon,\nonumber\\
+ \epsilon/\GeV&\in\{10^{-5},10^{-4},10^{-3},0.003,0.01,0.03,
+                  0.06,0.1,0.2,0.3,0.5\},
+ \label{eq:currentunitaritygrid}
+\end{align}
+plus the ten geometric midpoints of adjacent entries (21 energies in total).
+These are free-nucleon CM test energies, not a second halo-velocity prior
+or the detector recoil range. The fitted Born eigenvalue magnitude must
+not exceed $1/2$ (relative comparison tolerance $10^{-10}$). Quadrature,
+Hermiticity and angular reconstruction relative tolerances are
+$2\times10^{-8}$, $2\times10^{-8}$ and $2\times10^{-7}$.
+The gate is a hard restriction on scored points, not a reward penalty.
+Numerical nonconvergence remains unresolved; omitted channels remain
+unsupported. This is not an all-energy, all-channel or all-order unitarity
+certificate, and it does not certify collider extrapolation.
+
+At most 32 continuous coordinates enter any one DE problem. The live
+configuration uses eight population members and four generations: at most
+40 objective evaluations per proposal, including initialization, with
+possible early termination; a proposal with no free coordinates is evaluated
+once. The declared initial card occupies one population slot, with the
+others sampled in the declared linear/logarithmic coordinates. There is no
+final polish. Structural choices, reference scales, population assumptions,
+halo and nuisance inputs are not changed inside DE. The LangGraph workflow
+returns failures and two-dimensional fit diagnostics to proposal memory.
+It is bounded adaptive proposal search, not neural-network weight training.
+Each nuisance-profile start is limited to 5000 likelihood evaluations, with
+at most three budgeted starts and a required KKT residual at most
+$5\times10^{-5}$; unresolved fits do not receive physical scores.
+
+The configured provider is OpenAI Responses with model
+\texttt{gpt-6.1-sol}. The budget is at most 500 real proposal calls,
+one candidate per round, shared across all three spins, and at most 20000 DE/physics reservations.
+These are ceilings, not completed counts or a completeness guarantee.
+The raw fit comparison and the current search reward are
+\begin{align}
+ q&=2(\mathrm{NLL}_0-\mathrm{NLL}_1),\nonumber\\
+ r&=q-0.05\left(n_{\rm blocks}+\tfrac12 n_{\rm polynomial\ slots}
+                 +4n_{\rm exchanges}+n_{\rm DE\ coordinates}\right).
+ \label{eq:unifiedreward}
+\end{align}
+The current implementation retains signed $q$, including numerical offsets
+near zero; fixed-particle alternatives need not improve on the null. The
+reward penalty depends on coordinates and representation, not an invariant
+number of physical parameters. It is neither AIC/BIC nor a significance.
+Invalid, unsupported or unresolved candidates have null physical reward;
+an optimizer sentinel is not experimental evidence. Bounds, topology and
+all normalization assumptions must accompany a reported best fit.
+
+This audit was checked against \texttt{unified\_schema.py},
+\texttt{unified\_evaluator.py}, the four native amplitude schemas,
+\texttt{incoming\_population.py}, \texttt{unitarity\_gate.py} and the
+instantiated \texttt{FrozenExperiment} likelihood. The authoritative run
+configuration is \texttt{configs/}\allowbreak
+\texttt{unified\_live500\_sol61\_20261018.json}. Frozen dataset and
+background hash prefixes are respectively \texttt{7a59d16e50a6} and
+\texttt{bd75c5955c60}; complete hashes and each proposal's numeric bounds
+are retained in the run ledger. This is a documentation audit of existing
+settings, with no new fit, data revision or reassignment of historical scores.
 
 \FloatBarrier
 \section{Amplitude representation and dynamical grammar}\label{sec:space}
@@ -166,7 +564,7 @@ $s+t+u=m_a^2+m_b^2+2m_N^2$. The splitting is $\delta=m_b-m_a$.
 In the evaluated examples the p/n spinor and matching calculations use the
 common mass $m_N=0.93891875434\,\GeV$; p/n label independent coefficients.
 The mass and spin labels do not fix species identity, self-conjugacy, or
-internal charges. The old pilot uses Dirac channels. The current three-spin search uses complex
+internal charges. The old pilot uses Dirac channels. The October 17 three-spin search uses complex
 scalar, Dirac and complex vector elastic/transition sectors. Real-scalar,
 real-vector and Majorana constraints are implemented in the restricted
 constructions and controls specified in Sec.~\ref{sec:threepolicy}; this
@@ -396,11 +794,14 @@ not discarded. The dimensionless variables and contact-degree set are
  \bar m&=(m_a+m_b)/2.
  \label{eq:Funifiedvariables}
 \end{align}
-Here $D=8$ in the declared local construction; each block has its own base
-grade $d_b$. A factor of $s$ or $t$ adds two powers of momentum. This is a
+Here $D=8$ defines the local construction studied in the October 17 campaign;
+each block has its own base grade $d_b$. The current family-specific native
+allowances and polynomial budgets are separated in
+Sec.~\ref{sec:parametercontract}; they are not all the same $D=8$ space. A factor of $s$ or $t$ adds two powers of momentum. This is a
 nucleon contact grade, not a claim of complete SM-gauge-invariant EFT coverage.
 Independent $y_j$ dressings belong to the construction grammar, but are not
-freely varied in the present LZ-scored DE run.
+freely varied in that historical LZ-scored DE run. Current proposals can
+express them but still require an implemented nuclear matching map to score.
 
 \begin{center}\small
 \begin{tabular}{>{\raggedright\arraybackslash}p{.20\textwidth}>{\raggedright\arraybackslash}p{.70\textwidth}}
@@ -408,8 +809,8 @@ freely varied in the present LZ-scored DE run.
 $a$, $j$, $N$ & Generic spin-coordinate index, dark spin, and proton/neutron label. There are 4, 16 or 36 entries of $F$, not that many fitted models.\\
 $\mathcal B_j$, $b$ & A declared finite set of regular or direct-chart construction blocks. The search can select their support; a fixed run need not explore the whole construction grammar.\\
 $\mathcal C_b$, $R_{ab}^{(j)}$ & Fixed covariants and their conversion, $\mathcal C_b=\sum_aR_{ab}^{(j)}\A_a^{(j)}$. They depend on kinematics and masses. Their values are determined by the chosen tensors, not independently fitted.\\
-$c_{b,r\ell}^{N}$, $\widetilde c_{b,r\ell}^{N}$ & Real dimensionless free coefficients, before species/channel relations. They generate the unknown functions. Proton and neutron coefficients are independent in the latest run.\\
-$C$, $\Lambda_{\rm ref}$ & Common contact normalization with $[C]=-2$, and a fixed reference scale, currently $0.25$ GeV. $C$ is profiled; $\Lambda_{\rm ref}$ is not a fitted mediator mass or cutoff.\\
+$c_{b,r\ell}^{N}$, $\widetilde c_{b,r\ell}^{N}$ & Real dimensionless free coefficients, before species/channel relations. They generate the unknown functions. Proton and neutron coefficients are independent unless the selected construction relates them.\\
+$C$, $\Lambda_{\rm ref}$ & Common contact normalization with $[C]=-2$, and a reference scale fixed within a proposal ($0.25$ GeV in the October 17 scan). Generic common strength is profiled; current family defaults and fixed-particle exceptions appear in Sec.~\ref{sec:parametercontract}. $\Lambda_{\rm ref}$ is not a mediator mass or cutoff.\\
 $F_{\mathrm{pole}}$, $F_{\mathrm{loop}}$ & Contributions from declared exchange or perturbative constructions, including their linked numerators. These are not arbitrary extra functions.\\\bottomrule
 \end{tabular}
 \end{center}
@@ -434,9 +835,10 @@ a rational chart expression has not been derived or the chart degenerates.
 This formula therefore specifies a finite construction, not a newly proved
 complete rational basis for every local amplitude.
 
-\paragraph{What the current search actually uses.}
+\paragraph{What the historical October 17 search actually used.}
 The October 17 contact DE search sets the pole and loop terms to zero and
-uses only constant or affine $x$ coefficients:
+uses only constant or affine $x$ coefficients. This is not the current API
+function budget of Eq.~\eqref{eq:currentpoly}:
 \begin{equation}
 \boxed{\begin{aligned}
  F_{a,\mathrm{DE}}^{N,(j)}(s,t)
@@ -964,7 +1366,9 @@ For an isolated transition block we bound its largest singular value by
 $1/2$, as a necessary condition on a compatible coupled-channel Born matrix.
 Omitted diagonal and inelastic channels remain uncertified.
 
-For the fermionic full-matrix audit, elastic checks use center-of-mass momenta $0.02,0.15,0.4\,\GeV$.
+The following grid describes the historical fermionic audit; the unified
+0.21.1 hard gate uses Eq.~\eqref{eq:currentunitaritygrid} instead.
+For that historical full-matrix audit, elastic checks use center-of-mass momenta $0.02,0.15,0.4\,\GeV$.
 For transitions the test energies are
 $\sqrt{s}=\max(m_a,m_b)+m_N+(0.001,0.01,0.1)\,\GeV$.
 Angular quadrature is refined and the amplitude reconstructed from partial
@@ -976,7 +1380,7 @@ agent to avoid a failing region. Scalar audits use half-integer partial waves
 and independent quadrature/reconstruction checks. Separate scalar $d\leq8$
 benchmarks have analytic angular closure and interval bounds on selected
 contacts; these certificates are not automatically inherited by every new
-mixture. The current three-spin finalists carry the sampled audit recorded for
+mixture. The October 17 three-spin finalists carry the sampled audit recorded for
 their own amplitude and fitted normalization.
 
 These are nucleon-channel tests. They do not impose electroweak gauge
@@ -1117,7 +1521,10 @@ state and fixes a truncated Maxwellian halo with
 $\rho_a=0.3\,\GeV\,\mathrm{cm}^{-3}$ and
 $(v_0,v_{\rm esc},v_{\rm lab})=(220,544,232)\,\mathrm{km\,s}^{-1}$.
 An excited-state abundance for an exothermic model is an additional physical
-assumption, not a prediction of a transition amplitude.
+assumption, not a prediction of a transition amplitude. The current unified
+runner retains this halo shape but explicitly uses $\rho_a=f_{\rm in}
+\rho_{\rm halo}$ and the population alternatives of
+Sec.~\ref{sec:parametercontract}; it does not fit an individual incident speed.
 
 For example, $\M_N=g_N(\bar u_bu_a)(\bar u_N'u_N)$ gives
 $c_1^N=g_N$ in the elastic leading limit. For a coherent isotope,
@@ -1283,10 +1690,13 @@ to the general-amplitude ranking reported here. The executed campaign
 uses Eq.~\eqref{eq:Lik} only.
 
 \clearpage
-\section{Current three-spin calculation and search (October 17)}
+\section{Historical three-spin calculation and search (October 17)}
 \label{sec:threepolicy}
-This is the current implementation and executed-policy statement, using
-evaluator 0.17.0. Sections~\ref{sec:currentpolicy} and
+This is the historical implementation and executed-policy statement for
+evaluator 0.17.0. Its affine coefficient boxes, mass limits, deferred checks
+and absence of real provider calls apply only to this campaign. The current
+0.21.1 API contract is given in Sec.~\ref{sec:parametercontract}; the results
+below have not been recomputed under that contract. Sections~\ref{sec:currentpolicy} and
 \ref{sec:currentresults} retain the October 16 two-spin study, including
 its separate GCN/JJ55 diagnostics. The present comparison holds the
 natural-xenon hybrid bank, halo, detector kernel, selected LZ events,
@@ -1881,9 +2291,10 @@ dark matter or exclude an inadequately modeled SM background.
 
 \section{Historical two-spin coefficient search (October 16)}
 \label{sec:currentpolicy}
-This dated record is preserved for traceability. The current calculation is
-in Secs.~\ref{sec:threepolicy}--\ref{sec:threeresults}; scores using a different
-nuclear bank must not be mixed into its ranking.
+This dated record is preserved for traceability. The October 17 successor
+calculation is in Secs.~\ref{sec:threepolicy}--\ref{sec:threeresults}; current
+API settings are in Sec.~\ref{sec:parametercontract}. Scores using different
+nuclear banks or validation policies must not be merged into one ranking.
 
 This section is an executable description of the October 16 finite search, not
 a future wish list. It supersedes the old campaign's common n/p ratio and
@@ -2363,7 +2774,7 @@ collaboration's significance cannot be transferred to this different search.
 \clearpage
 \section{Historical bounded search results (October 13)}\label{sec:results}
 The 684-call campaign below is retained without replacing its numbers by
-newer fits. The current three-spin results appear in Sec.~\ref{sec:threeresults};
+newer fits. The October 17 three-spin results appear in Sec.~\ref{sec:threeresults};
 the intermediate two-spin results remain in Sec.~\ref{sec:currentresults}.
 
 \subsection{Exploration and simplification}
@@ -2565,8 +2976,8 @@ uses the two-dimensional detector convolution, not this overlay.}
 
 \subsection{Numerical validation and unresolved points}
 The regression suite at the time of this historical campaign contained 656
-passing tests; the October 16 source had 879, while the current 0.17.0
-source has 962, as recorded separately in Sec.~\ref{sec:threeresults}. More informative
+passing tests; the October 16 source had 879, while the October 17 version 0.17.0
+source had 962, as recorded separately in Sec.~\ref{sec:threeresults}. More informative
 for the scientific result are the interface checks in
 Table~\ref{tab:validation}. Analytic trace comparisons test free spinors;
 independent integration checks test numerical rates and detector
@@ -2640,7 +3051,7 @@ over competing search policies.
 
 \appendix
 \clearpage
-\section{All retained current amplitudes and their functions}
+\section{All retained October 17 amplitudes and their functions}
 \label{app:threecards}
 This appendix transcribes all nine retained branch/spin cards and the one
 separate reasoned vector control from
@@ -2975,8 +3386,9 @@ intermediate channels and subtraction information appropriate to the order.
 \section{Search coordinates, free parameters, and reproducibility}
 \label{app:repro}
 Table~\ref{tab:free} separates physical coordinates from algorithmic and
-experimental inputs. This table describes the historical pilot; the latest three-spin parameter
-ownership is given in Sec.~\ref{sec:threeF}; the October 16 choices are
+experimental inputs. This table describes the historical pilot; current parameter ownership and
+actual bounds are in Sec.~\ref{sec:parametercontract}. The October 17
+choices are in Sec.~\ref{sec:threeF}; the October 16 choices are
 preserved in Sec.~\ref{sec:currentpolicy}.
 
 \begin{table*}[htbp]
@@ -3023,7 +3435,8 @@ The archived project records contain the three proposal files, selected
 results, a provenance manifest, and figure-generation and transcription-check
 scripts. These records are separate from this minimal Overleaf source
 package; the latter contains only this manuscript, its bibliography, and
-the referenced PDF figures. Neither package is a public code release. Source identifiers are
+the referenced PDF figures. These historical manuscript packages do not themselves define the current
+repository release or API-run state. Historical source identifiers are
 \texttt{552db6dc3fcc} (campaign) and \texttt{c69e19f82933}
 (post-audit correction); the frozen dataset begins \texttt{7a59d16e50a6}.
 The manifest records full hashes.

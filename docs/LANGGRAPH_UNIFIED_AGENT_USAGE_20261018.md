@@ -1,5 +1,23 @@
 # Unified amplitude-first LangGraph workflow
 
+Next-run DE budget (October 19): use
+`configs/unified_live500_de500_sol61_20261019.json`. Its 25 population members
+and 19 evolution generations allow at most 500 parameter evaluations per
+continuous candidate. The 500-proposal/API ceiling is unchanged; total DE and
+physics caps are 250000. This is a prepared local configuration, not a running
+job. The paused 28-round campaign and its old 40-point config remain intact;
+new settings require a fresh run directory and current-source validation.
+See [budget details](DE500_BUDGET_20261019.md).
+
+October 19 local policy revision: native incoming DM mass is 1--100000 GeV
+for all three spins. A new proposal's `mass_GeV` DE coordinate must use
+`scale: "log10"`; bounds are still supplied in GeV, so the full optimizer
+interval is [0,5]. Fixed-mass controls may omit the mass coordinate. Other
+registered validity domains are unchanged. See
+[mass-policy goals](MASS_DOMAIN_LOG_GOALS_20261019.md) and
+[verification](MASS_DOMAIN_LOG_REPORT_20261019.md). The live campaign remains
+paused under its old contract; this update is not deployed or resumed there.
+
 This entry point runs the existing spin-0, spin-1/2 and spin-1 evaluators under
 one persistent LangGraph. It does not add a Lagrangian search or change the LZ
 observations, ER-tail assumptions, EC efficiency inputs or neutron/atmospheric
@@ -31,6 +49,46 @@ mock run tests two active structures and varies both mass and an F coefficient
 for each spin; it subsequently tests fixed-coupling Higgsino transitions with
 source-free population evolution. No common-normalization fit is allowed to
 undo a depleted incoming population.
+
+## Agent + DE parameter selection and feedback
+
+Grammar 8 adds parameter feedback to the existing interface; no additional
+provider tool or unbounded optimizer is introduced. The agent chooses which
+approved numeric leaves are free, their initial values, and their finite boxes.
+It may also leave every coordinate fixed for an explicit fixed-point control.
+DE varies only the selected leaves using the established mass/splitting maps.
+Nuisance profiling and the common amplitude strength stay in the evaluator.
+
+Each round's `optimization_feedback` now reaches memory and the next context:
+
+* initial and best physical values, declared bounds, transformed coordinates,
+  and actual bounds at the best point (including the moving endothermic limit);
+* flags within 1% of either transformed boundary, labeled `proposal_box`,
+  `run_domain`, `branch_zero`, or `halo_threshold`;
+* population/generation budgets, evaluations, solver termination and the best
+  valid reward/q so far for each evaluated generation, including initialization.
+
+These are search diagnostics, not parameter error bars or global-optimum
+certificates. All-invalid populations remain `no_scored_point` even if the
+numerical solver itself reports identical objective values/convergence. Agent
+replies may widen/recenter a proposal box inside the fixed domain, release an
+approved fixed coefficient, explore a different region, refine, or repeat a
+structure with a new initialization. Different rounds use different deterministic
+DE RNG seeds. Every such action consumes the existing round/work budget; the
+agent cannot authorize extra generations, paid calls or physics/data changes.
+Widening a proposal box is distinct from changing a physical/halo/run boundary.
+Shrinking repeatedly around one winner is not proof of global exploration.
+
+When context is compacted, detailed coordinates/progress may be explicitly
+omitted, with the full memory artifact retained; boundary and termination
+summaries remain for retained entries. The scripted four-round demonstration
+in `tests/test_agent_de_parameters.py` covers exploration, feedback-driven box
+expansion/freeing a coefficient, refinement and restart for scalar, fermion and
+vector interfaces, with resume equivalence. Its objective is a known synthetic
+two-peak function. It does not establish LLM reasoning quality or LZ evidence.
+
+The current source/grammar contract changes; historical runs cannot silently
+resume under it. This update leaves the real cluster campaign paused.
 
 ## Executed graph and reward
 
@@ -225,6 +283,26 @@ Official references: [Responses structured outputs](https://developers.openai.co
 [LangGraph persistence](https://docs.langchain.com/oss/python/langgraph/persistence).
 
 ## What the results establish
+
+Local splitting policy updated October 19 (evaluator 0.21.3, grammar 7): native
+cards accept -200000..1000 keV; this is a candidate envelope, not full NR
+coverage. Select zero splitting separately without a delta coordinate. New
+positive-branch coordinates use `scale: "endo_fraction"` with physical-keV
+bounds; DE internally uses 0..1 and recomputes the exact Xe halo threshold at
+each trial mass. New negative-branch coordinates use `scale: "asinh"`, meaning
+asinh(delta_keV / 1); zero can be an endpoint, but must be a separate exact-zero
+control. There is no positive splitting floor. Existing explicit linear cards
+can be read as history, but are not new proposals. The unchanged incoming mass
+domain is 1..100000 GeV with log10 search.
+
+Exact recoil support and conservative NR expansion screens run before fitting.
+No support within the frozen response window or inadequate NR validity returns
+`unsupported_physics`, no reward, and a reason/witness in memory, not a physical
+exclusion. Existing matching, unitarity and population gates still apply;
+registered Higgsino lifetime bounds stay 500..5000 GeV and |delta|<=400 keV.
+The source/version and cache contract changed. Historical runs are preserved
+and cannot silently resume under this policy. The real cluster run remains
+paused; fresh validation is required before any newly authorized campaign.
 
 Mock provider + real evaluator exercises real frozen approximate-recast physics
 and likelihoods, but the proposal policy is deterministic. Unit-test evaluators

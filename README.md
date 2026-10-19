@@ -1,6 +1,25 @@
 # DM Discovery — amplitude-first scattering
 
-当前 evaluator 合约为 `0.21.1`（2026-10-18）。massive spin-0、spin-1/2、spin-1
+2026-10-19 本地更新：统一 agent 的 spin 0、1/2、1 入射质量范围为 **1 GeV–100 TeV**；
+新提案的质量 DE 坐标必须为 `log10(mass_GeV)`。默认 mock 的通用三自旋分支也使用
+全区间对数坐标；注册 Higgsino 寿命分支保留原适用范围。这是搜索范围，不是热丰度或
+全通道 unitarity 认证。[目标](docs/MASS_DOMAIN_LOG_GOALS_20261019.md)与
+[验证报告](docs/MASS_DOMAIN_LOG_REPORT_20261019.md)。
+已完成 28 轮的真实 API 集群任务继续暂停，保留旧源码/范围/断点，尚未部署或续跑此更新。
+
+质量分裂候选范围为 **−200 MeV 至 +1 MeV**；弹性点单独处理，吸热分支随试探质量
+限制在氙靶晕速度运动学阈值内，放热分支用 `asinh(delta_keV / 1 keV)` 搜索。
+该范围不代表全部可评分；超出已验证的 NR、核响应或寿命范围时明确返回不支持。
+详见[质量分裂范围与验证报告](docs/SPLITTING_DOMAIN_REPORT_20261019.md)。
+
+下一轮配置为 [`configs/unified_live500_de500_sol61_20261019.json`](configs/unified_live500_de500_sol61_20261019.json)：
+每个连续参数提案最多 **500 次 DE 评估**（25 个种群成员，初始种群加 19 代）；
+500 个提案最多 250000 次 DE 评估，API 上限仍为 500 次。
+Agent 接收参数边界、优化进度和失败原因反馈，选择下一轮参数子集、范围及初值。
+[反馈验证](docs/AGENT_DE_PARAMETER_REPORT_20261019.md)和[预算说明](docs/DE500_BUDGET_20261019.md)
+记录适用范围。旧集群脚本仍引用历史配置；新配置需要新运行目录及当前源码验证，尚未启动。
+
+当前本地 evaluator 合约为 `0.21.3`（2026-10-19）。massive spin-0、spin-1/2、spin-1
 已在明确声明的子空间接通振幅、NR 匹配、核反冲、探测器响应和条件 LZ 似然；
 三者作为替代假设分别拟合。新增 spin-1 包含全部三个物理极化，generic 振幅坐标数为 36，
 但坐标完备不等于所有方向都有核匹配和实验评分。最新版本扩展了五类单核子流、
@@ -8,12 +27,13 @@ rank≤2 响应与部分 pole/loop 构造；精确支持范围和未解决项见
 
 新增统一 LangGraph 闭环：三种自旋的振幅提案 → DE → 寿命/入射占比与
 物理检查 → 同一套最新背景似然 → reward/反馈 → 下一轮。SQLite 支持跨进程恢复；
-Responses API 接口采用显式 opt-in，本轮仅使用 mock 与离线 API 传输测试。
+Responses API 接口采用显式 opt-in。旧源码的真实 API 集群任务已运行 28 轮后暂停；
+上述新范围、参数反馈和 DE 预算尚未用于真实 API 搜索。
 
 最新检查将有限能区的 unitarity 作为硬约束：物理失败、数值未解决和不支持的
 物理均不进入排名，并把原因传回 memory。真实 API 接入前使用 `unified-preflight`
 核验环境和输入；API 超时/报错停止，不自动重试，长历史使用保留完整哈希的有界摘要。
-启动预检不调用 API；真实模型权限与推理质量仍未实测。
+启动预检不调用 API；旧任务的真实 API 调用记录不等于新配置已验证或搜索已收敛。
 
 反馈现含完整 2,869 个 bin 的观测/预测、Poisson deviance 残差与逐 bin 的
 likelihood 改善/恶化，辅助约束单独计入并重建总 q。三种 spin 共用搜索历史；
@@ -47,12 +67,14 @@ likelihood 改善/恶化，辅助约束单独计入并重建总 q。三种 spin 
 - [目标和冻结输入](docs/THREE_SPIN_EXTENSION_GOALS_20261017.md)
 - [三自旋扩展的振幅、匹配及验证范围](docs/THREE_SPIN_EXTENSION_PHYSICS_20261017.md)
 - [三自旋有限搜索报告、参数与验证证据](benchmarks/three_spin_extension_delivery_final_20261017/REPORT.md)
-- [当前技术 note 的 LaTeX 主文件](docs/AImplitude_Technical_Note_20261016/main.tex)（目录名保留，正文已更新至 10 月 17 日）
+- [当前技术 note 的 LaTeX 主文件](docs/AImplitude_Technical_Note_20261016/main.tex)（目录名保留，已补充质量和质量分裂范围）
 
-已有完整回归记录为 **1116 passed / 0 failed / 0 skipped**。验证及源码哈希见
-`logs/validation_summary.json`。LZ 结果仍为 **approximate_recast**，不是官方完整似然复现；
-本轮不提供局域或全局显著性，也没有真实 API 调用。有限 DE 预算下保留的最佳候选不等于
-已证明的全局最优。历史结果和对应源码快照均保留。
+最近一次完整回归记录为 **1183 passed / 0 failed / 0 skipped**，对应质量范围更新时的
+源码，见 `logs/mass_domain_20261019/validation_summary.json`。后续质量分裂、参数反馈
+和 DE 预算改动完成了各自报告中的针对性验证，尚未重跑当前源码的完整 validator；
+重新启动真实搜索前必须完成该验证。LZ 结果仍为 **approximate_recast**，不是官方完整
+似然复现；`global_pvalue=null`。有限 DE 预算下的最佳候选不等于已证明的全局最优。
+历史结果和对应源码快照均保留。
 
 ```bash
 .venv/bin/python -m dm_discovery validate --config configs/validation.yaml

@@ -16,6 +16,9 @@ from .fermion_space import FermionSpace
 from .f_grammar import FCandidate
 from .spin_one import VectorSpace
 from .unitarity_gate import UnitarityPolicy
+from .mass_domain import MASS_MIN_GEV, MASS_MAX_GEV
+from .splitting_domain import (DELTA_MIN_KEV, DELTA_MAX_KEV, DELTA_SCALE_KEV,
+                               interval_at_mass)
 
 FAMILIES = {'scalar': ScalarSpace, 'fermion_local': FermionSpace,
             'fermion': FCandidate, 'vector': VectorSpace}
@@ -26,12 +29,28 @@ class Coordinate(Strict):
     path: str = Field(min_length=1, max_length=250)
     lower: float
     upper: float
-    scale: Literal['linear', 'log10'] = 'linear'
+    scale: Literal['linear', 'log10', 'endo_fraction', 'asinh'] = 'linear'
+
+    @model_validator(mode='before')
+    @classmethod
+    def default_mass_scale(cls, data):
+        if isinstance(data, dict) and 'scale' not in data:
+            if data.get('path') == 'mass_GeV':
+                return dict(data, scale='log10')
+            if data.get('path') == 'delta_keV':
+                return dict(data, scale='asinh' if data.get('upper', 1) <= 0 else 'endo_fraction')
+        return data
 
     @model_validator(mode='after')
     def bounds(self):
-        if self.lower >= self.upper or (self.scale == 'log10' and self.lower <= 0):
+        if not all(math.isfinite(x) for x in (self.lower,self.upper)) or self.lower >= self.upper or (self.scale == 'log10' and self.lower <= 0):
             raise ValueError('Finite ordered coordinate bounds required')
+        if self.scale in ('endo_fraction','asinh') and self.path != 'delta_keV':
+            raise ValueError('Splitting transforms are only valid for delta_keV')
+        if self.scale == 'endo_fraction' and self.lower < 0:
+            raise ValueError('Choose a nonnegative endothermic branch interval')
+        if self.scale == 'asinh' and self.upper > 0:
+            raise ValueError('Choose a nonpositive exothermic branch interval')
         return self
 
 
@@ -88,13 +107,17 @@ class UnifiedCandidate(Strict):
                 raise ValueError('Coordinate does not resolve to an existing numeric leaf: ' + x.path) from exc
             if not x.lower <= obj[key] <= x.upper:
                 raise ValueError('Initial amplitude must lie inside coordinate bounds')
-            if x.path == 'mass_GeV' and not 50 <= x.lower < x.upper <= 5000:
+            if x.path == 'mass_GeV' and not MASS_MIN_GEV <= x.lower < x.upper <= MASS_MAX_GEV:
                 raise ValueError('Mass interval outside implemented domain')
             if x.path == 'delta_keV':
-                if not -400 <= x.lower < x.upper <= 400:
+                if not DELTA_MIN_KEV <= x.lower < x.upper <= DELTA_MAX_KEV:
                     raise ValueError('Splitting interval outside implemented domain')
-                if c.delta_keV == 0 or (c.delta_keV > 0 and x.lower <= 0) or (c.delta_keV < 0 and x.upper >= 0):
+                if c.delta_keV == 0 or (c.delta_keV > 0 and x.lower < 0) or (c.delta_keV < 0 and x.upper > 0):
                     raise ValueError('Choose elastic/endo/exothermic discretely; DE cannot change species branch')
+                if x.scale == 'endo_fraction':
+                    lo,hi=interval_at_mass(x,c.mass_GeV,c.halo)
+                    if not lo <= c.delta_keV <= hi:
+                        raise ValueError('Initial splitting exceeds the Xe halo threshold at its mass')
         return self
 
     @property
@@ -103,26 +126,56 @@ class UnifiedCandidate(Strict):
                            coordinates=[x.model_dump() for x in self.coordinates], normalization=self.normalization))
 
     def optimizer_coordinates(self):
-        d = self.card().model_dump(mode='json'); initial=[]; bounds=[]
+        card=self.card();d = card.model_dump(mode='json'); initial=[]; bounds=[]
         for p in self.coordinates:
-            obj, key = leaf(d, p.path); transform = math.log10 if p.scale == 'log10' else float
-            initial.append(transform(obj[key])); bounds.append((transform(p.lower), transform(p.upper)))
+            obj, key = leaf(d, p.path)
+            if p.scale == 'endo_fraction':
+                lo,hi=interval_at_mass(p,card.mass_GeV,card.halo)
+                initial.append((obj[key]-lo)/(hi-lo));bounds.append((0.,1.))
+            else:
+                transform = math.log10 if p.scale == 'log10' else (lambda x:math.asinh(x/DELTA_SCALE_KEV)) if p.scale=='asinh' else float
+                initial.append(transform(obj[key])); bounds.append((transform(p.lower), transform(p.upper)))
         return initial, bounds
 
     def at(self, values):
         if len(values) != len(self.coordinates):
             raise ValueError('Coordinate dimension mismatch')
-        d = copy.deepcopy(self.card().model_dump(mode='json'))
-        for p, value in zip(self.coordinates, values):
-            value = float(10**value if p.scale == 'log10' else value)
-            if not math.isfinite(value) or not p.lower*(1-1e-14) - 1e-12 <= value <= p.upper*(1+1e-14) + 1e-12:
+        original=self.card();d = copy.deepcopy(original.model_dump(mode='json'))
+        # Mass-dependent splitting must see the trial mass, irrespective of
+        # the ordering chosen by the agent in the transport envelope.
+        pairs=list(zip(self.coordinates,values))
+        for p, value in sorted(pairs,key=lambda pair:pair[0].path=='delta_keV'):
+            obj, key = leaf(d, p.path)
+            coordinate_value=float(value)
+            if not math.isfinite(coordinate_value):raise ValueError('Optimizer left coordinate bounds')
+            if p.scale == 'endo_fraction':
+                if not 0 <= coordinate_value <= 1:raise ValueError('Optimizer left coordinate bounds')
+                lo,hi=interval_at_mass(p,d['mass_GeV'],original.halo)
+                old_lo,old_hi=interval_at_mass(p,original.mass_GeV,original.halo)
+                old_x=(original.delta_keV-old_lo)/(old_hi-old_lo)
+                value=(original.delta_keV if d['mass_GeV']==original.mass_GeV and coordinate_value==old_x
+                       else lo if coordinate_value==0 else hi if coordinate_value==1 else lo+coordinate_value*(hi-lo))
+            elif p.scale in ('log10','asinh'):
+                # Preserve the exact serialized seed and interval endpoints;
+                # inverse transforms otherwise perturb identities/bounds.
+                anchors = (obj[key], p.lower, p.upper)
+                transform=math.log10 if p.scale=='log10' else lambda x:math.asinh(x/DELTA_SCALE_KEV)
+                if not transform(p.lower) <= coordinate_value <= transform(p.upper):
+                    raise ValueError('Optimizer left coordinate bounds')
+                value = next((a for a in anchors if coordinate_value == transform(a)), None)
+                if value is None:
+                    value = 10**coordinate_value if p.scale=='log10' else DELTA_SCALE_KEV*math.sinh(coordinate_value)
+            value = float(value)
+            if not math.isfinite(value) or not p.lower-1e-12-abs(p.lower)*1e-14 <= value <= p.upper+1e-12+abs(p.upper)*1e-14:
                 raise ValueError('Optimizer left coordinate bounds')
-            obj, key = leaf(d, p.path); obj[key] = value
+            if p.path=='delta_keV' and value==0:
+                raise ValueError('Zero splitting belongs to the separate elastic/degenerate control, not a nonzero DE branch')
+            obj[key] = value
         return FAMILIES[self.family].model_validate(d)
 
 
 class UnifiedProposal(Strict):
-    round: int = Field(ge=1, le=20)
+    round: int = Field(ge=1, le=500)
     memory_hash: str = Field(pattern=r'^[0-9a-f]{64}$')
     strategy: str = Field(min_length=1, max_length=4000)
     candidates: tuple[UnifiedCandidate, ...] = Field(min_length=1, max_length=4)
@@ -137,15 +190,15 @@ class UnifiedProposal(Strict):
 class UnifiedConfig(Strict):
     analysis_id: str = Field(pattern=r'^[A-Za-z][A-Za-z0-9_-]{0,79}$')
     provider: ProviderConfig = ProviderConfig(kind='mock', max_output_tokens=4096, max_context_bytes=300000)
-    max_rounds: int = Field(default=5, ge=1, le=20)
+    max_rounds: int = Field(default=5, ge=1, le=500)
     candidates_per_round: int = Field(default=1, ge=1, le=4)
     de_population: int = Field(default=5, ge=5, le=32)
     de_generations: int = Field(default=1, ge=0, le=20)
-    max_de_calls: int = Field(default=80, ge=1, le=2000)
-    max_physics_calls: int = Field(default=100, ge=1, le=2200)
-    max_profile_calls: int = Field(default=250, ge=1, le=6000)
+    max_de_calls: int = Field(default=80, ge=1, le=250000)
+    max_physics_calls: int = Field(default=100, ge=1, le=250000)
+    max_profile_calls: int = Field(default=250, ge=1, le=750003)
     max_profile_evaluations: int = Field(default=5000, ge=50, le=10000)
-    max_total_reserved_evaluations: int = Field(default=1250000, ge=50, le=60000000)
+    max_total_reserved_evaluations: int = Field(default=1250000, ge=50, le=3750015000)
     complexity_weight: float = Field(default=.05, ge=0, le=10)
     max_polynomial_degree: int = Field(default=8, ge=0, le=16)
     seed: int = Field(default=20261018, ge=0, le=2**31-1)
@@ -160,6 +213,13 @@ def parse_proposal(text, context, config):
     if len(p.candidates) > config.candidates_per_round:
         raise ValueError('Proposal exceeds candidate budget')
     for item in p.candidates:
+        for coordinate in item.coordinates:
+            if coordinate.path == 'mass_GeV' and coordinate.scale != 'log10':
+                raise ValueError('Current mass search requires scale=log10; explicit linear coordinates are historical-only')
+            if coordinate.path == 'delta_keV':
+                required='endo_fraction' if item.card().delta_keV>0 else 'asinh'
+                if coordinate.scale != required:
+                    raise ValueError('Current splitting search requires scale='+required+'; other coordinates are historical-only')
         c=item.card()
         for block in getattr(c, 'terms', getattr(c, 'blocks', ())):
             for name in ('proton', 'neutron', 'proton_imag', 'neutron_imag'):

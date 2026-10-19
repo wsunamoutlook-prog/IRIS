@@ -22,7 +22,9 @@ def test_low_mass_cards_fixed_mass_and_branch(spin,branch):
     assert (c.delta_keV==0)==(branch=='elastic')
     assert c.population.incoming_mass_fraction==1.
     if branch!='elastic':assert np.sign(c.delta_keV)==(1 if branch=='endothermic' else -1)
-    with pytest.raises(ValueError):scan.make_card(spin,49.,branch,x)
+    # The archived driver's fixed grid still starts at 50 GeV. Native cards
+    # now support the wider domain; 49 GeV is no longer a schema failure.
+    assert scan.make_card(spin,49.,branch,x)[1].mass_GeV == 49.
     changed=x.copy();changed[-1]=100.
     with pytest.raises(ValueError):scan.make_card(spin,50.,branch,changed)
 

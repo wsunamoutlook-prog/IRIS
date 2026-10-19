@@ -1,5 +1,66 @@
 # Implemented physics and conventions
 
+## Splitting search revision (2026-10-19, evaluator 0.21.3)
+
+Native spin-0, spin-1/2 and spin-1 amplitude cards now accept delta = outgoing
+minus incoming rest mass in [-200000,1000] keV, with positive outgoing mass.
+This finite candidate envelope is NOT certification of the leading-NR rate
+throughout it. Data, halo, background, rate formulas and matching tolerances
+are unchanged. The paused real campaign is not restarted or migrated.
+
+New unified proposals choose the branch discretely: exact zero without a
+delta coordinate, positive `endo_fraction`, or negative `asinh`. JSON bounds
+remain in physical keV. Endothermic fractions in [0,1] map to the declared
+interval intersected with max_T(sqrt(s_T)-m_a-M_T) at the trial mass and fixed
+halo maximum, capped at +1000 keV. Mass is applied first regardless of the
+order of coordinates. Exothermic z=asinh(delta_keV/1) is linear near zero
+and logarithmic in magnitude far away; the 1-keV crossover is a coordinate
+choice. Bounds may include zero, but that exact trial is not substituted for
+a separate elastic/degenerate control. No positive splitting floor, likelihood
+Jacobian, Bayesian prior, equal branch quota or completeness claim is implied.
+Explicit historical linear cards remain readable; current proposals require
+the new transforms. Source, evaluator, grammar and per-physics cache keys change.
+
+`splitting_domain.py` computes exact two-body lab recoil endpoints on the
+natural-Xe masses before fitting. No intersection with the frozen 1..700 keV
+true-recoil bank returns `unsupported_physics`, not a physical exclusion or a
+fabricated score: unmodeled outside-window migration is still unavailable.
+Overlapping points must additionally satisfy conservative expansion screens
+|delta|/min(m_a,m_b)<=1e-3 and a final-speed upper bound <=0.1c. These are
+declared implementation thresholds, NOT certified bounds on truncation error.
+Existing full-spin/NR matching, population and finite-energy unitarity checks
+remain mandatory. A large-splitting failure gets no reward and a structured
+reason in agent memory. The registered Higgsino lifetime domain remains
+500..5000 GeV and 0<|delta|<=400 keV; it is never extrapolated by this update.
+
+See SPLITTING_DOMAIN_GOALS_20261019.md and the current note's splitting section.
+
+## Incoming mass search revision (2026-10-19, evaluator 0.21.2)
+
+Native ScalarSpace, FCandidate/FermionSpace and VectorSpace cards share the
+incoming-mass search interval 1--100000 GeV. Newly submitted unified-agent
+mass coordinates must be log10(m_a / GeV); omitted scale defaults to log10.
+Explicit linear-coordinate historical cards remain readable but cannot enter
+the current proposal parser. Fixed-mass controls remain possible. The original
+serialized seed and endpoints survive a log-coordinate round trip exactly.
+
+This is a finite domain and optimization-policy revision, not a thermal-relic
+unitarity mass theorem, an expanded F grammar, or certification of every
+existing amplitude at every mass. Registered Higgsino lifetime validity remains
+500--5000 GeV. Existing matching, population, nuclear, response and finite-energy
+unitarity gates remain mandatory; no extrapolation or tolerance relaxation is
+introduced. Historical dedicated scan grids remain unchanged. The LZ response
+bank still covers recoil energies 1--700 keV: extending DM mass does not supply
+unreleased low-energy response or new scattering channels. Zero accepted
+leading signal remains unscorable rather than a fabricated normalized shape.
+
+Uniform initialization in log mass gives equal expected initial resources per
+decade (apart from the fixed seed); DE subsequently adapts. No likelihood
+Jacobian or Bayesian mass prior is added. Changed source/version/proposal
+contracts invalidate old caches and resume. The real 28-round campaign remains
+paused under its old source and mass domain; it is not silently migrated.
+See MASS_DOMAIN_LOG_GOALS_20261019.md and MASS_DOMAIN_LOG_REPORT_20261019.md.
+
 ## Competing explanation agent: evaluator v0.10.0 (2026-10-15)
 
 `explanation_agent.py` routes known-background hypotheses and existing full-F
