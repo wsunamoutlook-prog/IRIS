@@ -9,7 +9,7 @@ from .unified_context import encode_context
 from .mass_domain import mass_search_policy, MASS_MIN_GEV, MASS_MAX_GEV
 from .splitting_domain import splitting_search_policy
 
-GRAMMAR_VERSION='unified-amplitude-proposal-8'
+GRAMMAR_VERSION='unified-amplitude-proposal-10'
 
 def grammar():
     return dict(version=GRAMMAR_VERSION, mass_search=mass_search_policy(), splitting_search=splitting_search_policy(), native_schemas={k:v.model_json_schema() for k,v in FAMILIES.items()},
@@ -17,6 +17,7 @@ def grammar():
         'Search active spin structures and finite expression ASTs, not a fixed SS menu. Generic spin counts 4/16/36 do not imply all nuclear responses are scorable.',
         'Declare continuous DE coordinate paths and bounded intervals. Fixed halo/background; no executable code.',
         'Parameter selection is agent + DE: you choose approved free-parameter subsets, physical bounds and the seed in amplitude_json; DE optimizes that subset. Unlisted parameters stay fixed for this proposal.',
+        'When search_policy is present its assigned mode is mandatory: exploration novelty is validated against full run history; exploitation refines the score-selected parent. Read its definitions and instructions. Failed novelty checks spend a proposal slot but do not satisfy admitted exploration quota.',
         'Read memory.optimization_feedback: coordinate seed/best values, effective bounds, boundary_flags, progress and solver termination. A low score with a tiny DE budget is not evidence that the amplitude family is ruled out.',
         'In a later bounded proposal you may explore a new region, widen/recenter a proposal_box, refine a promising region, release an approved fixed coefficient, or repeat the same structure/box with a new seed. Repeated proposals receive a new round-dependent DE random seed, still inside the existing run budget. Explain the action in strategy/rationale.',
         'Do not widen a run_domain, branch_zero or halo_threshold because of a boundary flag. Do not repeatedly shrink around one best point and call that global search. Population convergence and stable scores are diagnostics, not a proof of a global optimum. Compare independent starts and keep exploration distinct from refinement.',
@@ -26,6 +27,8 @@ def grammar():
         'Endothermic DE fractions span [0,1] and map into [lower,min(upper,Xe halo threshold at trial mass)]. This follows mass even if delta is listed first. Exothermic DE uses asinh(delta_keV/1 keV); zero is allowed as a bound, not as a nonzero-branch trial. There is no positive minimum splitting. Select the exact-zero control separately.',
         'The wide splitting envelope does not certify leading-NR physics. Read structured kinematic_screen failures, matching and registered lifetime limits. Unsupported regions cannot be assigned rewards, interpreted as excluded, or repaired by changing halo/background. Branch interval sizes do not establish branch probabilities or search quotas.',
         'Contact dimensions/species/inverse-channel constraints are enforced by native schemas. Only registered physical poles/cuts; no invented coordinate poles.',
+        'If family_reflection is present, read its due flag, twenty-round feedback window and registry. At due rounds you may propose one new finite correlated F family or decline; this does not add an API call. Native candidates remain legal and unimplemented functions stay pending without scores.',
+        'Use family_candidates for registered IDs; never invent family_runtime_json. Reflection is a separate optional JSON string. New registrations are usable only in subsequent rounds. DE preserves their coefficient relations and every instance retains all hard physical gates.',
         'Unitarity is a necessary finite-energy test, not an all-channel UV certificate. Unsupported/numerically unresolved candidates receive no reward.',
         'Read run_bounds.unitarity: its energy grid and minimal nucleon channel hypothesis are fixed by the run, not by the agent. Transition diagonal elastic amplitudes are explicitly zero at tree level; other channels are not certified.',
         'The fitted normalization must pass the hard coupled-channel gate. Read unitarity_summary, normalization_cap, outcome_counts and structured failure witnesses in memory before proposing repairs.',
@@ -80,6 +83,9 @@ class UnifiedMockProvider:
         reason=f'Bounded mock policy: cycle spin/registered-population coverage; previous best reward controls mass and F offset; science residual moment gives exploratory F offset {hint:.6g}. Not learned reasoning.'
         proposal=dict(round=n,memory_hash=context['memory_hash'],strategy=reason,candidates=[dict(id=f'mock_r{n}',family=family,
             amplitude_json=card.model_dump_json(),rationale=reason,coordinates=coords,normalization=norm)])
+        if 'search_policy' in context:
+            from .exploration_policy import adapt_mock
+            proposal=adapt_mock(proposal,context)
         return dict(text=json.dumps(proposal),source='deterministic_feedback_mock',usage=None)
 
 

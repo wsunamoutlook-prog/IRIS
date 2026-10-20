@@ -11,9 +11,9 @@ BOUNDARY_FRACTION=.01
 
 def coordinate_report(item,best_x):
     initial,bounds=item.optimizer_coordinates()
-    seed=item.card();seed_data=seed.model_dump(mode='json')
+    seed=item.card();seed_data=item.parameter_data()
     best_card=item.at(best_x) if best_x is not None else None
-    best_data=best_card.model_dump(mode='json') if best_card else None
+    best_data=item.at(best_x,return_data=True) if best_card else None
     rows=[]
     for i,p in enumerate(item.coordinates):
         obj,key=leaf(seed_data,p.path)

@@ -1,0 +1,4336 @@
+{
+  "budgets": {
+    "assistant_calls": 0,
+    "completed": 163,
+    "converged_profiles": 0,
+    "mock_calls": 10,
+    "optimizer_evaluations": 0,
+    "provider_failures": 0,
+    "real_api_calls": 0,
+    "received_api_responses": 0,
+    "reported_tokens": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0
+    },
+    "reserved": {
+      "de": 80,
+      "physics": 73,
+      "profile": 0,
+      "provider": 10
+    },
+    "reserved_api_calls": 0,
+    "reserved_output_tokens": 0,
+    "reserved_profile_evaluations": 0,
+    "successful_api_responses": 0,
+    "toys": 0,
+    "transport_attempts": 0,
+    "unresolved": 0,
+    "usage_incomplete": false
+  },
+  "candidate_budget": 1,
+  "frozen_experiment": {
+    "dataset_hash": "exploration-allocation-mathematical-fixture-v1",
+    "inference_tier": "synthetic_test"
+  },
+  "grammar": {
+    "instructions": [
+      "Select family and serialize its native card in amplitude_json; it is parsed locally, never executed.",
+      "Search active spin structures and finite expression ASTs, not a fixed SS menu. Generic spin counts 4/16/36 do not imply all nuclear responses are scorable.",
+      "Declare continuous DE coordinate paths and bounded intervals. Fixed halo/background; no executable code.",
+      "Parameter selection is agent + DE: you choose approved free-parameter subsets, physical bounds and the seed in amplitude_json; DE optimizes that subset. Unlisted parameters stay fixed for this proposal.",
+      "When search_policy is present its assigned mode is mandatory: exploration novelty is validated against full run history; exploitation refines the score-selected parent. Read its definitions and instructions. Failed novelty checks spend a proposal slot but do not satisfy admitted exploration quota.",
+      "Read memory.optimization_feedback: coordinate seed/best values, effective bounds, boundary_flags, progress and solver termination. A low score with a tiny DE budget is not evidence that the amplitude family is ruled out.",
+      "In a later bounded proposal you may explore a new region, widen/recenter a proposal_box, refine a promising region, release an approved fixed coefficient, or repeat the same structure/box with a new seed. Repeated proposals receive a new round-dependent DE random seed, still inside the existing run budget. Explain the action in strategy/rationale.",
+      "Do not widen a run_domain, branch_zero or halo_threshold because of a boundary flag. Do not repeatedly shrink around one best point and call that global search. Population convergence and stable scores are diagnostics, not a proof of a global optimum. Compare independent starts and keep exploration distinct from refinement.",
+      "Incoming mass domain is 1..100000 GeV for every spin. For optimized mass_GeV use scale=log10 and bounds in GeV; DE uses log10(mass_GeV). Full-domain exploration and declared finite subinterval refinement are allowed; fixed-mass controls omit that coordinate.",
+      "Do not inherit the old 50..5000 GeV box as a universal mass range. A boundary optimum is not a mass measurement. The 100 TeV search ceiling is not thermal-relic certification. Registered lifetime and response validity remain independent; unsupported points are not physical exclusions.",
+      "Generic delta_keV bounds are -200000..1000, in keV (not MeV). Choose elastic delta=0 without a delta coordinate, endothermic with scale=endo_fraction, or exothermic with scale=asinh. Bounds in JSON remain physical keV; omitted scales get these defaults. Never cross signs in one candidate.",
+      "Endothermic DE fractions span [0,1] and map into [lower,min(upper,Xe halo threshold at trial mass)]. This follows mass even if delta is listed first. Exothermic DE uses asinh(delta_keV/1 keV); zero is allowed as a bound, not as a nonzero-branch trial. There is no positive minimum splitting. Select the exact-zero control separately.",
+      "The wide splitting envelope does not certify leading-NR physics. Read structured kinematic_screen failures, matching and registered lifetime limits. Unsupported regions cannot be assigned rewards, interpreted as excluded, or repaired by changing halo/background. Branch interval sizes do not establish branch probabilities or search quotas.",
+      "Contact dimensions/species/inverse-channel constraints are enforced by native schemas. Only registered physical poles/cuts; no invented coordinate poles.",
+      "Unitarity is a necessary finite-energy test, not an all-channel UV certificate. Unsupported/numerically unresolved candidates receive no reward.",
+      "Read run_bounds.unitarity: its energy grid and minimal nucleon channel hypothesis are fixed by the run, not by the agent. Transition diagonal elastic amplitudes are explicitly zero at tree level; other channels are not certified.",
+      "The fitted normalization must pass the hard coupled-channel gate. Read unitarity_summary, normalization_cap, outcome_counts and structured failure witnesses in memory before proposing repairs.",
+      "A physical_rejection rejects this parameter point; numerical_unresolved is not physical exclusion. DE can repair coefficients without banning the entire F structure. No finite negative penalty permits invalid points into the ranking.",
+      "The memory field may be a bounded view. memory_hash always identifies the full saved history; copy it verbatim. Read history_summary when present. Omitted cards are marked and are not zero amplitudes.",
+      "fit_diagnostics contains all bins for the selected recent joint fit, flattened in C order on its declared S1c/log10(S2c) grid; control bins have no invented 2D coordinates. Read its selection and precision metadata.",
+      "Positive signed deviance residual means underprediction, negative means overprediction; it is not Gaussian significance. Positive delta_q improves relative to the jointly profiled null, negative worsens it. Include q_aux, not just favorable bins. Background refitting is part of delta_q.",
+      "Use residuals to motivate bounded amplitude proposals, but do not edit data, background, masks, selection or reward. These are reused in-sample diagnostics, not independent validation or a discovery p-value. Earlier fits have summaries in memory; artifact paths are audit references, not remotely readable inputs.",
+      "A valid JSON envelope does not validate amplitude_json: satisfy the native schema, including numeric leaf paths and the initial value inside every DE interval. An invalid proposal receives a validation error next round.",
+      "Population is an explicit assumption/evolution card, not a relic-density prediction. Registered Higgsino lifetime requires fixed_particle normalization.",
+      "Reward is signed 2*(null NLL - fitted NLL) minus a declared coordinate-dependent complexity cost, not significance or spin evidence."
+    ],
+    "mass_search": {
+      "applicability": "Registered lifetime, matching, response and numerical domains still apply independently",
+      "coordinate": "log10(mass_GeV / 1 GeV)",
+      "coordinate_bounds": [
+        0.0,
+        5.0
+      ],
+      "fixed_mass_controls_allowed": true,
+      "lower_GeV": 1.0,
+      "meaning": "Finite search domain, not thermal relic or all-channel unitarity certification",
+      "parameter": "mass_GeV",
+      "scale": "log10",
+      "upper_GeV": 100000.0,
+      "version": "incoming-mass-log10-1"
+    },
+    "native_schemas": {
+      "fermion": {
+        "$defs": {
+          "ContactTerm": {
+            "additionalProperties": false,
+            "properties": {
+              "epsilon": {
+                "default": [],
+                "items": {
+                  "type": "integer"
+                },
+                "title": "Epsilon",
+                "type": "array"
+              },
+              "h": {
+                "default": 1.0,
+                "title": "H",
+                "type": "number"
+              },
+              "left": {
+                "enum": [
+                  "S",
+                  "P",
+                  "V",
+                  "A",
+                  "T"
+                ],
+                "title": "Left",
+                "type": "string"
+              },
+              "momenta": {
+                "default": [],
+                "items": {
+                  "enum": [
+                    "k",
+                    "l",
+                    "q"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 2,
+                "title": "Momenta",
+                "type": "array"
+              },
+              "pairs": {
+                "default": [],
+                "items": {
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "integer"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "title": "Pairs",
+                "type": "array"
+              },
+              "right": {
+                "enum": [
+                  "S",
+                  "P",
+                  "V",
+                  "A",
+                  "T"
+                ],
+                "title": "Right",
+                "type": "string"
+              },
+              "s_power": {
+                "default": 0,
+                "maximum": 1,
+                "minimum": 0,
+                "title": "S Power",
+                "type": "integer"
+              },
+              "t_power": {
+                "default": 0,
+                "maximum": 1,
+                "minimum": 0,
+                "title": "T Power",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "left",
+              "right"
+            ],
+            "title": "ContactTerm",
+            "type": "object"
+          },
+          "Exchange": {
+            "additionalProperties": false,
+            "properties": {
+              "chi": {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "title": "Chi",
+                "type": "array"
+              },
+              "intermediate_GeV": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Intermediate Gev"
+              },
+              "kappa_GeV": {
+                "anyOf": [
+                  {
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Kappa Gev"
+              },
+              "kind": {
+                "enum": [
+                  "scalar",
+                  "vector",
+                  "scalar_self_energy",
+                  "scalar_pair_self_energy"
+                ],
+                "title": "Kind",
+                "type": "string"
+              },
+              "mass_GeV": {
+                "exclusiveMinimum": 0,
+                "title": "Mass Gev",
+                "type": "number"
+              },
+              "neutron": {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "title": "Neutron",
+                "type": "array"
+              },
+              "proton": {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "title": "Proton",
+                "type": "array"
+              },
+              "second_intermediate_GeV": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Second Intermediate Gev"
+              }
+            },
+            "required": [
+              "kind",
+              "mass_GeV",
+              "chi",
+              "proton",
+              "neutron"
+            ],
+            "title": "Exchange",
+            "type": "object"
+          },
+          "Expression": {
+            "additionalProperties": false,
+            "properties": {
+              "args": {
+                "default": [],
+                "items": {
+                  "$ref": "#/$defs/Expression"
+                },
+                "title": "Args",
+                "type": "array"
+              },
+              "op": {
+                "enum": [
+                  "constant",
+                  "x",
+                  "y",
+                  "add",
+                  "multiply",
+                  "power"
+                ],
+                "title": "Op",
+                "type": "string"
+              },
+              "power": {
+                "anyOf": [
+                  {
+                    "maximum": 16,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Power"
+              },
+              "value": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Value"
+              }
+            },
+            "required": [
+              "op"
+            ],
+            "title": "Expression",
+            "type": "object"
+          },
+          "FBlock": {
+            "additionalProperties": false,
+            "properties": {
+              "contact": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/ContactTerm"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "direction": {
+                "anyOf": [
+                  {
+                    "maximum": 15,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Direction"
+              },
+              "neutron": {
+                "$ref": "#/$defs/Expression",
+                "default": {
+                  "args": [],
+                  "op": "constant",
+                  "power": null,
+                  "value": 1.0
+                }
+              },
+              "proton": {
+                "$ref": "#/$defs/Expression",
+                "default": {
+                  "args": [],
+                  "op": "constant",
+                  "power": null,
+                  "value": 1.0
+                }
+              }
+            },
+            "title": "FBlock",
+            "type": "object"
+          },
+          "Halo": {
+            "additionalProperties": false,
+            "properties": {
+              "rho_GeV_cm3": {
+                "default": 0.3,
+                "exclusiveMinimum": 0,
+                "title": "Rho Gev Cm3",
+                "type": "number"
+              },
+              "scenario": {
+                "const": "SHM",
+                "default": "SHM",
+                "title": "Scenario",
+                "type": "string"
+              },
+              "v0_kms": {
+                "default": 220.0,
+                "exclusiveMinimum": 0,
+                "title": "V0 Kms",
+                "type": "number"
+              },
+              "vesc_kms": {
+                "default": 544.0,
+                "exclusiveMinimum": 0,
+                "title": "Vesc Kms",
+                "type": "number"
+              },
+              "vlab_kms": {
+                "default": 232.0,
+                "exclusiveMinimum": 0,
+                "title": "Vlab Kms",
+                "type": "number"
+              }
+            },
+            "title": "Halo",
+            "type": "object"
+          },
+          "IncomingPopulation": {
+            "additionalProperties": false,
+            "properties": {
+              "age_seconds": {
+                "default": 0.0,
+                "minimum": 0,
+                "title": "Age Seconds",
+                "type": "number"
+              },
+              "decay_model": {
+                "default": "specified_lifetime",
+                "enum": [
+                  "specified_lifetime",
+                  "pure_higgsino_W_loop"
+                ],
+                "title": "Decay Model",
+                "type": "string"
+              },
+              "incoming_mass_fraction": {
+                "anyOf": [
+                  {
+                    "maximum": 1,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": 1.0,
+                "title": "Incoming Mass Fraction"
+              },
+              "initial_excited_number_fraction": {
+                "default": 0.5,
+                "maximum": 1,
+                "minimum": 0,
+                "title": "Initial Excited Number Fraction",
+                "type": "number"
+              },
+              "lifetime_seconds": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Lifetime Seconds"
+              },
+              "mode": {
+                "default": "conditional",
+                "enum": [
+                  "conditional",
+                  "source_free_two_state"
+                ],
+                "title": "Mode",
+                "type": "string"
+              },
+              "total_mass_fraction": {
+                "default": 1.0,
+                "maximum": 1,
+                "minimum": 0,
+                "title": "Total Mass Fraction",
+                "type": "number"
+              }
+            },
+            "title": "IncomingPopulation",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "blocks": {
+            "default": [],
+            "items": {
+              "$ref": "#/$defs/FBlock"
+            },
+            "maxItems": 64,
+            "title": "Blocks",
+            "type": "array"
+          },
+          "coefficient_GeV_minus2": {
+            "default": 1e-08,
+            "exclusiveMinimum": 0,
+            "maximum": 1.0,
+            "title": "Coefficient Gev Minus2",
+            "type": "number"
+          },
+          "delta_keV": {
+            "default": 0,
+            "maximum": 1000.0,
+            "minimum": -200000.0,
+            "title": "Delta Kev",
+            "type": "number"
+          },
+          "exchanges": {
+            "default": [],
+            "items": {
+              "$ref": "#/$defs/Exchange"
+            },
+            "maxItems": 8,
+            "title": "Exchanges",
+            "type": "array"
+          },
+          "halo": {
+            "$ref": "#/$defs/Halo",
+            "default": {
+              "rho_GeV_cm3": 0.3,
+              "scenario": "SHM",
+              "v0_kms": 220.0,
+              "vesc_kms": 544.0,
+              "vlab_kms": 232.0
+            }
+          },
+          "mass_GeV": {
+            "default": 1000,
+            "maximum": 100000.0,
+            "minimum": 1.0,
+            "title": "Mass Gev",
+            "type": "number"
+          },
+          "max_degree": {
+            "default": 8,
+            "maximum": 16,
+            "minimum": 0,
+            "title": "Max Degree",
+            "type": "integer"
+          },
+          "name": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,79}$",
+            "title": "Name",
+            "type": "string"
+          },
+          "population": {
+            "$ref": "#/$defs/IncomingPopulation"
+          },
+          "reference_GeV": {
+            "default": 1.0,
+            "exclusiveMinimum": 0,
+            "title": "Reference Gev",
+            "type": "number"
+          },
+          "species": {
+            "default": "Dirac",
+            "enum": [
+              "Dirac",
+              "Majorana",
+              "MajoranaTransition"
+            ],
+            "title": "Species",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "FCandidate",
+        "type": "object"
+      },
+      "fermion_local": {
+        "$defs": {
+          "ComplexBlock": {
+            "additionalProperties": false,
+            "properties": {
+              "contact": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/ContactTerm"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "direction": {
+                "anyOf": [
+                  {
+                    "maximum": 15,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Direction"
+              },
+              "neutron": {
+                "$ref": "#/$defs/Expression",
+                "default": {
+                  "args": [],
+                  "op": "constant",
+                  "power": null,
+                  "value": 1.0
+                }
+              },
+              "neutron_imag": {
+                "$ref": "#/$defs/Expression",
+                "default": {
+                  "args": [],
+                  "op": "constant",
+                  "power": null,
+                  "value": 0.0
+                }
+              },
+              "proton": {
+                "$ref": "#/$defs/Expression",
+                "default": {
+                  "args": [],
+                  "op": "constant",
+                  "power": null,
+                  "value": 1.0
+                }
+              },
+              "proton_imag": {
+                "$ref": "#/$defs/Expression",
+                "default": {
+                  "args": [],
+                  "op": "constant",
+                  "power": null,
+                  "value": 0.0
+                }
+              }
+            },
+            "title": "ComplexBlock",
+            "type": "object"
+          },
+          "ContactTerm": {
+            "additionalProperties": false,
+            "properties": {
+              "epsilon": {
+                "default": [],
+                "items": {
+                  "type": "integer"
+                },
+                "title": "Epsilon",
+                "type": "array"
+              },
+              "h": {
+                "default": 1.0,
+                "title": "H",
+                "type": "number"
+              },
+              "left": {
+                "enum": [
+                  "S",
+                  "P",
+                  "V",
+                  "A",
+                  "T"
+                ],
+                "title": "Left",
+                "type": "string"
+              },
+              "momenta": {
+                "default": [],
+                "items": {
+                  "enum": [
+                    "k",
+                    "l",
+                    "q"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 2,
+                "title": "Momenta",
+                "type": "array"
+              },
+              "pairs": {
+                "default": [],
+                "items": {
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "integer"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "title": "Pairs",
+                "type": "array"
+              },
+              "right": {
+                "enum": [
+                  "S",
+                  "P",
+                  "V",
+                  "A",
+                  "T"
+                ],
+                "title": "Right",
+                "type": "string"
+              },
+              "s_power": {
+                "default": 0,
+                "maximum": 1,
+                "minimum": 0,
+                "title": "S Power",
+                "type": "integer"
+              },
+              "t_power": {
+                "default": 0,
+                "maximum": 1,
+                "minimum": 0,
+                "title": "T Power",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "left",
+              "right"
+            ],
+            "title": "ContactTerm",
+            "type": "object"
+          },
+          "Exchange": {
+            "additionalProperties": false,
+            "properties": {
+              "chi": {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "title": "Chi",
+                "type": "array"
+              },
+              "intermediate_GeV": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Intermediate Gev"
+              },
+              "kappa_GeV": {
+                "anyOf": [
+                  {
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Kappa Gev"
+              },
+              "kind": {
+                "enum": [
+                  "scalar",
+                  "vector",
+                  "scalar_self_energy",
+                  "scalar_pair_self_energy"
+                ],
+                "title": "Kind",
+                "type": "string"
+              },
+              "mass_GeV": {
+                "exclusiveMinimum": 0,
+                "title": "Mass Gev",
+                "type": "number"
+              },
+              "neutron": {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "title": "Neutron",
+                "type": "array"
+              },
+              "proton": {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "title": "Proton",
+                "type": "array"
+              },
+              "second_intermediate_GeV": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Second Intermediate Gev"
+              }
+            },
+            "required": [
+              "kind",
+              "mass_GeV",
+              "chi",
+              "proton",
+              "neutron"
+            ],
+            "title": "Exchange",
+            "type": "object"
+          },
+          "Expression": {
+            "additionalProperties": false,
+            "properties": {
+              "args": {
+                "default": [],
+                "items": {
+                  "$ref": "#/$defs/Expression"
+                },
+                "title": "Args",
+                "type": "array"
+              },
+              "op": {
+                "enum": [
+                  "constant",
+                  "x",
+                  "y",
+                  "add",
+                  "multiply",
+                  "power"
+                ],
+                "title": "Op",
+                "type": "string"
+              },
+              "power": {
+                "anyOf": [
+                  {
+                    "maximum": 16,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Power"
+              },
+              "value": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Value"
+              }
+            },
+            "required": [
+              "op"
+            ],
+            "title": "Expression",
+            "type": "object"
+          },
+          "Halo": {
+            "additionalProperties": false,
+            "properties": {
+              "rho_GeV_cm3": {
+                "default": 0.3,
+                "exclusiveMinimum": 0,
+                "title": "Rho Gev Cm3",
+                "type": "number"
+              },
+              "scenario": {
+                "const": "SHM",
+                "default": "SHM",
+                "title": "Scenario",
+                "type": "string"
+              },
+              "v0_kms": {
+                "default": 220.0,
+                "exclusiveMinimum": 0,
+                "title": "V0 Kms",
+                "type": "number"
+              },
+              "vesc_kms": {
+                "default": 544.0,
+                "exclusiveMinimum": 0,
+                "title": "Vesc Kms",
+                "type": "number"
+              },
+              "vlab_kms": {
+                "default": 232.0,
+                "exclusiveMinimum": 0,
+                "title": "Vlab Kms",
+                "type": "number"
+              }
+            },
+            "title": "Halo",
+            "type": "object"
+          },
+          "IncomingPopulation": {
+            "additionalProperties": false,
+            "properties": {
+              "age_seconds": {
+                "default": 0.0,
+                "minimum": 0,
+                "title": "Age Seconds",
+                "type": "number"
+              },
+              "decay_model": {
+                "default": "specified_lifetime",
+                "enum": [
+                  "specified_lifetime",
+                  "pure_higgsino_W_loop"
+                ],
+                "title": "Decay Model",
+                "type": "string"
+              },
+              "incoming_mass_fraction": {
+                "anyOf": [
+                  {
+                    "maximum": 1,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": 1.0,
+                "title": "Incoming Mass Fraction"
+              },
+              "initial_excited_number_fraction": {
+                "default": 0.5,
+                "maximum": 1,
+                "minimum": 0,
+                "title": "Initial Excited Number Fraction",
+                "type": "number"
+              },
+              "lifetime_seconds": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Lifetime Seconds"
+              },
+              "mode": {
+                "default": "conditional",
+                "enum": [
+                  "conditional",
+                  "source_free_two_state"
+                ],
+                "title": "Mode",
+                "type": "string"
+              },
+              "total_mass_fraction": {
+                "default": 1.0,
+                "maximum": 1,
+                "minimum": 0,
+                "title": "Total Mass Fraction",
+                "type": "number"
+              }
+            },
+            "title": "IncomingPopulation",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "blocks": {
+            "default": [],
+            "items": {
+              "$ref": "#/$defs/ComplexBlock"
+            },
+            "maxItems": 714,
+            "title": "Blocks",
+            "type": "array"
+          },
+          "coefficient_GeV_minus2": {
+            "default": 1e-08,
+            "exclusiveMinimum": 0,
+            "maximum": 1.0,
+            "title": "Coefficient Gev Minus2",
+            "type": "number"
+          },
+          "delta_keV": {
+            "default": 0,
+            "maximum": 1000.0,
+            "minimum": -200000.0,
+            "title": "Delta Kev",
+            "type": "number"
+          },
+          "exchanges": {
+            "default": [],
+            "items": {
+              "$ref": "#/$defs/Exchange"
+            },
+            "maxItems": 8,
+            "title": "Exchanges",
+            "type": "array"
+          },
+          "halo": {
+            "$ref": "#/$defs/Halo",
+            "default": {
+              "rho_GeV_cm3": 0.3,
+              "scenario": "SHM",
+              "v0_kms": 220.0,
+              "vesc_kms": 544.0,
+              "vlab_kms": 232.0
+            }
+          },
+          "mass_GeV": {
+            "default": 1000,
+            "maximum": 100000.0,
+            "minimum": 1.0,
+            "title": "Mass Gev",
+            "type": "number"
+          },
+          "max_degree": {
+            "default": 8,
+            "maximum": 16,
+            "minimum": 0,
+            "title": "Max Degree",
+            "type": "integer"
+          },
+          "max_dimension": {
+            "default": 8,
+            "maximum": 8,
+            "minimum": 6,
+            "title": "Max Dimension",
+            "type": "integer"
+          },
+          "name": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,79}$",
+            "title": "Name",
+            "type": "string"
+          },
+          "population": {
+            "$ref": "#/$defs/IncomingPopulation"
+          },
+          "reference_GeV": {
+            "default": 1.0,
+            "exclusiveMinimum": 0,
+            "title": "Reference Gev",
+            "type": "number"
+          },
+          "species": {
+            "default": "Dirac",
+            "enum": [
+              "Dirac",
+              "Majorana",
+              "MajoranaTransition"
+            ],
+            "title": "Species",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "FermionSpace",
+        "type": "object"
+      },
+      "scalar": {
+        "$defs": {
+          "Expression": {
+            "additionalProperties": false,
+            "properties": {
+              "args": {
+                "default": [],
+                "items": {
+                  "$ref": "#/$defs/Expression"
+                },
+                "title": "Args",
+                "type": "array"
+              },
+              "op": {
+                "enum": [
+                  "constant",
+                  "x",
+                  "y",
+                  "add",
+                  "multiply",
+                  "power"
+                ],
+                "title": "Op",
+                "type": "string"
+              },
+              "power": {
+                "anyOf": [
+                  {
+                    "maximum": 16,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Power"
+              },
+              "value": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Value"
+              }
+            },
+            "required": [
+              "op"
+            ],
+            "title": "Expression",
+            "type": "object"
+          },
+          "Halo": {
+            "additionalProperties": false,
+            "properties": {
+              "rho_GeV_cm3": {
+                "default": 0.3,
+                "exclusiveMinimum": 0,
+                "title": "Rho Gev Cm3",
+                "type": "number"
+              },
+              "scenario": {
+                "const": "SHM",
+                "default": "SHM",
+                "title": "Scenario",
+                "type": "string"
+              },
+              "v0_kms": {
+                "default": 220.0,
+                "exclusiveMinimum": 0,
+                "title": "V0 Kms",
+                "type": "number"
+              },
+              "vesc_kms": {
+                "default": 544.0,
+                "exclusiveMinimum": 0,
+                "title": "Vesc Kms",
+                "type": "number"
+              },
+              "vlab_kms": {
+                "default": 232.0,
+                "exclusiveMinimum": 0,
+                "title": "Vlab Kms",
+                "type": "number"
+              }
+            },
+            "title": "Halo",
+            "type": "object"
+          },
+          "IncomingPopulation": {
+            "additionalProperties": false,
+            "properties": {
+              "age_seconds": {
+                "default": 0.0,
+                "minimum": 0,
+                "title": "Age Seconds",
+                "type": "number"
+              },
+              "decay_model": {
+                "default": "specified_lifetime",
+                "enum": [
+                  "specified_lifetime",
+                  "pure_higgsino_W_loop"
+                ],
+                "title": "Decay Model",
+                "type": "string"
+              },
+              "incoming_mass_fraction": {
+                "anyOf": [
+                  {
+                    "maximum": 1,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": 1.0,
+                "title": "Incoming Mass Fraction"
+              },
+              "initial_excited_number_fraction": {
+                "default": 0.5,
+                "maximum": 1,
+                "minimum": 0,
+                "title": "Initial Excited Number Fraction",
+                "type": "number"
+              },
+              "lifetime_seconds": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Lifetime Seconds"
+              },
+              "mode": {
+                "default": "conditional",
+                "enum": [
+                  "conditional",
+                  "source_free_two_state"
+                ],
+                "title": "Mode",
+                "type": "string"
+              },
+              "total_mass_fraction": {
+                "default": 1.0,
+                "maximum": 1,
+                "minimum": 0,
+                "title": "Total Mass Fraction",
+                "type": "number"
+              }
+            },
+            "title": "IncomingPopulation",
+            "type": "object"
+          },
+          "ScalarExchange": {
+            "additionalProperties": false,
+            "properties": {
+              "dark": {
+                "default": 1.0,
+                "title": "Dark",
+                "type": "number"
+              },
+              "dark_imag": {
+                "default": 0.0,
+                "title": "Dark Imag",
+                "type": "number"
+              },
+              "intermediate_GeV": {
+                "anyOf": [
+                  {
+                    "maxItems": 2,
+                    "minItems": 2,
+                    "prefixItems": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      }
+                    ],
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Intermediate Gev"
+              },
+              "kappa_GeV": {
+                "anyOf": [
+                  {
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Kappa Gev"
+              },
+              "kind": {
+                "enum": [
+                  "scalar_t",
+                  "vector_t",
+                  "scalar_pair_loop_t",
+                  "fermion_s",
+                  "fermion_u"
+                ],
+                "title": "Kind",
+                "type": "string"
+              },
+              "mass_GeV": {
+                "exclusiveMinimum": 0,
+                "title": "Mass Gev",
+                "type": "number"
+              },
+              "neutron": {
+                "default": [
+                  1.0,
+                  0.0
+                ],
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "title": "Neutron",
+                "type": "array"
+              },
+              "neutron_out": {
+                "anyOf": [
+                  {
+                    "maxItems": 2,
+                    "minItems": 2,
+                    "prefixItems": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      }
+                    ],
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Neutron Out"
+              },
+              "proton": {
+                "default": [
+                  1.0,
+                  0.0
+                ],
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "title": "Proton",
+                "type": "array"
+              },
+              "proton_out": {
+                "anyOf": [
+                  {
+                    "maxItems": 2,
+                    "minItems": 2,
+                    "prefixItems": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      }
+                    ],
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Proton Out"
+              }
+            },
+            "required": [
+              "kind",
+              "mass_GeV"
+            ],
+            "title": "ScalarExchange",
+            "type": "object"
+          },
+          "ScalarTerm": {
+            "additionalProperties": false,
+            "properties": {
+              "direction": {
+                "enum": [
+                  "S",
+                  "P",
+                  "V",
+                  "A",
+                  "DV",
+                  "DA",
+                  "DT"
+                ],
+                "title": "Direction",
+                "type": "string"
+              },
+              "neutron": {
+                "$ref": "#/$defs/Expression",
+                "default": {
+                  "args": [],
+                  "op": "constant",
+                  "power": null,
+                  "value": 1.0
+                }
+              },
+              "neutron_imag": {
+                "$ref": "#/$defs/Expression",
+                "default": {
+                  "args": [],
+                  "op": "constant",
+                  "power": null,
+                  "value": 0.0
+                }
+              },
+              "proton": {
+                "$ref": "#/$defs/Expression",
+                "default": {
+                  "args": [],
+                  "op": "constant",
+                  "power": null,
+                  "value": 1.0
+                }
+              },
+              "proton_imag": {
+                "$ref": "#/$defs/Expression",
+                "default": {
+                  "args": [],
+                  "op": "constant",
+                  "power": null,
+                  "value": 0.0
+                }
+              }
+            },
+            "required": [
+              "direction"
+            ],
+            "title": "ScalarTerm",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "coefficient_GeV_minus2": {
+            "default": 1e-06,
+            "exclusiveMinimum": 0,
+            "title": "Coefficient Gev Minus2",
+            "type": "number"
+          },
+          "delta_keV": {
+            "default": 0.0,
+            "maximum": 1000.0,
+            "minimum": -200000.0,
+            "title": "Delta Kev",
+            "type": "number"
+          },
+          "exchanges": {
+            "default": [],
+            "items": {
+              "$ref": "#/$defs/ScalarExchange"
+            },
+            "maxItems": 8,
+            "title": "Exchanges",
+            "type": "array"
+          },
+          "halo": {
+            "$ref": "#/$defs/Halo"
+          },
+          "mass_GeV": {
+            "maximum": 100000.0,
+            "minimum": 1.0,
+            "title": "Mass Gev",
+            "type": "number"
+          },
+          "max_dimension": {
+            "default": 8,
+            "maximum": 12,
+            "minimum": 5,
+            "title": "Max Dimension",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "population": {
+            "$ref": "#/$defs/IncomingPopulation"
+          },
+          "reference_GeV": {
+            "default": 0.25,
+            "exclusiveMinimum": 0,
+            "title": "Reference Gev",
+            "type": "number"
+          },
+          "species": {
+            "default": "complex_elastic",
+            "enum": [
+              "complex_elastic",
+              "real_elastic",
+              "complex_transition",
+              "real_transition"
+            ],
+            "title": "Species",
+            "type": "string"
+          },
+          "terms": {
+            "default": [],
+            "items": {
+              "$ref": "#/$defs/ScalarTerm"
+            },
+            "maxItems": 128,
+            "title": "Terms",
+            "type": "array"
+          }
+        },
+        "required": [
+          "name",
+          "mass_GeV"
+        ],
+        "title": "ScalarSpace",
+        "type": "object"
+      },
+      "vector": {
+        "$defs": {
+          "Expression": {
+            "additionalProperties": false,
+            "properties": {
+              "args": {
+                "default": [],
+                "items": {
+                  "$ref": "#/$defs/Expression"
+                },
+                "title": "Args",
+                "type": "array"
+              },
+              "op": {
+                "enum": [
+                  "constant",
+                  "x",
+                  "y",
+                  "add",
+                  "multiply",
+                  "power"
+                ],
+                "title": "Op",
+                "type": "string"
+              },
+              "power": {
+                "anyOf": [
+                  {
+                    "maximum": 16,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Power"
+              },
+              "value": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Value"
+              }
+            },
+            "required": [
+              "op"
+            ],
+            "title": "Expression",
+            "type": "object"
+          },
+          "Halo": {
+            "additionalProperties": false,
+            "properties": {
+              "rho_GeV_cm3": {
+                "default": 0.3,
+                "exclusiveMinimum": 0,
+                "title": "Rho Gev Cm3",
+                "type": "number"
+              },
+              "scenario": {
+                "const": "SHM",
+                "default": "SHM",
+                "title": "Scenario",
+                "type": "string"
+              },
+              "v0_kms": {
+                "default": 220.0,
+                "exclusiveMinimum": 0,
+                "title": "V0 Kms",
+                "type": "number"
+              },
+              "vesc_kms": {
+                "default": 544.0,
+                "exclusiveMinimum": 0,
+                "title": "Vesc Kms",
+                "type": "number"
+              },
+              "vlab_kms": {
+                "default": 232.0,
+                "exclusiveMinimum": 0,
+                "title": "Vlab Kms",
+                "type": "number"
+              }
+            },
+            "title": "Halo",
+            "type": "object"
+          },
+          "IncomingPopulation": {
+            "additionalProperties": false,
+            "properties": {
+              "age_seconds": {
+                "default": 0.0,
+                "minimum": 0,
+                "title": "Age Seconds",
+                "type": "number"
+              },
+              "decay_model": {
+                "default": "specified_lifetime",
+                "enum": [
+                  "specified_lifetime",
+                  "pure_higgsino_W_loop"
+                ],
+                "title": "Decay Model",
+                "type": "string"
+              },
+              "incoming_mass_fraction": {
+                "anyOf": [
+                  {
+                    "maximum": 1,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": 1.0,
+                "title": "Incoming Mass Fraction"
+              },
+              "initial_excited_number_fraction": {
+                "default": 0.5,
+                "maximum": 1,
+                "minimum": 0,
+                "title": "Initial Excited Number Fraction",
+                "type": "number"
+              },
+              "lifetime_seconds": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Lifetime Seconds"
+              },
+              "mode": {
+                "default": "conditional",
+                "enum": [
+                  "conditional",
+                  "source_free_two_state"
+                ],
+                "title": "Mode",
+                "type": "string"
+              },
+              "total_mass_fraction": {
+                "default": 1.0,
+                "maximum": 1,
+                "minimum": 0,
+                "title": "Total Mass Fraction",
+                "type": "number"
+              }
+            },
+            "title": "IncomingPopulation",
+            "type": "object"
+          },
+          "VectorContact": {
+            "additionalProperties": false,
+            "description": "All metric/epsilon contractions at a declared finite derivative grade.\n\nSlots: outgoing eps*, incoming eps, nucleon Clifford indices, momenta.\nThis is a redundant spanning construction, not a minimal SCT quotient.",
+            "properties": {
+              "component": {
+                "default": "hermitian",
+                "enum": [
+                  "hermitian",
+                  "antihermitian"
+                ],
+                "title": "Component",
+                "type": "string"
+              },
+              "crossing": {
+                "default": "unrestricted",
+                "enum": [
+                  "unrestricted",
+                  "even",
+                  "odd"
+                ],
+                "title": "Crossing",
+                "type": "string"
+              },
+              "epsilon": {
+                "default": [],
+                "items": {
+                  "type": "integer"
+                },
+                "title": "Epsilon",
+                "type": "array"
+              },
+              "momenta": {
+                "default": [],
+                "items": {
+                  "enum": [
+                    "k",
+                    "l",
+                    "q"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 3,
+                "title": "Momenta",
+                "type": "array"
+              },
+              "nucleon": {
+                "enum": [
+                  "S",
+                  "P",
+                  "V",
+                  "A",
+                  "T"
+                ],
+                "title": "Nucleon",
+                "type": "string"
+              },
+              "pairs": {
+                "default": [],
+                "items": {
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "integer"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "title": "Pairs",
+                "type": "array"
+              }
+            },
+            "required": [
+              "nucleon"
+            ],
+            "title": "VectorContact",
+            "type": "object"
+          },
+          "VectorExchange": {
+            "additionalProperties": false,
+            "description": "Factorized scalar exchange between vector and nucleon external states.\n\nThe scalar propagator may carry the declared two-scalar self-energy.\nExternal three-point factors are I or Q and ubar(gS+i gP gamma5)u.\nNo vector mediator or generic vertex/box-loop registration is implied.",
+            "properties": {
+              "dark": {
+                "default": 1.0,
+                "title": "Dark",
+                "type": "number"
+              },
+              "dark_imag": {
+                "default": 0.0,
+                "title": "Dark Imag",
+                "type": "number"
+              },
+              "intermediate_GeV": {
+                "anyOf": [
+                  {
+                    "maxItems": 2,
+                    "minItems": 2,
+                    "prefixItems": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      }
+                    ],
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Intermediate Gev"
+              },
+              "kappa_GeV": {
+                "anyOf": [
+                  {
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Kappa Gev"
+              },
+              "kind": {
+                "enum": [
+                  "scalar_t",
+                  "scalar_pair_loop_t"
+                ],
+                "title": "Kind",
+                "type": "string"
+              },
+              "mass_GeV": {
+                "exclusiveMinimum": 0,
+                "title": "Mass Gev",
+                "type": "number"
+              },
+              "neutron": {
+                "default": [
+                  1.0,
+                  0.0
+                ],
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "title": "Neutron",
+                "type": "array"
+              },
+              "neutron_out": {
+                "anyOf": [
+                  {
+                    "maxItems": 2,
+                    "minItems": 2,
+                    "prefixItems": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      }
+                    ],
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Neutron Out"
+              },
+              "proton": {
+                "default": [
+                  1.0,
+                  0.0
+                ],
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "title": "Proton",
+                "type": "array"
+              },
+              "proton_out": {
+                "anyOf": [
+                  {
+                    "maxItems": 2,
+                    "minItems": 2,
+                    "prefixItems": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      }
+                    ],
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Proton Out"
+              },
+              "tensor": {
+                "default": "I",
+                "enum": [
+                  "I",
+                  "Q"
+                ],
+                "title": "Tensor",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "mass_GeV"
+            ],
+            "title": "VectorExchange",
+            "type": "object"
+          },
+          "VectorTerm": {
+            "additionalProperties": false,
+            "properties": {
+              "contact": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/VectorContact"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "direction": {
+                "default": "S",
+                "enum": [
+                  "S",
+                  "P",
+                  "V",
+                  "A"
+                ],
+                "title": "Direction",
+                "type": "string"
+              },
+              "neutron": {
+                "$ref": "#/$defs/Expression",
+                "default": {
+                  "args": [],
+                  "op": "constant",
+                  "power": null,
+                  "value": 1.0
+                }
+              },
+              "neutron_imag": {
+                "$ref": "#/$defs/Expression",
+                "default": {
+                  "args": [],
+                  "op": "constant",
+                  "power": null,
+                  "value": 0.0
+                }
+              },
+              "proton": {
+                "$ref": "#/$defs/Expression",
+                "default": {
+                  "args": [],
+                  "op": "constant",
+                  "power": null,
+                  "value": 1.0
+                }
+              },
+              "proton_imag": {
+                "$ref": "#/$defs/Expression",
+                "default": {
+                  "args": [],
+                  "op": "constant",
+                  "power": null,
+                  "value": 0.0
+                }
+              },
+              "tensor": {
+                "default": "I",
+                "enum": [
+                  "I",
+                  "R",
+                  "Q",
+                  "JA",
+                  "JV",
+                  "TA",
+                  "TV"
+                ],
+                "title": "Tensor",
+                "type": "string"
+              }
+            },
+            "title": "VectorTerm",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "coefficient_GeV_minus2": {
+            "default": 1e-06,
+            "exclusiveMinimum": 0,
+            "title": "Coefficient Gev Minus2",
+            "type": "number"
+          },
+          "delta_keV": {
+            "default": 0.0,
+            "maximum": 1000.0,
+            "minimum": -200000.0,
+            "title": "Delta Kev",
+            "type": "number"
+          },
+          "exchanges": {
+            "default": [],
+            "items": {
+              "$ref": "#/$defs/VectorExchange"
+            },
+            "maxItems": 8,
+            "title": "Exchanges",
+            "type": "array"
+          },
+          "halo": {
+            "$ref": "#/$defs/Halo"
+          },
+          "mass_GeV": {
+            "maximum": 100000.0,
+            "minimum": 1.0,
+            "title": "Mass Gev",
+            "type": "number"
+          },
+          "max_dimension": {
+            "default": 8,
+            "maximum": 8,
+            "minimum": 5,
+            "title": "Max Dimension",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "population": {
+            "$ref": "#/$defs/IncomingPopulation"
+          },
+          "reference_GeV": {
+            "default": 0.25,
+            "exclusiveMinimum": 0,
+            "title": "Reference Gev",
+            "type": "number"
+          },
+          "species": {
+            "default": "complex_elastic",
+            "enum": [
+              "complex_elastic",
+              "complex_transition",
+              "real_elastic",
+              "real_transition"
+            ],
+            "title": "Species",
+            "type": "string"
+          },
+          "terms": {
+            "default": [],
+            "items": {
+              "$ref": "#/$defs/VectorTerm"
+            },
+            "maxItems": 128,
+            "title": "Terms",
+            "type": "array"
+          }
+        },
+        "required": [
+          "name",
+          "mass_GeV"
+        ],
+        "title": "VectorSpace",
+        "type": "object"
+      }
+    },
+    "splitting_search": {
+      "branch_budget": "Agent selects a branch; no quota implied by coordinate interval length",
+      "definition": "outgoing minus incoming dark-state rest mass; not recoil energy",
+      "elastic": "fixed zero, separate discrete control",
+      "endothermic": {
+        "coordinate": "(delta-lower)/(min(upper, Xe halo threshold at trial mass)-lower)",
+        "optimizer_bounds": [
+          0.0,
+          1.0
+        ],
+        "proposal_bounds_unit": "keV",
+        "scale": "endo_fraction"
+      },
+      "exothermic": {
+        "coordinate": "asinh(delta_keV / 1 keV)",
+        "positive_minimum_splitting": null,
+        "scale": "asinh",
+        "transition_scale_keV": 1.0
+      },
+      "lower_keV": -200000.0,
+      "nr_screen": {
+        "max_outgoing_speed_c": 0.1,
+        "max_splitting_fraction": 0.001,
+        "meaning": "Conservative necessary expansion screens, not truncation-error bounds"
+      },
+      "parameter": "delta_keV",
+      "scope": "Frozen halo and 1..700 keV true-recoil support; no extrapolated response or lifetime",
+      "upper_keV": 1000.0,
+      "version": "branch-splitting-1"
+    },
+    "version": "unified-amplitude-proposal-9"
+  },
+  "memory": [
+    {
+      "best": {
+        "card": {
+          "coefficient_GeV_minus2": 1e-06,
+          "delta_keV": 0.0,
+          "exchanges": [],
+          "halo": {
+            "rho_GeV_cm3": 0.3,
+            "scenario": "SHM",
+            "v0_kms": 220.0,
+            "vesc_kms": 544.0,
+            "vlab_kms": 232.0
+          },
+          "mass_GeV": 1800.0,
+          "max_dimension": 8,
+          "name": "mock_feedback",
+          "population": {
+            "age_seconds": 0.0,
+            "decay_model": "specified_lifetime",
+            "incoming_mass_fraction": 1.0,
+            "initial_excited_number_fraction": 0.5,
+            "lifetime_seconds": null,
+            "mode": "conditional",
+            "total_mass_fraction": 1.0
+          },
+          "reference_GeV": 0.25,
+          "species": "complex_elastic",
+          "terms": [
+            {
+              "direction": "S",
+              "neutron": {
+                "args": [
+                  {
+                    "args": [],
+                    "op": "x",
+                    "power": null,
+                    "value": null
+                  },
+                  {
+                    "args": [],
+                    "op": "constant",
+                    "power": null,
+                    "value": 0.05
+                  }
+                ],
+                "op": "add",
+                "power": null,
+                "value": null
+              },
+              "neutron_imag": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.0
+              },
+              "proton": {
+                "args": [
+                  {
+                    "args": [],
+                    "op": "x",
+                    "power": null,
+                    "value": null
+                  },
+                  {
+                    "args": [],
+                    "op": "constant",
+                    "power": null,
+                    "value": 0.05
+                  }
+                ],
+                "op": "add",
+                "power": null,
+                "value": null
+              },
+              "proton_imag": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.0
+              }
+            },
+            {
+              "direction": "P",
+              "neutron": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.05
+              },
+              "neutron_imag": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.0
+              },
+              "proton": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.05
+              },
+              "proton_imag": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.0
+              }
+            }
+          ]
+        },
+        "family": "scalar",
+        "q": 9.706675392041905,
+        "reward": 9.706675392041905,
+        "status": "scored"
+      },
+      "candidate_id": "mock_r1",
+      "evaluations": 8,
+      "failures": [],
+      "family": "scalar",
+      "optimization_feedback": {
+        "boundary_flags": [],
+        "boundary_fraction": 0.01,
+        "boundary_metric": "fraction of transformed optimizer interval, not confidence interval",
+        "coordinates": [
+          {
+            "best_coordinate": 3.255272505103306,
+            "best_value": 1800.0,
+            "declared_bounds": [
+              1.0,
+              100000.0
+            ],
+            "effective_bounds_at_best": [
+              1.0,
+              100000.0
+            ],
+            "initial_coordinate": 3.255272505103306,
+            "initial_value": 1800.0,
+            "near_boundary": [],
+            "optimizer_bounds": [
+              0.0,
+              5.0
+            ],
+            "path": "mass_GeV",
+            "relative_position_in_optimizer_interval": 0.6510545010206612,
+            "scale": "log10"
+          },
+          {
+            "best_coordinate": 0.05,
+            "best_value": 0.05,
+            "declared_bounds": [
+              -0.2,
+              0.2
+            ],
+            "effective_bounds_at_best": [
+              -0.2,
+              0.2
+            ],
+            "initial_coordinate": 0.05,
+            "initial_value": 0.05,
+            "near_boundary": [],
+            "optimizer_bounds": [
+              -0.2,
+              0.2
+            ],
+            "path": "terms.0.neutron.args.1.value",
+            "relative_position_in_optimizer_interval": 0.625,
+            "scale": "linear"
+          }
+        ],
+        "evaluations": 8,
+        "free_parameter_count": 2,
+        "generation_budget": 0,
+        "global_optimum_certified": false,
+        "interpretation": "Agent may change approved parameter subsets, boxes and seeds in a later budgeted proposal. Boundary flags and a flat trace do not prove an optimum. Do not widen a physical/run boundary or reinterpret unsupported points as exclusions.",
+        "optimizer_status": "budget_or_solver_stop",
+        "parameter_uncertainties_estimated": false,
+        "population_size": 8,
+        "progress": [
+          {
+            "best_q_so_far": 9.706675392041905,
+            "best_reward_so_far": 9.706675392041905,
+            "evaluations": 8,
+            "generation": 0,
+            "scored": 8
+          }
+        ],
+        "solver": {
+          "evaluations": 8,
+          "generations": 0,
+          "message": "Maximum number of iterations has been exceeded.",
+          "success": false,
+          "updating": "deferred"
+        },
+        "version": "parameter-feedback-1"
+      },
+      "outcome_counts": {
+        "scored": 8
+      },
+      "round": 1,
+      "search_audit": {
+        "admitted": true,
+        "coordinates": [
+          {
+            "lower": 1.0,
+            "path": "mass_GeV",
+            "scale": "log10",
+            "upper": 100000.0
+          },
+          {
+            "lower": -0.2,
+            "path": "terms.0.neutron.args.1.value",
+            "scale": "linear",
+            "upper": 0.2
+          }
+        ],
+        "mode": "explore",
+        "normalization": "profiled_amplitude",
+        "novelty": "new_structure",
+        "seed_cell": "6:elastic",
+        "selected_parent_structure_id": null,
+        "structure_id": "1f27160ebe33513dca0d07dd216ca5859833e3c481990436e26bf06808556737",
+        "visited_cells": [
+          "0:elastic",
+          "1:elastic",
+          "2:elastic",
+          "4:elastic",
+          "6:elastic",
+          "7:elastic"
+        ]
+      }
+    },
+    {
+      "best": {
+        "card": {
+          "coefficient_GeV_minus2": 1e-06,
+          "delta_keV": 0.0,
+          "exchanges": [],
+          "halo": {
+            "rho_GeV_cm3": 0.3,
+            "scenario": "SHM",
+            "v0_kms": 220.0,
+            "vesc_kms": 544.0,
+            "vlab_kms": 232.0
+          },
+          "mass_GeV": 223.20541855171803,
+          "max_dimension": 8,
+          "name": "mock_feedback",
+          "population": {
+            "age_seconds": 0.0,
+            "decay_model": "specified_lifetime",
+            "incoming_mass_fraction": 1.0,
+            "initial_excited_number_fraction": 0.5,
+            "lifetime_seconds": null,
+            "mode": "conditional",
+            "total_mass_fraction": 1.0
+          },
+          "reference_GeV": 0.25,
+          "species": "complex_elastic",
+          "terms": [
+            {
+              "direction": "S",
+              "neutron": {
+                "args": [
+                  {
+                    "args": [],
+                    "op": "x",
+                    "power": null,
+                    "value": null
+                  },
+                  {
+                    "args": [],
+                    "op": "constant",
+                    "power": null,
+                    "value": 0.023111134853648796
+                  }
+                ],
+                "op": "add",
+                "power": null,
+                "value": null
+              },
+              "neutron_imag": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.0
+              },
+              "proton": {
+                "args": [
+                  {
+                    "args": [],
+                    "op": "x",
+                    "power": null,
+                    "value": null
+                  },
+                  {
+                    "args": [],
+                    "op": "constant",
+                    "power": null,
+                    "value": 0.05
+                  }
+                ],
+                "op": "add",
+                "power": null,
+                "value": null
+              },
+              "proton_imag": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.0
+              }
+            },
+            {
+              "direction": "P",
+              "neutron": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.05
+              },
+              "neutron_imag": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.0
+              },
+              "proton": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.05
+              },
+              "proton_imag": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.0
+              }
+            }
+          ]
+        },
+        "family": "scalar",
+        "q": 9.866794514637682,
+        "reward": 9.866794514637682,
+        "status": "scored"
+      },
+      "candidate_id": "mock_r2",
+      "evaluations": 8,
+      "failures": [],
+      "family": "scalar",
+      "optimization_feedback": {
+        "boundary_flags": [],
+        "boundary_fraction": 0.01,
+        "boundary_metric": "fraction of transformed optimizer interval, not confidence interval",
+        "coordinates": [
+          {
+            "best_coordinate": 2.34870473335939,
+            "best_value": 223.20541855171803,
+            "declared_bounds": [
+              1.0,
+              100000.0
+            ],
+            "effective_bounds_at_best": [
+              1.0,
+              100000.0
+            ],
+            "initial_coordinate": 3.255272505103306,
+            "initial_value": 1800.0,
+            "near_boundary": [],
+            "optimizer_bounds": [
+              0.0,
+              5.0
+            ],
+            "path": "mass_GeV",
+            "relative_position_in_optimizer_interval": 0.46974094667187793,
+            "scale": "log10"
+          },
+          {
+            "best_coordinate": 0.023111134853648796,
+            "best_value": 0.023111134853648796,
+            "declared_bounds": [
+              -0.2,
+              0.2
+            ],
+            "effective_bounds_at_best": [
+              -0.2,
+              0.2
+            ],
+            "initial_coordinate": 0.05,
+            "initial_value": 0.05,
+            "near_boundary": [],
+            "optimizer_bounds": [
+              -0.2,
+              0.2
+            ],
+            "path": "terms.0.neutron.args.1.value",
+            "relative_position_in_optimizer_interval": 0.557777837134122,
+            "scale": "linear"
+          }
+        ],
+        "evaluations": 8,
+        "free_parameter_count": 2,
+        "generation_budget": 0,
+        "global_optimum_certified": false,
+        "interpretation": "Agent may change approved parameter subsets, boxes and seeds in a later budgeted proposal. Boundary flags and a flat trace do not prove an optimum. Do not widen a physical/run boundary or reinterpret unsupported points as exclusions.",
+        "optimizer_status": "budget_or_solver_stop",
+        "parameter_uncertainties_estimated": false,
+        "population_size": 8,
+        "progress": [
+          {
+            "best_q_so_far": 9.866794514637682,
+            "best_reward_so_far": 9.866794514637682,
+            "evaluations": 8,
+            "generation": 0,
+            "scored": 8
+          }
+        ],
+        "solver": {
+          "evaluations": 8,
+          "generations": 0,
+          "message": "Maximum number of iterations has been exceeded.",
+          "success": false,
+          "updating": "deferred"
+        },
+        "version": "parameter-feedback-1"
+      },
+      "outcome_counts": {
+        "scored": 8
+      },
+      "round": 2,
+      "search_audit": {
+        "admitted": true,
+        "coordinates": [
+          {
+            "lower": 1.0,
+            "path": "mass_GeV",
+            "scale": "log10",
+            "upper": 100000.0
+          },
+          {
+            "lower": -0.2,
+            "path": "terms.0.neutron.args.1.value",
+            "scale": "linear",
+            "upper": 0.2
+          }
+        ],
+        "mode": "exploit",
+        "normalization": "profiled_amplitude",
+        "novelty": "revisit",
+        "seed_cell": "6:elastic",
+        "selected_parent_structure_id": "1f27160ebe33513dca0d07dd216ca5859833e3c481990436e26bf06808556737",
+        "structure_id": "1f27160ebe33513dca0d07dd216ca5859833e3c481990436e26bf06808556737",
+        "visited_cells": [
+          "0:elastic",
+          "3:elastic",
+          "4:elastic",
+          "6:elastic",
+          "7:elastic"
+        ]
+      }
+    },
+    {
+      "best": {
+        "card": {
+          "coefficient_GeV_minus2": 1e-06,
+          "delta_keV": 0.0,
+          "exchanges": [],
+          "halo": {
+            "rho_GeV_cm3": 0.3,
+            "scenario": "SHM",
+            "v0_kms": 220.0,
+            "vesc_kms": 544.0,
+            "vlab_kms": 232.0
+          },
+          "mass_GeV": 223.20541855171803,
+          "max_dimension": 8,
+          "name": "mock_feedback",
+          "population": {
+            "age_seconds": 0.0,
+            "decay_model": "specified_lifetime",
+            "incoming_mass_fraction": 1.0,
+            "initial_excited_number_fraction": 0.5,
+            "lifetime_seconds": null,
+            "mode": "conditional",
+            "total_mass_fraction": 1.0
+          },
+          "reference_GeV": 0.25,
+          "species": "complex_elastic",
+          "terms": [
+            {
+              "direction": "S",
+              "neutron": {
+                "args": [
+                  {
+                    "args": [],
+                    "op": "x",
+                    "power": null,
+                    "value": null
+                  },
+                  {
+                    "args": [],
+                    "op": "constant",
+                    "power": null,
+                    "value": 0.023111134853648796
+                  }
+                ],
+                "op": "add",
+                "power": null,
+                "value": null
+              },
+              "neutron_imag": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.0
+              },
+              "proton": {
+                "args": [
+                  {
+                    "args": [],
+                    "op": "x",
+                    "power": null,
+                    "value": null
+                  },
+                  {
+                    "args": [],
+                    "op": "constant",
+                    "power": null,
+                    "value": 0.05
+                  }
+                ],
+                "op": "add",
+                "power": null,
+                "value": null
+              },
+              "proton_imag": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.0
+              }
+            },
+            {
+              "direction": "P",
+              "neutron": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.05
+              },
+              "neutron_imag": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.0
+              },
+              "proton": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.05
+              },
+              "proton_imag": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.0
+              }
+            }
+          ]
+        },
+        "family": "scalar",
+        "q": 9.866794514637682,
+        "reward": 9.866794514637682,
+        "status": "scored"
+      },
+      "candidate_id": "mock_r3",
+      "evaluations": 8,
+      "failures": [],
+      "family": "scalar",
+      "optimization_feedback": {
+        "boundary_flags": [],
+        "boundary_fraction": 0.01,
+        "boundary_metric": "fraction of transformed optimizer interval, not confidence interval",
+        "coordinates": [
+          {
+            "best_coordinate": 2.34870473335939,
+            "best_value": 223.20541855171803,
+            "declared_bounds": [
+              1.0,
+              100000.0
+            ],
+            "effective_bounds_at_best": [
+              1.0,
+              100000.0
+            ],
+            "initial_coordinate": 2.34870473335939,
+            "initial_value": 223.20541855171803,
+            "near_boundary": [],
+            "optimizer_bounds": [
+              0.0,
+              5.0
+            ],
+            "path": "mass_GeV",
+            "relative_position_in_optimizer_interval": 0.46974094667187793,
+            "scale": "log10"
+          },
+          {
+            "best_coordinate": 0.023111134853648796,
+            "best_value": 0.023111134853648796,
+            "declared_bounds": [
+              -0.2,
+              0.2
+            ],
+            "effective_bounds_at_best": [
+              -0.2,
+              0.2
+            ],
+            "initial_coordinate": 0.023111134853648796,
+            "initial_value": 0.023111134853648796,
+            "near_boundary": [],
+            "optimizer_bounds": [
+              -0.2,
+              0.2
+            ],
+            "path": "terms.0.neutron.args.1.value",
+            "relative_position_in_optimizer_interval": 0.557777837134122,
+            "scale": "linear"
+          }
+        ],
+        "evaluations": 8,
+        "free_parameter_count": 2,
+        "generation_budget": 0,
+        "global_optimum_certified": false,
+        "interpretation": "Agent may change approved parameter subsets, boxes and seeds in a later budgeted proposal. Boundary flags and a flat trace do not prove an optimum. Do not widen a physical/run boundary or reinterpret unsupported points as exclusions.",
+        "optimizer_status": "budget_or_solver_stop",
+        "parameter_uncertainties_estimated": false,
+        "population_size": 8,
+        "progress": [
+          {
+            "best_q_so_far": 9.866794514637682,
+            "best_reward_so_far": 9.866794514637682,
+            "evaluations": 8,
+            "generation": 0,
+            "scored": 8
+          }
+        ],
+        "solver": {
+          "evaluations": 8,
+          "generations": 0,
+          "message": "Maximum number of iterations has been exceeded.",
+          "success": false,
+          "updating": "deferred"
+        },
+        "version": "parameter-feedback-1"
+      },
+      "outcome_counts": {
+        "scored": 8
+      },
+      "round": 3,
+      "search_audit": {
+        "admitted": true,
+        "coordinates": [
+          {
+            "lower": 1.0,
+            "path": "mass_GeV",
+            "scale": "log10",
+            "upper": 100000.0
+          },
+          {
+            "lower": -0.2,
+            "path": "terms.0.neutron.args.1.value",
+            "scale": "linear",
+            "upper": 0.2
+          }
+        ],
+        "mode": "exploit",
+        "normalization": "profiled_amplitude",
+        "novelty": "revisit",
+        "seed_cell": "4:elastic",
+        "selected_parent_structure_id": "1f27160ebe33513dca0d07dd216ca5859833e3c481990436e26bf06808556737",
+        "structure_id": "1f27160ebe33513dca0d07dd216ca5859833e3c481990436e26bf06808556737",
+        "visited_cells": [
+          "0:elastic",
+          "1:elastic",
+          "2:elastic",
+          "4:elastic",
+          "6:elastic",
+          "7:elastic"
+        ]
+      }
+    },
+    {
+      "best": {
+        "card": {
+          "coefficient_GeV_minus2": 1e-06,
+          "delta_keV": 0.0,
+          "exchanges": [],
+          "halo": {
+            "rho_GeV_cm3": 0.3,
+            "scenario": "SHM",
+            "v0_kms": 220.0,
+            "vesc_kms": 544.0,
+            "vlab_kms": 232.0
+          },
+          "mass_GeV": 223.20541855171803,
+          "max_dimension": 8,
+          "name": "mock_feedback",
+          "population": {
+            "age_seconds": 0.0,
+            "decay_model": "specified_lifetime",
+            "incoming_mass_fraction": 1.0,
+            "initial_excited_number_fraction": 0.5,
+            "lifetime_seconds": null,
+            "mode": "conditional",
+            "total_mass_fraction": 1.0
+          },
+          "reference_GeV": 0.25,
+          "species": "complex_elastic",
+          "terms": [
+            {
+              "direction": "S",
+              "neutron": {
+                "args": [
+                  {
+                    "args": [],
+                    "op": "x",
+                    "power": null,
+                    "value": null
+                  },
+                  {
+                    "args": [],
+                    "op": "constant",
+                    "power": null,
+                    "value": 0.023111134853648796
+                  }
+                ],
+                "op": "add",
+                "power": null,
+                "value": null
+              },
+              "neutron_imag": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.0
+              },
+              "proton": {
+                "args": [
+                  {
+                    "args": [],
+                    "op": "x",
+                    "power": null,
+                    "value": null
+                  },
+                  {
+                    "args": [],
+                    "op": "constant",
+                    "power": null,
+                    "value": 0.05
+                  }
+                ],
+                "op": "add",
+                "power": null,
+                "value": null
+              },
+              "proton_imag": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.0
+              }
+            },
+            {
+              "direction": "P",
+              "neutron": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.05
+              },
+              "neutron_imag": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.0
+              },
+              "proton": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.05
+              },
+              "proton_imag": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.0
+              }
+            }
+          ]
+        },
+        "family": "scalar",
+        "q": 9.866794514637682,
+        "reward": 9.866794514637682,
+        "status": "scored"
+      },
+      "candidate_id": "mock_r4",
+      "evaluations": 8,
+      "failures": [],
+      "family": "scalar",
+      "optimization_feedback": {
+        "boundary_flags": [],
+        "boundary_fraction": 0.01,
+        "boundary_metric": "fraction of transformed optimizer interval, not confidence interval",
+        "coordinates": [
+          {
+            "best_coordinate": 2.34870473335939,
+            "best_value": 223.20541855171803,
+            "declared_bounds": [
+              1.0,
+              100000.0
+            ],
+            "effective_bounds_at_best": [
+              1.0,
+              100000.0
+            ],
+            "initial_coordinate": 2.34870473335939,
+            "initial_value": 223.20541855171803,
+            "near_boundary": [],
+            "optimizer_bounds": [
+              0.0,
+              5.0
+            ],
+            "path": "mass_GeV",
+            "relative_position_in_optimizer_interval": 0.46974094667187793,
+            "scale": "log10"
+          },
+          {
+            "best_coordinate": 0.023111134853648796,
+            "best_value": 0.023111134853648796,
+            "declared_bounds": [
+              -0.2,
+              0.2
+            ],
+            "effective_bounds_at_best": [
+              -0.2,
+              0.2
+            ],
+            "initial_coordinate": 0.023111134853648796,
+            "initial_value": 0.023111134853648796,
+            "near_boundary": [],
+            "optimizer_bounds": [
+              -0.2,
+              0.2
+            ],
+            "path": "terms.0.neutron.args.1.value",
+            "relative_position_in_optimizer_interval": 0.557777837134122,
+            "scale": "linear"
+          }
+        ],
+        "evaluations": 8,
+        "free_parameter_count": 2,
+        "generation_budget": 0,
+        "global_optimum_certified": false,
+        "interpretation": "Agent may change approved parameter subsets, boxes and seeds in a later budgeted proposal. Boundary flags and a flat trace do not prove an optimum. Do not widen a physical/run boundary or reinterpret unsupported points as exclusions.",
+        "optimizer_status": "budget_or_solver_stop",
+        "parameter_uncertainties_estimated": false,
+        "population_size": 8,
+        "progress": [
+          {
+            "best_q_so_far": 9.866794514637682,
+            "best_reward_so_far": 9.866794514637682,
+            "evaluations": 8,
+            "generation": 0,
+            "scored": 8
+          }
+        ],
+        "solver": {
+          "evaluations": 8,
+          "generations": 0,
+          "message": "Maximum number of iterations has been exceeded.",
+          "success": false,
+          "updating": "deferred"
+        },
+        "version": "parameter-feedback-1"
+      },
+      "outcome_counts": {
+        "scored": 8
+      },
+      "round": 4,
+      "search_audit": {
+        "admitted": true,
+        "coordinates": [
+          {
+            "lower": 1.0,
+            "path": "mass_GeV",
+            "scale": "log10",
+            "upper": 100000.0
+          },
+          {
+            "lower": -0.2,
+            "path": "terms.0.neutron.args.1.value",
+            "scale": "linear",
+            "upper": 0.2
+          }
+        ],
+        "mode": "exploit",
+        "normalization": "profiled_amplitude",
+        "novelty": "revisit",
+        "seed_cell": "4:elastic",
+        "selected_parent_structure_id": "1f27160ebe33513dca0d07dd216ca5859833e3c481990436e26bf06808556737",
+        "structure_id": "1f27160ebe33513dca0d07dd216ca5859833e3c481990436e26bf06808556737",
+        "visited_cells": [
+          "4:elastic",
+          "7:elastic",
+          "8:elastic",
+          "9:elastic"
+        ]
+      }
+    },
+    {
+      "best": {
+        "card": {
+          "blocks": [],
+          "coefficient_GeV_minus2": 1e-08,
+          "delta_keV": -353.39846630363184,
+          "exchanges": [
+            {
+              "chi": [
+                0.3703506186686998,
+                0.0
+              ],
+              "intermediate_GeV": null,
+              "kappa_GeV": null,
+              "kind": "vector",
+              "mass_GeV": 91.1876,
+              "neutron": [
+                0.1851753093343499,
+                0.0
+              ],
+              "proton": [
+                -0.013910369237196357,
+                0.0
+              ],
+              "second_intermediate_GeV": null
+            }
+          ],
+          "halo": {
+            "rho_GeV_cm3": 0.3,
+            "scenario": "SHM",
+            "v0_kms": 220.0,
+            "vesc_kms": 544.0,
+            "vlab_kms": 232.0
+          },
+          "mass_GeV": 983.7521944844525,
+          "max_degree": 8,
+          "name": "Higgsino_Z_transition",
+          "population": {
+            "age_seconds": 4.35e+17,
+            "decay_model": "pure_higgsino_W_loop",
+            "incoming_mass_fraction": null,
+            "initial_excited_number_fraction": 0.5,
+            "lifetime_seconds": null,
+            "mode": "source_free_two_state",
+            "total_mass_fraction": 1.0
+          },
+          "reference_GeV": 1.0,
+          "species": "MajoranaTransition"
+        },
+        "family": "fermion",
+        "q": 9.922043052352736,
+        "reward": 9.922043052352736,
+        "status": "scored"
+      },
+      "candidate_id": "mock_r5",
+      "evaluations": 8,
+      "failures": [],
+      "family": "fermion",
+      "optimization_feedback": {
+        "boundary_flags": [],
+        "boundary_fraction": 0.01,
+        "boundary_metric": "fraction of transformed optimizer interval, not confidence interval",
+        "coordinates": [
+          {
+            "best_coordinate": 2.992885714161454,
+            "best_value": 983.7521944844525,
+            "declared_bounds": [
+              980.0,
+              1180.0
+            ],
+            "effective_bounds_at_best": [
+              980.0,
+              1180.0
+            ],
+            "initial_coordinate": 3.03342375548695,
+            "initial_value": 1080.0,
+            "near_boundary": [],
+            "optimizer_bounds": [
+              2.9912260756924947,
+              3.0718820073061255
+            ],
+            "path": "mass_GeV",
+            "relative_position_in_optimizer_interval": 0.020576768946266543,
+            "scale": "log10"
+          },
+          {
+            "best_coordinate": -6.560745402352772,
+            "best_value": -353.39846630363184,
+            "declared_bounds": [
+              -355.0,
+              -345.0
+            ],
+            "effective_bounds_at_best": [
+              -355.0,
+              -345.0
+            ],
+            "initial_coordinate": -6.5510823758534835,
+            "initial_value": -350.0,
+            "near_boundary": [],
+            "optimizer_bounds": [
+              -6.565266953762844,
+              -6.536693697983764
+            ],
+            "path": "delta_keV",
+            "relative_position_in_optimizer_interval": 0.158244179278381,
+            "scale": "asinh"
+          }
+        ],
+        "evaluations": 8,
+        "free_parameter_count": 2,
+        "generation_budget": 0,
+        "global_optimum_certified": false,
+        "interpretation": "Agent may change approved parameter subsets, boxes and seeds in a later budgeted proposal. Boundary flags and a flat trace do not prove an optimum. Do not widen a physical/run boundary or reinterpret unsupported points as exclusions.",
+        "optimizer_status": "budget_or_solver_stop",
+        "parameter_uncertainties_estimated": false,
+        "population_size": 8,
+        "progress": [
+          {
+            "best_q_so_far": 9.922043052352736,
+            "best_reward_so_far": 9.922043052352736,
+            "evaluations": 8,
+            "generation": 0,
+            "scored": 8
+          }
+        ],
+        "solver": {
+          "evaluations": 8,
+          "generations": 0,
+          "message": "Maximum number of iterations has been exceeded.",
+          "success": false,
+          "updating": "deferred"
+        },
+        "version": "parameter-feedback-1"
+      },
+      "outcome_counts": {
+        "scored": 8
+      },
+      "round": 5,
+      "search_audit": {
+        "admitted": true,
+        "coordinates": [
+          {
+            "lower": 980.0,
+            "path": "mass_GeV",
+            "scale": "log10",
+            "upper": 1180.0
+          },
+          {
+            "lower": -355.0,
+            "path": "delta_keV",
+            "scale": "asinh",
+            "upper": -345.0
+          }
+        ],
+        "mode": "explore",
+        "normalization": "fixed_particle",
+        "novelty": "new_structure",
+        "seed_cell": "6:exo6",
+        "selected_parent_structure_id": null,
+        "structure_id": "b32da50819084a443e83eacdfc9b042876b59f459a928d3267eeef377000c0b3",
+        "visited_cells": [
+          "5:exo6",
+          "6:exo6"
+        ]
+      }
+    },
+    {
+      "best": {
+        "card": {
+          "coefficient_GeV_minus2": 1e-06,
+          "delta_keV": 0.0,
+          "exchanges": [],
+          "halo": {
+            "rho_GeV_cm3": 0.3,
+            "scenario": "SHM",
+            "v0_kms": 220.0,
+            "vesc_kms": 544.0,
+            "vlab_kms": 232.0
+          },
+          "mass_GeV": 223.20541855171803,
+          "max_dimension": 8,
+          "name": "mock_feedback",
+          "population": {
+            "age_seconds": 0.0,
+            "decay_model": "specified_lifetime",
+            "incoming_mass_fraction": 1.0,
+            "initial_excited_number_fraction": 0.5,
+            "lifetime_seconds": null,
+            "mode": "conditional",
+            "total_mass_fraction": 1.0
+          },
+          "reference_GeV": 0.25,
+          "species": "complex_elastic",
+          "terms": [
+            {
+              "direction": "S",
+              "neutron": {
+                "args": [
+                  {
+                    "args": [],
+                    "op": "x",
+                    "power": null,
+                    "value": null
+                  },
+                  {
+                    "args": [],
+                    "op": "constant",
+                    "power": null,
+                    "value": 0.023111134853648796
+                  }
+                ],
+                "op": "add",
+                "power": null,
+                "value": null
+              },
+              "neutron_imag": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.0
+              },
+              "proton": {
+                "args": [
+                  {
+                    "args": [],
+                    "op": "x",
+                    "power": null,
+                    "value": null
+                  },
+                  {
+                    "args": [],
+                    "op": "constant",
+                    "power": null,
+                    "value": 0.05
+                  }
+                ],
+                "op": "add",
+                "power": null,
+                "value": null
+              },
+              "proton_imag": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.0
+              }
+            },
+            {
+              "direction": "P",
+              "neutron": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.05
+              },
+              "neutron_imag": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.0
+              },
+              "proton": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.05
+              },
+              "proton_imag": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.0
+              }
+            }
+          ]
+        },
+        "family": "scalar",
+        "q": 9.866794514637682,
+        "reward": 9.866794514637682,
+        "status": "scored"
+      },
+      "candidate_id": "mock_r6",
+      "evaluations": 8,
+      "failures": [],
+      "family": "scalar",
+      "optimization_feedback": {
+        "boundary_flags": [],
+        "boundary_fraction": 0.01,
+        "boundary_metric": "fraction of transformed optimizer interval, not confidence interval",
+        "coordinates": [
+          {
+            "best_coordinate": 2.34870473335939,
+            "best_value": 223.20541855171803,
+            "declared_bounds": [
+              1.0,
+              100000.0
+            ],
+            "effective_bounds_at_best": [
+              1.0,
+              100000.0
+            ],
+            "initial_coordinate": 2.34870473335939,
+            "initial_value": 223.20541855171803,
+            "near_boundary": [],
+            "optimizer_bounds": [
+              0.0,
+              5.0
+            ],
+            "path": "mass_GeV",
+            "relative_position_in_optimizer_interval": 0.46974094667187793,
+            "scale": "log10"
+          },
+          {
+            "best_coordinate": 0.023111134853648796,
+            "best_value": 0.023111134853648796,
+            "declared_bounds": [
+              -0.2,
+              0.2
+            ],
+            "effective_bounds_at_best": [
+              -0.2,
+              0.2
+            ],
+            "initial_coordinate": 0.023111134853648796,
+            "initial_value": 0.023111134853648796,
+            "near_boundary": [],
+            "optimizer_bounds": [
+              -0.2,
+              0.2
+            ],
+            "path": "terms.0.neutron.args.1.value",
+            "relative_position_in_optimizer_interval": 0.557777837134122,
+            "scale": "linear"
+          }
+        ],
+        "evaluations": 8,
+        "free_parameter_count": 2,
+        "generation_budget": 0,
+        "global_optimum_certified": false,
+        "interpretation": "Agent may change approved parameter subsets, boxes and seeds in a later budgeted proposal. Boundary flags and a flat trace do not prove an optimum. Do not widen a physical/run boundary or reinterpret unsupported points as exclusions.",
+        "optimizer_status": "budget_or_solver_stop",
+        "parameter_uncertainties_estimated": false,
+        "population_size": 8,
+        "progress": [
+          {
+            "best_q_so_far": 9.866794514637682,
+            "best_reward_so_far": 9.866794514637682,
+            "evaluations": 8,
+            "generation": 0,
+            "scored": 8
+          }
+        ],
+        "solver": {
+          "evaluations": 8,
+          "generations": 0,
+          "message": "Maximum number of iterations has been exceeded.",
+          "success": false,
+          "updating": "deferred"
+        },
+        "version": "parameter-feedback-1"
+      },
+      "outcome_counts": {
+        "scored": 8
+      },
+      "round": 6,
+      "search_audit": {
+        "admitted": true,
+        "coordinates": [
+          {
+            "lower": 1.0,
+            "path": "mass_GeV",
+            "scale": "log10",
+            "upper": 100000.0
+          },
+          {
+            "lower": -0.2,
+            "path": "terms.0.neutron.args.1.value",
+            "scale": "linear",
+            "upper": 0.2
+          }
+        ],
+        "mode": "exploit",
+        "normalization": "profiled_amplitude",
+        "novelty": "revisit",
+        "seed_cell": "4:elastic",
+        "selected_parent_structure_id": "1f27160ebe33513dca0d07dd216ca5859833e3c481990436e26bf06808556737",
+        "structure_id": "1f27160ebe33513dca0d07dd216ca5859833e3c481990436e26bf06808556737",
+        "visited_cells": [
+          "1:elastic",
+          "2:elastic",
+          "4:elastic",
+          "7:elastic",
+          "8:elastic",
+          "9:elastic"
+        ]
+      }
+    },
+    {
+      "best": {
+        "card": {
+          "blocks": [],
+          "coefficient_GeV_minus2": 1e-08,
+          "delta_keV": -353.39846630363184,
+          "exchanges": [
+            {
+              "chi": [
+                0.3703506186686998,
+                0.0
+              ],
+              "intermediate_GeV": null,
+              "kappa_GeV": null,
+              "kind": "vector",
+              "mass_GeV": 91.1876,
+              "neutron": [
+                0.1851753093343499,
+                0.0
+              ],
+              "proton": [
+                -0.013910369237196357,
+                0.0
+              ],
+              "second_intermediate_GeV": null
+            }
+          ],
+          "halo": {
+            "rho_GeV_cm3": 0.3,
+            "scenario": "SHM",
+            "v0_kms": 220.0,
+            "vesc_kms": 544.0,
+            "vlab_kms": 232.0
+          },
+          "mass_GeV": 983.7521944844525,
+          "max_degree": 8,
+          "name": "Higgsino_Z_transition",
+          "population": {
+            "age_seconds": 4.35e+17,
+            "decay_model": "pure_higgsino_W_loop",
+            "incoming_mass_fraction": null,
+            "initial_excited_number_fraction": 0.5,
+            "lifetime_seconds": null,
+            "mode": "source_free_two_state",
+            "total_mass_fraction": 1.0
+          },
+          "reference_GeV": 1.0,
+          "species": "MajoranaTransition"
+        },
+        "family": "fermion",
+        "q": 9.922043052352736,
+        "reward": 9.922043052352736,
+        "status": "scored"
+      },
+      "candidate_id": "mock_r7",
+      "evaluations": 8,
+      "failures": [],
+      "family": "fermion",
+      "optimization_feedback": {
+        "boundary_flags": [],
+        "boundary_fraction": 0.01,
+        "boundary_metric": "fraction of transformed optimizer interval, not confidence interval",
+        "coordinates": [
+          {
+            "best_coordinate": 2.992885714161454,
+            "best_value": 983.7521944844525,
+            "declared_bounds": [
+              980.0,
+              1180.0
+            ],
+            "effective_bounds_at_best": [
+              980.0,
+              1180.0
+            ],
+            "initial_coordinate": 2.992885714161454,
+            "initial_value": 983.7521944844525,
+            "near_boundary": [],
+            "optimizer_bounds": [
+              2.9912260756924947,
+              3.0718820073061255
+            ],
+            "path": "mass_GeV",
+            "relative_position_in_optimizer_interval": 0.020576768946266543,
+            "scale": "log10"
+          },
+          {
+            "best_coordinate": -6.560745402352772,
+            "best_value": -353.39846630363184,
+            "declared_bounds": [
+              -355.0,
+              -345.0
+            ],
+            "effective_bounds_at_best": [
+              -355.0,
+              -345.0
+            ],
+            "initial_coordinate": -6.560745402352772,
+            "initial_value": -353.39846630363184,
+            "near_boundary": [],
+            "optimizer_bounds": [
+              -6.565266953762844,
+              -6.536693697983764
+            ],
+            "path": "delta_keV",
+            "relative_position_in_optimizer_interval": 0.158244179278381,
+            "scale": "asinh"
+          }
+        ],
+        "evaluations": 8,
+        "free_parameter_count": 2,
+        "generation_budget": 0,
+        "global_optimum_certified": false,
+        "interpretation": "Agent may change approved parameter subsets, boxes and seeds in a later budgeted proposal. Boundary flags and a flat trace do not prove an optimum. Do not widen a physical/run boundary or reinterpret unsupported points as exclusions.",
+        "optimizer_status": "budget_or_solver_stop",
+        "parameter_uncertainties_estimated": false,
+        "population_size": 8,
+        "progress": [
+          {
+            "best_q_so_far": 9.922043052352736,
+            "best_reward_so_far": 9.922043052352736,
+            "evaluations": 8,
+            "generation": 0,
+            "scored": 8
+          }
+        ],
+        "solver": {
+          "evaluations": 8,
+          "generations": 0,
+          "message": "Maximum number of iterations has been exceeded.",
+          "success": false,
+          "updating": "deferred"
+        },
+        "version": "parameter-feedback-1"
+      },
+      "outcome_counts": {
+        "scored": 8
+      },
+      "round": 7,
+      "search_audit": {
+        "admitted": true,
+        "coordinates": [
+          {
+            "lower": 980.0,
+            "path": "mass_GeV",
+            "scale": "log10",
+            "upper": 1180.0
+          },
+          {
+            "lower": -355.0,
+            "path": "delta_keV",
+            "scale": "asinh",
+            "upper": -345.0
+          }
+        ],
+        "mode": "exploit",
+        "normalization": "fixed_particle",
+        "novelty": "revisit",
+        "seed_cell": "5:exo6",
+        "selected_parent_structure_id": "b32da50819084a443e83eacdfc9b042876b59f459a928d3267eeef377000c0b3",
+        "structure_id": "b32da50819084a443e83eacdfc9b042876b59f459a928d3267eeef377000c0b3",
+        "visited_cells": [
+          "5:exo6",
+          "6:exo6"
+        ]
+      }
+    },
+    {
+      "best": {
+        "card": {
+          "blocks": [],
+          "coefficient_GeV_minus2": 1e-08,
+          "delta_keV": -353.39846630363184,
+          "exchanges": [
+            {
+              "chi": [
+                0.3703506186686998,
+                0.0
+              ],
+              "intermediate_GeV": null,
+              "kappa_GeV": null,
+              "kind": "vector",
+              "mass_GeV": 91.1876,
+              "neutron": [
+                0.1851753093343499,
+                0.0
+              ],
+              "proton": [
+                -0.013910369237196357,
+                0.0
+              ],
+              "second_intermediate_GeV": null
+            }
+          ],
+          "halo": {
+            "rho_GeV_cm3": 0.3,
+            "scenario": "SHM",
+            "v0_kms": 220.0,
+            "vesc_kms": 544.0,
+            "vlab_kms": 232.0
+          },
+          "mass_GeV": 983.7521944844525,
+          "max_degree": 8,
+          "name": "Higgsino_Z_transition",
+          "population": {
+            "age_seconds": 4.35e+17,
+            "decay_model": "pure_higgsino_W_loop",
+            "incoming_mass_fraction": null,
+            "initial_excited_number_fraction": 0.5,
+            "lifetime_seconds": null,
+            "mode": "source_free_two_state",
+            "total_mass_fraction": 1.0
+          },
+          "reference_GeV": 1.0,
+          "species": "MajoranaTransition"
+        },
+        "family": "fermion",
+        "q": 9.922043052352736,
+        "reward": 9.922043052352736,
+        "status": "scored"
+      },
+      "candidate_id": "mock_r8",
+      "evaluations": 8,
+      "failures": [],
+      "family": "fermion",
+      "optimization_feedback": {
+        "boundary_flags": [],
+        "boundary_fraction": 0.01,
+        "boundary_metric": "fraction of transformed optimizer interval, not confidence interval",
+        "coordinates": [
+          {
+            "best_coordinate": 2.992885714161454,
+            "best_value": 983.7521944844525,
+            "declared_bounds": [
+              980.0,
+              1180.0
+            ],
+            "effective_bounds_at_best": [
+              980.0,
+              1180.0
+            ],
+            "initial_coordinate": 2.992885714161454,
+            "initial_value": 983.7521944844525,
+            "near_boundary": [],
+            "optimizer_bounds": [
+              2.9912260756924947,
+              3.0718820073061255
+            ],
+            "path": "mass_GeV",
+            "relative_position_in_optimizer_interval": 0.020576768946266543,
+            "scale": "log10"
+          },
+          {
+            "best_coordinate": -6.560745402352772,
+            "best_value": -353.39846630363184,
+            "declared_bounds": [
+              -355.0,
+              -345.0
+            ],
+            "effective_bounds_at_best": [
+              -355.0,
+              -345.0
+            ],
+            "initial_coordinate": -6.560745402352772,
+            "initial_value": -353.39846630363184,
+            "near_boundary": [],
+            "optimizer_bounds": [
+              -6.565266953762844,
+              -6.536693697983764
+            ],
+            "path": "delta_keV",
+            "relative_position_in_optimizer_interval": 0.158244179278381,
+            "scale": "asinh"
+          }
+        ],
+        "evaluations": 8,
+        "free_parameter_count": 2,
+        "generation_budget": 0,
+        "global_optimum_certified": false,
+        "interpretation": "Agent may change approved parameter subsets, boxes and seeds in a later budgeted proposal. Boundary flags and a flat trace do not prove an optimum. Do not widen a physical/run boundary or reinterpret unsupported points as exclusions.",
+        "optimizer_status": "budget_or_solver_stop",
+        "parameter_uncertainties_estimated": false,
+        "population_size": 8,
+        "progress": [
+          {
+            "best_q_so_far": 9.922043052352736,
+            "best_reward_so_far": 9.922043052352736,
+            "evaluations": 8,
+            "generation": 0,
+            "scored": 8
+          }
+        ],
+        "solver": {
+          "evaluations": 8,
+          "generations": 0,
+          "message": "Maximum number of iterations has been exceeded.",
+          "success": false,
+          "updating": "deferred"
+        },
+        "version": "parameter-feedback-1"
+      },
+      "outcome_counts": {
+        "scored": 8
+      },
+      "round": 8,
+      "search_audit": {
+        "admitted": true,
+        "coordinates": [
+          {
+            "lower": 980.0,
+            "path": "mass_GeV",
+            "scale": "log10",
+            "upper": 1180.0
+          },
+          {
+            "lower": -355.0,
+            "path": "delta_keV",
+            "scale": "asinh",
+            "upper": -345.0
+          }
+        ],
+        "mode": "exploit",
+        "normalization": "fixed_particle",
+        "novelty": "revisit",
+        "seed_cell": "5:exo6",
+        "selected_parent_structure_id": "b32da50819084a443e83eacdfc9b042876b59f459a928d3267eeef377000c0b3",
+        "structure_id": "b32da50819084a443e83eacdfc9b042876b59f459a928d3267eeef377000c0b3",
+        "visited_cells": [
+          "5:exo6",
+          "6:exo6"
+        ]
+      }
+    },
+    {
+      "best": {
+        "card": {
+          "blocks": [],
+          "coefficient_GeV_minus2": 1e-08,
+          "delta_keV": 351.2409757531167,
+          "exchanges": [
+            {
+              "chi": [
+                0.3703506186686998,
+                0.0
+              ],
+              "intermediate_GeV": null,
+              "kappa_GeV": null,
+              "kind": "vector",
+              "mass_GeV": 91.1876,
+              "neutron": [
+                0.1851753093343499,
+                0.0
+              ],
+              "proton": [
+                -0.013910369237196357,
+                0.0
+              ],
+              "second_intermediate_GeV": null
+            }
+          ],
+          "halo": {
+            "rho_GeV_cm3": 0.3,
+            "scenario": "SHM",
+            "v0_kms": 220.0,
+            "vesc_kms": 544.0,
+            "vlab_kms": 232.0
+          },
+          "mass_GeV": 993.1126270701876,
+          "max_degree": 8,
+          "name": "Higgsino_Z_transition",
+          "population": {
+            "age_seconds": 4.35e+17,
+            "decay_model": "pure_higgsino_W_loop",
+            "incoming_mass_fraction": null,
+            "initial_excited_number_fraction": 0.5,
+            "lifetime_seconds": null,
+            "mode": "source_free_two_state",
+            "total_mass_fraction": 1.0
+          },
+          "reference_GeV": 1.0,
+          "species": "MajoranaTransition"
+        },
+        "family": "fermion",
+        "q": 9.919729492112864,
+        "reward": 9.919729492112864,
+        "status": "scored"
+      },
+      "candidate_id": "mock_r9",
+      "evaluations": 8,
+      "failures": [],
+      "family": "fermion",
+      "optimization_feedback": {
+        "boundary_flags": [],
+        "boundary_fraction": 0.01,
+        "boundary_metric": "fraction of transformed optimizer interval, not confidence interval",
+        "coordinates": [
+          {
+            "best_coordinate": 2.9969985038240883,
+            "best_value": 993.1126270701876,
+            "declared_bounds": [
+              980.0,
+              1180.0
+            ],
+            "effective_bounds_at_best": [
+              980.0,
+              1180.0
+            ],
+            "initial_coordinate": 3.03342375548695,
+            "initial_value": 1080.0,
+            "near_boundary": [],
+            "optimizer_bounds": [
+              2.9912260756924947,
+              3.0718820073061255
+            ],
+            "path": "mass_GeV",
+            "relative_position_in_optimizer_interval": 0.07156855070803103,
+            "scale": "log10"
+          },
+          {
+            "best_coordinate": 0.6240975753116687,
+            "best_value": 351.2409757531167,
+            "declared_bounds": [
+              345.0,
+              355.0
+            ],
+            "effective_bounds_at_best": [
+              345.0,
+              355.0
+            ],
+            "initial_coordinate": 0.5,
+            "initial_value": 350.0,
+            "near_boundary": [],
+            "optimizer_bounds": [
+              0.0,
+              1.0
+            ],
+            "path": "delta_keV",
+            "relative_position_in_optimizer_interval": 0.6240975753116687,
+            "scale": "endo_fraction"
+          }
+        ],
+        "evaluations": 8,
+        "free_parameter_count": 2,
+        "generation_budget": 0,
+        "global_optimum_certified": false,
+        "interpretation": "Agent may change approved parameter subsets, boxes and seeds in a later budgeted proposal. Boundary flags and a flat trace do not prove an optimum. Do not widen a physical/run boundary or reinterpret unsupported points as exclusions.",
+        "optimizer_status": "budget_or_solver_stop",
+        "parameter_uncertainties_estimated": false,
+        "population_size": 8,
+        "progress": [
+          {
+            "best_q_so_far": 9.919729492112864,
+            "best_reward_so_far": 9.919729492112864,
+            "evaluations": 8,
+            "generation": 0,
+            "scored": 8
+          }
+        ],
+        "solver": {
+          "evaluations": 8,
+          "generations": 0,
+          "message": "Maximum number of iterations has been exceeded.",
+          "success": false,
+          "updating": "deferred"
+        },
+        "version": "parameter-feedback-1"
+      },
+      "outcome_counts": {
+        "scored": 8
+      },
+      "round": 9,
+      "search_audit": {
+        "admitted": true,
+        "coordinates": [
+          {
+            "lower": 980.0,
+            "path": "mass_GeV",
+            "scale": "log10",
+            "upper": 1180.0
+          },
+          {
+            "lower": 345.0,
+            "path": "delta_keV",
+            "scale": "endo_fraction",
+            "upper": 355.0
+          }
+        ],
+        "mode": "explore",
+        "normalization": "fixed_particle",
+        "novelty": "new_structure",
+        "seed_cell": "6:endo6",
+        "selected_parent_structure_id": null,
+        "structure_id": "ceb1156f49204bea25cfe749dcc33a6e18a703b412a0ad8b24b177a745884c40",
+        "visited_cells": [
+          "5:endo6",
+          "6:endo6"
+        ]
+      }
+    },
+    {
+      "best": {
+        "card": {
+          "blocks": [],
+          "coefficient_GeV_minus2": 1e-08,
+          "delta_keV": -353.39846630363184,
+          "exchanges": [
+            {
+              "chi": [
+                0.3703506186686998,
+                0.0
+              ],
+              "intermediate_GeV": null,
+              "kappa_GeV": null,
+              "kind": "vector",
+              "mass_GeV": 91.1876,
+              "neutron": [
+                0.1851753093343499,
+                0.0
+              ],
+              "proton": [
+                -0.013910369237196357,
+                0.0
+              ],
+              "second_intermediate_GeV": null
+            }
+          ],
+          "halo": {
+            "rho_GeV_cm3": 0.3,
+            "scenario": "SHM",
+            "v0_kms": 220.0,
+            "vesc_kms": 544.0,
+            "vlab_kms": 232.0
+          },
+          "mass_GeV": 983.7521944844525,
+          "max_degree": 8,
+          "name": "Higgsino_Z_transition",
+          "population": {
+            "age_seconds": 4.35e+17,
+            "decay_model": "pure_higgsino_W_loop",
+            "incoming_mass_fraction": null,
+            "initial_excited_number_fraction": 0.5,
+            "lifetime_seconds": null,
+            "mode": "source_free_two_state",
+            "total_mass_fraction": 1.0
+          },
+          "reference_GeV": 1.0,
+          "species": "MajoranaTransition"
+        },
+        "family": "fermion",
+        "q": 9.922043052352736,
+        "reward": 9.922043052352736,
+        "status": "scored"
+      },
+      "candidate_id": "mock_r10",
+      "evaluations": 8,
+      "failures": [],
+      "family": "fermion",
+      "optimization_feedback": {
+        "boundary_flags": [],
+        "boundary_fraction": 0.01,
+        "boundary_metric": "fraction of transformed optimizer interval, not confidence interval",
+        "coordinates": [
+          {
+            "best_coordinate": 2.992885714161454,
+            "best_value": 983.7521944844525,
+            "declared_bounds": [
+              980.0,
+              1180.0
+            ],
+            "effective_bounds_at_best": [
+              980.0,
+              1180.0
+            ],
+            "initial_coordinate": 2.992885714161454,
+            "initial_value": 983.7521944844525,
+            "near_boundary": [],
+            "optimizer_bounds": [
+              2.9912260756924947,
+              3.0718820073061255
+            ],
+            "path": "mass_GeV",
+            "relative_position_in_optimizer_interval": 0.020576768946266543,
+            "scale": "log10"
+          },
+          {
+            "best_coordinate": -6.560745402352772,
+            "best_value": -353.39846630363184,
+            "declared_bounds": [
+              -355.0,
+              -345.0
+            ],
+            "effective_bounds_at_best": [
+              -355.0,
+              -345.0
+            ],
+            "initial_coordinate": -6.560745402352772,
+            "initial_value": -353.39846630363184,
+            "near_boundary": [],
+            "optimizer_bounds": [
+              -6.565266953762844,
+              -6.536693697983764
+            ],
+            "path": "delta_keV",
+            "relative_position_in_optimizer_interval": 0.158244179278381,
+            "scale": "asinh"
+          }
+        ],
+        "evaluations": 8,
+        "free_parameter_count": 2,
+        "generation_budget": 0,
+        "global_optimum_certified": false,
+        "interpretation": "Agent may change approved parameter subsets, boxes and seeds in a later budgeted proposal. Boundary flags and a flat trace do not prove an optimum. Do not widen a physical/run boundary or reinterpret unsupported points as exclusions.",
+        "optimizer_status": "budget_or_solver_stop",
+        "parameter_uncertainties_estimated": false,
+        "population_size": 8,
+        "progress": [
+          {
+            "best_q_so_far": 9.922043052352736,
+            "best_reward_so_far": 9.922043052352736,
+            "evaluations": 8,
+            "generation": 0,
+            "scored": 8
+          }
+        ],
+        "solver": {
+          "evaluations": 8,
+          "generations": 0,
+          "message": "Maximum number of iterations has been exceeded.",
+          "success": false,
+          "updating": "deferred"
+        },
+        "version": "parameter-feedback-1"
+      },
+      "outcome_counts": {
+        "scored": 8
+      },
+      "round": 10,
+      "search_audit": {
+        "admitted": true,
+        "coordinates": [
+          {
+            "lower": 980.0,
+            "path": "mass_GeV",
+            "scale": "log10",
+            "upper": 1180.0
+          },
+          {
+            "lower": -355.0,
+            "path": "delta_keV",
+            "scale": "asinh",
+            "upper": -345.0
+          }
+        ],
+        "mode": "exploit",
+        "normalization": "fixed_particle",
+        "novelty": "revisit",
+        "seed_cell": "5:exo6",
+        "selected_parent_structure_id": "b32da50819084a443e83eacdfc9b042876b59f459a928d3267eeef377000c0b3",
+        "structure_id": "b32da50819084a443e83eacdfc9b042876b59f459a928d3267eeef377000c0b3",
+        "visited_cells": [
+          "5:exo6",
+          "6:exo6"
+        ]
+      }
+    }
+  ],
+  "memory_hash": "62a131c4d21011f610f069266d64f3ee7f3abb180be82dbbe6593da12dfa4fb3",
+  "memory_selection": {
+    "compacted": false,
+    "hash_scope": "memory_hash identifies the full persisted history, not necessarily this view",
+    "sent_entries": 10,
+    "total_entries": 10
+  },
+  "reward": {
+    "complexity_weight": 0.05,
+    "formula": "Only feasible scored candidates: signed q minus complexity_weight * coordinate_complexity",
+    "hard_gate": "Physical rejection, numerical failure and unsupported physics cannot buy acceptance with fit improvement",
+    "unitarity_policy": {
+      "channels": "minimal_nucleon_tree",
+      "comparison_rtol": 1e-10,
+      "energies_GeV": [
+        1e-05,
+        0.0001,
+        0.001,
+        0.003,
+        0.01,
+        0.03,
+        0.06,
+        0.1,
+        0.2,
+        0.3,
+        0.5
+      ],
+      "geometric_midpoints": true,
+      "hermiticity_rtol": 2e-08,
+      "limit": 0.5,
+      "quadrature_rtol": 2e-08,
+      "reconstruction_rtol": 2e-07,
+      "version": "finite-coupled-tree-1"
+    }
+  },
+  "round": 11,
+  "run_bounds": {
+    "analysis_id": "exploration20-offline",
+    "background": "neutron_tagged",
+    "candidates_per_round": 1,
+    "complexity_weight": 0.05,
+    "de_generations": 0,
+    "de_population": 8,
+    "de_updating": "deferred",
+    "de_worker_timeout_seconds": 3600.0,
+    "de_workers": 1,
+    "max_de_calls": 160,
+    "max_physics_calls": 160,
+    "max_polynomial_degree": 8,
+    "max_profile_calls": 250,
+    "max_profile_evaluations": 5000,
+    "max_rounds": 20,
+    "max_total_reserved_evaluations": 1250000,
+    "search_policy": "quarter_exploration",
+    "seed": 20261018,
+    "unitarity": {
+      "channels": "minimal_nucleon_tree",
+      "comparison_rtol": 1e-10,
+      "energies_GeV": [
+        1e-05,
+        0.0001,
+        0.001,
+        0.003,
+        0.01,
+        0.03,
+        0.06,
+        0.1,
+        0.2,
+        0.3,
+        0.5
+      ],
+      "geometric_midpoints": true,
+      "hermiticity_rtol": 2e-08,
+      "limit": 0.5,
+      "quadrature_rtol": 2e-08,
+      "reconstruction_rtol": 2e-07,
+      "version": "finite-coupled-tree-1"
+    }
+  },
+  "search_policy": {
+    "counts": {
+      "admitted": 10,
+      "admitted_exploration": 3,
+      "attempted": 10
+    },
+    "instructions": [
+      "Mode is assigned by the coordinator, not chosen by the agent. Exactly one candidate per proposal.",
+      "Explore: propose a structure absent from known_structure_ids OR a previously unevaluated mass/splitting cell of that structure. Renaming, float jitter, adding exact zero terms or reordering polynomial ASTs does not count.",
+      "For a repeated structure, put the seed in a new cell AND keep its mass/delta DE bounds inside that cell: mass log10 step 0.5, abs(delta/keV) asinh step 1, elastic separate. Full history validates novelty even if recent_parameter_cells is truncated.",
+      "Exploit: retain selected_parent spin/species/branch and canonical polynomial/exchange support; optimize approved coefficients, seeds and bounds. Its initial card is the fitted parent. New structures belong in exploration slots.",
+      "Parent sampling uses inverse rank among the best eight distinct scored structures; this changes proposal allocation, never the physics reward.",
+      "Parameter novelty currently tracks m and delta, not full coefficient-volume coverage. Novel coordinates do not prove a physically new theory. No global optimum or global p-value is certified."
+    ],
+    "known_structure_ids": [
+      "1f27160ebe33513dca0d07dd216ca5859833e3c481990436e26bf06808556737",
+      "b32da50819084a443e83eacdfc9b042876b59f459a928d3267eeef377000c0b3",
+      "ceb1156f49204bea25cfe749dcc33a6e18a703b412a0ad8b24b177a745884c40"
+    ],
+    "minimum_exploration_fraction": 0.25,
+    "mode": "exploit",
+    "parent_ranking": [
+      {
+        "candidate_id": "mock_r5",
+        "rank_weight": 1.0,
+        "reward": 9.922043052352736,
+        "round": 5,
+        "structure_id": "b32da50819084a443e83eacdfc9b042876b59f459a928d3267eeef377000c0b3"
+      },
+      {
+        "candidate_id": "mock_r9",
+        "rank_weight": 0.5,
+        "reward": 9.919729492112864,
+        "round": 9,
+        "structure_id": "ceb1156f49204bea25cfe749dcc33a6e18a703b412a0ad8b24b177a745884c40"
+      },
+      {
+        "candidate_id": "mock_r2",
+        "rank_weight": 0.3333333333333333,
+        "reward": 9.866794514637682,
+        "round": 2,
+        "structure_id": "1f27160ebe33513dca0d07dd216ca5859833e3c481990436e26bf06808556737"
+      }
+    ],
+    "recent_parameter_cells": {
+      "1f27160ebe33513dca0d07dd216ca5859833e3c481990436e26bf06808556737": [
+        "0:elastic",
+        "1:elastic",
+        "2:elastic",
+        "3:elastic",
+        "4:elastic",
+        "6:elastic",
+        "7:elastic",
+        "8:elastic",
+        "9:elastic"
+      ],
+      "b32da50819084a443e83eacdfc9b042876b59f459a928d3267eeef377000c0b3": [
+        "5:exo6",
+        "6:exo6"
+      ],
+      "ceb1156f49204bea25cfe749dcc33a6e18a703b412a0ad8b24b177a745884c40": [
+        "5:endo6",
+        "6:endo6"
+      ]
+    },
+    "selected_parent": {
+      "amplitude_json": "{\"name\": \"Higgsino_Z_transition\", \"mass_GeV\": 993.1126270701876, \"delta_keV\": 351.2409757531167, \"species\": \"MajoranaTransition\", \"reference_GeV\": 1.0, \"coefficient_GeV_minus2\": 1e-08, \"blocks\": [], \"exchanges\": [{\"kind\": \"vector\", \"mass_GeV\": 91.1876, \"chi\": [0.3703506186686998, 0.0], \"proton\": [-0.013910369237196357, 0.0], \"neutron\": [0.1851753093343499, 0.0], \"intermediate_GeV\": null, \"second_intermediate_GeV\": null, \"kappa_GeV\": null}], \"halo\": {\"scenario\": \"SHM\", \"rho_GeV_cm3\": 0.3, \"v0_kms\": 220.0, \"vesc_kms\": 544.0, \"vlab_kms\": 232.0}, \"population\": {\"mode\": \"source_free_two_state\", \"incoming_mass_fraction\": null, \"total_mass_fraction\": 1.0, \"initial_excited_number_fraction\": 0.5, \"age_seconds\": 4.35e+17, \"lifetime_seconds\": null, \"decay_model\": \"pure_higgsino_W_loop\"}, \"max_degree\": 8}",
+      "coordinates": [
+        {
+          "lower": 980.0,
+          "path": "mass_GeV",
+          "scale": "log10",
+          "upper": 1180.0
+        },
+        {
+          "lower": 345.0,
+          "path": "delta_keV",
+          "scale": "endo_fraction",
+          "upper": 355.0
+        }
+      ],
+      "family": "fermion",
+      "id": "parent",
+      "normalization": "fixed_particle",
+      "rationale": "Refine this score-selected structure"
+    },
+    "selected_parent_structure_id": "ceb1156f49204bea25cfe749dcc33a6e18a703b412a0ad8b24b177a745884c40",
+    "version": "quarter-exploration-1"
+  }
+}

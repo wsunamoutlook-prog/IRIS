@@ -11,8 +11,11 @@ from .amplitude_agent import immutable, BudgetExceeded, IncompleteWork
 class WorkLedger:
     kinds=('provider','de','physics','profile')
     def __init__(self,out,config):
+        self.kinds=type(self).kinds + (('family_validation',) if config.family_reflection!='off' else ())
         self.out=Path(out);self.config=config;self.path=self.out/'work.jsonl'
         self.rows=read_jsonl(self.path);self.reserved={};self.completed={};previous='0'*64
+        self._counts={k:0 for k in self.kinds};self._units={k:0 for k in self.kinds}
+        self._provider_results=[];self._optimizer_evaluations=0;self._converged_profiles=0
         for row in self.rows:
             body={k:v for k,v in row.items() if k!='hash'}
             if row['previous']!=previous or digest(body)!=row['hash']:
@@ -21,12 +24,15 @@ class WorkLedger:
             if row['event']=='reserved':
                 if key in self.reserved:raise RuntimeError('Duplicate reservation')
                 self.reserved[key]=row
+                self._counts[row['kind']]+=1;self._units[row['kind']]+=row['units']
             elif row['event']=='completed':
                 if key not in self.reserved or key in self.completed:raise RuntimeError('Unpaired completion')
                 p=self.result_path(*key)
-                if not p.exists() or digest(json.loads(p.read_text()))!=row['result_hash']:
+                result=json.loads(p.read_text()) if p.exists() else None
+                if result is None or digest(result)!=row['result_hash']:
                     raise RuntimeError('Changed immutable work result')
                 self.completed[key]=row
+                self._account_result(row['kind'],result)
             else:raise RuntimeError('Unknown journal event')
 
     def result_path(self,kind,key):
@@ -41,7 +47,18 @@ class WorkLedger:
             f.write(json.dumps(row,allow_nan=False)+'\n');f.flush();os.fsync(f.fileno())
         self.rows.append(row);return row
 
-    def perform(self,kind,identity,fn,units=0):
+    def _account_result(self,kind,result):
+        if kind=='provider':self._provider_results.append(result)
+        if kind=='profile' and result['status']=='returned':
+            self._optimizer_evaluations+=result['value'].get('optimizer_evaluations',0)
+            self._converged_profiles+=result['value'].get('converged',False)
+
+    def reserve(self,kind,identity,units=0):
+        """Coordinator-only. Return completed work, or None after reserving it.
+
+        An unfinished reservation is never a permission to replay. The parallel
+        dispatcher separately tracks work actually in flight in this process.
+        """
         key=digest(identity);pair=(kind,key);path=self.result_path(kind,key)
         if pair in self.reserved:
             if not path.exists():
@@ -49,16 +66,33 @@ class WorkLedger:
             result=json.loads(path.read_text())
             if pair not in self.completed:
                 self.completed[pair]=self.append(event='completed',kind=kind,key=key,result_hash=digest(result))
+                self._account_result(kind,result)
             return result
         limits=dict(provider=self.config.max_rounds,de=self.config.max_de_calls,
                     physics=self.config.max_physics_calls,profile=self.config.max_profile_calls)
+        limits['family_validation']=self.config.max_family_validations
         if kind=='provider' and self.config.provider.kind=='openai_responses':
             limits[kind]=min(limits[kind],self.config.provider.max_api_calls)
-        entries=[v for (k,_),v in self.reserved.items() if k==kind]
-        if len(entries)>=limits[kind]:raise BudgetExceeded(kind+' budget exhausted')
-        if kind=='profile' and sum(r['units'] for r in entries)+units>self.config.max_total_reserved_evaluations:
+        if self._counts[kind]>=limits[kind]:raise BudgetExceeded(kind+' budget exhausted')
+        if kind=='profile' and self._units[kind]+units>self.config.max_total_reserved_evaluations:
             raise BudgetExceeded('Profile objective budget exhausted')
         self.reserved[pair]=self.append(event='reserved',kind=kind,key=key,identity=identity,units=units)
+        self._counts[kind]+=1;self._units[kind]+=units
+        return None
+
+    def complete(self,kind,identity,result):
+        """Coordinator-only durable completion, also used by worker RPC."""
+        key=digest(identity);pair=(kind,key);path=self.result_path(kind,key)
+        if pair not in self.reserved:raise RuntimeError('Completion without reservation')
+        immutable(path,result)
+        if pair not in self.completed:
+            self.completed[pair]=self.append(event='completed',kind=kind,key=key,result_hash=digest(result))
+            self._account_result(kind,result)
+        return result
+
+    def perform(self,kind,identity,fn,units=0):
+        cached=self.reserve(kind,identity,units)
+        if cached is not None:return cached
         started=time.monotonic()
         try:result=dict(status='returned',value=fn())
         except (BudgetExceeded,IncompleteWork):
@@ -67,17 +101,10 @@ class WorkLedger:
             result=dict(status='failed',error_type=type(exc).__name__)
             if kind!='provider':result['reason']=str(exc)[:1200]
         result['duration_seconds']=time.monotonic()-started
-        immutable(path,result)
-        self.completed[pair]=self.append(event='completed',kind=kind,key=key,result_hash=digest(result))
-        return result
+        return self.complete(kind,identity,result)
 
     def counters(self):
-        counts={k:sum(kind==k for kind,_ in self.reserved) for k in self.kinds}
-        replies=[];profiles=[]
-        for pair in self.completed:
-            r=json.loads(self.result_path(*pair).read_text())
-            if pair[0]=='provider':replies.append(r)
-            if pair[0]=='profile' and r['status']=='returned':profiles.append(r['value'])
+        counts=dict(self._counts);replies=self._provider_results
         live=self.config.provider.kind=='openai_responses'
         ok=sum(r['status']=='returned' and not r['value'].get('provider_failure') for r in replies)
         received=sum(r['status']=='returned' and r['value'].get('response_received',False) for r in replies)
@@ -94,7 +121,7 @@ class WorkLedger:
             real_api_calls=(received if received==counts['provider'] else None) if live else 0,
             usage_incomplete=live and (len(usage)!=counts['provider'] or any(not {'input_tokens','output_tokens','total_tokens'}<=set(u) for u in usage)),
             reported_tokens={k:sum(u.get(k,0) for u in usage) for k in ('input_tokens','output_tokens','total_tokens')},
-            reserved_output_tokens=sum(v['units'] for (k,_),v in self.reserved.items() if k=='provider') if live else 0,
-            reserved_profile_evaluations=sum(v['units'] for (k,_),v in self.reserved.items() if k=='profile'),
-            optimizer_evaluations=sum(r.get('optimizer_evaluations',0) for r in profiles),
-            converged_profiles=sum(r.get('converged',False) for r in profiles),toys=0)
+            reserved_output_tokens=self._units['provider'] if live else 0,
+            reserved_profile_evaluations=self._units['profile'],
+            optimizer_evaluations=self._optimizer_evaluations,
+            converged_profiles=self._converged_profiles,toys=0)

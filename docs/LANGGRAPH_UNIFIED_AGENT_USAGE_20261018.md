@@ -1,5 +1,15 @@
 # Unified amplitude-first LangGraph workflow
 
+## Whole-point parallel DE (2026-10-19)
+
+For the prepared eight-worker execution mode, see
+[DE_PARALLEL8_USAGE_20261019.md](DE_PARALLEL8_USAGE_20261019.md) and
+`configs/unified_live500_de500_parallel8_sol61_20261019.json`.
+It runs complete DE parameter points concurrently with deferred generation
+updates, while retaining one provider/memory/ledger coordinator. The historical
+unitarity-only parallel adapter is different. New source/config validation and
+a new run directory are required; the historical campaign remains paused.
+
 Next-run DE budget (October 19): use
 `configs/unified_live500_de500_sol61_20261019.json`. Its 25 population members
 and 19 evolution generations allow at most 500 parameter evaluations per
@@ -311,3 +321,26 @@ remain `approximate_recast`, `official_reproduction=false`, `global_pvalue=null`
 No new high-energy constraint is silently inferred from a nucleon-level amplitude.
 No broad model-space scan, search-strategy calibration, relic abundance calculation,
 new background reconstruction or live-LLM quality test is implied.
+
+## Mandatory exploration, October 19
+
+The latest eight-worker configuration is
+`configs/unified_live500_de500_explore25_parallel8_sol61_20261019.json`.
+It enables grammar 9 with `search_policy=quarter_exploration`: one quarter or
+more of proposal slots explore, with novelty validation and admission debt; other
+slots refine rank-weighted scored parents. All eight DE workers are shared.
+See [the precise policy and limits](EXPLORATION_QUOTA_USAGE_20261019.md).
+Historical configs keep the policy off; no old campaign is silently migrated.
+
+## Optional F-family reflection, October 19
+
+The next prepared configuration is now
+`configs/unified_live500_freflect20_explore25_parallel8_sol61_20261019.json`,
+with grammar 10 and `family_reflection=every20`. Rounds 21, 41, ... review the
+previous twenty completed proposal rounds and may include one optional F-family
+construction in the existing API reply. A separately budgeted validator admits
+correlated native compositions; new unimplemented analytic primitives remain
+pending with explicit blockers. Registration never bypasses per-point physics.
+The 25% exploration quota remains enabled and only actual evaluated uses count.
+See [the construction/lifecycle contract](F_FAMILY_REFLECTION_USAGE_20261019.md).
+This update does not launch the paused campaign or call an API.

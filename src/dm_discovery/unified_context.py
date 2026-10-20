@@ -18,6 +18,12 @@ def _small_failure(row):
 
 def _small_entry(row, *, keep_card=True):
     out=copy.deepcopy(row)
+    if out.get('family_reflection'):
+        audit=out['family_reflection']
+        out['family_reflection']={k:audit[k] for k in ('status','reason','family_id','required_support') if k in audit}
+        out['family_reflection']['full_ref']=f'family_reflections/round_{row["round"]}.json'
+    if not keep_card and out.get('search_audit',{}).get('fitted_family_candidate'):
+        out['search_audit'].pop('fitted_family_candidate')
     if not keep_card and 'optimization_feedback' in out:
         feedback=out['optimization_feedback']
         feedback.pop('coordinates',None)

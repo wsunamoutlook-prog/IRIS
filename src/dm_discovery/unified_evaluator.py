@@ -55,7 +55,15 @@ def complexity(item):
     slots=sum(len(getattr(b,n).polynomial()) for b in blocks for n in ('proton','neutron','proton_imag','neutron_imag') if getattr(b,n,None) is not None)
     # Explicit search prior; p/n coefficients and correlated blocks are not
     # experimentally identifiable parameter counts. This is NOT AIC/BIC.
-    score=len(blocks)+.5*slots+4*len(getattr(c,'exchanges',()))+len(item.coordinates)
+    free_count=len(item.coordinates)
+    runtime=item.runtime()
+    if runtime is not None:
+        active={x.path.split('.',1)[1] for x in item.coordinates if x.path.startswith('family_parameters.')}
+        # A macro cannot hide many native coefficient leaves to buy a better
+        # complexity reward. This remains a declared coordinate prior, not AIC.
+        expanded=sum(bool(b.expression.active_names & active) for b in runtime.definition.bindings)
+        free_count+=max(0,expanded-len(active))
+    score=len(blocks)+.5*slots+4*len(getattr(c,'exchanges',()))+free_count
     return dict(score=score,coordinate_dependent=True,definition='blocks + 0.5 polynomial slots + 4 exchange blocks + DE coordinates; not statistical evidence')
 
 

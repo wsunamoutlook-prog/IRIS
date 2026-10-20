@@ -19,6 +19,30 @@ Agent 接收参数边界、优化进度和失败原因反馈，选择下一轮�
 [反馈验证](docs/AGENT_DE_PARAMETER_REPORT_20261019.md)和[预算说明](docs/DE500_BUDGET_20261019.md)
 记录适用范围。旧集群脚本仍引用历史配置；新配置需要新运行目录及当前源码验证，尚未启动。
 
+另已加入真正按 DE 参数点并行的
+[`unified_live500_de500_parallel8_sol61_20261019.json`](configs/unified_live500_de500_parallel8_sol61_20261019.json)：
+最多 8 个完整物理评分同时计算，使用 deferred 整代更新、单一记账/反馈协调进程和
+只读共享响应数组，500 次评估预算不变。它不同于此前仅并行 unitarity 能量点的适配器。
+集群入口为 `cluster/de_parallel8.sbatch`（8 CPU、32 GiB）；
+[执行与验证说明](docs/DE_PARALLEL8_USAGE_20261019.md)。该入口尚未提交，旧任务继续暂停。
+
+新增至少 25% 探索的最新配置为
+[`unified_live500_de500_explore25_parallel8_sol61_20261019.json`](configs/unified_live500_de500_explore25_parallel8_sol61_20261019.json)。
+8 CPU 动态共用，每四个提案至少一个探索；重复探索不计入合格配额，下一轮继续补齐。
+其余轮次按排名加权选择高分结构，再用 DE 优化。记录新结构、新质量/分裂区域及实际评估数，
+不因新颖性额外加分。
+[配额、去重范围与使用说明](docs/EXPLORATION_QUOTA_USAGE_20261019.md)。
+
+最新准备的配置为
+[`unified_live500_freflect20_explore25_parallel8_sol61_20261019.json`](configs/unified_live500_freflect20_explore25_parallel8_sol61_20261019.json)：
+每完成 20 轮，下一次提案可附带一个 F 函数族建议，也可不提。原生函数的关联参数构造
+经过编译器核查及种子匹配/unitarity 检查后注册，后续 DE 保留关联；未知解析原语仍待支持，
+不伪造评分。25% 探索配额、500 次 API 上限、原数据和背景不变。
+新集群入口默认引用此配置，但没有提交或续跑。
+见[目标](docs/F_FAMILY_REFLECTION_GOALS_20261019.md)和
+[函数族规则、验证范围与使用说明](docs/F_FAMILY_REFLECTION_USAGE_20261019.md)，
+以及[实现与最终验证报告](docs/F_FAMILY_REFLECTION_REPORT_20261019.md)。
+
 当前本地 evaluator 合约为 `0.21.3`（2026-10-19）。massive spin-0、spin-1/2、spin-1
 已在明确声明的子空间接通振幅、NR 匹配、核反冲、探测器响应和条件 LZ 似然；
 三者作为替代假设分别拟合。新增 spin-1 包含全部三个物理极化，generic 振幅坐标数为 36，
@@ -69,12 +93,18 @@ likelihood 改善/恶化，辅助约束单独计入并重建总 q。三种 spin 
 - [三自旋有限搜索报告、参数与验证证据](benchmarks/three_spin_extension_delivery_final_20261017/REPORT.md)
 - [当前技术 note 的 LaTeX 主文件](docs/AImplitude_Technical_Note_20261016/main.tex)（目录名保留，已补充质量和质量分裂范围）
 
-最近一次完整回归记录为 **1183 passed / 0 failed / 0 skipped**，对应质量范围更新时的
-源码，见 `logs/mass_domain_20261019/validation_summary.json`。后续质量分裂、参数反馈
-和 DE 预算改动完成了各自报告中的针对性验证，尚未重跑当前源码的完整 validator；
-重新启动真实搜索前必须完成该验证。LZ 结果仍为 **approximate_recast**，不是官方完整
-似然复现；`global_pvalue=null`。有限 DE 预算下的最佳候选不等于已证明的全局最优。
-历史结果和对应源码快照均保留。
+当前源码的完整回归为 **1293 passed / 0 failed / 0 skipped**，包含原有 500 轮 mock 闭环。
+F 函数族机制另完成 65 轮八进程/串行/恢复重放：17 个探索、48 个利用，注册一个关联函数族，
+实际使用 7 次，并覆盖待支持和不提出分支；评估与反馈精确一致。这些重放使用数学测试目标，
+没有真实 API 调用或实验拟合。当前验证与离线预检证据位于
+`logs/f_family_reflection_20261019/summary.json`。
+上一轮的[探索配额报告](docs/EXPLORATION_QUOTA_REPORT_20261019.md)及
+`logs/exploration_quota_20261019/summary.json` 保留当时的 500 槽配额和 20 轮重放证据。
+此前的[并行验证报告](docs/DE_PARALLEL8_REPORT_20261019.md)记录三种自旋固定点的串并行精确一致性，
+以及 8 点一批的本机冷启动 3.25 倍、已初始化 5.15 倍提速；这不是整场搜索的速度保证。
+此前执行层的源码、数据与性能证据保留在 `logs/de_parallel8_20261019/summary.json`。
+LZ 仍为 **approximate_recast**，`global_pvalue=null`；并行不构成新的物理验证或发现。
+有限 DE 预算下的最佳候选不等于已证明的全局最优。历史结果与源码快照保留。
 
 ```bash
 .venv/bin/python -m dm_discovery validate --config configs/validation.yaml

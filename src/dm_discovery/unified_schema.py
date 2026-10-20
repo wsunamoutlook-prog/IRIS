@@ -16,6 +16,7 @@ from .fermion_space import FermionSpace
 from .f_grammar import FCandidate
 from .spin_one import VectorSpace
 from .unitarity_gate import UnitarityPolicy
+from .f_family_schema import FamilyInstance, FamilyRuntime
 from .mass_domain import MASS_MIN_GEV, MASS_MAX_GEV
 from .splitting_domain import (DELTA_MIN_KEV, DELTA_MAX_KEV, DELTA_SCALE_KEV,
                                interval_at_mass)
@@ -81,9 +82,22 @@ class UnifiedCandidate(Strict):
     rationale: str = Field(min_length=1, max_length=2500)
     coordinates: tuple[Coordinate, ...] = Field(default=(), max_length=32)
     normalization: Literal['profiled_amplitude', 'fixed_particle'] = 'profiled_amplitude'
+    family_runtime_json: str | None = Field(default=None, max_length=40000)
+
+    def runtime(self):
+        return None if self.family_runtime_json is None else FamilyRuntime.model_validate(strict_json(self.family_runtime_json))
+
+    def parameter_data(self):
+        d = self.card().model_dump(mode='json'); runtime = self.runtime()
+        if runtime is not None: d['family_parameters'] = dict(runtime.values)
+        return d
 
     def card(self):
-        return FAMILIES[self.family].model_validate(strict_json(self.amplitude_json))
+        d = strict_json(self.amplitude_json); runtime = self.runtime()
+        if runtime is not None:
+            for b in runtime.definition.bindings:
+                obj, key = leaf(d, b.path); obj[key] = b.expression.evaluate(runtime.values)
+        return FAMILIES[self.family].model_validate(d)
 
     @model_validator(mode='after')
     def valid(self):
@@ -95,10 +109,18 @@ class UnifiedCandidate(Strict):
         registered = c.population.decay_model == 'pure_higgsino_W_loop'
         if registered and self.normalization != 'fixed_particle':
             raise ValueError('Registered Higgsino decay requires fixed_particle normalization')
-        data = c.model_dump(mode='json')
+        data = self.parameter_data(); runtime = self.runtime()
+        parameters = {} if runtime is None else {p.name:p for p in runtime.definition.parameters}
+        bound_paths = set() if runtime is None else {b.path for b in runtime.definition.bindings}
         for x in self.coordinates:
-            if not allowed_path(x.path):
+            if x.path.startswith('family_parameters.'):
+                p = parameters.get(x.path.split('.',1)[1])
+                if p is None or x.scale != p.scale or not p.lower <= x.lower < x.upper <= p.upper:
+                    raise ValueError('Family coordinate must stay within its registered interval/scale')
+            elif not allowed_path(x.path):
                 raise ValueError('Coordinate is not an approved amplitude parameter: ' + x.path)
+            if x.path in bound_paths:
+                raise ValueError('DE cannot break a registered family coefficient correlation')
             if registered and x.path not in ('mass_GeV', 'delta_keV'):
                 raise ValueError('Registered Higgsino gauge couplings are fixed')
             try:
@@ -123,10 +145,11 @@ class UnifiedCandidate(Strict):
     @property
     def identity(self):
         return digest(dict(family=self.family, card=self.card().identity,
-                           coordinates=[x.model_dump() for x in self.coordinates], normalization=self.normalization))
+                           coordinates=[x.model_dump() for x in self.coordinates], normalization=self.normalization,
+                           **({} if self.family_runtime_json is None else {'family_runtime':self.runtime().model_dump(mode='json')})))
 
     def optimizer_coordinates(self):
-        card=self.card();d = card.model_dump(mode='json'); initial=[]; bounds=[]
+        card=self.card();d = self.parameter_data(); initial=[]; bounds=[]
         for p in self.coordinates:
             obj, key = leaf(d, p.path)
             if p.scale == 'endo_fraction':
@@ -137,10 +160,10 @@ class UnifiedCandidate(Strict):
                 initial.append(transform(obj[key])); bounds.append((transform(p.lower), transform(p.upper)))
         return initial, bounds
 
-    def at(self, values):
+    def at(self, values, *, return_data=False):
         if len(values) != len(self.coordinates):
             raise ValueError('Coordinate dimension mismatch')
-        original=self.card();d = copy.deepcopy(original.model_dump(mode='json'))
+        original=self.card();d = copy.deepcopy(self.parameter_data())
         # Mass-dependent splitting must see the trial mass, irrespective of
         # the ordering chosen by the agent in the transport envelope.
         pairs=list(zip(self.coordinates,values))
@@ -171,18 +194,36 @@ class UnifiedCandidate(Strict):
             if p.path=='delta_keV' and value==0:
                 raise ValueError('Zero splitting belongs to the separate elastic/degenerate control, not a nonzero DE branch')
             obj[key] = value
+        runtime=self.runtime()
+        if runtime is not None:
+            for b in runtime.definition.bindings:
+                obj,key=leaf(d,b.path);obj[key]=b.expression.evaluate(d['family_parameters'])
+        if return_data:return d
+        d.pop('family_parameters',None)
         return FAMILIES[self.family].model_validate(d)
+
+    def fitted(self, values):
+        import json
+        d=self.at(values,return_data=True);runtime=self.runtime()
+        if runtime is not None:
+            runtime=runtime.model_copy(update={'values':d.pop('family_parameters')})
+        return UnifiedCandidate.model_validate(dict(self.model_dump(),amplitude_json=json.dumps(d),
+            family_runtime_json=None if runtime is None else runtime.model_dump_json()))
 
 
 class UnifiedProposal(Strict):
     round: int = Field(ge=1, le=500)
     memory_hash: str = Field(pattern=r'^[0-9a-f]{64}$')
     strategy: str = Field(min_length=1, max_length=4000)
-    candidates: tuple[UnifiedCandidate, ...] = Field(min_length=1, max_length=4)
+    candidates: tuple[UnifiedCandidate, ...] = Field(default=(), max_length=4)
+    family_candidates: tuple[FamilyInstance, ...] = Field(default=(), max_length=4)
+    reflection_json: str | None = Field(default=None, max_length=40000)
 
     @model_validator(mode='after')
     def distinct(self):
-        if len({x.id for x in self.candidates}) != len(self.candidates):
+        all_items = (*self.candidates, *self.family_candidates)
+        if not all_items: raise ValueError('At least one ordinary or registered-family candidate required')
+        if len({x.id for x in all_items}) != len(all_items):
             raise ValueError('Repeated candidate ids')
         return self
 
@@ -194,6 +235,12 @@ class UnifiedConfig(Strict):
     candidates_per_round: int = Field(default=1, ge=1, le=4)
     de_population: int = Field(default=5, ge=5, le=32)
     de_generations: int = Field(default=1, ge=0, le=20)
+    de_workers: int = Field(default=1, ge=1, le=8)
+    de_updating: Literal['immediate', 'deferred'] = 'immediate'
+    de_worker_timeout_seconds: float = Field(default=3600., ge=1., le=86400.)
+    search_policy: Literal['off', 'quarter_exploration'] = 'off'
+    family_reflection: Literal['off', 'every20'] = 'off'
+    max_family_validations: int = Field(default=24, ge=0, le=24)
     max_de_calls: int = Field(default=80, ge=1, le=250000)
     max_physics_calls: int = Field(default=100, ge=1, le=250000)
     max_profile_calls: int = Field(default=250, ge=1, le=750003)
@@ -205,13 +252,31 @@ class UnifiedConfig(Strict):
     background: Literal['neutron_tagged'] = 'neutron_tagged'
     unitarity: UnitarityPolicy = Field(default_factory=UnitarityPolicy)
 
+    @model_validator(mode='after')
+    def parallel_contract(self):
+        if self.de_workers > 1 and self.de_updating != 'deferred':
+            raise ValueError('Parallel DE requires explicit deferred generation updates')
+        if self.search_policy != 'off' and self.candidates_per_round != 1:
+            raise ValueError('Exploration quota requires exactly one candidate per proposal')
+        if self.family_reflection != 'off' and self.search_policy != 'quarter_exploration':
+            raise ValueError('Family reflection requires the quarter-exploration quota')
+        return self
 
-def parse_proposal(text, context, config):
+
+def parse_proposal(text, context, config, registry=None):
     p = UnifiedProposal.model_validate(strict_json(text))
     if p.round != context['round'] or p.memory_hash != context['memory_hash']:
         raise ValueError('Stale round or memory hash')
-    if len(p.candidates) > config.candidates_per_round:
+    if len(p.candidates) + len(p.family_candidates) > config.candidates_per_round:
         raise ValueError('Proposal exceeds candidate budget')
+    if p.family_candidates or any(c.family_runtime_json for c in p.candidates):
+        from .f_family_reflection import instantiate, authorize
+        if config.family_reflection == 'off': raise ValueError('Family reflection is disabled')
+        registry = registry or {}
+        candidates = (*p.candidates, *(instantiate(x,registry) for x in p.family_candidates))
+        for c in candidates:
+            if c.family_runtime_json: authorize(c,registry)
+        p = p.model_copy(update={'candidates':candidates, 'family_candidates':()})
     for item in p.candidates:
         for coordinate in item.coordinates:
             if coordinate.path == 'mass_GeV' and coordinate.scale != 'log10':

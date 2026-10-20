@@ -29,6 +29,14 @@ def preflight(root,config):
     check('current_source_validation',validated)
     check('dependencies',lambda:{n:importlib.metadata.version(n) for n in
         ('numpy','scipy','pydantic','langgraph','langgraph-checkpoint','langgraph-checkpoint-sqlite')})
+    if config.de_workers>1:
+        def parallel_resources():
+            allocated=int(os.environ.get('SLURM_CPUS_PER_TASK',os.cpu_count() or 1))
+            if config.de_workers>allocated:raise ValueError('DE workers exceed allocated CPUs')
+            return dict(workers=config.de_workers,allocated_cpus=allocated,updating=config.de_updating,
+                execution='whole DE points; single ledger/provider coordinator; no nested unitarity pool',
+                timeout_seconds=config.de_worker_timeout_seconds)
+        check('parallel_resources',parallel_resources)
     def assets():
         evaluator=UnifiedEvaluator(root,config,None);evaluator.load_forward()
         p=root/'benchmarks/sm_comparison_v1_20261015/neutron_tagged/null/fit.json'
@@ -42,6 +50,12 @@ def preflight(root,config):
         ctx=dict(round=1,memory=[],memory_hash=digest([]),candidate_budget=config.candidates_per_round,
             grammar=grammar(),reward=dict(unitarity_policy=config.unitarity.model_dump(mode='json')),
             frozen_experiment=experiment or {},budgets={},run_bounds=config.model_dump(exclude={'provider'}))
+        if config.search_policy != 'off':
+            from .exploration_policy import select_context
+            ctx['search_policy']=select_context([],1,config)
+        if config.family_reflection!='off':
+            from .f_family_reflection import context as family_context
+            ctx['family_reflection']=family_context([],1,config)
         ctx=bounded_context(ctx,config.provider.max_context_bytes)
         return dict(bytes=len(encode_context(ctx).encode()),limit=config.provider.max_context_bytes,
             note='Initial context check; later histories use the deterministic bounded view')

@@ -1,6 +1,7 @@
 """Executed LangGraph + SQLite checkpoints + immutable budgeted work journal."""
 import json
 import sqlite3
+from contextlib import nullcontext
 from pathlib import Path
 from typing import TypedDict
 from collections import Counter
@@ -36,6 +37,8 @@ class State(TypedDict,total=False):
     candidate_index:int
     validation_error:str
     provider_failure:dict
+    search_audits:list
+    family_reflection:dict
 
 
 def compact(row):
@@ -58,8 +61,21 @@ def failure_memory(rows,limit=6):
     return sorted(distinct.values(),key=lambda r:priority.get(r.get('status'),3))[:limit]
 
 
-def optimize(item,config,ledger,evaluator,round_index):
-    initial,bounds=item.optimizer_coordinates();rows=[]
+def optimize(item,config,ledger,evaluator,round_index,parallel=None):
+    if config.de_workers>1 and parallel is None:
+        from .parallel_de import ParallelDEPool
+        with ParallelDEPool(getattr(evaluator,'root',Path.cwd()),config,ledger,evaluator) as pool:
+            return optimize(item,config,ledger,evaluator,round_index,parallel=pool)
+    initial,bounds=item.optimizer_coordinates();rows=[];visited_cells=set()
+    def consume(x,result):
+        row=result['value'] if result['status']=='returned' else dict(status='unresolved',reward=None,q=None,reason=result.get('reason',result['error_type']))
+        rows.append(dict(x=x,**row))
+        if config.search_policy != 'off':
+            from .exploration_policy import parameter_cell
+            try:visited_cells.add(parameter_cell(item.at(x)))
+            except (ValueError,KeyError,TypeError,ArithmeticError):pass
+        # An optimizer sentinel is never saved as a physical score/reward.
+        return -row['reward'] if row.get('status')=='scored' and row.get('reward') is not None else 1e100
     def objective(x):
         x=np.asarray(x).tolist()
         ident=dict(round=round_index,candidate=item.identity,index=len(rows),x=x)
@@ -68,29 +84,37 @@ def optimize(item,config,ledger,evaluator,round_index):
             except (ValueError,KeyError,TypeError) as e:return dict(status='invalid_parameter_point',reward=None,q=None,reason=str(e)[:500])
             return evaluator.evaluate(item,card)
         result=ledger.perform('de',ident,calculate)
-        row=result['value'] if result['status']=='returned' else dict(status='unresolved',reward=None,q=None,reason=result.get('reason',result['error_type']))
-        rows.append(dict(x=x,**row))
-        # An optimizer sentinel is never saved as a physical score/reward.
-        return -row['reward'] if row.get('status')=='scored' and row.get('reward') is not None else 1e100
+        return consume(x,result)
+    def ordered_map(_function,iterable):
+        points=[np.asarray(x).tolist() for x in iterable]
+        results=parallel.evaluate(item,points,round_index,len(rows))
+        return [consume(x,result) for x,result in zip(points,results)]
     success=False
     solver=dict(success=False,generations=0,evaluations=0,message='Fixed point; DE not run')
     if bounds:
         rng=np.random.default_rng(config.seed+round_index*100+int(item.identity[:8],16))
         bb=np.asarray(bounds);pop=rng.uniform(bb[:,0],bb[:,1],size=(config.de_population,len(bounds)));pop[0]=initial
-        de=differential_evolution(objective,bounds,init=pop,rng=rng,maxiter=config.de_generations,polish=False,tol=0,atol=0,workers=1,updating='immediate')
+        de=differential_evolution(objective,bounds,init=pop,rng=rng,maxiter=config.de_generations,polish=False,tol=0,atol=0,
+            workers=ordered_map if parallel is not None else 1,updating=config.de_updating)
         success=bool(de.success)
         solver=dict(success=success,generations=int(de.nit),evaluations=int(de.nfev),message=str(de.message))
+    elif parallel is not None:ordered_map(None,[[]])
     else:objective([])
+    solver['updating']=config.de_updating
     valid=[r for r in rows if r.get('status')=='scored' and r.get('reward') is not None]
     best=max(valid,key=lambda r:r['reward']) if valid else None
-    return dict(candidate_id=item.id,proposal=item.model_dump(mode='json'),evaluations=len(rows),scored=len(valid),
+    result=dict(candidate_id=item.id,proposal=item.model_dump(mode='json'),evaluations=len(rows),scored=len(valid),
         best=compact(best) if best else None,best_coordinates=best['x'] if best else None,DE_converged=success,global_optimum_certified=False,
         optimization_feedback=optimization_summary(item,rows,best,config,solver),
         outcome_counts=dict(Counter(r['status'] for r in rows)),
         failures=[compact(r) for r in rows if r.get('status')!='scored' or r.get('reward') is None],point_hashes=[digest(r) for r in rows])
+    if config.search_policy != 'off':result['visited_parameter_cells']=sorted(visited_cells)
+    if item.family_runtime_json and best is not None:
+        result['fitted_family_candidate']=item.fitted(best['x']).model_dump(mode='json')
+    return result
 
 
-def build_graph(config,ledger,evaluator,provider,out):
+def build_graph(config,ledger,evaluator,provider,out,parallel=None):
     def node(name,fn):
         def execute(s):
             value=fn(s)
@@ -105,9 +129,15 @@ def build_graph(config,ledger,evaluator,provider,out):
             frozen_experiment=evaluator.contract,budgets=ledger.counters(),run_bounds=config.model_dump(exclude={'provider'}))
         diagnostics=latest_feedback(memory,out)
         if diagnostics is not None:ctx['fit_diagnostics']=diagnostics
+        if config.search_policy != 'off':
+            from .exploration_policy import select_context
+            ctx['search_policy']=select_context(memory,s['round'],config)
+        if config.family_reflection != 'off':
+            from .f_family_reflection import context as family_context
+            ctx['family_reflection']=family_context(memory,s['round'],config)
         ctx=bounded_context(ctx,config.provider.max_context_bytes)
         immutable(out/'contexts'/f'round_{s["round"]}.json',ctx)
-        return dict(context=ctx,candidates=[],results=[],candidate_index=0,validation_error='',provider_failure={})
+        return dict(context=ctx,candidates=[],results=[],candidate_index=0,validation_error='',provider_failure={},search_audits=[],family_reflection={})
     def propose(s):
         # If work completed before a checkpoint was written, ledger reuse must
         # precede the file-provider availability check.
@@ -125,29 +155,60 @@ def build_graph(config,ledger,evaluator,provider,out):
                 action='Inspect the saved provider result; no automatic retry.',outcome_unknown=True))
         if r['value'].get('provider_failure'):
             return dict(validation_error='provider_failed:'+r['value']['provider_failure']['code'],provider_failure=r['value']['provider_failure'])
-        try:p=parse_proposal(r['value']['text'],s['context'],config)
+        audits=[]
+        try:
+            from .f_family_reflection import registry_from_memory
+            # The optional field has its own validator/lifecycle. Do not throw
+            # away an ordinary candidate because that optional object is bad.
+            from .agent_providers import strict_json
+            raw=strict_json(r['value']['text']);raw['reflection_json']=None
+            p=parse_proposal(json.dumps(raw),s['context'],config,registry=registry_from_memory(s['memory']))
+            if config.search_policy != 'off':
+                from .exploration_policy import check_candidate
+                audits=[check_candidate(c,s['context']['search_policy'],s['memory']) for c in p.candidates]
         except (ValueError,KeyError,TypeError) as e:return dict(validation_error=str(e)[:1500])
-        return dict(candidates=[c.model_dump(mode='json') for c in p.candidates])
+        return dict(candidates=[c.model_dump(mode='json') for c in p.candidates],search_audits=audits)
+    def reflect(s):
+        if config.family_reflection=='off' or s['response']['status']!='returned' or s['response']['value'].get('provider_failure'):
+            return {}
+        from .f_family_reflection import process
+        audit=process(s['response'],s['context'],s['memory'],config,ledger)
+        if audit is not None:immutable(out/'family_reflections'/f'round_{s["round"]}.json',audit)
+        return dict(family_reflection=audit or {})
     def evaluate(s):
         item=UnifiedCandidate.model_validate(s['candidates'][s['candidate_index']])
-        result=optimize(item,config,ledger,evaluator,s['round'])
+        result=optimize(item,config,ledger,evaluator,s['round'],parallel=parallel)
+        if config.search_policy != 'off':
+            result['search_audit']=dict(s['search_audits'][s['candidate_index']],visited_cells=result['visited_parameter_cells'])
+            if result.get('fitted_family_candidate'):
+                result['search_audit']['fitted_family_candidate']=result['fitted_family_candidate']
         immutable(out/'rounds'/f'{s["round"]}_{item.id}.json',result)
         return dict(results=s['results']+[result],candidate_index=s['candidate_index']+1)
     def remember(s):
         entries=[dict(round=s['round'],candidate_id=r['candidate_id'],family=r['proposal']['family'],best=r['best'],evaluations=r['evaluations'],
             optimization_feedback=r['optimization_feedback'],
             failures=failure_memory(r['failures']),outcome_counts=r['outcome_counts']) for r in s['results']]
+        if config.search_policy != 'off':
+            for entry,result,audit in zip(entries,s['results'],s['search_audits']):
+                entry['search_audit']=result['search_audit']
         if s['validation_error']:
             entry=dict(round=s['round'],best=None,validation_error=s['validation_error'])
+            if config.search_policy != 'off':
+                entry['search_audit']=dict(mode=s['context']['search_policy']['mode'],admitted=False)
             if s.get('provider_failure'):entry['provider_failure']=s['provider_failure']
             entries.append(entry)
+        if s.get('family_reflection'):
+            entries[0]['family_reflection']=s['family_reflection']
         memory=s['memory']+entries
         immutable(out/'memory'/f'round_{s["round"]}.json',dict(memory=memory,memory_hash=digest(memory)))
         return dict(memory=memory)
     graph=StateGraph(State)
-    for name,fn in [('context',context),('propose',propose),('validate',validate),('evaluate',evaluate),('remember',remember),('advance',lambda s:dict(round=s['round']+1))]:
+    for name,fn in [('context',context),('propose',propose),('reflect',reflect),('validate',validate),('evaluate',evaluate),('remember',remember),('advance',lambda s:dict(round=s['round']+1))]:
         graph.add_node(name,node(name,fn))
-    graph.add_edge(START,'context');graph.add_edge('context','propose');graph.add_edge('propose','validate')
+    graph.add_edge(START,'context');graph.add_edge('context','propose')
+    if config.family_reflection!='off':
+        graph.add_edge('propose','reflect');graph.add_edge('reflect','validate')
+    else:graph.add_edge('propose','validate')
     graph.add_conditional_edges('validate',lambda s:'evaluate' if s['candidates'] else 'remember')
     graph.add_conditional_edges('evaluate',lambda s:'evaluate' if s['candidate_index']<len(s['candidates']) else 'remember')
     graph.add_conditional_edges('remember',lambda s:END if s.get('provider_failure') or s['round']>=config.max_rounds else 'advance')
@@ -180,7 +241,9 @@ def _run(root,config,out,*,resume=False,proposal_path=None,allow_live=False,paus
     if resume and json.loads((out/'contract.json').read_text())!=contract:raise ValueError('Resume source/config/data/provider contract mismatch')
     immutable(out/'contract.json',contract)
     snapshot_sources(root,out)
-    graph=build_graph(config,ledger,evaluator,provider,out)
+    from .parallel_de import ParallelDEPool
+    runtime=ParallelDEPool(root,config,ledger,evaluator) if config.de_workers>1 else None
+    graph=build_graph(config,ledger,evaluator,provider,out,parallel=runtime)
     with sqlite3.connect(out/'checkpoints.sqlite',check_same_thread=False) as conn:
         # Checkpoints contain plain JSON state only, not imported Python objects.
         saver=SqliteSaver(conn,serde=JsonPlusSerializer(allowed_msgpack_modules=[]))
@@ -189,15 +252,16 @@ def _run(root,config,out,*,resume=False,proposal_path=None,allow_live=False,paus
         # candidates_per_round evaluate nodes. The former constant 500 stopped
         # otherwise valid long campaigns before their declared budgets.
         options=dict(configurable={'thread_id':config.analysis_id},
-            recursion_limit=max(500,config.max_rounds*(6+config.candidates_per_round)+10))
+            recursion_limit=max(500,config.max_rounds*(7+config.candidates_per_round)+10))
         before=app.get_state(options)
         if resume and before.values:
             inp=Command(resume=True) if any(t.interrupts for t in before.tasks) else None
         else:inp=dict(round=1,memory=[])
         error=None
         try:
-            if not (resume and before.values and not before.next):
-                app.invoke(inp,options,interrupt_after=['remember'] if pause_after_round else None,durability='sync')
+            with runtime if runtime is not None else nullcontext():
+                if not (resume and before.values and not before.next):
+                    app.invoke(inp,options,interrupt_after=['remember'] if pause_after_round else None,durability='sync')
         except (BudgetExceeded,IncompleteWork) as e:error=dict(type=type(e).__name__,reason=str(e))
         after=app.get_state(options);state=after.values
         interrupted=any(t.interrupts for t in after.tasks)
@@ -210,6 +274,12 @@ def _run(root,config,out,*,resume=False,proposal_path=None,allow_live=False,paus
         summary['scored_candidates']=sum(bool(r.get('best')) for r in memory)
         summary['has_scored_result']=summary['scored_candidates']>0
         summary['proposal_validation_failures']=sum(bool(r.get('validation_error')) and not r.get('provider_failure') for r in memory)
+        if config.search_policy != 'off':
+            from .exploration_policy import report
+            summary['search_allocation']=report(memory)
+        if config.family_reflection!='off':
+            from .f_family_reflection import report as family_report
+            summary['family_extensions']=family_report(memory)
         if getattr(provider,'offline',False):
             summary['counters']['offline_api_transport_calls']=summary['counters']['reserved_api_calls'];summary['counters']['real_api_calls']=0
         write_json(out/'summary.json',summary)
