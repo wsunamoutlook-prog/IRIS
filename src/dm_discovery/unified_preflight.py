@@ -51,8 +51,8 @@ def preflight(root,config):
             grammar=grammar(),reward=dict(unitarity_policy=config.unitarity.model_dump(mode='json')),
             frozen_experiment=experiment or {},budgets={},run_bounds=config.model_dump(exclude={'provider'}))
         if config.search_policy != 'off':
-            from .exploration_policy import select_context
-            ctx['search_policy']=select_context([],1,config)
+            from .unified_agent import policy_module
+            ctx['search_policy']=policy_module(config).select_context([],1,config)
         if config.family_reflection!='off':
             from .f_family_reflection import context as family_context
             ctx['family_reflection']=family_context([],1,config)

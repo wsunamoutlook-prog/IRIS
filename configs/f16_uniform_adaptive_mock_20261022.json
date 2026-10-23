@@ -1,0 +1,63 @@
+{
+  "analysis_id": "f16-uniform-adaptive-mock-20261022",
+  "provider": {
+    "kind": "mock",
+    "model": null,
+    "key_env": "OPENAI_API_KEY",
+    "max_api_calls": 0,
+    "max_output_tokens": 1024,
+    "max_context_bytes": 300000,
+    "timeout_seconds": 45,
+    "reasoning_effort": null,
+    "service_tier": null
+  },
+  "max_rounds": 40,
+  "candidates_per_round": 1,
+  "de_population": 25,
+  "de_generations": 19,
+  "de_workers": 8,
+  "de_updating": "deferred",
+  "de_worker_timeout_seconds": 3600.0,
+  "search_policy": "f16_uniform_adaptive",
+  "f16_policy": {
+    "warmup_rounds": 32,
+    "learning_scale": 32.0,
+    "reward_temperature": 2.0,
+    "coefficient_bound": 4.0,
+    "reference_GeV": 0.25
+  },
+  "family_reflection": "off",
+  "max_family_validations": 24,
+  "max_de_calls": 20000,
+  "max_physics_calls": 20000,
+  "max_profile_calls": 60003,
+  "max_profile_evaluations": 5000,
+  "max_total_reserved_evaluations": 300015000,
+  "complexity_weight": 0.05,
+  "max_polynomial_degree": 8,
+  "seed": 20261018,
+  "background": "neutron_tagged",
+  "unitarity": {
+    "version": "finite-coupled-tree-1",
+    "channels": "minimal_nucleon_tree",
+    "energies_GeV": [
+      1e-05,
+      0.0001,
+      0.001,
+      0.003,
+      0.01,
+      0.03,
+      0.06,
+      0.1,
+      0.2,
+      0.3,
+      0.5
+    ],
+    "geometric_midpoints": true,
+    "limit": 0.5,
+    "comparison_rtol": 1e-10,
+    "quadrature_rtol": 2e-08,
+    "hermiticity_rtol": 2e-08,
+    "reconstruction_rtol": 2e-07
+  }
+}

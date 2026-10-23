@@ -43,6 +43,11 @@ class ParallelFixture:
             if self.mode=='typed':
                 status=['physical_rejection','numerical_unresolved','unsupported_physics'][round(card.mass_GeV)%3]
                 return dict(status=status,reward=None,q=None,failure_class=status)
+            if self.mode=='numerical_first' and item.family=='scalar':
+                return dict(status='numerical_unresolved',reward=None,q=None,
+                    failure_class='numerical_unresolved',reason='Profile KKT exceeds tolerance',
+                    failure=dict(stage='profile',code='profile_kkt_not_converged',
+                                 witness=dict(kkt=6e-5,tolerance=5e-5)))
             fit=self.ledger.perform('profile',dict(card=card.identity),
                 lambda:dict(converged=True,optimizer_evaluations=3),units=50)
             assert fit['status']=='returned'
@@ -144,6 +149,29 @@ def test_typed_unscorable_results_are_not_infrastructure_failures(root,tmp_path)
     assert {r['value']['status'] for r in result}=={'physical_rejection','numerical_unresolved','unsupported_physics'}
     assert all(r['value']['reward'] is None for r in result)
     assert ledger.counters()['unresolved']==0
+
+
+def test_candidate_profile_failure_reaches_memory_and_next_round_after_resume(root,tmp_path):
+    from dm_discovery.unified_campaign import drive
+    (root/'fixture.json').write_text('{"mode":"numerical_first"}')
+    cfg=config(de_workers=2,max_rounds=3,de_population=5,de_generations=0)
+    out=tmp_path/'numerical_campaign'
+    def runner(*args,**kwargs):
+        return run(*args,evaluator_factory=ParallelFixture,**kwargs)
+    first=drive(root,cfg,out,rounds_this_job=1,runner=runner)
+    assert first['exit_code']==75 and first['rounds_completed']==1
+    before=json.loads((out/'summary.json').read_text())
+    assert before['memory'][0]['best'] is None and before['counters']['unresolved']==0
+    end=drive(root,cfg,out,rounds_this_job=3,runner=runner)
+    summary=json.loads((out/'summary.json').read_text())
+    assert end['exit_code']==0 and summary['rounds_completed']==3
+    assert summary['scored_candidates']==2
+    ctx=json.loads((out/'contexts/round_2.json').read_text())
+    failures=ctx['memory'][0]['failures']
+    assert failures and all(f['status']=='numerical_unresolved' and
+                           f['q'] is None and f['reward'] is None for f in failures)
+    assert failures[0]['failure']['code']=='profile_kkt_not_converged'
+    assert summary['counters']['mock_calls']==3 and summary['counters']['real_api_calls']==0
 
 
 @pytest.mark.parametrize('mode',['exit','timeout'])

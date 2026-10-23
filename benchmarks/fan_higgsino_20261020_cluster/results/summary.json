@@ -1,0 +1,217 @@
+{
+  "contract": {
+    "dataset_hash": "7a59d16e50a64c24278c0e408ab5174a55b9c7e81a5903e5ae9c1e4580b3685e",
+    "spec_data_source_hash": "c1191aea9ee7935ca1e7a13368227dea8710f5b3bb0433007f88f886073bc91c",
+    "kernel_hash": "5d711ec334d58c3021a64e2b55bdf469a2c9bad2c2ada0b32c64cf8051bae77d",
+    "nuclear_manifest_hash": "fc571b9e1c5672f90c7b8e6dcc6bb27b6cd1f2244d80881728e290197db228d5",
+    "event_hash": "77ee32d20a94dae39bb97e89ea7791acf0f45734a02383f5e50351ee1e4e0429",
+    "background_hash": "bd75c5955c60dd88396f02c56bc99796d818665c9963a9aaa6979fe0d4de2e3d",
+    "background_scenario": "neutron_tagged",
+    "auxiliary_and_template_hash": "7dfec95c1607c7a5c354d5c92b9b91e5b5099c2c36b73ae8fcc7d7b82b333df0",
+    "unitarity_policy": {
+      "version": "finite-coupled-tree-1",
+      "channels": "minimal_nucleon_tree",
+      "energies_GeV": [
+        1e-05,
+        0.0001,
+        0.001,
+        0.003,
+        0.01,
+        0.03,
+        0.06,
+        0.1,
+        0.2,
+        0.3,
+        0.5
+      ],
+      "geometric_midpoints": true,
+      "limit": 0.5,
+      "comparison_rtol": 1e-10,
+      "quadrature_rtol": 2e-08,
+      "hermiticity_rtol": 2e-08,
+      "reconstruction_rtol": 2e-07
+    },
+    "profile_policy": "kkt-preserving-ftol-refinement-1",
+    "feedback_version": "profiled-bin-feedback-1",
+    "splitting_search": {
+      "version": "branch-splitting-1",
+      "parameter": "delta_keV",
+      "lower_keV": -200000.0,
+      "upper_keV": 1000.0,
+      "definition": "outgoing minus incoming dark-state rest mass; not recoil energy",
+      "elastic": "fixed zero, separate discrete control",
+      "endothermic": {
+        "scale": "endo_fraction",
+        "coordinate": "(delta-lower)/(min(upper, Xe halo threshold at trial mass)-lower)",
+        "optimizer_bounds": [
+          0.0,
+          1.0
+        ],
+        "proposal_bounds_unit": "keV"
+      },
+      "exothermic": {
+        "scale": "asinh",
+        "coordinate": "asinh(delta_keV / 1 keV)",
+        "transition_scale_keV": 1.0,
+        "positive_minimum_splitting": null
+      },
+      "branch_budget": "Agent selects a branch; no quota implied by coordinate interval length",
+      "nr_screen": {
+        "max_splitting_fraction": 0.001,
+        "max_outgoing_speed_c": 0.1,
+        "meaning": "Conservative necessary expansion screens, not truncation-error bounds"
+      },
+      "scope": "Frozen halo and 1..700 keV true-recoil support; no extrapolated response or lifetime"
+    },
+    "inference_tier": "approximate_recast",
+    "official_reproduction": false,
+    "global_pvalue": null,
+    "background_scope": "latest EC measurement/efficiency bank + tagged neutron constraint + DUNE atmospheric template; no invented tail broadening",
+    "source_hash": "882185c6bf5d7c06baf6fd43b187fe4c390e91e0acf69ff7581b61b95c6705eb",
+    "evaluator_version": "deterministic-evaluator-0.21.4",
+    "runner_sha256": "8b14c09d955f94390593c01ec2a95e1adb5fd9523880ce147497a8d6b3be0d27",
+    "inputs_sha256": "7ed8e6b8c329581f9b23dcefa99d5d1593074ce59899e5ce6500fdf8cbed0fda",
+    "job_id": "7687810",
+    "experiment": "fixed Fan--Reece v3 thermal reference and saved champions",
+    "real_API_calls": 0,
+    "DE_calls": 0,
+    "toys": 0,
+    "physics_budget": 6,
+    "profile_budget": 21,
+    "search_comparison": "saved-winner rescoring, not a matched-budget ablation",
+    "paper_url": "https://arxiv.org/html/2609.01504v3"
+  },
+  "results": [
+    {
+      "case_id": "fan_higgsino_350_fixed",
+      "status": "scored",
+      "q": 5.241056304509584,
+      "normalization": "fixed_particle",
+      "selected_signal_count": 2.174421143932498,
+      "reference_selected_count": 2.174421143932498,
+      "amplitude_scale": 1.0,
+      "fitted_partial_wave": 1.7002890019147522e-06,
+      "elapsed_seconds": 17.516765475273132,
+      "reason": null,
+      "mass_GeV": 1100.0,
+      "delta_keV": 350.0,
+      "provenance": {
+        "description": "Fan--Reece v3 thermal reference",
+        "paper": "https://arxiv.org/html/2609.01504v3",
+        "sigma_neutron_cm2": 7.419714275351793e-39,
+        "normalization_relative_to_paper": "fixed weak-coupling factory, consistent with v3 approximate 7.4e-39"
+      }
+    },
+    {
+      "case_id": "fan_higgsino_350_shape",
+      "status": "scored",
+      "q": 6.107347347179029,
+      "normalization": "profiled_amplitude",
+      "selected_signal_count": 0.9706299391240492,
+      "reference_selected_count": 2.174421143932498,
+      "amplitude_scale": 0.6681208274110578,
+      "fitted_partial_wave": 1.1359984947972059e-06,
+      "elapsed_seconds": 14.623270926065743,
+      "reason": null,
+      "mass_GeV": 1100.0,
+      "delta_keV": 350.0,
+      "provenance": {
+        "description": "Fan--Reece v3 thermal reference (free-normalization diagnostic)",
+        "paper": "https://arxiv.org/html/2609.01504v3",
+        "sigma_neutron_cm2": 7.419714275351793e-39,
+        "normalization_relative_to_paper": "fixed weak-coupling factory, consistent with v3 approximate 7.4e-39"
+      }
+    },
+    {
+      "case_id": "fan_higgsino_340_fixed",
+      "status": "scored",
+      "q": -20.499466864435362,
+      "normalization": "fixed_particle",
+      "selected_signal_count": 16.036642881172142,
+      "reference_selected_count": 16.036642881172142,
+      "amplitude_scale": 1.0,
+      "fitted_partial_wave": 1.7002751417315455e-06,
+      "elapsed_seconds": 14.705969208851457,
+      "reason": null,
+      "mass_GeV": 1100.0,
+      "delta_keV": 340.0,
+      "provenance": {
+        "description": "Fan--Reece v3 thermal reference",
+        "paper": "https://arxiv.org/html/2609.01504v3",
+        "sigma_neutron_cm2": 7.419714275351793e-39,
+        "normalization_relative_to_paper": "fixed weak-coupling factory, consistent with v3 approximate 7.4e-39"
+      }
+    },
+    {
+      "case_id": "fan_higgsino_360_fixed",
+      "status": "scored",
+      "q": 4.204032470877564,
+      "normalization": "fixed_particle",
+      "selected_signal_count": 0.09576592912031506,
+      "reference_selected_count": 0.09576592912031506,
+      "amplitude_scale": 1.0,
+      "fitted_partial_wave": 1.7003028620186032e-06,
+      "elapsed_seconds": 14.787273190915585,
+      "reason": null,
+      "mass_GeV": 1100.0,
+      "delta_keV": 360.0,
+      "provenance": {
+        "description": "Fan--Reece v3 thermal reference",
+        "paper": "https://arxiv.org/html/2609.01504v3",
+        "sigma_neutron_cm2": 7.419714275351793e-39,
+        "normalization_relative_to_paper": "fixed weak-coupling factory, consistent with v3 approximate 7.4e-39"
+      }
+    },
+    {
+      "case_id": "random_saved_champion",
+      "status": "scored",
+      "q": 8.605639799058963,
+      "normalization": "profiled_amplitude",
+      "selected_signal_count": 0.9710690089181535,
+      "reference_selected_count": 5.204088467883542e-09,
+      "amplitude_scale": 13660.063293373543,
+      "fitted_partial_wave": 7.642437949055514e-05,
+      "elapsed_seconds": 38.22731856349856,
+      "reason": null,
+      "mass_GeV": 38913.17973397179,
+      "delta_keV": -852.9754233987022,
+      "provenance": {
+        "description": "Saved entropy100 random proposal plus DE maximum-q winner",
+        "original_q": 8.605639782572325,
+        "original_reward": 7.855639782572325,
+        "source": "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery_no_agent/benchmarks/noagent_entropy100_20261019/results_7631060/run-001/summary.json"
+      }
+    },
+    {
+      "case_id": "agent_saved_champion",
+      "status": "scored",
+      "q": 7.716554722888759,
+      "normalization": "profiled_amplitude",
+      "selected_signal_count": 1.991784810756853,
+      "reference_selected_count": 4.7003226382843514e-23,
+      "amplitude_scale": 205853081837.75302,
+      "fitted_partial_wave": 0.48851045837962165,
+      "elapsed_seconds": 12.816373098641634,
+      "reason": null,
+      "mass_GeV": 39976.84212183346,
+      "delta_keV": 0.0,
+      "provenance": {
+        "description": "Saved maximum-q champion through 30 completed agent rounds",
+        "original_q": 7.716554722888759,
+        "original_reward": 7.416554722888759,
+        "round": 29,
+        "snapshot_rounds_completed": 30
+      }
+    }
+  ],
+  "work_counts": {
+    "provider": 0,
+    "de": 0,
+    "physics": 6,
+    "profile": 8
+  },
+  "null_nll": 582.2068687309454,
+  "elapsed_seconds": 118.32788928505033,
+  "status": "completed",
+  "scored": 6
+}

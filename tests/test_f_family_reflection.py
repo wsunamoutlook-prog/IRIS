@@ -177,7 +177,15 @@ class ReflectionFixtureProvider(UnifiedMockProvider):
     """Scripted decisions test mechanics; they are not LLM scientific reasoning."""
     def propose(self,ctx):
         result=super().propose(ctx);p=json.loads(result['text']);n=ctx['round']
-        if n==21:p['reflection_json']=json.dumps(proposal())
+        if n==21:
+            # The new coverage schedule assigns scalar/exo at round 25. The
+            # optional family fixture must respect that same live-agent rule.
+            d=definition();template=json.loads(d.template_json)
+            card=json.loads(template['amplitude_json'])
+            card.update(species='complex_transition',delta_keV=-50.)
+            template['amplitude_json']=json.dumps(card)
+            d=d.model_copy(update={'template_json':json.dumps(template)})
+            p['reflection_json']=json.dumps(proposal(d))
         if n==41:p['reflection_json']=json.dumps(dict(decision='propose',reason='Fixture requires an unimplemented log cut',
             evidence_rounds=[40],formula='F=log(1-t/M^2)',analytic_class='new_primitive',required_support=['cut construction and matching']))
         if n==61:p['reflection_json']=json.dumps(dict(decision='decline',reason='No justified expansion in fixture',evidence_rounds=[60]))

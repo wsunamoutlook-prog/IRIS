@@ -12,14 +12,14 @@ import time
 from pathlib import Path
 
 from .storage import write_json
-from .unified_agent import run
+from .unified_agent import run, CampaignSession
 from .unified_schema import UnifiedConfig
 
 
 def validation_streak(memory):
     count = 0
     for row in reversed(memory):
-        if not row.get('validation_error') or row.get('provider_failure'):
+        if not row.get('validation_error') or row.get('provider_failure') or row.get('construction_failure'):
             break
         count += 1
     return count
@@ -27,7 +27,7 @@ def validation_streak(memory):
 
 def drive(root, config, output, *, rounds_this_job=50, max_seconds=72000,
           allow_live=False, stop_requested=lambda: False, runner=run,
-          clock=time.monotonic):
+          clock=time.monotonic, run_options=None):
     if not 1 <= rounds_this_job <= 500 or max_seconds <= 0:
         raise ValueError('Positive bounded round/time limits required')
     output = Path(output)
@@ -37,8 +37,9 @@ def drive(root, config, output, *, rounds_this_job=50, max_seconds=72000,
     last = None
     # Separate from the evaluator's .lock so concurrent drivers cannot alternate
     # paid rounds while each one individually respects the evaluator lock.
-    with output.with_name(output.name + '.driver.lock').open('a') as lock:
+    with output.with_name(output.name + '.driver.lock').open('a') as lock, CampaignSession(**(run_options or {})) as session:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if runner is run:runner=session.run
         while True:
             if stop_requested() or (output / 'STOP_AFTER_ROUND').exists():
                 reason, code = 'operator_or_scheduler_stop', 76

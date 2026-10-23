@@ -1,0 +1,49 @@
+{
+  "round": 4,
+  "memory_hash": "2681926e94d3f6c391862c4cca58216988b6b89d927e3c479482103f86ce7478",
+  "strategy": "Check whether the current-run cancellation improvement persists with a denser coefficient sample before changing spin in the scheduled exploration slot.",
+  "candidates": [
+    {
+      "id": "fresh_r04",
+      "family": "scalar",
+      "amplitude_json": "{\"name\": \"fresh_r01_scalar_S_P\", \"species\": \"complex_elastic\", \"mass_GeV\": 1276.1883965142933, \"delta_keV\": 0.0, \"reference_GeV\": 0.1, \"coefficient_GeV_minus2\": 1e-06, \"max_dimension\": 8, \"terms\": [{\"direction\": \"S\", \"proton\": {\"op\": \"constant\", \"value\": 1.0, \"power\": null, \"args\": []}, \"neutron\": {\"op\": \"add\", \"value\": null, \"power\": null, \"args\": [{\"op\": \"constant\", \"value\": -0.6554987654308546, \"power\": null, \"args\": []}, {\"op\": \"multiply\", \"value\": null, \"power\": null, \"args\": [{\"op\": \"constant\", \"value\": 0.22851984890242205, \"power\": null, \"args\": []}, {\"op\": \"x\", \"value\": null, \"power\": null, \"args\": []}]}]}, \"proton_imag\": {\"op\": \"constant\", \"value\": 0.0, \"power\": null, \"args\": []}, \"neutron_imag\": {\"op\": \"constant\", \"value\": 0.0, \"power\": null, \"args\": []}}, {\"direction\": \"P\", \"proton\": {\"op\": \"constant\", \"value\": -920.0593799677362, \"power\": null, \"args\": []}, \"neutron\": {\"op\": \"constant\", \"value\": -1657.5811200543287, \"power\": null, \"args\": []}, \"proton_imag\": {\"op\": \"constant\", \"value\": 0.0, \"power\": null, \"args\": []}, \"neutron_imag\": {\"op\": \"constant\", \"value\": 0.0, \"power\": null, \"args\": []}}], \"exchanges\": [], \"halo\": {\"scenario\": \"SHM\", \"rho_GeV_cm3\": 0.3, \"v0_kms\": 220.0, \"vesc_kms\": 544.0, \"vlab_kms\": 232.0}, \"population\": {\"mode\": \"conditional\", \"incoming_mass_fraction\": 1.0, \"total_mass_fraction\": 1.0, \"initial_excited_number_fraction\": 0.5, \"age_seconds\": 0.0, \"lifetime_seconds\": null, \"decay_model\": \"specified_lifetime\"}}",
+      "rationale": "Round 3 found q=3.749 near S neutron cancellation and large relative P. Concentrate the next 50 points around this actual current-run coefficient region while keeping mass over three decades and both P signs available; this is a local follow-up, not a convergence certificate.",
+      "coordinates": [
+        {
+          "path": "mass_GeV",
+          "lower": 100.0,
+          "upper": 100000.0,
+          "scale": "log10"
+        },
+        {
+          "path": "terms.0.neutron.args.0.value",
+          "lower": -0.95,
+          "upper": -0.35,
+          "scale": "linear"
+        },
+        {
+          "path": "terms.0.neutron.args.1.args.0.value",
+          "lower": -0.2,
+          "upper": 0.8,
+          "scale": "linear"
+        },
+        {
+          "path": "terms.1.proton.value",
+          "lower": -2000.0,
+          "upper": 2000.0,
+          "scale": "linear"
+        },
+        {
+          "path": "terms.1.neutron.value",
+          "lower": -2000.0,
+          "upper": 2000.0,
+          "scale": "linear"
+        }
+      ],
+      "normalization": "profiled_amplitude",
+      "family_runtime_json": null
+    }
+  ],
+  "family_candidates": [],
+  "reflection_json": null
+}

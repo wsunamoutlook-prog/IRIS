@@ -9,15 +9,18 @@ from .unified_context import encode_context
 from .mass_domain import mass_search_policy, MASS_MIN_GEV, MASS_MAX_GEV
 from .splitting_domain import splitting_search_policy
 
-GRAMMAR_VERSION='unified-amplitude-proposal-10'
+GRAMMAR_VERSION='unified-amplitude-proposal-13'
 
 def grammar():
-    return dict(version=GRAMMAR_VERSION, mass_search=mass_search_policy(), splitting_search=splitting_search_policy(), native_schemas={k:v.model_json_schema() for k,v in FAMILIES.items()},
+    from .agent_physics_contract import physics_contract
+    return dict(version=GRAMMAR_VERSION, physics=physics_contract(), mass_search=mass_search_policy(), splitting_search=splitting_search_policy(), native_schemas={k:v.model_json_schema() for k,v in FAMILIES.items()},
         instructions=['Select family and serialize its native card in amplitude_json; it is parsed locally, never executed.',
         'Search active spin structures and finite expression ASTs, not a fixed SS menu. Generic spin counts 4/16/36 do not imply all nuclear responses are scorable.',
+        'Policy-specific instructions override generic proposal advice: f16-uniform-adaptive and three-spin-cpl use a recorded coordinator draw and use_policy_candidate=true, with empty candidates/family_candidates. Do not copy or replace the draw. Indexed directions and independent continuous leaves are sampled/optimized without a named-contact menu; CPL includes only its explicitly registered factorized poles/cuts and records unsupported requested sectors. In other policies use_policy_candidate=false.',
         'Declare continuous DE coordinate paths and bounded intervals. Fixed halo/background; no executable code.',
         'Parameter selection is agent + DE: you choose approved free-parameter subsets, physical bounds and the seed in amplitude_json; DE optimizes that subset. Unlisted parameters stay fixed for this proposal.',
         'When search_policy is present its assigned mode is mandatory: exploration novelty is validated against full run history; exploitation refines the score-selected parent. Read its definitions and instructions. Failed novelty checks spend a proposal slot but do not satisfy admitted exploration quota.',
+        'Read grammar.physics before constructing an amplitude. The y variable differs by family. search_policy.coverage_target is mandatory in exploration; polynomial variants alone cannot satisfy a missing spin/branch sector. The covariants and F within the assigned sector remain your choices.',
         'Read memory.optimization_feedback: coordinate seed/best values, effective bounds, boundary_flags, progress and solver termination. A low score with a tiny DE budget is not evidence that the amplitude family is ruled out.',
         'In a later bounded proposal you may explore a new region, widen/recenter a proposal_box, refine a promising region, release an approved fixed coefficient, or repeat the same structure/box with a new seed. Repeated proposals receive a new round-dependent DE random seed, still inside the existing run budget. Explain the action in strategy/rationale.',
         'Do not widen a run_domain, branch_zero or halo_threshold because of a boundary flag. Do not repeatedly shrink around one best point and call that global search. Population convergence and stable scores are diagnostics, not a proof of a global optimum. Compare independent starts and keep exploration distinct from refinement.',
@@ -39,12 +42,17 @@ def grammar():
         'Use residuals to motivate bounded amplitude proposals, but do not edit data, background, masks, selection or reward. These are reused in-sample diagnostics, not independent validation or a discovery p-value. Earlier fits have summaries in memory; artifact paths are audit references, not remotely readable inputs.',
         'A valid JSON envelope does not validate amplitude_json: satisfy the native schema, including numeric leaf paths and the initial value inside every DE interval. An invalid proposal receives a validation error next round.',
         'Population is an explicit assumption/evolution card, not a relic-density prediction. Registered Higgsino lifetime requires fixed_particle normalization.',
-        'Reward is signed 2*(null NLL - fitted NLL) minus a declared coordinate-dependent complexity cost, not significance or spin evidence.'])
+        'Reward is signed 2*(null NLL - fitted NLL) minus evaluated native structural cost, not significance or spin evidence. Fixed and optimized slots are charged alike. Freezing learned parameters or zero-seeding a free coefficient cannot reduce the cost of the same evaluated amplitude.'])
 
 
 class UnifiedMockProvider:
     kind='mock'
     def propose(self,context):
+        if context.get('search_policy',{}).get('version')in ('f16-uniform-adaptive-1','three-spin-cpl-1'):
+            return dict(text=json.dumps(dict(round=context['round'],memory_hash=context['memory_hash'],
+                strategy='Accept the recorded indexed F-vector draw; empirical reward adaptation uses full current-run history. Offline mock, not live reasoning.',
+                use_policy_candidate=True,candidates=[],family_candidates=[],reflection_json=None)),
+                source=context['search_policy']['version']+'_coordinator_mock',usage=None)
         from .f_grammar import Expression
         from .scalar_space import ScalarSpace,ScalarTerm
         from .fermion_space import FermionSpace,ComplexBlock

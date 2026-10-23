@@ -1,7 +1,7 @@
 """Executed LangGraph + SQLite checkpoints + immutable budgeted work journal."""
 import json
 import sqlite3
-from contextlib import nullcontext
+from contextlib import nullcontext, ExitStack
 from pathlib import Path
 from typing import TypedDict
 from collections import Counter
@@ -39,12 +39,13 @@ class State(TypedDict,total=False):
     provider_failure:dict
     search_audits:list
     family_reflection:dict
+    construction_failure:dict
 
 
 def compact(row):
     keys=('status','reward','q','reason','family','spin','card','selected_signal_count','amplitude_scale','population','normalization','profile_limit_active',
           'failure_class','failure','optimizer_action','unitarity_summary','normalization_cap','fitted_partial_wave',
-          'fit_feedback_summary','fit_feedback_ref')
+          'fit_feedback_summary','fit_feedback_ref','complexity')
     return {k:row[k] for k in keys if k in row}
 
 
@@ -59,6 +60,17 @@ def failure_memory(rows,limit=6):
     # of the finite context. Every full failure remains in the round artifact.
     priority={'physical_rejection':0,'numerical_unresolved':1,'unsupported_physics':2}
     return sorted(distinct.values(),key=lambda r:priority.get(r.get('status'),3))[:limit]
+
+
+def policy_module(config):
+    if config.search_policy=='three_spin_cpl':
+        from . import cpl_policy
+        return cpl_policy
+    if config.search_policy=='f16_uniform_adaptive':
+        from . import f16_policy
+        return f16_policy
+    from . import exploration_policy
+    return exploration_policy
 
 
 def optimize(item,config,ledger,evaluator,round_index,parallel=None):
@@ -123,21 +135,21 @@ def build_graph(config,ledger,evaluator,provider,out,parallel=None):
         return execute
     def context(s):
         memory=s['memory'];ctx=dict(round=s['round'],memory=memory,memory_hash=digest(memory),candidate_budget=config.candidates_per_round,
-            grammar=grammar(),reward=dict(formula='Only feasible scored candidates: signed q minus complexity_weight * coordinate_complexity',complexity_weight=config.complexity_weight,
+            grammar=grammar(),reward=dict(formula='Only feasible scored candidates: signed q minus complexity_weight * evaluated_structural_cost',complexity_weight=config.complexity_weight,
+                version='evaluated-structural-cost-2',cost='nonzero canonical native covariants + 0.5 real polynomial slots + 4 exchanges + mass + normalization + nonzero splitting; independent of DE subset/seed; not AIC/BIC',
                 hard_gate='Physical rejection, numerical failure and unsupported physics cannot buy acceptance with fit improvement',
                 unitarity_policy=config.unitarity.model_dump(mode='json')),
             frozen_experiment=evaluator.contract,budgets=ledger.counters(),run_bounds=config.model_dump(exclude={'provider'}))
         diagnostics=latest_feedback(memory,out)
         if diagnostics is not None:ctx['fit_diagnostics']=diagnostics
         if config.search_policy != 'off':
-            from .exploration_policy import select_context
-            ctx['search_policy']=select_context(memory,s['round'],config)
+            ctx['search_policy']=policy_module(config).select_context(memory,s['round'],config)
         if config.family_reflection != 'off':
             from .f_family_reflection import context as family_context
             ctx['family_reflection']=family_context(memory,s['round'],config)
         ctx=bounded_context(ctx,config.provider.max_context_bytes)
         immutable(out/'contexts'/f'round_{s["round"]}.json',ctx)
-        return dict(context=ctx,candidates=[],results=[],candidate_index=0,validation_error='',provider_failure={},search_audits=[],family_reflection={})
+        return dict(context=ctx,candidates=[],results=[],candidate_index=0,validation_error='',provider_failure={},search_audits=[],family_reflection={},construction_failure={})
     def propose(s):
         # If work completed before a checkpoint was written, ledger reuse must
         # precede the file-provider availability check.
@@ -149,6 +161,7 @@ def build_graph(config,ledger,evaluator,provider,out,parallel=None):
         r=ledger.perform('provider',identity,lambda:provider.propose(s['context']),units=config.provider.max_output_tokens)
         return dict(response=r)
     def validate(s):
+        from .cpl_policy import UnsupportedConstruction
         r=s['response']
         if r['status']!='returned':
             return dict(validation_error='provider_failed:'+r['error_type'],provider_failure=dict(code='adapter_exception',
@@ -164,8 +177,9 @@ def build_graph(config,ledger,evaluator,provider,out,parallel=None):
             raw=strict_json(r['value']['text']);raw['reflection_json']=None
             p=parse_proposal(json.dumps(raw),s['context'],config,registry=registry_from_memory(s['memory']))
             if config.search_policy != 'off':
-                from .exploration_policy import check_candidate
-                audits=[check_candidate(c,s['context']['search_policy'],s['memory']) for c in p.candidates]
+                audits=[policy_module(config).check_candidate(c,s['context']['search_policy'],s['memory']) for c in p.candidates]
+        except UnsupportedConstruction as e:
+            return dict(validation_error=str(e)[:1500],construction_failure=dict(status=e.status,code=e.code,reason=str(e),reward=None,q=None))
         except (ValueError,KeyError,TypeError) as e:return dict(validation_error=str(e)[:1500])
         return dict(candidates=[c.model_dump(mode='json') for c in p.candidates],search_audits=audits)
     def reflect(s):
@@ -177,7 +191,10 @@ def build_graph(config,ledger,evaluator,provider,out,parallel=None):
         return dict(family_reflection=audit or {})
     def evaluate(s):
         item=UnifiedCandidate.model_validate(s['candidates'][s['candidate_index']])
-        result=optimize(item,config,ledger,evaluator,s['round'],parallel=parallel)
+        if config.search_policy in ('f16_uniform_adaptive','three_spin_cpl') and s['search_audits'][s['candidate_index']]['all_zero']:
+            from .f16_policy import null_result
+            result=null_result(item,config)
+        else:result=optimize(item,config,ledger,evaluator,s['round'],parallel=parallel)
         if config.search_policy != 'off':
             result['search_audit']=dict(s['search_audits'][s['candidate_index']],visited_cells=result['visited_parameter_cells'])
             if result.get('fitted_family_candidate'):
@@ -195,6 +212,15 @@ def build_graph(config,ledger,evaluator,provider,out,parallel=None):
             entry=dict(round=s['round'],best=None,validation_error=s['validation_error'])
             if config.search_policy != 'off':
                 entry['search_audit']=dict(mode=s['context']['search_policy']['mode'],admitted=False)
+                if config.search_policy=='f16_uniform_adaptive':
+                    policy=s['context']['search_policy']
+                    entry['search_audit'].update({k:policy[k] for k in ('version','phase','uniform','draw_hash')})
+                if config.search_policy=='three_spin_cpl':
+                    entry['search_audit']=policy_module(config).audit_draw(s['context']['search_policy'])
+            if s.get('construction_failure'):
+                entry['construction_failure']=s['construction_failure']
+                entry['outcome_counts']={s['construction_failure']['status']:1}
+                entry['failures']=[s['construction_failure']]
             if s.get('provider_failure'):entry['provider_failure']=s['provider_failure']
             entries.append(entry)
         if s.get('family_reflection'):
@@ -216,7 +242,7 @@ def build_graph(config,ledger,evaluator,provider,out,parallel=None):
     return graph
 
 
-def _run(root,config,out,*,resume=False,proposal_path=None,allow_live=False,pause_after_round=False,evaluator_factory=UnifiedEvaluator,provider=None):
+def _run(root,config,out,*,resume=False,proposal_path=None,allow_live=False,pause_after_round=False,evaluator_factory=UnifiedEvaluator,provider=None,session=None):
     root=Path(root);out=Path(out)
     source=source_fingerprint(root)
     if evaluator_factory is UnifiedEvaluator:
@@ -227,7 +253,12 @@ def _run(root,config,out,*,resume=False,proposal_path=None,allow_live=False,paus
     out.mkdir(parents=True,exist_ok=True)
     # Exact model/call budget and opt-in are checked before any provider work.
     provider=provider or make_provider(config.provider,proposal_path,allow_live)
-    ledger=WorkLedger(out,config);evaluator=evaluator_factory(root,config,ledger)
+    reused=session is not None and bool(session.resources)
+    if reused:
+        ledger,evaluator,runtime,old_contract=session.resources
+        ledger.assert_unchanged()
+    else:
+        ledger=WorkLedger(out,config);evaluator=evaluator_factory(root,config,ledger)
     if evaluator_factory is UnifiedEvaluator and config.provider.kind=='openai_responses':
         # Verify lazy detector/nuclear assets before a provider can incur cost.
         evaluator.load_forward()
@@ -239,10 +270,15 @@ def _run(root,config,out,*,resume=False,proposal_path=None,allow_live=False,paus
         dependencies={name:version(name) for name in ('langgraph','langgraph-checkpoint','langgraph-checkpoint-sqlite','numpy','scipy')},
         provider_evidence='offline_transport' if getattr(provider,'offline',False) else config.provider.kind)
     if resume and json.loads((out/'contract.json').read_text())!=contract:raise ValueError('Resume source/config/data/provider contract mismatch')
+    if reused and contract!=old_contract:raise ValueError('Active session contract mismatch')
     immutable(out/'contract.json',contract)
-    snapshot_sources(root,out)
+    if not reused:snapshot_sources(root,out)
     from .parallel_de import ParallelDEPool
-    runtime=ParallelDEPool(root,config,ledger,evaluator) if config.de_workers>1 else None
+    if not reused:
+        runtime=ParallelDEPool(root,config,ledger,evaluator) if config.de_workers>1 else None
+        if session is not None:
+            if runtime is not None:session.stack.enter_context(runtime)
+            session.resources=(ledger,evaluator,runtime,contract)
     graph=build_graph(config,ledger,evaluator,provider,out,parallel=runtime)
     with sqlite3.connect(out/'checkpoints.sqlite',check_same_thread=False) as conn:
         # Checkpoints contain plain JSON state only, not imported Python objects.
@@ -259,7 +295,7 @@ def _run(root,config,out,*,resume=False,proposal_path=None,allow_live=False,paus
         else:inp=dict(round=1,memory=[])
         error=None
         try:
-            with runtime if runtime is not None else nullcontext():
+            with runtime if runtime is not None and session is None else nullcontext():
                 if not (resume and before.values and not before.next):
                     app.invoke(inp,options,interrupt_after=['remember'] if pause_after_round else None,durability='sync')
         except (BudgetExceeded,IncompleteWork) as e:error=dict(type=type(e).__name__,reason=str(e))
@@ -273,10 +309,10 @@ def _run(root,config,out,*,resume=False,proposal_path=None,allow_live=False,paus
         memory=state.get('memory',[])
         summary['scored_candidates']=sum(bool(r.get('best')) for r in memory)
         summary['has_scored_result']=summary['scored_candidates']>0
-        summary['proposal_validation_failures']=sum(bool(r.get('validation_error')) and not r.get('provider_failure') for r in memory)
+        summary['proposal_validation_failures']=sum(bool(r.get('validation_error')) and not r.get('provider_failure') and not r.get('construction_failure') for r in memory)
+        summary['unsupported_construction_attempts']=sum(bool(r.get('construction_failure')) for r in memory)
         if config.search_policy != 'off':
-            from .exploration_policy import report
-            summary['search_allocation']=report(memory)
+            summary['search_allocation']=policy_module(config).report(memory)
         if config.family_reflection!='off':
             from .f_family_reflection import report as family_report
             summary['family_extensions']=family_report(memory)
@@ -284,6 +320,38 @@ def _run(root,config,out,*,resume=False,proposal_path=None,allow_live=False,paus
             summary['counters']['offline_api_transport_calls']=summary['counters']['reserved_api_calls'];summary['counters']['real_api_calls']=0
         write_json(out/'summary.json',summary)
     return summary
+
+
+class CampaignSession:
+    """One locked coordinator lifetime; checkpoints still commit every round.
+
+    A new instance reloads and validates the full ledger. Nothing is reused
+    across processes or contracts, and unknown paid work is never replayed.
+    """
+    def __init__(self,**run_options):
+        self.options=run_options;self.stack=ExitStack();self.resources=None
+        self.identity=None;self.provider=None
+
+    def __enter__(self):return self
+
+    def __exit__(self,*args):return self.stack.__exit__(*args)
+
+    def run(self,root,config,out,**kwargs):
+        root=Path(root);out=Path(out)
+        identity=(str(root.resolve()),str(out.resolve()),config.model_dump_json())
+        options=dict(self.options,**kwargs)
+        if self.identity is None:
+            if out.exists() and not options.get('resume',False):raise ValueError('Output exists; use --resume or a new directory')
+            out.mkdir(parents=True,exist_ok=True)
+            self.stack.enter_context(run_lock(out))
+            self.stack.enter_context(tracing_context(enabled=False))
+            self.identity=identity
+            self.provider=options.get('provider') or make_provider(config.provider,options.get('proposal_path'),options.get('allow_live',False))
+        elif identity!=self.identity:
+            raise ValueError('Cannot change active session root/config/output')
+        options['provider']=self.provider
+        if hasattr(self.provider,'check_ready'):self.provider.check_ready()
+        return _run(root,config,out,session=self,**options)
 
 
 def run(root,config,out,**kwargs):

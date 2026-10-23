@@ -5,6 +5,10 @@
 # Local mock checkpoint databases can exceed GitHub's per-file limit. Full
 # journals/JSON evidence and reproducible mock harness remain versionable.
 /logs/f_family_reflection_20261019/**/checkpoints.sqlite*
+# Keep new LangGraph runtime databases local. Versioned JSON journals,
+# contexts, round results and benchmark scripts preserve the search evidence.
+# Previously tracked databases remain in history; this does not delete them.
+**/checkpoints.sqlite*
 .runtime/
 __pycache__/
 *.egg-info/

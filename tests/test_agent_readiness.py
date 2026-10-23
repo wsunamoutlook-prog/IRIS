@@ -109,12 +109,13 @@ def test_context_keeps_full_hash_and_physical_witness_under_budget():
 def test_twenty_round_four_candidate_graph_and_resume_with_bounded_context(root,tmp_path):
     class Provider(UnifiedMockProvider):
         def propose(self,ctx):
-            assert len(encode_context(ctx).encode())<=35000
+            assert len(encode_context(ctx).encode())<=60000
             p=json.loads(super().propose(ctx)['text'])
             p['candidates']=[dict(p['candidates'][0],id=f'c{ctx["round"]}_{i}',coordinates=[],rationale='bounded stress') for i in range(4)]
             return dict(text=json.dumps(p),usage=None,source='deterministic_feedback_mock')
     cfg=UnifiedConfig(analysis_id='long',max_rounds=20,candidates_per_round=4,
-        provider=ProviderConfig(max_context_bytes=35000),max_de_calls=80,max_physics_calls=100)
+        # The explicit physics contract adds ~10 KiB to the former schemas.
+        provider=ProviderConfig(max_context_bytes=60000),max_de_calls=80,max_physics_calls=100)
     a=run(root,cfg,tmp_path/'long',provider=Provider(),evaluator_factory=FixtureEvaluator)
     assert a['status']=='completed' and a['rounds_completed']==20 and len(a['memory'])==80
     ctx=json.loads((tmp_path/'long/contexts/round_20.json').read_text())

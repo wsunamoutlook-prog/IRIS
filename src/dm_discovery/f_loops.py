@@ -12,17 +12,27 @@ from .schemas import Strict
 
 @lru_cache(maxsize=50000)
 def pair_bubble_subtracted(z,m1,m2):
+    if z==0:return 0j
     threshold=(m1+m2)**2
     def integrand(x):
         r=z*x*(1-x)/(m1*m1*x+m2*m2*(1-x))
         if abs(r)<.03:return sum(r**k/k for k in range(2,13))
-        return -np.log(abs(1-r))-r
+        return (-np.log1p(-r) if r<1 else -np.log(r-1))-r
     points=None;imag=0.
     if z>threshold:
         lam=(z-(m1+m2)**2)*(z-(m1-m2)**2);beta=np.sqrt(lam)/z
         center=(z-m1*m1+m2*m2)/(2*z);points=[center-beta/2,center+beta/2];imag=np.pi*beta
     elif z==threshold:points=[m2/(m1+m2)]
-    real=quad(integrand,0.,1.,epsabs=1e-12,epsrel=2e-10,points=points,limit=200)[0]
+    # Pi_R starts at z^2. An absolute 1e-12 tolerance can accept an
+    # under-resolved endpoint for hierarchical masses when Pi_R is tiny.
+    # The spacelike integrand is positive: require relative convergence there.
+    # Timelike real parts can cross zero, so retain an explicit absolute floor.
+    absolute=0. if z<0 else 1e-12
+    result=quad(integrand,0.,1.,epsabs=absolute,epsrel=2e-10,
+                points=points,limit=200,full_output=1)
+    real,error=result[:2]
+    if len(result)>3 or not np.isfinite([real,error]).all() or error>max(absolute,2e-10*abs(real)):
+        raise ArithmeticError('Scalar-pair self-energy quadrature unresolved')
     return complex(real,imag)
 
 

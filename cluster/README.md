@@ -116,6 +116,57 @@ References: [OpenAI model specification](https://developers.openai.com/api/docs/
 and [Oscar batch submission](https://docs.ccv.brown.edu/oscar/submitting-jobs/batch).
 # Optional eight-CPU execution adapter (2026-10-19)
 
+**October 20 wall-time and credential update:** The whole-point parallel
+`de_parallel8.sbatch` now requests 72 hours (8 CPUs, 32 GiB) and stops starting
+new rounds after 68 hours of driver time. For the authorized long continuation,
+pass `PROJECT CAMPAIGN_OUTPUT 500 1`: the existing campaign contract still caps
+the cumulative run at 500 proposals/API calls. This removes the old 50-round
+allocation boundary for that invocation, not the campaign budget. The serial
+and historical adapter scripts retain their separate limits described above.
+Use the authorized current file `/users/wsun47/.openai_env` through
+`DM_OPENAI_ENV_FILE`. When a file is supplied, its contents must supply the key;
+the batch no longer falls back to an inherited key. Switching credentials on
+a running campaign requires a round-boundary handoff, not just editing a file.
+See `docs/CLUSTER_72H_KEY_ROTATION_20261020.md` for the deployment procedure and
+the distinction between a queued continuation and a verified live key switch.
+
+**October 20 recovery:** On the first startup for an unverified identity,
+`de_parallel8.sbatch` replays the 900 GeV profile regression from three independent
+starts, runs full validation and the serial/eight-worker fixed-point comparison.
+On continuation, `startup_validation.py` reuses that passed evidence only when
+the scientific source, normalized campaign config, frozen inputs, validation
+helpers/fixtures, dependency versions and platform identity match. It checks
+the actual input hashes and environment on every startup, and verifies the
+retained evidence file hashes; a missing, damaged or stale certificate causes
+full validation. A changed immutable campaign contract blocks continuation
+instead of migrating or resetting it. Failed checks never authorize the API.
+
+Certificates and per-startup decisions are saved under the sibling
+`scheduler_logs/startup_validation_cache/` and `scheduler_logs/startup_gate_*.json`.
+An existing deployment can import its original passed records with
+`--adopt-job ORIGINAL_JOB_ID --deployment-manifest ORIGINAL_UPLOAD_MANIFEST`;
+the source snapshot, deployed validation helper hashes, original success
+records and current frozen contract must all match. `--reuse-only` checks the
+cache without running regression fits, the test suite, the benchmark or API.
+Both modes leave the campaign output read only. The normal preflight, driver
+resume/ledger checks, full memory, cumulative budgets and every candidate's
+physical gates remain unchanged. Patch the on-disk batch script while a job is
+running; its next auto-submitted continuation picks up the fix, so the current
+candidate need not be interrupted. Tests for this operational helper are in
+`cluster/test_startup_validation.py`, outside the immutable scientific source
+fingerprint, and run explicitly with pytest.
+
+Evaluator 0.21.4 refines
+the optimizer's function tolerance without relaxing the KKT acceptance test
+or changing any experimental input. `all_scored` in the execution certificate
+is informational; exact typed outcomes, counters and successful controls for
+every spin are still required. `feedback-integrity-3` accepts a live smoke
+containing only diagnosed candidate failures if their feedback reaches later
+contexts with exact accounting. It does not pretend those failures were scored.
+Lost work, provider failures, changed contracts and missing feedback still stop.
+The separate three-invalid-serialization streak policy is unchanged.
+See `docs/PROFILE_RECOVERY_GOALS_20261020.md`.
+
 `parallel8.sbatch` requests eight CPUs and runs the same campaign through
 `parallel_campaign.py`. Only the existing pure unitarity energy/nucleon point
 calculations are sent to eight spawned processes; DE remains immediate/serial,

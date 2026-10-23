@@ -26,7 +26,16 @@ def design(order):
 def match_contact(encoded,mass,reference,delta_keV=0.):
     from .spin_one import VectorContact
     from .f_transitions import transition_qv
-    contact=VectorContact.model_validate_json(encoded)
+    import json
+    payload=json.loads(encoded)
+    if set(payload)=={'chart_direction'}:
+        from .spin_one import VectorTerm
+        from .vector_chart import matrix
+        direction=VectorTerm(chart_direction=payload['chart_direction']).chart_direction
+        from types import SimpleNamespace
+        contact=SimpleNamespace(matrix=lambda point,reference:matrix(point,reference,direction))
+    else:
+        contact=VectorContact.model_validate_json(encoded)
     exact=lambda a,r,e:contact.matrix(point_qv(mass,MN_GEV*a*e,r*e),reference)/(4*mass*MN_GEV)
     n1,n2=(np.linalg.norm(exact(1.,.8,e)) for e in (.004,.002))
     if min(n1,n2)<1e-24:raise NotImplementedError('Zero/small contact needs algebraic identity; not a certified zero')

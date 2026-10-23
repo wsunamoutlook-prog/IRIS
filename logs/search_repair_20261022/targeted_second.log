@@ -1,0 +1,132 @@
+............................F.FF..........FF
+=================================== FAILURES ===================================
+_______ test_500_slot_allocation_and_mock_novelty_without_physics_calls ________
+
+    def test_500_slot_allocation_and_mock_novelty_without_physics_calls():
+        # Exercise proposal policy at requested campaign length. This is not 500
+        # experimental fits and does not issue API or likelihood calls.
+        config=cfg(max_rounds=500);memory=[]
+        for n in range(1,501):
+            policy=select_context(memory,n,config)
+            ctx=dict(round=n,memory=memory,memory_hash=digest(memory),search_policy=policy)
+>           d=json.loads(UnifiedMockProvider().propose(ctx)['text'])['candidates'][0]
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_exploration_policy.py:140: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/dm_discovery/unified_provider.py:90: in propose
+    proposal=adapt_mock(proposal,context)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/dm_discovery/exploration_policy.py:264: in adapt_mock
+    proposal['candidates']=[coverage_mock(policy,n)]
+                            ^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+policy = {'version': 'quarter-exploration-2-physical-coverage', 'mode': 'explore', 'minimum_exploration_fraction': 0.25, 'counts': {'attempted': 12, 'admitted': 12, 'admitted_exploration': 3}, ...}
+n = 13
+
+    def coverage_mock(policy,n):
+        """Test-only bounded construction; live agents choose their own amplitudes."""
+        from .unified_schema import UnifiedCandidate
+        from .scalar_space import ScalarSpace,ScalarTerm
+        from .fermion_space import FermionSpace,ComplexBlock
+        from .f_grammar import FCandidate,FBlock,Expression
+        from .spin_one import VectorSpace,VectorTerm
+        from .f_matching import term
+        spin,branch=policy['coverage_target'].rsplit('/',1)
+        delta={'elastic':0.,'endo':50.,'exo':-50.}[branch]
+        family={'0':'scalar','1/2':'fermion' if not delta else 'fermion_local','1':'vector'}[spin]
+        labels=(('S','P','V','A','DV','DA') if spin=='0' else
+                tuple((t,d) for t in ('I','R','Q') for d in ('S','P','V','A')) if spin=='1' else
+                ('SS','SP','PS','PP','VV','VA','AV','AA'))
+        # Iterate native covariant combinations and two polynomial degrees; enough
+        # for the finite protocol tests, never a restriction on the live grammar.
+        for power in range(3):
+            e=Expression(op='constant',value=1.) if not power else Expression(op='power',power=power,args=(Expression(op='x'),))
+            for mask in range(1,2**len(labels)):
+                active=[v for i,v in enumerate(labels) if mask & (1<<i)]
+                common=dict(name='coverage_fixture',mass_GeV=1800.,delta_keV=delta)
+>               if spin=='0':card=ScalarSpace(**common,terms=tuple(ScalarTerm(direction=v,proton=e,neutron=e) for v in active),max_dimension=12)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               pydantic_core._pydantic_core.ValidationError: 1 validation error for ScalarSpace
+E                 Value error, Diagonal scalar requires delta=0 [type=value_error, input_value={'name': 'coverage_fixtur...,), 'max_dimension': 12}, input_type=dict]
+E                   For further information visit https://errors.pydantic.dev/2.13/v/value_error
+
+src/dm_discovery/exploration_policy.py:325: ValidationError
+_______________ test_mixed_20_round_mock_quota_and_exact_resume ________________
+
+root = PosixPath('/private/var/folders/kd/45zs93s16ms778dxf8805w2w0000gn/T/pytest-of-sunwenrong/pytest-12/test_mixed_20_round_mock_quota0/project')
+tmp_path = PosixPath('/private/var/folders/kd/45zs93s16ms778dxf8805w2w0000gn/T/pytest-of-sunwenrong/pytest-12/test_mixed_20_round_mock_quota0')
+
+    def test_mixed_20_round_mock_quota_and_exact_resume(root,tmp_path):
+        config=cfg(max_rounds=20,de_population=5,de_generations=0,max_de_calls=100,max_physics_calls=100)
+        a=run(root,config,tmp_path/'resume',pause_after_round=True,evaluator_factory=Fixture)
+        assert a['status']=='paused'
+        a=run(root,config,tmp_path/'resume',resume=True,evaluator_factory=Fixture)
+        b=run(root,config,tmp_path/'direct',evaluator_factory=Fixture)
+>       assert a['status']=='completed' and a['rounds_completed']==20
+E       AssertionError: assert ('blocked' == 'completed'
+E         
+E         - completed
+E         + blocked)
+
+tests/test_exploration_policy.py:176: AssertionError
+_______________ test_dynamic_eight_worker_mock_quota_and_resume ________________
+
+root = PosixPath('/private/var/folders/kd/45zs93s16ms778dxf8805w2w0000gn/T/pytest-of-sunwenrong/pytest-12/test_dynamic_eight_worker_mock0/project')
+tmp_path = PosixPath('/private/var/folders/kd/45zs93s16ms778dxf8805w2w0000gn/T/pytest-of-sunwenrong/pytest-12/test_dynamic_eight_worker_mock0')
+
+    def test_dynamic_eight_worker_mock_quota_and_resume(root,tmp_path):
+        from test_parallel_de import ParallelFixture
+        (root/'fixture.json').write_text('{"mode":"normal"}')
+        config=cfg(max_rounds=20,de_population=8,de_generations=0,max_de_calls=160,max_physics_calls=160,
+                   de_workers=8,de_updating='deferred')
+        a=run(root,config,tmp_path/'eight',pause_after_round=True,evaluator_factory=ParallelFixture)
+        assert a['status']=='paused'
+        a=run(root,config,tmp_path/'eight',resume=True,evaluator_factory=ParallelFixture)
+>       assert a['status']=='completed' and a['proposal_validation_failures']==0
+E       AssertionError: assert ('blocked' == 'completed'
+E         
+E         - completed
+E         + blocked)
+
+tests/test_exploration_policy.py:198: AssertionError
+__________ test_full_loop_optional_family_use_and_resume_at_boundary ___________
+
+root = PosixPath('/private/var/folders/kd/45zs93s16ms778dxf8805w2w0000gn/T/pytest-of-sunwenrong/pytest-12/test_full_loop_optional_family0/root')
+tmp_path = PosixPath('/private/var/folders/kd/45zs93s16ms778dxf8805w2w0000gn/T/pytest-of-sunwenrong/pytest-12/test_full_loop_optional_family0')
+
+    def test_full_loop_optional_family_use_and_resume_at_boundary(root,tmp_path):
+        cfg=config(max_rounds=65,de_population=5,de_generations=0,max_de_calls=325,max_physics_calls=325)
+        out=tmp_path/'resumed';kwargs=dict(evaluator_factory=FixtureEvaluator,provider=ReflectionFixtureProvider())
+        a=run(root,cfg,out,pause_after_round=True,**kwargs)
+        for _ in range(20):a=run(root,cfg,out,resume=True,pause_after_round=True,**kwargs)
+>       assert a['rounds_completed']==21 and a['family_extensions']['registered']==1
+E       assert (13 == 21)
+
+tests/test_f_family_reflection.py:197: AssertionError
+__________ test_bad_optional_reflection_does_not_drop_valid_candidate __________
+
+root = PosixPath('/private/var/folders/kd/45zs93s16ms778dxf8805w2w0000gn/T/pytest-of-sunwenrong/pytest-12/test_bad_optional_reflection_d0/root')
+tmp_path = PosixPath('/private/var/folders/kd/45zs93s16ms778dxf8805w2w0000gn/T/pytest-of-sunwenrong/pytest-12/test_bad_optional_reflection_d0')
+
+    def test_bad_optional_reflection_does_not_drop_valid_candidate(root,tmp_path):
+        class BadOptional(UnifiedMockProvider):
+            def propose(self,ctx):
+                r=super().propose(ctx);p=json.loads(r['text'])
+                if ctx['round']==21:p['reflection_json']='not a JSON document'
+                r['text']=json.dumps(p);return r
+        cfg=config(max_rounds=21,de_population=5,de_generations=0,max_de_calls=105,max_physics_calls=105)
+        result=run(root,cfg,tmp_path/'invalid',evaluator_factory=FixtureEvaluator,provider=BadOptional())
+>       assert result['proposal_validation_failures']==0 and result['scored_candidates']==21
+E       assert (0 == 0 and 12 == 21)
+
+tests/test_f_family_reflection.py:220: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_exploration_policy.py::test_500_slot_allocation_and_mock_novelty_without_physics_calls
+FAILED tests/test_exploration_policy.py::test_mixed_20_round_mock_quota_and_exact_resume
+FAILED tests/test_exploration_policy.py::test_dynamic_eight_worker_mock_quota_and_resume
+FAILED tests/test_f_family_reflection.py::test_full_loop_optional_family_use_and_resume_at_boundary
+FAILED tests/test_f_family_reflection.py::test_bad_optional_reflection_does_not_drop_valid_candidate
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 5 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+5 failed, 39 passed in 21.37s

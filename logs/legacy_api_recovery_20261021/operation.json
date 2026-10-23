@@ -1,0 +1,211 @@
+{
+  "checked_at_utc": "2026-10-21T14:49:43.284361+00:00",
+  "remote_operation": "/oscar/scratch/wsun47/aimplitude_recovery500_20261020_v0214/deployment/legacy_api_recovery_20261021",
+  "records": {
+    "submission.json": {
+      "job_id": "7712939",
+      "submitted_at_utc": "2026-10-21T14:39:39.236195+00:00",
+      "credential_source": "/users/wsun47/Modify_GR/.openai_env",
+      "operation": "explicit authentication recovery; retain round 46 and continue at 47",
+      "files": {
+        "cluster/auth_recovery_20261021.py": "42f120de4ced9610f2087d5cd2fd20bc395d3a702fa9bf40d7181a6e7859d0ef",
+        "cluster/test_auth_recovery_20261021.py": "40f942cfee2c2a79dba5a47d6ae2949bd87e9c5a2bb3c3f9e41a865f1cbd53c9",
+        "cluster/auth_recovery_gate_20261021.sbatch": "96cfcc0dd34c0b0b9d590eba40f6a9b306a0dffd63ca573a0dd99fe10961b8e2"
+      },
+      "status": "gate submitted; not yet a successful resumed API call"
+    },
+    "resubmission_v2.json": {
+      "job_id": "7713129",
+      "previous_temporary_gate": "7712939",
+      "previous_gate_cancelled_before_checkpoint_changes": true,
+      "reason": "Stream ledger and retain standard driver full result verification; allocate 32 GiB",
+      "submitted_at_utc": "2026-10-21T14:48:03.123839+00:00",
+      "files": {
+        "cluster/auth_recovery_20261021.py": "242acc6434c0a1fe9ca8022e42195b27de9692862748ce178b49f12edeb48cd0",
+        "cluster/test_auth_recovery_20261021.py": "c9fc9790bf87b1ee677bd9c59e30d4a3be600a789a78003fe1cf99d6cbaa2fc5",
+        "cluster/auth_recovery_gate_20261021.sbatch": "0c8ccec5da2f226232694983991759749c24e6d40a19260ab117b8c9e016dcb7"
+      },
+      "credential_source": "/users/wsun47/Modify_GR/.openai_env"
+    },
+    "credential_check_7713129.json": {
+      "status": "passed",
+      "model": "gpt-6.1-sol",
+      "method": "GET /v1/models/{model}",
+      "credential_source": "/users/wsun47/Modify_GR/.openai_env",
+      "generation_requests": 0
+    },
+    "startup_evidence_7713129.json": {
+      "status": "passed",
+      "mode": "reused",
+      "identity_hash": "c99f5c865d712c7d2825c2a74f09ad5e1d54f9777c74e71981c987e056f79ecb",
+      "certificate": "/oscar/scratch/wsun47/aimplitude_recovery500_20261020_v0214/runs/scheduler_logs/startup_validation_cache/c99f5c865d712c7d2825c2a74f09ad5e1d54f9777c74e71981c987e056f79ecb.json",
+      "evidence": {
+        "environment": {
+          "path": "/oscar/scratch/wsun47/aimplitude_recovery500_20261020_v0214/runs/scheduler_logs/de8_environment_7661012.json",
+          "sha256": "51f24a1bcb28346bd28d0ab2521d0d8dce9a72b3c649844f5b99037442cbbf3f"
+        },
+        "validation": {
+          "path": "/oscar/scratch/wsun47/aimplitude_recovery500_20261020_v0214/runs/scheduler_logs/de8_validation_7661012.json",
+          "sha256": "291c61266ca0d5ad1ba564934f64097ace8034a47c70ae5ab226976f865bf409"
+        },
+        "regression": {
+          "path": "/oscar/scratch/wsun47/aimplitude_recovery500_20261020_v0214/runs/scheduler_logs/profile_recovery_7661012/diagnostics.json",
+          "sha256": "72fe8982f30a9163b8ec29d53d4adb21192b14e47f5538c7c880404650f5a277"
+        },
+        "benchmark": {
+          "path": "/oscar/scratch/wsun47/aimplitude_recovery500_20261020_v0214/runs/scheduler_logs/de8_benchmark_7661012/certificate.json",
+          "sha256": "e0f15d2ee1d699a84d053ea4a0fdfc45f9fe8b4227c993384a20c67847770ca6"
+        }
+      },
+      "elapsed_seconds": 9.839602419175208,
+      "scientific_source_hash": "882185c6bf5d7c06baf6fd43b187fe4c390e91e0acf69ff7581b61b95c6705eb",
+      "per_candidate_physics": "unchanged; existing evaluator hard gates remain active",
+      "campaign_state": "read only; contract/checkpoints/results/budgets not modified"
+    },
+    "checkpoint_transition/recovery.json": {
+      "version": "operator-authentication-recovery-1",
+      "authorized_at_utc": "2026-10-21T14:48:59.646034+00:00",
+      "authorization": "User explicitly requested reverting to the previously used API credential and continuing the existing campaign.",
+      "credential_source": "/users/wsun47/Modify_GR/.openai_env",
+      "failed_round_retained": 46,
+      "next_round": 47,
+      "before_checkpoint": {
+        "configurable": {
+          "thread_id": "unified-live500-freflect20-explore25-de500-parallel8-sol61-20261019",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1cd3a2-f300-6178-813e-96c16ac9b565"
+        }
+      },
+      "before_next": [],
+      "source_hash": "882185c6bf5d7c06baf6fd43b187fe4c390e91e0acf69ff7581b61b95c6705eb",
+      "evaluator_version": "deterministic-evaluator-0.21.4",
+      "experiment": {
+        "auxiliary_and_template_hash": "7dfec95c1607c7a5c354d5c92b9b91e5b5099c2c36b73ae8fcc7d7b82b333df0",
+        "background_hash": "bd75c5955c60dd88396f02c56bc99796d818665c9963a9aaa6979fe0d4de2e3d",
+        "background_scenario": "neutron_tagged",
+        "background_scope": "latest EC measurement/efficiency bank + tagged neutron constraint + DUNE atmospheric template; no invented tail broadening",
+        "dataset_hash": "7a59d16e50a64c24278c0e408ab5174a55b9c7e81a5903e5ae9c1e4580b3685e",
+        "event_hash": "77ee32d20a94dae39bb97e89ea7791acf0f45734a02383f5e50351ee1e4e0429",
+        "feedback_version": "profiled-bin-feedback-1",
+        "global_pvalue": null,
+        "inference_tier": "approximate_recast",
+        "kernel_hash": "5d711ec334d58c3021a64e2b55bdf469a2c9bad2c2ada0b32c64cf8051bae77d",
+        "nuclear_manifest_hash": "fc571b9e1c5672f90c7b8e6dcc6bb27b6cd1f2244d80881728e290197db228d5",
+        "official_reproduction": false,
+        "profile_policy": "kkt-preserving-ftol-refinement-1",
+        "spec_data_source_hash": "c1191aea9ee7935ca1e7a13368227dea8710f5b3bb0433007f88f886073bc91c",
+        "splitting_search": {
+          "branch_budget": "Agent selects a branch; no quota implied by coordinate interval length",
+          "definition": "outgoing minus incoming dark-state rest mass; not recoil energy",
+          "elastic": "fixed zero, separate discrete control",
+          "endothermic": {
+            "coordinate": "(delta-lower)/(min(upper, Xe halo threshold at trial mass)-lower)",
+            "optimizer_bounds": [
+              0,
+              1
+            ],
+            "proposal_bounds_unit": "keV",
+            "scale": "endo_fraction"
+          },
+          "exothermic": {
+            "coordinate": "asinh(delta_keV / 1 keV)",
+            "positive_minimum_splitting": null,
+            "scale": "asinh",
+            "transition_scale_keV": 1
+          },
+          "lower_keV": -200000,
+          "nr_screen": {
+            "max_outgoing_speed_c": 0.1,
+            "max_splitting_fraction": 0.001,
+            "meaning": "Conservative necessary expansion screens, not truncation-error bounds"
+          },
+          "parameter": "delta_keV",
+          "scope": "Frozen halo and 1..700 keV true-recoil support; no extrapolated response or lifetime",
+          "upper_keV": 1000,
+          "version": "branch-splitting-1"
+        },
+        "unitarity_policy": {
+          "channels": "minimal_nucleon_tree",
+          "comparison_rtol": 1e-10,
+          "energies_GeV": [
+            0.00001,
+            0.0001,
+            0.001,
+            0.003,
+            0.01,
+            0.03,
+            0.06,
+            0.1,
+            0.2,
+            0.3,
+            0.5
+          ],
+          "geometric_midpoints": true,
+          "hermiticity_rtol": 2e-8,
+          "limit": 0.5,
+          "quadrature_rtol": 2e-8,
+          "reconstruction_rtol": 2e-7,
+          "version": "finite-coupled-tree-1"
+        }
+      },
+      "counters_before": {
+        "assistant_calls": 0,
+        "completed": 69930,
+        "converged_profiles": 20780,
+        "mock_calls": 0,
+        "optimizer_evaluations": 1832737,
+        "provider_failures": 1,
+        "real_api_calls": 46,
+        "received_api_responses": 46,
+        "reported_tokens": {
+          "input_tokens": 6102191,
+          "output_tokens": 36051,
+          "total_tokens": 6138242
+        },
+        "reserved": {
+          "de": 21050,
+          "family_validation": 0,
+          "physics": 20883,
+          "profile": 27951,
+          "provider": 46
+        },
+        "reserved_api_calls": 46,
+        "reserved_output_tokens": 376832,
+        "reserved_profile_evaluations": 139755000,
+        "successful_api_responses": 45,
+        "toys": 0,
+        "transport_attempts": 46,
+        "unresolved": 0,
+        "usage_incomplete": true
+      },
+      "protected_hashes": {
+        "contract.json": "38a7ed0587a1167403296837d498aa489f7e8cf740372a0583f3097249105bf1",
+        "summary.json": "9fef4a26bfee523440af0b6fc6e89769c887460191c0b1202dee786d20bd6480",
+        "work.jsonl": "bf4793d47f740b45120efe4bceaa9e8da9780265a2f11cb4c4f034e32942f7ce",
+        "graph_trace.jsonl": "beed523c74a4e3596109bcf80a169d6c5fdc692fe519084f0660aa51885b85a8",
+        "memory/round_46.json": "044a016b23a93b069e38b2fcb0b22b5dec3ac5967a26246c45c77f51c59175c4"
+      },
+      "checkpoint_backup_sha256": "cfa33a847209ab1865395120ba2f2f8985ac7972f61339139054d9bbea5d026e",
+      "audit_scope": "Streamed journal and provider results; standard driver retains full historical result verification",
+      "semantics": "Append scheduling checkpoint; failure remains charged and in memory; no retry",
+      "status": "ready_to_resume_next_round",
+      "after_checkpoint": {
+        "configurable": {
+          "thread_id": "unified-live500-freflect20-explore25-de500-parallel8-sol61-20261019",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1cd5e8-d6cc-6aac-813f-e0976fb5b17b"
+        }
+      },
+      "after_next": [
+        "advance"
+      ],
+      "immutable_history_unchanged": true,
+      "counters_unchanged": true,
+      "paid_requests_sent": 0
+    }
+  },
+  "offline_tests": "........                                                                 [100%]\n8 passed in 3.95s\n",
+  "continuation_job_id": "7713158",
+  "queue": "             JOBID                             NAME      STATE         TIME   TIME_LIMIT     NODELIST(REASON)\n           7713158            aimplitude-de8-legacy    PENDING         0:00   3-00:00:00           (Priority)\n",
+  "estimated_start": "             JOBID PARTITION     NAME     USER ST          START_TIME  NODES SCHEDNODES           NODELIST(REASON)\n           7713158     batch aimplitu   wsun47 PD 2026-10-22T10:20:00      1 node2336             (Priority)\n"
+}

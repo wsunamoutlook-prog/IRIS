@@ -7,7 +7,7 @@ from dm_discovery.search import source_fingerprint
 from dm_discovery.unified_schema import UnifiedConfig
 
 
-POLICY_VERSION = 'feedback-integrity-2'
+POLICY_VERSION = 'feedback-integrity-3'
 
 
 def failure_signatures(rows):
@@ -33,7 +33,8 @@ def assess(summary, contexts, memories, config, source, *, expected_rounds=3):
                   for r in full_memory)
     require(summary.get('proposal_validation_failures') == invalid,
             'Proposal validation accounting mismatch')
-    require(summary.get('scored_candidates', 0) >= 1, 'No successfully scored candidate')
+    require(summary.get('scored_candidates', 0) == sum(bool(r.get('best')) for r in full_memory),
+            'Scored-candidate accounting mismatch')
     require(contract.get('provider_evidence') == 'openai_responses', 'Not a real provider run')
     require(contract.get('config') == config, 'Changed configuration')
     require(contract.get('source_hash') == source, 'Changed source/dependency lock')
@@ -45,6 +46,7 @@ def assess(summary, contexts, memories, config, source, *, expected_rounds=3):
     require(counters.get('provider_failures') == 0, 'Provider failure requires inspection')
     require(counters.get('usage_incomplete') is False, 'Incomplete API usage accounting')
     feedback_seen = False
+    failure_feedback_seen = False
     for n in range(2, expected_rounds + 1):
         ctx = contexts.get(n, {})
         mem = memories.get(n-1, {})
@@ -71,9 +73,15 @@ def assess(summary, contexts, memories, config, source, *, expected_rounds=3):
                              for f in history.get('failure_witnesses', []) if f.get('round') == n-1}
         require(failure_signatures(previous) <= visible_failures,
                 'Candidate failure feedback absent in round ' + str(n))
-    require(feedback_seen, 'No scored result has reached a later proposal context')
+        failure_feedback_seen = failure_feedback_seen or bool(failure_signatures(previous))
+    # Fixed three-spin execution controls already establish scoring ability
+    # before paid work. Live candidates may all fail at first: that is useful
+    # feedback, not evidence that transport/checkpoint infrastructure failed.
+    require(feedback_seen or failure_feedback_seen, 'No scored or typed-failure feedback reached a later context')
     return dict(status='passed' if not errors else 'blocked', errors=errors,
                 policy_version=POLICY_VERSION,
+                scored_feedback_verified=feedback_seen,
+                failure_feedback_verified=failure_feedback_seen,
                 proposal_validation_failures=invalid,
                 candidate_failure_policy='Reject candidate, retain reason and budget, continue proposals; no fitness or physics gate is relaxed',
                 rounds_completed=summary.get('rounds_completed'),

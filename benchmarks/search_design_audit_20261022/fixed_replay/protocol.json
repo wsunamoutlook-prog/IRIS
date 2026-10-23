@@ -1,0 +1,78 @@
+{
+  "source_hash": "882185c6bf5d7c06baf6fd43b187fe4c390e91e0acf69ff7581b61b95c6705eb",
+  "evaluator_version": "deterministic-evaluator-0.21.4",
+  "experiment": {
+    "dataset_hash": "7a59d16e50a64c24278c0e408ab5174a55b9c7e81a5903e5ae9c1e4580b3685e",
+    "spec_data_source_hash": "c1191aea9ee7935ca1e7a13368227dea8710f5b3bb0433007f88f886073bc91c",
+    "kernel_hash": "5d711ec334d58c3021a64e2b55bdf469a2c9bad2c2ada0b32c64cf8051bae77d",
+    "nuclear_manifest_hash": "fc571b9e1c5672f90c7b8e6dcc6bb27b6cd1f2244d80881728e290197db228d5",
+    "event_hash": "77ee32d20a94dae39bb97e89ea7791acf0f45734a02383f5e50351ee1e4e0429",
+    "background_hash": "bd75c5955c60dd88396f02c56bc99796d818665c9963a9aaa6979fe0d4de2e3d",
+    "background_scenario": "neutron_tagged",
+    "auxiliary_and_template_hash": "7dfec95c1607c7a5c354d5c92b9b91e5b5099c2c36b73ae8fcc7d7b82b333df0",
+    "unitarity_policy": {
+      "version": "finite-coupled-tree-1",
+      "channels": "minimal_nucleon_tree",
+      "energies_GeV": [
+        1e-05,
+        0.0001,
+        0.001,
+        0.003,
+        0.01,
+        0.03,
+        0.06,
+        0.1,
+        0.2,
+        0.3,
+        0.5
+      ],
+      "geometric_midpoints": true,
+      "limit": 0.5,
+      "comparison_rtol": 1e-10,
+      "quadrature_rtol": 2e-08,
+      "hermiticity_rtol": 2e-08,
+      "reconstruction_rtol": 2e-07
+    },
+    "profile_policy": "kkt-preserving-ftol-refinement-1",
+    "feedback_version": "profiled-bin-feedback-1",
+    "splitting_search": {
+      "version": "branch-splitting-1",
+      "parameter": "delta_keV",
+      "lower_keV": -200000.0,
+      "upper_keV": 1000.0,
+      "definition": "outgoing minus incoming dark-state rest mass; not recoil energy",
+      "elastic": "fixed zero, separate discrete control",
+      "endothermic": {
+        "scale": "endo_fraction",
+        "coordinate": "(delta-lower)/(min(upper, Xe halo threshold at trial mass)-lower)",
+        "optimizer_bounds": [
+          0.0,
+          1.0
+        ],
+        "proposal_bounds_unit": "keV"
+      },
+      "exothermic": {
+        "scale": "asinh",
+        "coordinate": "asinh(delta_keV / 1 keV)",
+        "transition_scale_keV": 1.0,
+        "positive_minimum_splitting": null
+      },
+      "branch_budget": "Agent selects a branch; no quota implied by coordinate interval length",
+      "nr_screen": {
+        "max_splitting_fraction": 0.001,
+        "max_outgoing_speed_c": 0.1,
+        "meaning": "Conservative necessary expansion screens, not truncation-error bounds"
+      },
+      "scope": "Frozen halo and 1..700 keV true-recoil support; no extrapolated response or lifetime"
+    },
+    "inference_tier": "approximate_recast",
+    "official_reproduction": false,
+    "global_pvalue": null,
+    "background_scope": "latest EC measurement/efficiency bank + tagged neutron constraint + DUNE atmospheric template; no invented tail broadening"
+  },
+  "inference_tier": "approximate_recast",
+  "global_pvalue": null,
+  "protocol": "Four fixed cards; profile normalization and nuisance; no DE/API",
+  "q_replay_absolute_tolerance": 0.0001,
+  "results": []
+}

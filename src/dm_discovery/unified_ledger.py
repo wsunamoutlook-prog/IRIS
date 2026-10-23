@@ -34,6 +34,19 @@ class WorkLedger:
                 self.completed[key]=row
                 self._account_result(row['kind'],result)
             else:raise RuntimeError('Unknown journal event')
+        self._journal_signature=self._signature()
+
+    def _signature(self):
+        if not self.path.exists():return None
+        s=self.path.stat()
+        return (s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns)
+
+    def assert_unchanged(self):
+        # One coordinator holds the run lock for its whole session. Detect an
+        # external journal mutation at round boundaries without rereading all
+        # immutable results. Real process restarts still verify every hash.
+        if self._signature()!=self._journal_signature:
+            raise RuntimeError('Work journal changed outside the active session; restart with full verification')
 
     def result_path(self,kind,key):
         if kind not in self.kinds or len(key)!=64:raise ValueError('Invalid work identity')
@@ -45,7 +58,7 @@ class WorkLedger:
         row=dict(body,hash=digest(body))
         with self.path.open('a') as f:
             f.write(json.dumps(row,allow_nan=False)+'\n');f.flush();os.fsync(f.fileno())
-        self.rows.append(row);return row
+        self.rows.append(row);self._journal_signature=self._signature();return row
 
     def _account_result(self,kind,result):
         if kind=='provider':self._provider_results.append(result)
@@ -64,6 +77,8 @@ class WorkLedger:
             if not path.exists():
                 raise IncompleteWork('Unknown '+kind+' outcome; no automatic retry: '+key)
             result=json.loads(path.read_text())
+            if pair in self.completed and digest(result)!=self.completed[pair]['result_hash']:
+                raise RuntimeError('Changed immutable work result')
             if pair not in self.completed:
                 self.completed[pair]=self.append(event='completed',kind=kind,key=key,result_hash=digest(result))
                 self._account_result(kind,result)

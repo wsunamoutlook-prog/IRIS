@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/benchmarks/profile_recovery_20261020.py", line 76, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/benchmarks/profile_recovery_20261020.py", line 26, in main
+    evaluator=UnifiedEvaluator(root,config,WorkLedger(out,config))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/src/dm_discovery/unified_evaluator.py", line 84, in __init__
+    self.exp=FrozenExperiment(root);self.forwards={};self.null=None
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/src/dm_discovery/spin_comparison.py", line 141, in __init__
+    self.root=Path(root);self.bank,self.inputs,self.cfg,self.spec,_=latest_bank(root)
+                                                                    ^^^^^^^^^^^^^^^^^
+  File "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/src/dm_discovery/f_lz_latest.py", line 31, in latest_bank
+    if sha(root/path)!=h:raise ValueError('Changed measured background input/kernel: '+path)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Changed measured background input/kernel: src/dm_discovery/lz_ec_measured.py

@@ -1,0 +1,49 @@
+{
+  "round": 15,
+  "memory_hash": "2f97d753a0ee894caa9a5c08fd93ace7afa9ccc924d64c4be7d9fd4c5b91c05f",
+  "strategy": "Current-run fermion follow-up with correlated spectral cancellations resolved in the full amplitude; no change to matching tolerances or hard physical gates.",
+  "candidates": [
+    {
+      "id": "fresh_r15",
+      "family": "fermion",
+      "amplitude_json": "{\"name\": \"fresh_r05_fermion_PS_PP\", \"mass_GeV\": 45802.84374756126, \"delta_keV\": 0.0, \"species\": \"Dirac\", \"reference_GeV\": 0.1, \"coefficient_GeV_minus2\": 1e-08, \"blocks\": [{\"direction\": null, \"contact\": {\"left\": \"P\", \"right\": \"S\", \"momenta\": [], \"pairs\": [], \"epsilon\": [], \"s_power\": 0, \"t_power\": 0, \"h\": 1.0}, \"proton\": {\"op\": \"add\", \"value\": null, \"power\": null, \"args\": [{\"op\": \"constant\", \"value\": 1.0, \"power\": null, \"args\": []}, {\"op\": \"multiply\", \"value\": null, \"power\": null, \"args\": [{\"op\": \"constant\", \"value\": -3.1551636920139705, \"power\": null, \"args\": []}, {\"op\": \"x\", \"value\": null, \"power\": null, \"args\": []}]}]}, \"neutron\": {\"op\": \"constant\", \"value\": 3.2137193362498913, \"power\": null, \"args\": []}}, {\"direction\": null, \"contact\": {\"left\": \"P\", \"right\": \"P\", \"momenta\": [], \"pairs\": [], \"epsilon\": [], \"s_power\": 0, \"t_power\": 0, \"h\": 1.0}, \"proton\": {\"op\": \"constant\", \"value\": -13.13390159010236, \"power\": null, \"args\": []}, \"neutron\": {\"op\": \"constant\", \"value\": 48.37882488928953, \"power\": null, \"args\": []}}], \"exchanges\": [], \"halo\": {\"scenario\": \"SHM\", \"rho_GeV_cm3\": 0.3, \"v0_kms\": 220.0, \"vesc_kms\": 544.0, \"vlab_kms\": 232.0}, \"population\": {\"mode\": \"conditional\", \"incoming_mass_fraction\": 1.0, \"total_mass_fraction\": 1.0, \"initial_excited_number_fraction\": 0.5, \"age_seconds\": 0.0, \"lifetime_seconds\": null, \"decay_model\": \"specified_lifetime\"}, \"max_degree\": 8}",
+      "rationale": "Refine the selected fermion PS+PP elastic parent. Its low-S1 empty-bin penalties suggest testing a stronger momentum-dependent node and larger PP/PS relative weight. Expand the PS neutron coefficient and negative slope region; retain the fitted parent and both PP signs.",
+      "coordinates": [
+        {
+          "path": "mass_GeV",
+          "lower": 1.0,
+          "upper": 100000.0,
+          "scale": "log10"
+        },
+        {
+          "path": "blocks.0.proton.args.1.args.0.value",
+          "lower": -8.0,
+          "upper": -0.1,
+          "scale": "linear"
+        },
+        {
+          "path": "blocks.0.neutron.value",
+          "lower": -4.0,
+          "upper": 8.0,
+          "scale": "linear"
+        },
+        {
+          "path": "blocks.1.proton.value",
+          "lower": -1000.0,
+          "upper": 1000.0,
+          "scale": "linear"
+        },
+        {
+          "path": "blocks.1.neutron.value",
+          "lower": -1000.0,
+          "upper": 1000.0,
+          "scale": "linear"
+        }
+      ],
+      "normalization": "profiled_amplitude",
+      "family_runtime_json": null
+    }
+  ],
+  "family_candidates": [],
+  "reflection_json": null
+}

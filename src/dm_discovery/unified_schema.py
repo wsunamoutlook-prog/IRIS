@@ -16,6 +16,8 @@ from .fermion_space import FermionSpace
 from .f_grammar import FCandidate
 from .spin_one import VectorSpace
 from .unitarity_gate import UnitarityPolicy
+from .f16_policy import F16PolicyConfig
+from .cpl_policy import CPLPolicyConfig
 from .f_family_schema import FamilyInstance, FamilyRuntime
 from .mass_domain import MASS_MIN_GEV, MASS_MAX_GEV
 from .splitting_domain import (DELTA_MIN_KEV, DELTA_MAX_KEV, DELTA_SCALE_KEV,
@@ -78,9 +80,10 @@ def allowed_path(path):
 class UnifiedCandidate(Strict):
     id: str = Field(pattern=r'^[A-Za-z][A-Za-z0-9_-]{0,79}$')
     family: Literal['scalar', 'fermion_local', 'fermion', 'vector']
-    amplitude_json: str = Field(min_length=2, max_length=50000)
+    amplitude_json: str = Field(min_length=2, max_length=100000)
     rationale: str = Field(min_length=1, max_length=2500)
-    coordinates: tuple[Coordinate, ...] = Field(default=(), max_length=32)
+    # 16 pn polynomials of degree <=16 plus mass/splitting require <=546.
+    coordinates: tuple[Coordinate, ...] = Field(default=(), max_length=1000)
     normalization: Literal['profiled_amplitude', 'fixed_particle'] = 'profiled_amplitude'
     family_runtime_json: str | None = Field(default=None, max_length=40000)
 
@@ -218,11 +221,13 @@ class UnifiedProposal(Strict):
     candidates: tuple[UnifiedCandidate, ...] = Field(default=(), max_length=4)
     family_candidates: tuple[FamilyInstance, ...] = Field(default=(), max_length=4)
     reflection_json: str | None = Field(default=None, max_length=40000)
+    use_policy_candidate: bool = False
 
     @model_validator(mode='after')
     def distinct(self):
         all_items = (*self.candidates, *self.family_candidates)
-        if not all_items: raise ValueError('At least one ordinary or registered-family candidate required')
+        if not all_items and not self.use_policy_candidate: raise ValueError('At least one ordinary or registered-family candidate required')
+        if self.use_policy_candidate and all_items: raise ValueError('Policy draw cannot be mixed with provider-selected candidates')
         if len({x.id for x in all_items}) != len(all_items):
             raise ValueError('Repeated candidate ids')
         return self
@@ -238,7 +243,9 @@ class UnifiedConfig(Strict):
     de_workers: int = Field(default=1, ge=1, le=8)
     de_updating: Literal['immediate', 'deferred'] = 'immediate'
     de_worker_timeout_seconds: float = Field(default=3600., ge=1., le=86400.)
-    search_policy: Literal['off', 'quarter_exploration'] = 'off'
+    search_policy: Literal['off', 'quarter_exploration', 'f16_uniform_adaptive', 'three_spin_cpl'] = 'off'
+    f16_policy: F16PolicyConfig = Field(default_factory=F16PolicyConfig)
+    cpl_policy: CPLPolicyConfig = Field(default_factory=CPLPolicyConfig)
     family_reflection: Literal['off', 'every20'] = 'off'
     max_family_validations: int = Field(default=24, ge=0, le=24)
     max_de_calls: int = Field(default=80, ge=1, le=250000)
@@ -267,6 +274,12 @@ def parse_proposal(text, context, config, registry=None):
     p = UnifiedProposal.model_validate(strict_json(text))
     if p.round != context['round'] or p.memory_hash != context['memory_hash']:
         raise ValueError('Stale round or memory hash')
+    if p.use_policy_candidate:
+        if config.search_policy not in ('f16_uniform_adaptive','three_spin_cpl'):raise ValueError('No F16/CPL coordinator draw in this policy')
+        from .unified_agent import policy_module
+        p=p.model_copy(update={'candidates':(policy_module(config).materialize(context['search_policy']),)})
+    elif config.search_policy in ('f16_uniform_adaptive','three_spin_cpl'):
+        raise ValueError('Indexed policy requires use_policy_candidate=true; provider cannot replace the draw')
     if len(p.candidates) + len(p.family_candidates) > config.candidates_per_round:
         raise ValueError('Proposal exceeds candidate budget')
     if p.family_candidates or any(c.family_runtime_json for c in p.candidates):

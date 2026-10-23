@@ -1,5 +1,50 @@
 # Implemented physics and conventions
 
+## Three-spin CPL proposal integration (2026-10-22, evaluator 0.23.0)
+
+`cpl_policy.py` samples independent generic direction masks (4/16/36), finite
+contact polynomials and registered scalar t-channel poles / distinguishable
+scalar-pair self-energy loops. The seven requested analytic-sector subsets are
+kept in the attempt record. Existing loops contain their associated tree pole;
+standalone L/CL is unsupported, never silently promoted to PL/CPL. Pure P/PL
+masks outside the exact registered residue support are likewise unscored.
+No arbitrary per-direction denominator or logarithm is generated. No general
+loop, all-contact, SM, real-species or UV-completion coverage is implied.
+
+The new `VectorTerm.chart_direction` exposes an equivalent Hermitian chart:
+raw D_ij dyads use axes ell/ref, q/ref, epsilon(p1,p2,p3)/ref^3 with reverse
+parities eta=(+,-,-). Diagonal slots remain D_ii, upper slots become
+(D_ij+eta_i eta_j D_ji)/sqrt(2), lower slots become
+(D_ji-eta_i eta_j D_ij)/(i sqrt(2)); each is multiplied by the four nucleon
+directions. This constant invertible change preserves rank 36 on generic
+patches, introduces no coordinate denominator, and has a tested inverse-channel
+relation. The old raw `chart()` and historical regular tensor formulas remain.
+Indexed complex-vector proposals allow explicit local grades through 12 so all
+dyads fit, but do not claim a complete d<=12 contact module. Real-species indexed
+crossing is unsupported. The same homogeneous five-current matcher and unchanged
+residual/remainder gates attempt their nuclear embedding. Higher-velocity or
+unresolved directions are rejected as unsupported, never as O1 substitutes.
+
+Scalar contact proposals retain native dimension <=12; Dirac FCandidate uses
+its separately declared degree budget. All three have bounded real polynomial
+coefficients and independent p/n choices in this sampler. Independent complex
+coefficient phases in transition amplitudes,
+additional correlated local generating sets, general exchanges and loops remain
+outside this new sampler even where older interfaces expose some examples.
+Dataset/background/halo/response and finite-energy unitarity policy are unchanged.
+New source/evaluator identities invalidate cache and resume contracts; historical
+runs are preserved. Mock runs test orchestration, not live AI reasoning quality.
+
+The 0.23.1 follow-up fixes the subtracted scalar-pair self-energy quadrature:
+the positive spacelike integrand must converge relatively even when Pi_R is
+small. An absolute-only floor previously allowed a 6e-4 relative error for a
+hierarchical-mass control. The zero value is exact, the logarithm uses log1p
+where appropriate, and QUADPACK nonconvergence becomes a numerical failure.
+The timelike real part retains a declared absolute floor because it can cross
+zero. All 152 repeated spacelike dispersion checks passed after repair, with
+maximum relative discrepancy 1.324e-14 against tolerance 2e-7. This is finite-point
+numerical validation of the registered loop, not general loop certification.
+
 ## Splitting search revision (2026-10-19, evaluator 0.21.3)
 
 Native spin-0, spin-1/2 and spin-1 amplitude cards now accept delta = outgoing
@@ -1237,3 +1282,22 @@ are checked. The completed 0.21.0 campaign contains only nonzero-splitting cards
 its records remain unchanged and its finalists are replayed under fresh source
 identities. Physical failures are prioritized in bounded memory without dropping
 any full failure record from the round artifacts.
+
+### Numerical profile recovery (2026-10-20, evaluator 0.21.4)
+
+The likelihood, measured backgrounds, response inputs, halo and amplitudes are
+unchanged. The frozen `lz_ec_measured.py` module retains its original checksum.
+A separate numerical solver reproduces its fixed-normalization rules and SLSQP
+objective, bounds and fraction constraints. Up to three budgeted continuations
+now use objective tolerances 1e-10, 1e-12 and 1e-13, while retaining the original
+KKT acceptance tolerance 5e-5 and 5000-evaluation budget per attempt. This avoids
+restarting with precisely the same premature function-value stopping condition.
+All attempt tolerances, KKT residuals and actual evaluation counts are retained.
+Numerical failures carry no physical score, remain in memory, and permit other
+candidate evaluations. Unknown work and a failed shared null remain blockers.
+Source/version/profile-policy identities prevent reuse of old score caches.
+
+Parallel startup certification separately requires exact scientific values,
+typed outcomes, budgets and input hashes, plus successful controls for every
+spin. A known numerical failure at one control point no longer falsifies
+execution equivalence; missing scored controls or unknown work still fail.

@@ -23,6 +23,7 @@ from dm_discovery.search import source_fingerprint
 from dm_discovery.unified_evaluator import UnifiedEvaluator
 from dm_discovery.unified_ledger import WorkLedger
 from dm_discovery.unified_schema import UnifiedCandidate,UnifiedConfig,Coordinate
+from dm_discovery.execution_certificate import assess
 
 
 def main(argv=None):
@@ -87,8 +88,8 @@ def main(argv=None):
         cold_eight_point_speedup=report['group_seconds']['serial_s05']/report['group_seconds']['parallel_s05'],
         warm_eight_point_speedup=report['group_seconds']['serial_s05_warm']/report['group_seconds']['parallel_s05_warm'])
     report['all_scored']=all(r.get('status')=='scored' for mode in report['results'] for rows in report['results'][mode].values() for r in rows)
-    report['status']='passed' if (report['frozen_contract_equal'] and report['exact_counter_equality']
-        and all(report['exact_scientific_equality'].values()) and report['all_scored'] and len(pids)==8) else 'failed'
+    report['execution_assessment']=assess(report)
+    report['status']=report['execution_assessment']['status']
     # Full rows are retained separately; the certificate stays easy to inspect.
     (out/'scientific_results.json').write_text(json.dumps(report.pop('results'),indent=2)+'\n')
     (out/'certificate.json').write_text(json.dumps(report,indent=2)+'\n')

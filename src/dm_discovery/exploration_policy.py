@@ -10,8 +10,9 @@ import math
 import random
 
 from .schemas import digest
+from .search_semantics import coverage, coverage_view, describe, row_description, SECTORS
 
-VERSION = 'quarter-exploration-1'
+VERSION = 'quarter-exploration-2-physical-coverage'
 MASS_LOG_STEP = .5
 DELTA_ASINH_STEP = 1.
 
@@ -144,7 +145,27 @@ def select_context(memory, round_index, config):
         if not b or not a.get('admitted') or not isinstance(b.get('reward'), (int, float)) or not math.isfinite(b['reward']): continue
         key = a['structure_id']
         if key not in champions or b['reward'] > champions[key]['best']['reward']: champions[key] = row
-    ranked = sorted(champions.values(), key=lambda r: (-r['best']['reward'], r['round']))[:8]
+    ordered = sorted(champions.values(), key=lambda r: (-r['best']['reward'], r['round']))
+    # Reserve representation for distinct spin/branch sectors and mechanisms.
+    # Polynomial variants of PP no longer occupy all parent slots.
+    sectors={};mechanisms={}
+    for row in ordered:
+        d=row_description(row)
+        if d:
+            sectors.setdefault(d['sector'],row)
+            mechanisms.setdefault(d['mechanism_id'],row)
+    ranked=[];seen=set()
+    for row in list(sectors.values())+list(mechanisms.values())+ordered:
+        key=row['search_audit']['structure_id']
+        if key not in seen:ranked.append(row);seen.add(key)
+    ranked=ranked[:max(8,len(sectors))]
+    ranked.sort(key=lambda r:(-r['best']['reward'],r['round']))
+    cov=coverage(memory)
+    target=min(SECTORS,key=lambda s:(cov['sectors'][s]['scored'],cov['sectors'][s]['attempted'],SECTORS.index(s)))
+    # Alternate genuinely new covariant content and unrestricted native
+    # novelty after every sector has at least one score. This is a search prior,
+    # not certification that all requests admit an implemented response.
+    new_mechanism=not cov['missing_scored_sectors'] and explored%2==1
     parent = None
     if mode == 'exploit' and ranked:
         chosen = random.Random(config.seed + 7919 * round_index).choices(ranked, weights=[1/(i+1) for i in range(len(ranked))])[0]
@@ -161,9 +182,13 @@ def select_context(memory, round_index, config):
         selected_parent=parent, selected_parent_structure_id=structure_id_from_row(chosen) if parent else None,
         parent_ranking=[dict(round=r['round'], candidate_id=r['candidate_id'], structure_id=structure_id_from_row(r),
                             reward=r['best']['reward'], rank_weight=1/(i+1)) for i, r in enumerate(ranked)],
+        coverage=coverage_view(memory), coverage_target=target if mode=='explore' else None,
+        known_mechanism_ids=sorted(cov['mechanisms']),
+        require_new_mechanism=new_mechanism if mode=='explore' else False,
         instructions=[
             'Mode is assigned by the coordinator, not chosen by the agent. Exactly one candidate per proposal.',
             'Explore: propose a structure absent from known_structure_ids OR a previously unevaluated mass/splitting cell of that structure. Renaming, float jitter, adding exact zero terms or reordering polynomial ASTs does not count.',
+            'Exploration must match coverage_target spin/branch. It is the least scored sector, with attempted counts breaking ties so unsupported sectors rotate rather than disappear. Pick any legal A/F or combination within that sector. When require_new_mechanism=true, change native covariant content, not only its polynomial powers. Scored coverage is not a completeness certificate.',
             'For a repeated structure, put the seed in a new cell AND keep its mass/delta DE bounds inside that cell: mass log10 step 0.5, abs(delta/keV) asinh step 1, elastic separate. Full history validates novelty even if recent_parameter_cells is truncated.',
             'Exploit: retain selected_parent spin/species/branch and canonical polynomial/exchange support; optimize approved coefficients, seeds and bounds. Its initial card is the fitted parent. New structures belong in exploration slots.',
             'Parent sampling uses inverse rank among the best eight distinct scored structures; this changes proposal allocation, never the physics reward.',
@@ -176,6 +201,12 @@ def structure_id_from_row(row):
 
 def check_candidate(item, policy, memory):
     sid = structure_id(item); cell = parameter_cell(item.card()); known = archive(memory)
+    physical=describe(item.family,item.card())
+    if policy['mode']=='explore' and policy.get('coverage_target'):
+        if physical['sector']!=policy['coverage_target']:
+            raise ValueError('Coverage target requires '+policy['coverage_target']+'; proposed '+physical['sector']+'. Change spin/branch, not just the polynomial or mass.')
+        if policy.get('require_new_mechanism') and physical['mechanism_id'] in coverage(memory)['mechanisms']:
+            raise ValueError('This exploration slot requires new covariant content; polynomial/parameter changes alone do not count')
     kind = 'new_structure' if sid not in known else 'new_mass_splitting_cell' if cell not in known[sid] else 'revisit'
     runtime=item.runtime();family_id=None if runtime is None else runtime.family_id
     used_families={r.get('search_audit',{}).get('family_id') for r in memory if r.get('evaluations',0)>0}
@@ -198,6 +229,7 @@ def check_candidate(item, policy, memory):
         parent_id=None if parent_runtime is None else parent_runtime.family_id
         if family_id!=parent_id:raise ValueError('Changing a correlated family belongs in an exploration slot')
     return dict(mode=policy['mode'], admitted=True, novelty=kind, structure_id=sid, seed_cell=cell,
+        physics_coverage=physical,coverage_target=policy.get('coverage_target'),
         coordinates=[p.model_dump(mode='json') for p in item.coordinates], normalization=item.normalization,
         selected_parent_structure_id=policy.get('selected_parent_structure_id'),
         **({} if family_id is None else {'family_id':family_id}))
@@ -218,7 +250,7 @@ def report(memory):
         exploration_de_evaluations=sum(r.get('evaluations', 0) for r in memory if r.get('search_audit', {}).get('mode') == 'explore'),
         exploitation_de_evaluations=sum(r.get('evaluations', 0) for r in memory if r.get('search_audit', {}).get('mode') == 'exploit'),
         assigned_worker_pool='all configured DE workers shared dynamically; no dedicated exploration CPUs',
-        global_optimum_certified=False)
+        physics_coverage=coverage(memory),global_optimum_certified=False)
 
 
 def adapt_mock(proposal, context):
@@ -229,6 +261,10 @@ def adapt_mock(proposal, context):
         d = dict(policy['selected_parent'], id=f'mock_r{n}', rationale='Mock: refine the score-selected parent')
         proposal['candidates'] = [d]
     else:
+        if policy.get('coverage_target'):
+            proposal['candidates']=[coverage_mock(policy,n)]
+            proposal['strategy']='Deterministic coverage fixture, not autonomous reasoning or discovery'
+            return proposal
         # Mixed spins, with explicit cell stepping after structural novelty is
         # exhausted. All changes stay inside the existing native grammar.
         item = UnifiedCandidate.model_validate(proposal['candidates'][0])
@@ -264,3 +300,44 @@ def adapt_mock(proposal, context):
             proposal['candidates'] = [item.model_dump(mode='json')]
     proposal['strategy'] = 'Deterministic mock assigned ' + policy['mode'] + '; not a live AI result'
     return proposal
+
+
+def coverage_mock(policy,n):
+    """Test-only bounded construction; live agents choose their own amplitudes."""
+    from .unified_schema import UnifiedCandidate
+    from .scalar_space import ScalarSpace,ScalarTerm
+    from .fermion_space import FermionSpace,ComplexBlock
+    from .f_grammar import FCandidate,FBlock,Expression
+    from .spin_one import VectorSpace,VectorTerm
+    from .f_matching import term
+    spin,branch=policy['coverage_target'].rsplit('/',1)
+    delta={'elastic':0.,'endo':50.,'exo':-50.}[branch]
+    family={'0':'scalar','1/2':'fermion' if not delta else 'fermion_local','1':'vector'}[spin]
+    labels=(('S','P','V','A','DV','DA') if spin=='0' else
+            tuple((t,d) for t in ('I','R','Q') for d in ('S','P','V','A')) if spin=='1' else
+            ('SS','SP','PS','PP','VV','VA','AV','AA'))
+    # Iterate native covariant combinations and two polynomial degrees; enough
+    # for the finite protocol tests, never a restriction on the live grammar.
+    for power in range(3):
+        e=Expression(op='constant',value=1.) if not power else Expression(op='power',power=power,args=(Expression(op='x'),))
+        for mask in range(1,2**len(labels)):
+            active=[v for i,v in enumerate(labels) if mask & (1<<i)]
+            common=dict(name='coverage_fixture',mass_GeV=1800.,delta_keV=delta)
+            if spin!='1/2':common['species']='complex_transition' if delta else 'complex_elastic'
+            if spin=='0':card=ScalarSpace(**common,terms=tuple(ScalarTerm(direction=v,proton=e,neutron=e) for v in active),max_dimension=12)
+            elif spin=='1':
+                if power:continue
+                card=VectorSpace(**common,terms=tuple(VectorTerm(tensor=t,direction=v,proton=e,neutron=e) for t,v in active))
+            else:
+                cls,block=(FermionSpace,ComplexBlock) if delta else (FCandidate,FBlock)
+                if delta and power>1:continue
+                card=cls(**common,blocks=tuple(block(contact=term(v),proton=e,neutron=e) for v in active))
+            coords=[dict(path='mass_GeV',lower=600.,upper=4000.,scale='log10')]
+            if delta:coords.append(dict(path='delta_keV',lower=0. if delta>0 else -100.,upper=1000. if delta>0 else 0.,scale='endo_fraction' if delta>0 else 'asinh'))
+            candidate=UnifiedCandidate(id=f'mock_r{n}',family=family,amplitude_json=card.model_dump_json(),
+                rationale='Synthetic protocol coverage fixture; native combination and branch chosen for test coverage',coordinates=coords)
+            d=describe(family,card)
+            if structure_id(candidate) in policy['known_structure_ids']:continue
+            if policy.get('require_new_mechanism') and d['mechanism_id'] in policy.get('known_mechanism_ids',[]):continue
+            return candidate.model_dump(mode='json')
+    raise ValueError('Finite mock fixture exhausted; not a physics exclusion')

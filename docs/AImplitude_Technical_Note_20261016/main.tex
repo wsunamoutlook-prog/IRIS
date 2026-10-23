@@ -1,6 +1,6 @@
 % !TEX program = pdflatex
 % Overleaf: main document = main.tex; compiler = pdfLaTeX.
-% Technical note revision: October 19, 2026; parameter-contract audit; pdfLaTeX + BibTeX.
+% Technical note revision: October 19, 2026; DE500, exploration and F-family contract; pdfLaTeX + BibTeX.
 % Self-contained text and tables; no external .tex files, scripts or shell escape.
 % The original bibliography filename is preserved. Six cited references added; bibliography filename unchanged.
 \documentclass[11pt]{article}
@@ -50,8 +50,13 @@ its actual coefficient priors, inverse/species and partial-wave checks,
 leading nuclear matching, fixed conditional LZ likelihood, and numerical
 validation. A separate October 19 audit specifies the parameter domains,
 normalization, population assumptions and hard feasibility checks of the
-0.21.1 unified API configuration. It does not relabel historical fits as
-results of that configuration. Historical campaigns and their amplitude
+0.21.3 unified API configuration: logarithmic mass search from 1 GeV to
+100 TeV, branch-dependent splitting coordinates, up to 500 DE points per
+proposal on eight workers, at least 25\% exploration, and optional
+correlated $F$-family proposals after each twenty-round feedback window.
+The executable family extension composes validated primitives; it does not
+admit arbitrary new analytic functions. These are search settings, not
+completed experimental results. Historical campaigns and their amplitude
 tables are preserved separately. An independently constructed spin-1 amplitude reproduces a
 leading spin-$1/2$ detector template within the retained response model;
 this is an explicit identifiability limitation, not equal sensitivity to
@@ -62,7 +67,10 @@ exhaustive theory coverage, autonomous AI superiority, or particle discovery.
 \end{abstract}
 \begin{center}\small
 Reading guide: Sec.~\ref{sec:parametercontract} specifies the current parameter
-domains and who chooses or fits each quantity. Sec.~\ref{sec:Fproposal}
+domains and who chooses or fits each quantity. Its subsections
+\ref{sec:currentde}--\ref{sec:currentevidence} specify parameter adaptation,
+exploration, optional family registration, reward and validation evidence.
+Sec.~\ref{sec:Fproposal}
 collects the general coefficient
 formula, symbol definitions and the actual searched specialization in one
 place; Sec.~\ref{sec:vectorgrammar} supplies the vector construction;
@@ -140,21 +148,20 @@ are collected in the appendices.
 
 \begin{figure*}[htbp]
 \centering
-\includegraphics[width=\textwidth]{figures/workflow.pdf}
-\caption{Amplitude-first search workflow. The proposal layer selects spin
-support, coefficient expressions, and bounded parameter domains. DE updates
-continuous coordinates; the deterministic evaluator supplies all physical
-predictions and scores. The upper inner feedback updates numerical parameters; the lower return
-path updates structural proposals using verified results and explicit failures.
-The October 17 pilot deferred full partial-wave checks to finalists; the
-current unified evaluator applies the hard finite-domain gate to each
-evaluated parameter point. Missing inputs retain an unscored status.
-This diagram illustrates the proposal/evaluation architecture, not a
-complete list of current parameter domains or available exchange blocks;
-those are specified in Sec.~\ref{sec:parametercontract}. The current
-LangGraph runner orchestrates proposals, validation, DE and saved feedback;
-it does not replace a physics calculation. The color scheme follows
-Ref.~\cite{CosmoAgentDraft}; no Lagrangian generation is required.}
+\includegraphics[width=\textwidth]{figures/workflow_unified_20261019.pdf}
+\caption{Current unified amplitude-first workflow. One provider proposes
+one candidate at a time across all three spins; eight workers evaluate its
+DE population. Every scored point passes the declared physical and
+numerical gates, including the finite-domain unitarity bound on its fitted
+normalization. The inner loop fits parameters; the outer loop uses saved
+scores, failures, boundary diagnostics and two-dimensional residuals to
+select the next proposal. Exploration occupies at least 25\% of proposal
+slots, not a dedicated CPU fraction. Every twenty completed proposal
+rounds, an optional family proposal may correlate existing native $F$
+coefficients; only validated registrations become usable in later rounds.
+The diagram describes the current implementation, not the earlier
+assistant-guided pilot or completed results of a 500-round experiment.
+The full contract is in Sec.~\ref{sec:parametercontract}.}
 \label{fig:workflow}
 \end{figure*}
 
@@ -162,17 +169,24 @@ Ref.~\cite{CosmoAgentDraft}; no Lagrangian generation is required.}
 \clearpage
 \section{Current parameter domains and ownership (October 19)}
 \label{sec:parametercontract}
-This section records the locally updated parameter policy, evaluator
-\texttt{deterministic-evaluator-0.21.3}. The paused campaign
+This section records the current unified search policy, evaluator
+\texttt{deterministic-evaluator-0.21.3}, with the authoritative configuration
+\begin{quote}\small
+\path{configs/unified_live500_freflect20_explore25_parallel8_sol61_20261019.json}.
+\end{quote}
+The executable implementation was deployed from Git commit
+\texttt{18500cf2559c}. The paused campaign
 \texttt{unified-live500-sol61-20261018} retains its original
 \texttt{0.21.1} source, $50$--$5000$ GeV mass domain and saved results;
-it has not been resumed or migrated. Other budgets below are those of that
-declared configuration. The mass/splitting-policy update supersedes historical uses of
+it has not been resumed or migrated. Its 40-point DE budget is also historical.
+The current contract uses 500 points per continuously optimized candidate;
+it requires a separate campaign and output directory. This section supersedes historical uses of
 ``current'' for \emph{search settings}, not their saved results. In
 particular, the October 17 $500$--$5000$ GeV, affine-$x$, $[-1,1]$
 coefficient scan is not the present API search. This audit does not assert
 that 500 proposals have completed, that the search has converged, or that
-old fits have passed the newer gate.
+old fits have passed the newer gate. No new experimental ranking is assigned
+by this documentation update.
 
 Four different restrictions must be kept separate: the native amplitude
 schema's domain, the campaign's complexity budget, the bounded intervals
@@ -181,6 +195,16 @@ checks. A value inside a parameter box is not automatically a scorable
 amplitude. The search remains conditional on the frozen LZ inputs;
 \texttt{inference\_tier=approximate\_recast} and
 \texttt{global\_pvalue=null}.
+
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.24\textwidth}>{\raggedright\arraybackslash}p{.69\textwidth}@{}}
+\toprule Decision layer & What it can change\\\midrule
+Agent, between proposals & Spin/species and branch; active native amplitude blocks; $F$ expression topology; the approved free-parameter subset, finite bounds and seed; conditional population assumptions. Exploitation and registered-family rules restrict which of these can change in a particular slot.\\
+DE, within one proposal & Only the declared continuous coordinates, after the mass/splitting transformations. It cannot add tensors, change spin or branch, or break registered coefficient relations.\\
+Likelihood profile, at every evaluable point & Common signal normalization when allowed, and the fixed model's nuisance parameters with their auxiliary constraints. These variables are not extra DE coordinates.\\
+Frozen analysis contract & Data and binning, halo, detector and nuclear response, background family, numerical/physical gates, resource limits and reward definition. The agent cannot revise them to obtain a better score.\\\bottomrule
+\end{tabular}
+\end{center}
 
 \subsection{Masses, spins, channels and the incident velocity distribution}
 \begin{longtable}{@{}p{.20\textwidth}p{.29\textwidth}p{.45\textwidth}@{}}
@@ -311,6 +335,10 @@ numeric leaves, not the topology. An arbitrary denominator, logarithm,
 exponential or complex function is not admitted as a new primitive.
 Coordinate denominators are fixed by the tensor conversion, and physical
 poles/cuts come only from registered constructions.
+Section~\ref{sec:currentfamilies} adds a second, optional layer: the agent
+may relate several existing coefficients by bounded shared parameters.
+Its degree-four parameter-polynomial limit is distinct from the degree-eight
+kinematic dressing limit in Eq.~\eqref{eq:currentpoly}.
 
 \begin{longtable}{@{}p{.20\textwidth}p{.29\textwidth}p{.45\textwidth}@{}}
 \caption{Coefficient domains of the current API interface. ``No universal
@@ -322,14 +350,15 @@ proposal-specific interval.}\label{tab:currentcoefficients}\\
 \toprule Quantity & Native/run restriction & Ownership and caveat\\\midrule
 \endhead
 \bottomrule\endfoot
-Polynomial constants & Finite real values; no universal $[-1,1]$ box & Agent supplies values and bounds for selected leaves. DE optimizes those leaves. Others remain fixed for that proposal. Imaginary parts, where allowed, are separate real coordinates.\\
+Polynomial constants & Finite real values; no universal $[-1,1]$ box & Agent supplies values and finite bounds for selected leaves. DE optimizes those leaves. Others remain fixed for that proposal. Imaginary parts, where allowed, are separate real coordinates. Registered bindings replace the linked leaves by shared parameters.\\
 Proton/neutron coefficients & Independent unless the chosen construction relates them & There is no compulsory common $r_{np}$. For a particular nonzero coefficient one may define $r_{np}=c^n/c^p$; this ratio is undefined at $c^p=0$ and is not a universal extra parameter.\\
 Reference scale $\Lambda_{\rm ref}$ & Positive, finite; default $0.25$ GeV for scalar/vector and $1$ GeV for fermion families & Specified in the card and fixed during its DE stage; not an approved DE coordinate. It is neither a mediator mass nor an EFT-validity scale. No common finite interval is currently imposed.\\
 Contact reference $C_{\rm ref}$ & Fermion families: $0<C_{\rm ref}\le1\,\GeV^{-2}$, default $10^{-8}\,\GeV^{-2}$. Scalar/vector: positive finite, default $10^{-6}\,\GeV^{-2}$ & Fixed numerical card normalization, not a DE coordinate. Scalar/vector schemas have no common finite upper bound. These reference values are not bounds on the finally profiled coupling.\\
 Scalar local grade $D$ & Integer $5\le D\le12$, default 8 & Native schema allowance, with $d_b+2(r+\ell)\le D$. The live configuration does not force all proposals to $D=8$. Higher allowed grade is not certified complete nuclear coverage.\\
 Fermion-local grade $D$ & Integer $6\le D\le8$, default 8 & $6+d_{\rm derivative}+2\deg h_b\le D$. The separate \texttt{fermion} polynomial/exchange family is degree-budgeted; it does not impose this same local $D\le8$ restriction.\\
 Vector local grade $D$ & Integer $5\le D\le8$, default 8 & Each block and dressing must obey its native grade. Generic dimension-36 spin representation does not imply that all directions are scorable.\\
-Block budgets & Scalar/vector: at most 128 terms; \texttt{fermion}: 64; \texttt{fermion\_local}: 714 & Representation-size ceilings, not independent parameter or theory counts. No universal $K\le3$ restriction. At most 32 numeric leaves are DE coordinates per proposal.\\
+Block budgets & Scalar/vector: at most 128 terms; \texttt{fermion}: 64; \texttt{fermion\_local}: 714 & Representation-size ceilings, not independent parameter or theory counts. No universal $K\le3$ restriction. At most 32 continuous DE coordinates per proposal, including registered family parameters.\\
+Registered family parameters & 1--8 dimensionless parameters; each seed and bound has absolute value $\le10^6$ & Finite registered intervals; linear or positive log coordinates. Relations bind 2--32 existing coefficients or dimensionless vertices through degree-$\le4$ parameter polynomials. These are representation limits, not universal physical coupling bounds.\\
 Exchange multiplicity & At most 8; none in \texttt{fermion\_local} & Agent selects registered exchange kinds and channel labels. More general poles/loops remain unsupported even if formally consistent.\\
 Mediator and loop-state masses & Positive finite values in GeV; no universal finite mass window & Agent supplies them, and may give finite DE intervals. $m_a\in[1,10^5]$ GeV is an incoming-DM search bound, not a mediator-mass bound. Physical poles and applicability are checked separately.\\
 Vertex coefficients; loop cubic $\kappa$ & Finite native coefficients; $\kappa\ge0$ in GeV & Optimizable only through approved existing exchange fields. No universal vertex-coupling box or automatic $|g|<\sqrt{4\pi}$ rule. The full amplitude and registered loop checks supply joint restrictions.\\
@@ -478,7 +507,7 @@ fraction $1-b_K-b_L-b_M$ must remain nonnegative. The reference covariance
 assumption and unmeasured selection survival are limitations, not new
 experimental measurements. This section changes none of those assumptions.
 
-\subsection{Hard feasibility domain, finite search budget and provenance}
+\subsection{Hard feasibility domain}
 The current gate tests separate proton and neutron charge sectors. For an
 elastic candidate it uses the supplied elastic amplitude. For a transition
 it evaluates both directions and constructs the coupled Born matrix,
@@ -502,49 +531,335 @@ Numerical nonconvergence remains unresolved; omitted channels remain
 unsupported. This is not an all-energy, all-channel or all-order unitarity
 certificate, and it does not certify collider extrapolation.
 
-At most 32 continuous coordinates enter any one DE problem. The live
-configuration uses eight population members and four generations: at most
-40 objective evaluations per proposal, including initialization, with
-possible early termination; a proposal with no free coordinates is evaluated
-once. The declared initial card occupies one population slot, with the
-others sampled in the declared linear/logarithmic coordinates. There is no
-final polish. Structural choices, reference scales, population assumptions,
-halo and nuisance inputs are not changed inside DE. The LangGraph workflow
-returns failures and two-dimensional fit diagnostics to proposal memory.
-It is bounded adaptive proposal search, not neural-network weight training.
-Each nuisance-profile start is limited to 5000 likelihood evaluations, with
-at most three budgeted starts and a required KKT residual at most
-$5\times10^{-5}$; unresolved fits do not receive physical scores.
+\subsection{Agent--DE parameter selection and the 500-point budget}
+\label{sec:currentde}
+The agent selects a structured amplitude proposal, not a numerical fit at
+every trial. It declares the spin/species/branch, active native tensors,
+coefficient expressions, normalization and population assumptions, and the
+finite box and seed of each approved free coordinate. Within that proposal
+DE maximizes the feasible reward over at most 32 continuous coordinates.
+Neither the function topology nor the number of free coordinates changes
+during that DE fit. Reference scales, halo and population assumptions stay
+fixed; likelihood nuisance parameters are profiled separately.
 
-The configured provider is OpenAI Responses with model
-\texttt{gpt-6.1-sol}. The budget is at most 500 real proposal calls,
-one candidate per round, shared across all three spins, and at most 20000 DE/physics reservations.
-These are ceilings, not completed counts or a completeness guarantee.
-The raw fit comparison and the current search reward are
+The actual SciPy configuration uses 25 population vectors and at most 19
+evolution generations, hence
+\begin{equation}
+ N_{\rm DE}^{\max}=25(1+19)=500
+ \label{eq:currentDEbudget}
+\end{equation}
+objective evaluations per continuously optimized proposal, including
+initialization. The population is explicitly supplied: it is 25 vectors,
+\emph{not} 25 times the number of parameters. One vector is the declared
+seed; the other 24 are uniform in the transformed coordinates of
+Eqs.~\eqref{eq:splittingendo}, \eqref{eq:splittingexo} and
+\eqref{eq:currentbox}. The deterministic seed combines the run seed
+20261018, round number and candidate identity. A fixed-point candidate
+needs one evaluation. Early termination or a hard budget can reduce work.
+
+The pinned implementation uses the \texttt{best1bin} strategy, mutation
+dithering in $[0.5,1)$, crossover probability 0.7, zero relative/absolute
+population-convergence tolerances, and no final polish. For transformed
+vectors $\boldsymbol z$, the mutation has the schematic form
+\begin{equation}
+ \boldsymbol v_i=\boldsymbol z_{\rm best}
+       +\zeta_g(\boldsymbol z_{r_1}-\boldsymbol z_{r_2}),
+ \qquad \zeta_g\sim U[0.5,1),
+\end{equation}
+followed by bounded binomial crossover and selection using the deterministic
+objective. Invalid points receive an optimizer sentinel, never a physical
+likelihood value. A solver convergence flag is not sufficient when all
+points are invalid; the stored result separately records whether any point
+was actually scored. A 500-point allowance is a resource choice, not a
+convergence or global-optimum certificate, especially in a large coefficient
+space. If a dimensionless overall contact factor is redundant with the
+profiled $\alpha$, freeing both creates a flat direction rather than new
+physics; such coordinate redundancy should be removed in subsequent proposals.
+
+\paragraph{Eight-worker execution.}
+One candidate is processed at a time. Up to eight CPU workers evaluate
+different parameter points through the \emph{whole} pipeline: native
+amplitude, population, matching and finite-domain unitarity, nuclear and
+detector response, then the constrained likelihood profile. Updates are
+\texttt{deferred}: all trials in a generation use the previous completed
+generation before selection advances. Serial-deferred execution is the
+appropriate reproducibility reference; the historical immediate-update DE
+has a different trajectory. There are not eight independent agents, and
+two workers are not permanently reserved for exploration. The last batch
+of a 25-member generation can leave workers idle.
+
+The coordinator alone calls the provider, reserves work, commits feedback
+and writes checkpoints. Workers use read-only, hash-checked response arrays
+and one numerical-library thread each. The 3600-second worker deadline
+includes startup, queuing and ledger waits; timeout is an infrastructure
+failure, not a physical exclusion. Interrupted work with an unknown outcome
+is not silently retried or counted twice.
+
+\paragraph{How feedback changes the next parameter choice.}
+The next proposal receives physical and transformed coordinates, declared
+and mass-dependent effective intervals, seeds and best values, the best
+valid reward/$q$ by generation, termination reason, and proximity within
+1\% of a coordinate boundary. Proposal-box boundaries are distinguished
+from the global mass domain, the exact-zero branch and the halo threshold.
+Within the assigned structural policy, the agent may restart, recenter or
+widen an allowed box, refine a promising region, or free another approved
+coefficient. Registered family bounds remain immutable. These actions are
+new budgeted proposals; they are not an unlimited repair loop or permission
+to relax a physical gate.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.36\textwidth}>{\raggedright\arraybackslash}p{.23\textwidth}>{\raggedright\arraybackslash}p{.34\textwidth}@{}}
+\caption{Resource ceilings of the current configuration. Nested counts
+must not be added as independent theories or fits.}\label{tab:currentbudget}\\
+\toprule Quantity & Maximum & Meaning\\\midrule
+\endfirsthead
+\toprule Quantity & Maximum & Meaning\\\midrule
+\endhead
+\bottomrule\endfoot
+Proposal rounds / real API calls & $500/500$ & One ordinary candidate per response, shared across spins; rejected responses still consume work.\\
+DE vectors / generations & $25/19$ & At most 500 objective calls per continuous candidate.\\
+DE / physical-work reservations & $250000/250000$ & Separately journaled. Cached repeated physics is not a new structure.\\
+Profile starts & $750003$ & Includes the null fit and bounded retries; not a promise of this many completed fits.\\
+Objective calls per profile start & $5000$ & At most three budgeted starts per profile, with required KKT residual $\le5\times10^{-5}$.\\
+Total reserved profile-objective calls & $3\,750\,015\,000$ & Conservative nested ceiling, not expected cost or an independent search budget.\\
+Family validation reservations & $24$ & Separate from ordinary DE, physics/profile and provider counters.\\
+Provider / output / context & \texttt{gpt-6.1-sol}; 8192 output tokens; 300000 context bytes & OpenAI Responses, medium reasoning, default service tier, 300-second request timeout. Context bytes are not input tokens.\\
+Compute allocation & 8 CPUs, 32 GiB & Shared population workers; proposal generation and checkpoint coordination remain sequential.\\
+\end{longtable}
+
+\subsection{Mandatory exploration and score-guided refinement}
+\label{sec:currentexploration}
+The policy \texttt{quarter\_exploration} assigns rounds $1,5,9,\ldots$
+to exploration. A rejected exploration proposal leaves a debt, so later
+slots also explore until admission-based accounting recovers the quota.
+Without a scored parent the policy explores. Thus at least one quarter of
+proposal slots are assigned exploration, and the separate admitted-proposal
+accounting must also meet the quota. This is neither a 25\% CPU-time
+guarantee nor 125 guaranteed successful new theories in 500 calls.
+
+Novelty is measured relative to this campaign's complete saved history:
+\begin{enumerate}
+\item A new declared native structure changes the spin/species/branch,
+polynomial support or registered exchange/vertex support. Renaming,
+reordering, coefficient jitter and algebraically zero additions do not
+qualify. Free leaves remain formal variables even if their seed is zero.
+\item A known structure may enter a previously unevaluated mass/splitting
+cell. Cells have width 0.5 in $\log_{10}(m_a/\GeV)$ and width 1 in
+$\operatorname{arsinh}(|\delta|/\keV)$, with the two splitting signs and
+exact elastic branch separated. The seed and declared mass/splitting box
+must stay inside that new cell. All cells actually evaluated are recorded,
+including unscorable points. The full proposed box is not marked visited
+without evaluation. These are bookkeeping cells, not detector bins.
+\item The first actual evaluated use of a newly registered correlated
+family can count separately as \texttt{new\_registered\_family}.
+Registration or a free-text suggestion alone does not satisfy the quota.
+\end{enumerate}
+Coefficient-only changes do not establish new parameter-cell coverage.
+Declared structural signatures are not a quotient by all on-shell,
+crossing or basis-change identities: distinct signatures need not be
+physically inequivalent theories. No per-spin or per-branch quota is imposed.
+
+For exploitation, take the highest-reward scored member of each declared
+structural group, retain the best eight groups, and sample a parent with
+weight $1/r$ for rank $r=1,\ldots,8$ (or fewer available groups). This
+uses ranks, not a probabilistic interpretation of $q$. The proposal must
+retain its selected parent's support, normalization mode and registered
+family, while refining permitted parameters and boxes. A new structural
+mutation belongs in an exploration slot. Global escape is possible but
+not guaranteed by either DE or this allocation policy.
+
+\subsection{Optional, validated proposals for correlated \texorpdfstring{$F$}{F} families}
+\label{sec:currentfamilies}
+After each twenty completed proposal rounds, the next ordinary response
+may include one family suggestion or explicitly decline. Within 500 calls
+the opportunities are rounds $21,41,\ldots,481$: 24 opportunities, with no
+extra API request after round 500. Rejected proposals are completed proposal
+rounds too; DE points are not rounds. The suggestion must explain its
+motivation using identified feedback rounds, including at least one from
+the latest twenty-round window. This citation requirement records its
+provenance, not the correctness of the agent's interpretation.
+
+For an executable correlated contact family, the relevant specialization
+of Eq.~\eqref{eq:Funified} is
+\begin{align}
+ F_a^{N,(j)}(s,t;\boldsymbol\theta)
+ &=C\sum_b R_{ab}^{(j)}(s,t)
+       \sum_{r,\ell}B^N_{b,r\ell}(\boldsymbol\theta)x^r y_j^\ell
+       +F_{a,\rm pole}^{N,(j)}+F_{a,\rm loop}^{N,(j)},\nonumber\\
+ B_k(\boldsymbol\theta)
+ &=\sum_{|\boldsymbol\nu|\le4}b_{k,\boldsymbol\nu}
+                       \prod_{i=1}^{n_f}\theta_i^{\nu_i},\qquad
+ n_f\le8.
+ \label{eq:currentcorrelatedF}
+\end{align}
+Here $k$ labels a bound native real or imaginary coefficient leaf; when a
+binding is inside a longer native expression, it replaces that leaf and
+the surrounding expression is then evaluated. Unbound leaves remain fixed
+or have their ordinary declared DE coordinates. The $b_{k,\boldsymbol\nu}$
+are fixed by the proposed family; the dimensionless $\theta_i$ are its
+bounded parameters. The native template supplies all dimensional factors,
+species relations, invariant definitions and truncations. The same binding
+mechanism can constrain already registered dimensionless three-point
+couplings without replacing their factorized propagators or cuts.
+
+The concrete limits are 1--8 parameters, 2--32 bound leaves, polynomial
+degree at most four and at most 64 syntax nodes per binding. Each parameter
+seed and bound is finite with magnitude at most $10^6$; positive-log
+coordinates require a positive lower bound. At least one effective shared
+parameter must affect multiple leaves after exact algebraic cancellation.
+All active coordinates, including inherited mass/splitting or exchange
+coordinates, still obey the total limit of 32. A family is immutable after
+registration; DE cannot release a bound leaf independently or escape its
+registered interval. The degree-four limit is in \emph{parameters}; the
+native kinematic degree/grade restrictions remain independent.
+
+For example, for a compatible native direction choose dimensionless
+dressings
+\begin{equation}
+ h^p(x)=1+a x,\qquad h^n(x)=r+r a x=rh^p(x).
+ \label{eq:familyexample}
+\end{equation}
+The three bound leaves are $a$, $r$ and $ra$; two free parameters preserve
+the n/p relation at every DE point. The corresponding contribution is
+$\Delta F_a^N=CR_{ab}h^N$, so it need not occupy only one generic spin
+direction. Another allowed construction is
+$h^p=g(x-x_0)$, $h^n=rg(x-x_0)$, with a shared movable zero. Its overall
+$g$ can be redundant with profiled normalization. Neither example is a
+required search menu or a new fit reported here.
+
+\paragraph{What is new, and what is still unsupported.}
+This mechanism learns reusable correlations among available constructions;
+it does \emph{not} enlarge the native analytic primitive set. Those
+amplitudes were expressible before registration, but independent leaf
+optimization would not preserve the proposed relations. New denominators,
+logarithms, arbitrary special functions or undeclared loops can be suggested
+with explicit missing support; they remain \texttt{pending\_support} and
+receive no physical score. They are not silently approximated by a
+polynomial. The mathematical formula in the response is explanatory;
+validated data-only construction fields are authoritative, and no
+provider-generated code is executed.
+
+\paragraph{Admission and subsequent use.}
+Registration checks the native schema, species, grade, analytic class,
+dimensions by construction, effective correlations and duplicate signature.
+An exact-rational coefficient compiler is compared with a separate 80-digit
+recursive interpreter. Three parameter probes and nine CM points for each
+of p/n give 54 full spin-matrix comparisons, with preset tolerance
+$2\times10^{-11}$; the two routes share native spin routines. The seed
+then undergoes the existing matching, population and hard unitarity audit.
+This is finite compiler/seed validation, not independent nuclear validation
+or a proof that every point in the registered box is physical. Each later
+DE point still passes the ordinary gates and constrained normalization.
+
+A registration becomes available only after its round is committed, for
+use in a later context. First evaluated use belongs in an exploration
+slot. In the absence of an earlier debt-driven exploration slot, a family
+registered at round 21 can first be used at round 25. Proposed, invalid,
+pending, registered, evaluated and scored counts remain separate. A failed
+optional suggestion does not invalidate an otherwise valid ordinary
+candidate. Registration alone earns no fit score or novelty reward.
+
+\subsection{Physical reward, bin feedback and failure memory}
+\label{sec:currentreward}
+For feasible scored points define
 \begin{align}
  q&=2(\mathrm{NLL}_0-\mathrm{NLL}_1),\nonumber\\
  r&=q-0.05\left(n_{\rm blocks}+\tfrac12 n_{\rm polynomial\ slots}
-                 +4n_{\rm exchanges}+n_{\rm DE\ coordinates}\right).
+                 +4n_{\rm exchanges}+n_{\rm charge}\right),\nonumber\\
+ n_{\rm charge}&=n_{\rm DE}+\max(0,n_{\rm affected\ leaves}-n_{\rm active\ family}).
  \label{eq:unifiedreward}
 \end{align}
-The current implementation retains signed $q$, including numerical offsets
-near zero; fixed-particle alternatives need not improve on the null. The
-reward penalty depends on coordinates and representation, not an invariant
-number of physical parameters. It is neither AIC/BIC nor a significance.
-Invalid, unsupported or unresolved candidates have null physical reward;
-an optimizer sentinel is not experimental evidence. Bounds, topology and
-all normalization assumptions must accompany a reported best fit.
+For ordinary proposals the last two counts vanish and $n_{\rm charge}=n_{\rm DE}$.
+For a registered family, $n_{\rm affected\ leaves}$ counts bindings affected
+by the optimized family parameters. This prevents packaging many released
+coefficients into a single macro to evade the complexity charge. Actual
+independent fitted-coordinate counts are still recorded separately.
+The weight 0.05 and this coordinate-dependent cost are a declared search
+preference, not AIC/BIC, Bayesian evidence or a physical penalty. No novelty
+bonus is added. Signed $q$ is retained, including numerical offsets near
+zero; a fixed-particle alternative need not improve on the null.
 
-This audit was checked against \texttt{unified\_schema.py},
-\texttt{unified\_evaluator.py}, the four native amplitude schemas,
-\texttt{incoming\_population.py}, \texttt{unitarity\_gate.py} and the
-instantiated \texttt{FrozenExperiment} likelihood. The authoritative run
-configuration is \texttt{configs/}\allowbreak
-\texttt{unified\_live500\_sol61\_20261018.json}. Frozen dataset and
-background hash prefixes are respectively \texttt{7a59d16e50a6} and
-\texttt{bd75c5955c60}; complete hashes and each proposal's numeric bounds
-are retained in the run ledger. This is a documentation audit of existing
-settings, with no new fit, data revision or reassignment of historical scores.
+The stored diagnostic reconstructs the joint fit from included Poisson bins
+and the unchanged auxiliary constraints. At the jointly profiled points,
+\begin{align}
+ \ell_i&=\mu_i-n_i\log\mu_i+\log(n_i!),\nonumber\\
+ \Delta q_i&=2(\ell_{0i}-\ell_{1i}),\qquad
+ q=\sum_{i\in\mathrm{included}}\Delta q_i+
+       2(\ell_{0,\rm aux}-\ell_{1,\rm aux}),\nonumber\\
+ d_i&=\operatorname{sgn}(n_i-\mu_i)
+       \sqrt{2[\mu_i-n_i+n_i\log(n_i/\mu_i)]}.
+ \label{eq:currentbinfeedback}
+\end{align}
+Zero-count terms use their continuous limits. A positive observation with
+$\mu_i=0$ is unresolved, not repaired by flooring the expectation.
+Excluded bins retain predictions but no likelihood contribution.
+These are jointly profiled diagnostics; $d_i$ is not a calibrated Gaussian
+significance, and $\Delta q_i$ includes background re-profiling rather than
+only the new signal component.
+
+The provider receives the full included/excluded bin view for the best
+scored candidate in the most recent round with a scored result, not a
+complete map for every historical candidate. It includes science, prompt,
+delayed and control samples, 2D bin edges, residuals, per-bin likelihood
+contributions, total/auxiliary consistency, and selected largest gains and
+losses. The transmitted view uses six significant digits; immutable full
+precision remains in the artifacts. Ranked-parent and failure memory are
+supplied separately. Detailed optimization history can be compacted with
+explicit omission metadata; the saved history is retained.
+
+Physical rejection, unsupported physics, unavailable incoming population,
+numerical uncertainty, malformed proposals and provider/worker failures
+have distinct statuses. Invalid or unresolved points have null physical
+reward, even if DE uses a large internal sentinel to avoid them. Physical
+failures include their witness channel/energy or constraint where available.
+Three consecutive malformed proposals can stop the run; failed physical
+points do not by themselves demand a new API call. Checkpoints reuse
+completed work but do not silently repeat unknown provider or worker work.
+All returned scores remain conditional on this analysis, with no calibrated
+global $p$-value for the new adaptive policy.
+
+\subsection{Validation evidence and reproducibility of these settings}
+\label{sec:currentevidence}
+These settings were checked against the saved configuration,
+\path{src/dm_discovery/unified_schema.py},
+\path{src/dm_discovery/unified_agent.py},
+\path{src/dm_discovery/unified_evaluator.py},
+\path{src/dm_discovery/exploration_policy.py},
+\path{src/dm_discovery/f_family_schema.py},
+\path{src/dm_discovery/f_family_reflection.py}, and the native amplitude,
+population, unitarity and frozen likelihood implementations. The code
+source fingerprint for the documented final local validation starts
+\texttt{5bae3ee492a9}; the evaluator is \texttt{0.21.3}. Local evidence
+is retained under \path{logs/f_family_reflection_20261019/}.
+
+That record contains 1293 passed tests, zero failures and zero skips, and
+69 passed focused integration tests. A separate 65-round scripted replay
+has 17 exploration and 48 exploitation rounds, one registered correlated
+family used in seven instances, one unsupported primitive left pending and
+one explicit decline. Serial-deferred, eight-worker and resumed executions
+agree on committed memory and counters. The replay uses a mathematical
+objective plus native registration checks: its seven scored instances are
+not LZ fits. It makes zero real API calls and introduces zero new analytic
+primitives. These checks validate orchestration, not live scientific
+reasoning or an improved experimental optimum.
+
+Three native seed examples also passed the independent coefficient
+interpreter comparison and their existing matching/unitarity gates; these
+do not certify all spins' entire spaces. A separate earlier fixed-physical-
+point execution benchmark under
+\path{logs/de_parallel8_20261019/physical_final/} agreed exactly for 18
+returned scientific results. Its measured cold/warm eight-point speedup
+was 3.25/5.15 on the local machine; this is neither an independent physics
+benchmark nor a promised whole-campaign cluster speedup.
+
+Frozen dataset and background hash prefixes are \texttt{7a59d16e50a6} and
+\texttt{bd75c5955c60}. Full hashes, the event/response/nuclear manifests,
+each proposal's bounds, and separate API, DE, physics, profile and family
+validation accounting are retained. The cluster deployment has its own
+timestamped records under
+\path{logs/f_family_cluster_deployment_20261019/}; submission or a passed
+local replay is not evidence that 500 real proposals completed. No new
+live-search ranking is included in this revision. The historical tables
+below keep their original inputs, search domains and scores.
 
 \FloatBarrier
 \section{Amplitude representation and dynamical grammar}\label{sec:space}
@@ -821,6 +1136,13 @@ Eq.~\eqref{eq:Funified} has $[F_a]=-2$ and $[\M]=0$. The same dimensional
 check is imposed on the pole and loop terms. $C$ and the common scale of
 all contact coefficients are redundant coordinates; the formula does not
 count both as independent physical parameters.
+In the current optional family mechanism, selected coefficients in
+Eq.~\eqref{eq:Funified} are replaced by the explicitly correlated
+parameter functions of Eq.~\eqref{eq:currentcorrelatedF}. The native
+tensor conversion and dimensional factors are unchanged. Thus ordinary
+coefficient proposals and registered-family proposals are two parameterizations
+of the same implemented amplitude language, with different declared
+correlations and search budgets.
 
 For a direct chart block $\mathcal C_b=\A_b$, the conversion column is
 $R_{ab}=\delta_{ab}$ and the associated $F_b$ is simply its polynomial
@@ -1367,7 +1689,7 @@ $1/2$, as a necessary condition on a compatible coupled-channel Born matrix.
 Omitted diagonal and inelastic channels remain uncertified.
 
 The following grid describes the historical fermionic audit; the unified
-0.21.1 hard gate uses Eq.~\eqref{eq:currentunitaritygrid} instead.
+0.21.3 hard gate uses Eq.~\eqref{eq:currentunitaritygrid} instead.
 For that historical full-matrix audit, elastic checks use center-of-mass momenta $0.02,0.15,0.4\,\GeV$.
 For transitions the test energies are
 $\sqrt{s}=\max(m_a,m_b)+m_N+(0.001,0.01,0.1)\,\GeV$.
@@ -1695,7 +2017,7 @@ uses Eq.~\eqref{eq:Lik} only.
 This is the historical implementation and executed-policy statement for
 evaluator 0.17.0. Its affine coefficient boxes, mass limits, deferred checks
 and absence of real provider calls apply only to this campaign. The current
-0.21.1 API contract is given in Sec.~\ref{sec:parametercontract}; the results
+0.21.3 API contract is given in Sec.~\ref{sec:parametercontract}; the results
 below have not been recomputed under that contract. Sections~\ref{sec:currentpolicy} and
 \ref{sec:currentresults} retain the October 16 two-spin study, including
 its separate GCN/JJ55 diagnostics. The present comparison holds the
@@ -1951,7 +2273,7 @@ Full cards, fitted normalizations and audits are recorded in
 The counterpart is also printed explicitly in Appendix~\ref{app:threecards}.
 
 \clearpage
-\section{Current three-spin results, validation, and provenance}
+\section{Historical three-spin results, validation, and provenance (October 17)}
 \label{sec:threeresults}
 The nine retained baselines were reevaluated with 0.17.0 before the new
 rounds. All scores below use the same conditional LZ likelihood and frozen

@@ -1,0 +1,37 @@
+{
+  "round": 10,
+  "memory_hash": "f928434f680f616287b37e70e03b57e7b941e92e6aee33ec781bdd03131843ff",
+  "strategy": "Three-coordinate follow-up using only the current fitted parent; explicitly exercise subset-independent reward accounting, without turning fixed coefficients into free complexity reductions.",
+  "candidates": [
+    {
+      "id": "fresh_r10",
+      "family": "scalar",
+      "amplitude_json": "{\"name\": \"fresh_r01_scalar_S_P\", \"species\": \"complex_elastic\", \"mass_GeV\": 84467.65001081843, \"delta_keV\": 0.0, \"reference_GeV\": 0.1, \"coefficient_GeV_minus2\": 1e-06, \"max_dimension\": 8, \"terms\": [{\"direction\": \"S\", \"proton\": {\"op\": \"constant\", \"value\": 1.0, \"power\": null, \"args\": []}, \"neutron\": {\"op\": \"add\", \"value\": null, \"power\": null, \"args\": [{\"op\": \"constant\", \"value\": -0.49763278760541096, \"power\": null, \"args\": []}, {\"op\": \"multiply\", \"value\": null, \"power\": null, \"args\": [{\"op\": \"constant\", \"value\": -0.010158062518407653, \"power\": null, \"args\": []}, {\"op\": \"x\", \"value\": null, \"power\": null, \"args\": []}]}]}, \"proton_imag\": {\"op\": \"constant\", \"value\": 0.0, \"power\": null, \"args\": []}, \"neutron_imag\": {\"op\": \"constant\", \"value\": 0.0, \"power\": null, \"args\": []}}, {\"direction\": \"P\", \"proton\": {\"op\": \"constant\", \"value\": -3308.636614901314, \"power\": null, \"args\": []}, \"neutron\": {\"op\": \"constant\", \"value\": 3644.504186758625, \"power\": null, \"args\": []}, \"proton_imag\": {\"op\": \"constant\", \"value\": 0.0, \"power\": null, \"args\": []}, \"neutron_imag\": {\"op\": \"constant\", \"value\": 0.0, \"power\": null, \"args\": []}}], \"exchanges\": [], \"halo\": {\"scenario\": \"SHM\", \"rho_GeV_cm3\": 0.3, \"v0_kms\": 220.0, \"vesc_kms\": 544.0, \"vlab_kms\": 232.0}, \"population\": {\"mode\": \"conditional\", \"incoming_mass_fraction\": 1.0, \"total_mass_fraction\": 1.0, \"initial_excited_number_fraction\": 0.5, \"age_seconds\": 0.0, \"lifetime_seconds\": null, \"decay_model\": \"specified_lifetime\"}}",
+      "rationale": "The assigned scalar elastic champion has plateaued. Temporarily hold its current P ratio fixed and spend the 50-point budget on mass and the two S coefficients, reopening their wider range. Fixed nonzero coefficients must retain the same structural complexity charge.",
+      "coordinates": [
+        {
+          "path": "mass_GeV",
+          "lower": 50.0,
+          "upper": 100000.0,
+          "scale": "log10"
+        },
+        {
+          "path": "terms.0.neutron.args.0.value",
+          "lower": -1.0,
+          "upper": 1.0,
+          "scale": "linear"
+        },
+        {
+          "path": "terms.0.neutron.args.1.args.0.value",
+          "lower": -1.0,
+          "upper": 1.0,
+          "scale": "linear"
+        }
+      ],
+      "normalization": "profiled_amplitude",
+      "family_runtime_json": null
+    }
+  ],
+  "family_candidates": [],
+  "reflection_json": null
+}

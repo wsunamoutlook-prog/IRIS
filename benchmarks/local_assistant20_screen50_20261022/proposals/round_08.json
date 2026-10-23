@@ -1,0 +1,49 @@
+{
+  "round": 8,
+  "memory_hash": "8b88420098941ba8bd5061f1900a1ac3b035f9a691789beb98ac753468d3ebdf",
+  "strategy": "One last budgeted local elastic refinement before the scheduled vector exploration; retain the persistent engine and full per-bin feedback.",
+  "candidates": [
+    {
+      "id": "fresh_r08",
+      "family": "scalar",
+      "amplitude_json": "{\"name\": \"fresh_r01_scalar_S_P\", \"species\": \"complex_elastic\", \"mass_GeV\": 84467.65001081843, \"delta_keV\": 0.0, \"reference_GeV\": 0.1, \"coefficient_GeV_minus2\": 1e-06, \"max_dimension\": 8, \"terms\": [{\"direction\": \"S\", \"proton\": {\"op\": \"constant\", \"value\": 1.0, \"power\": null, \"args\": []}, \"neutron\": {\"op\": \"add\", \"value\": null, \"power\": null, \"args\": [{\"op\": \"constant\", \"value\": -0.49763278760541096, \"power\": null, \"args\": []}, {\"op\": \"multiply\", \"value\": null, \"power\": null, \"args\": [{\"op\": \"constant\", \"value\": -0.010158062518407653, \"power\": null, \"args\": []}, {\"op\": \"x\", \"value\": null, \"power\": null, \"args\": []}]}]}, \"proton_imag\": {\"op\": \"constant\", \"value\": 0.0, \"power\": null, \"args\": []}, \"neutron_imag\": {\"op\": \"constant\", \"value\": 0.0, \"power\": null, \"args\": []}}, {\"direction\": \"P\", \"proton\": {\"op\": \"constant\", \"value\": -3308.636614901314, \"power\": null, \"args\": []}, \"neutron\": {\"op\": \"constant\", \"value\": 3644.504186758625, \"power\": null, \"args\": []}, \"proton_imag\": {\"op\": \"constant\", \"value\": 0.0, \"power\": null, \"args\": []}, \"neutron_imag\": {\"op\": \"constant\", \"value\": 0.0, \"power\": null, \"args\": []}}], \"exchanges\": [], \"halo\": {\"scenario\": \"SHM\", \"rho_GeV_cm3\": 0.3, \"v0_kms\": 220.0, \"vesc_kms\": 544.0, \"vlab_kms\": 232.0}, \"population\": {\"mode\": \"conditional\", \"incoming_mass_fraction\": 1.0, \"total_mass_fraction\": 1.0, \"initial_excited_number_fraction\": 0.5, \"age_seconds\": 0.0, \"lifetime_seconds\": null, \"decay_model\": \"specified_lifetime\"}}",
+      "rationale": "The selected scalar parent has opposite-sign P proton/neutron weights and a small S momentum slope. Concentrate one follow-up on that sign sector, keeping its full fitted seed and a broad log-mass interval. This is an explicit local box and not a claim that other signs are excluded.",
+      "coordinates": [
+        {
+          "path": "mass_GeV",
+          "lower": 300.0,
+          "upper": 100000.0,
+          "scale": "log10"
+        },
+        {
+          "path": "terms.0.neutron.args.0.value",
+          "lower": -0.8,
+          "upper": -0.4,
+          "scale": "linear"
+        },
+        {
+          "path": "terms.0.neutron.args.1.args.0.value",
+          "lower": -0.1,
+          "upper": 0.1,
+          "scale": "linear"
+        },
+        {
+          "path": "terms.1.proton.value",
+          "lower": -4000.0,
+          "upper": 0.0,
+          "scale": "linear"
+        },
+        {
+          "path": "terms.1.neutron.value",
+          "lower": 0.0,
+          "upper": 4000.0,
+          "scale": "linear"
+        }
+      ],
+      "normalization": "profiled_amplitude",
+      "family_runtime_json": null
+    }
+  ],
+  "family_candidates": [],
+  "reflection_json": null
+}

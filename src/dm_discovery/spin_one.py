@@ -24,7 +24,7 @@ from .f_grammar import Expression, ONE
 from .physics import MN_GEV
 from .amplitude_numerics import coherent_sum
 
-VERSION = 'massive-vector-1.3.0'
+VERSION = 'massive-vector-1.4.0'
 ZERO = Expression(op='constant', value=0.)
 
 
@@ -146,8 +146,11 @@ class VectorTerm(ScalarTerm):
     direction: Literal['S','P','V','A']='S'
     tensor: Literal['I','R','Q','JA','JV','TA','TV']='I'
     contact: VectorContact | None=None
+    chart_direction: int | None=Field(default=None,ge=0,le=35,strict=True)
     @model_validator(mode='after')
     def regular_contract(self):
+        if self.chart_direction is not None and (self.contact is not None or self.tensor!='I' or self.direction!='S'):
+            raise ValueError('Indexed Hermitian chart and regular tensors are alternative coordinates')
         if self.tensor in ('JA','JV','TA','TV') and self.direction!='S':
             raise ValueError('Contracted vector currents already specify the nucleon bilinear')
         if self.contact is not None and (self.tensor!='I' or self.direction!='S'):
@@ -155,6 +158,9 @@ class VectorTerm(ScalarTerm):
         return self
     @property
     def operator_dimension(self):
+        if self.chart_direction is not None:
+            from .vector_chart import dimension
+            return dimension(self.chart_direction)
         if self.contact:return self.contact.operator_dimension
         if self.tensor in ('JA','JV','TA','TV'):return 6
         return (5 if self.direction in ('S','P') else 6)+(0 if self.tensor=='I' else 2)
@@ -185,7 +191,7 @@ class VectorSpace(Strict):
     delta_keV: float=Field(ge=DELTA_MIN_KEV,le=DELTA_MAX_KEV,default=0.)
     reference_GeV: float=Field(gt=0,default=.25)
     coefficient_GeV_minus2: float=Field(gt=0,default=1e-6)
-    max_dimension: int=Field(ge=5,le=8,default=8,strict=True)
+    max_dimension: int=Field(ge=5,le=12,default=8,strict=True)
     terms: tuple[VectorTerm,...]=Field(default=(),max_length=128)
     exchanges: tuple[VectorExchange,...]=Field(default=(),max_length=8)
     halo: Halo=Field(default_factory=Halo)
@@ -196,6 +202,8 @@ class VectorSpace(Strict):
         if not self.terms and not self.exchanges:raise ValueError('Empty vector amplitude')
         if self.species.endswith('_elastic') and self.delta_keV:raise ValueError('Diagonal vector requires delta=0')
         for term in self.terms:
+            if term.chart_direction is not None and self.species.startswith('real'):
+                raise ValueError('Indexed vector chart has no registered real-species crossing projector')
             for n in ('proton','neutron'):
                 for imag in ('','_imag'):
                     poly=getattr(term,n+imag).polynomial()
@@ -219,7 +227,10 @@ class VectorSpace(Strict):
         y=np.dot(METRIC*(p1+p3),p2+p4)/self.reference_GeV**2
         d=vector_factors(point,self.reference_GeV);nc=scalar_chart(point);pieces=[]
         for t in self.terms:
-            if t.tensor in ('JA','JV','TA','TV'):
+            if t.chart_direction is not None:
+                from .vector_chart import matrix as chart_matrix
+                tensor=chart_matrix(point,self.reference_GeV,t.chart_direction)
+            elif t.tensor in ('JA','JV','TA','TV'):
                 ms=point.m_chi+getattr(point,'m_chi_out',point.m_chi)
                 eo=polarizations(p3,getattr(point,'m_chi_out',point.m_chi));ei=polarizations(p1,point.m_chi)
                 if t.tensor in ('JA','JV'):
@@ -249,12 +260,14 @@ class VectorSpace(Strict):
 
 
 def compile_space_vector(card,*,tree=False):
+    if any(t.chart_direction is not None for t in card.terms):
+        raise NotImplementedError('Indexed vector directions require the gated five-current matcher')
     if any(t.tensor in ('TA','TV') for t in card.terms):
         raise NotImplementedError('Tensor-current coefficients use compile_irreducible, not the legacy array')
     if any(t.contact for t in card.terms):raise NotImplementedError('General vector contraction needs independent NR/current matching; no surrogate score')
     groups=[]
     for tensor in 'IRQ':
-        terms=tuple(ScalarTerm(**t.model_dump(exclude={'tensor','contact'})) for t in card.terms if t.tensor==tensor)
+        terms=tuple(ScalarTerm(**t.model_dump(exclude={'tensor','contact','chart_direction'})) for t in card.terms if t.tensor==tensor)
         exchanges=tuple(ScalarExchange(**e.model_dump(exclude={'tensor'})) for e in card.exchanges if e.tensor==tensor)
         if terms or exchanges:
             c=ScalarSpace(name=card.name,species=card.species,mass_GeV=card.mass_GeV,delta_keV=card.delta_keV,
@@ -290,12 +303,13 @@ def compile_irreducible(card,*,tree=False):
     named=tuple(t for t in card.terms if t.tensor in ('TA','TV'))
     if any(getattr(t,N+i).uses_s for t in named for N in ('proton','neutron') for i in ('','_imag')):
         raise NotImplementedError('s-dependent tensor current requires intrinsic-velocity matching')
-    contacts=tuple(t for t in card.terms if t.contact)
+    contacts=tuple(t for t in card.terms if t.contact or t.chart_direction is not None)
     if any(getattr(t,N+i).uses_s for t in contacts for N in ('proton','neutron') for i in ('','_imag')):
         raise NotImplementedError('General s dressing needs higher intrinsic-velocity nuclear currents')
     from .vector_matching import match_contact,coefficients as contact_coefficients
-    reports=[match_contact(t.contact.model_dump_json(),card.mass_GeV,card.reference_GeV,card.delta_keV) for t in contacts]
-    legacy=card.model_copy(update={'terms':tuple(t for t in card.terms if t.tensor not in ('TA','TV') and not t.contact)})
+    import json
+    reports=[match_contact(t.contact.model_dump_json() if t.contact else json.dumps({'chart_direction':t.chart_direction}),card.mass_GeV,card.reference_GeV,card.delta_keV) for t in contacts]
+    legacy=card.model_copy(update={'terms':tuple(t for t in card.terms if t.tensor not in ('TA','TV') and not t.contact and t.chart_direction is None)})
     fn=compile_space_vector(legacy,tree=tree)
     def coefficients(t):
         t=np.atleast_1d(t);c=fn(t);x=-t/card.reference_GeV**2;h=MN_GEV/card.reference_GeV

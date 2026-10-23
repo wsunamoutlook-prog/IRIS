@@ -133,6 +133,7 @@ def context(memory,round_index,config):
             full_ref=f'family_reflections/round_{row["round"]}.json',
             validation_scope='Native composition/compiler + seed physics; every instance retains hard gates'))
     return dict(version=VERSION,due=due,completed_window=[round_index-20,round_index-1] if due else None,
+        physical_coverage_ref='physics_coverage in the proposal context; includes every spin/branch and bounded mechanism representatives',
         window_summary=dict(rounds=sorted({r['round'] for r in recent}),
             outcomes=dict(sum((Counter(r.get('outcome_counts',{})) for r in recent),Counter())),
             boundary_counts=dict(Counter(f.get('kind','unknown') for f in all_flags)),
@@ -145,6 +146,7 @@ def context(memory,round_index,config):
         reflection_schema=FamilyReflection.model_json_schema() if due else None,
         construction_schema=FamilyDefinition.model_json_schema() if due else None,
         instructions=[
+            'Before considering a new F family, review missing spins/branches, covariant coverage, repeated refinements and failed versus untested sectors. A plateau within PP is not evidence about SP, other spins, transitions or combinations. Reflect this in the ordinary proposal strategy even if you decline a new family. Assigned exploration coverage remains mandatory.',
             'At due rounds only, optionally put one FamilyReflection JSON string in reflection_json; null or decision=decline is legitimate. No extra provider call.',
             'Use the complete-window summary, memory, optimization boundaries, hard-gate failures and available 2D residual/bin contributions. These are in-sample hints. Explain why optimization or a different parameter box is insufficient before proposing a new family.',
             'Automatic registration supports new shared-parameter compositions of native F functions, not new mathematical primitives. template_json is an ordinary UnifiedCandidate JSON without family runtime; bindings tie dimensionless F coefficient leaves or registered three-point couplings through bounded parameter polynomials.',

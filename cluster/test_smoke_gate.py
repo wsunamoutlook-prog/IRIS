@@ -38,6 +38,27 @@ def test_latest_candidate_rejection_does_not_block_next_proposal():
     assert assess(*fixture(rejected=3))['status']=='passed'
 
 
+def test_all_numerical_candidates_can_continue_with_verified_failure_feedback():
+    args=fixture()
+    summary,contexts,memories,_,_=args
+    failure=dict(status='numerical_unresolved',failure=dict(code='profile_kkt_not_converged'),
+                 q=None,reward=None)
+    for row in summary['memory']:
+        row.update(best=None,failures=[deepcopy(failure)])
+    summary['scored_candidates']=0
+    for n in memories:
+        memories[n]['memory']=deepcopy(summary['memory'][:n])
+    for n in contexts:
+        contexts[n].update(memory=deepcopy(memories[n-1]['memory']),
+                           memory_hash=digest(memories[n-1]['memory']))
+        contexts[n].pop('fit_diagnostics',None)
+    result=assess(*args)
+    assert result['status']=='passed'
+    assert result['failure_feedback_verified'] and not result['scored_feedback_verified']
+    contexts[3]['memory']=[]
+    assert assess(*args)['status']=='blocked'
+
+
 def test_missing_rejection_feedback_blocks_even_with_correct_memory_hash():
     args=fixture(rejected=2)
     args[1][3]['memory']=[args[1][3]['memory'][0]]

@@ -8,7 +8,8 @@ from .incoming_population import population_audit
 from .spin_comparison import FrozenExperiment,SharedForward
 from .scalar_search import ScalarForward
 from .vector_search import VectorForward
-from .lz_ec_measured import LogTensor
+from .lz_ec_measured import LogTensor, MeasuredLikelihood
+from .profile_refinement import refined_profile
 from .f_grammar import candidate_audit
 from .f_matching import compile_nr,matching_audit
 from .fermion_space import compile_space
@@ -16,6 +17,18 @@ from .unified_schema import SPINS
 from .unitarity_gate import audit as unitarity_audit, enforce, GateFailure
 from .fit_feedback import build_feedback, grid_metadata, VERSION as FEEDBACK_VERSION
 from .splitting_domain import kinematic_screen, splitting_search_policy
+from .search_semantics import structural_cost, REWARD_VERSION
+
+
+PROFILE_POLICY='kkt-preserving-ftol-refinement-1'
+PROFILE_FTOLS=(1e-10,1e-12,1e-13)
+
+
+class ProfileUnresolved(ArithmeticError):
+    """Known numerical outcome; no likelihood score or physical exclusion."""
+    def __init__(self,attempts):
+        self.diagnostics=dict(policy=PROFILE_POLICY,kkt_tolerance=5e-5,attempts=attempts)
+        super().__init__('Profile did not converge after three budgeted precision refinements')
 
 
 def audits(family,card,policy=None):
@@ -50,21 +63,8 @@ def audits(family,card,policy=None):
     return matching,wave
 
 
-def complexity(item):
-    c=item.card();blocks=getattr(c,'terms',getattr(c,'blocks',()))
-    slots=sum(len(getattr(b,n).polynomial()) for b in blocks for n in ('proton','neutron','proton_imag','neutron_imag') if getattr(b,n,None) is not None)
-    # Explicit search prior; p/n coefficients and correlated blocks are not
-    # experimentally identifiable parameter counts. This is NOT AIC/BIC.
-    free_count=len(item.coordinates)
-    runtime=item.runtime()
-    if runtime is not None:
-        active={x.path.split('.',1)[1] for x in item.coordinates if x.path.startswith('family_parameters.')}
-        # A macro cannot hide many native coefficient leaves to buy a better
-        # complexity reward. This remains a declared coordinate prior, not AIC.
-        expanded=sum(bool(b.expression.active_names & active) for b in runtime.definition.bindings)
-        free_count+=max(0,expanded-len(active))
-    score=len(blocks)+.5*slots+4*len(getattr(c,'exchanges',()))+free_count
-    return dict(score=score,coordinate_dependent=True,definition='blocks + 0.5 polynomial slots + 4 exchange blocks + DE coordinates; not statistical evidence')
+def complexity(item,card=None):
+    return structural_cost(item,card)
 
 
 class UnifiedEvaluator:
@@ -82,6 +82,8 @@ class UnifiedEvaluator:
             background_hash=self.exp.background_hash,background_scenario=config.background,
             auxiliary_and_template_hash=digest(dict(manifests=self.exp.manifests,spec=self.exp.spec.model_dump(mode='json'),cfg=self.exp.cfg)),
             unitarity_policy=config.unitarity.model_dump(mode='json'),
+            profile_policy=PROFILE_POLICY,
+            reward_version=REWARD_VERSION,
             feedback_version=FEEDBACK_VERSION,
             splitting_search=splitting_search_policy(),
             inference_tier='approximate_recast',official_reproduction=False,global_pvalue=None,
@@ -92,15 +94,23 @@ class UnifiedEvaluator:
             for family,cls in (('fermion',SharedForward),('fermion_local',SharedForward),('vector',VectorForward)):
                 obj=object.__new__(cls);obj.__dict__.update(first.__dict__);self.forwards[family]=obj
     def profile(self,engine,fixed,warm,label):
-        for attempt in range(3):
-            key=dict(likelihood=engine.likelihood_hash,fixed=fixed,warm=warm,attempt=attempt,label=label)
-            r=self.ledger.perform('profile',key,lambda:engine.profile(fixed,warm=warm,
-                max_evaluations=self.config.max_profile_evaluations,tolerance=5e-5),units=self.config.max_profile_evaluations)
+        attempts=[]
+        for attempt,ftol in enumerate(PROFILE_FTOLS):
+            key=dict(likelihood=engine.likelihood_hash,fixed=fixed,warm=warm,attempt=attempt,label=label,
+                     policy=PROFILE_POLICY,objective_tolerance=ftol)
+            solver=(lambda *args,**kwargs:refined_profile(engine,*args,**kwargs)) if isinstance(engine,MeasuredLikelihood) else engine.profile
+            r=self.ledger.perform('profile',key,lambda:solver(fixed,warm=warm,
+                max_evaluations=self.config.max_profile_evaluations,tolerance=5e-5,
+                objective_tolerance=ftol),units=self.config.max_profile_evaluations)
             if r['status']!='returned':raise ArithmeticError('Profile failed: '+r.get('reason',r['error_type']))
             fit=r['value']
-            if fit['converged']:return fit
+            attempts.append(dict(attempt=attempt+1,objective_tolerance=ftol,converged=fit['converged'],
+                kkt=fit.get('kkt'),message=fit.get('message'),optimizer_evaluations=fit.get('optimizer_evaluations'),
+                nll=fit['evaluation']['nll']))
+            if fit['converged']:
+                return dict(fit,profile_diagnostics=dict(policy=PROFILE_POLICY,kkt_tolerance=5e-5,attempts=attempts))
             warm=fit['evaluation']['parameters']
-        raise ArithmeticError('Profile did not converge after three budgeted starts')
+        raise ProfileUnresolved(attempts)
     def ensure_null(self):
         if self.null is None:
             with np.load(self.root/'benchmarks/f_de_metadata_verified_20261013/candidate_01/signal.npz') as z:
@@ -112,7 +122,7 @@ class UnifiedEvaluator:
     def evaluate(self,item,card):
         identity=dict(family=item.family,card=card.identity,normalization=item.normalization,
             unitarity_policy=self.config.unitarity.model_dump(mode='json'),feedback_version=FEEDBACK_VERSION,
-            splitting_search=splitting_search_policy())
+            splitting_search=splitting_search_policy(),profile_policy=PROFILE_POLICY)
         def calculate():
             try:return self._evaluate(item,card)
             except GateFailure as e:
@@ -121,6 +131,11 @@ class UnifiedEvaluator:
             except NotImplementedError as e:
                 return dict(status='unsupported_physics',failure_class='unsupported_physics',reward=None,q=None,reason=str(e),
                     failure=dict(stage='physics',code='unsupported_physics',reason=str(e)),card=card.model_dump(mode='json'),family=item.family)
+            except ProfileUnresolved as e:
+                return dict(status='numerical_unresolved',failure_class='numerical_unresolved',reward=None,q=None,reason=str(e),
+                    failure=dict(stage='profile',code='profile_kkt_not_converged',reason=str(e),witness=e.diagnostics),
+                    optimizer_action='Unscored numerical failure; retain diagnostics and continue other points/proposals. Not a physical exclusion.',
+                    card=card.model_dump(mode='json'),family=item.family,spin=SPINS[item.family])
             except (ArithmeticError,np.linalg.LinAlgError) as e:
                 return dict(status='numerical_unresolved',failure_class='numerical_unresolved',reward=None,q=None,reason=str(e),
                     failure=dict(stage='physics_or_profile',code='numerical_unresolved',reason=str(e)),card=card.model_dump(mode='json'),family=item.family)
@@ -132,7 +147,7 @@ class UnifiedEvaluator:
         result=self.ledger.perform('physics',identity,calculate)
         if result['status']!='returned':
             return dict(status='unresolved',reward=None,q=None,reason=result.get('reason',result['error_type']),card=card.model_dump(mode='json'),family=item.family)
-        row=dict(result['value']);cost=complexity(item);row['complexity']=cost
+        row=dict(result['value']);cost=complexity(item,card);row['complexity']=cost
         row['reward']=row['q']-self.config.complexity_weight*cost['score'] if row['status']=='scored' else None
         if 'fit_feedback' in row:
             feedback=row.pop('fit_feedback')
@@ -179,7 +194,8 @@ class UnifiedEvaluator:
         return dict(common,status='scored',q=q,reward=None,selected_signal_count=selected,amplitude_scale=factor,
             fit_feedback=feedback,
             reference_selected_count=count,matching=matching,unitarity=wave,forward=audit,
-            fitted_partial_wave=bound*factor,fit=dict(nll=fit['evaluation']['nll'],parameters=fit['evaluation']['parameters'],converged=fit['converged']),
+            fitted_partial_wave=bound*factor,fit=dict(nll=fit['evaluation']['nll'],parameters=fit['evaluation']['parameters'],converged=fit['converged'],
+                profile_diagnostics=fit.get('profile_diagnostics')),
             unitarity_summary=gate,normalization_cap=dict(selected_count=cap,profile_upper=upper,
                 active=(not fixed and cap<=100 and selected>=cap*(1-1e-6)),
                 maximum_amplitude_scale=.5/bound if bound else None,
