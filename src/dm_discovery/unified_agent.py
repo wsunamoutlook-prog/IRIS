@@ -59,7 +59,12 @@ def failure_memory(rows,limit=6):
     # Multiple distinct numerical codes must not crowd a physical witness out
     # of the finite context. Every full failure remains in the round artifact.
     priority={'physical_rejection':0,'numerical_unresolved':1,'unsupported_physics':2}
-    return sorted(distinct.values(),key=lambda r:priority.get(r.get('status'),3))[:limit]
+    ordered=sorted(distinct.values(),key=lambda r:priority.get(r.get('status'),3))
+    # Reserve one place for a capability gap when numerical codes are numerous.
+    gap=next((r for r in ordered if r.get('failure',{}).get('category')=='capability_gap'),None)
+    kept=ordered[:limit]
+    if gap is not None and limit>1 and not any(r is gap for r in kept):kept[-1]=gap
+    return kept
 
 
 def policy_module(config):
@@ -141,6 +146,9 @@ def build_graph(config,ledger,evaluator,provider,out,parallel=None):
                 unitarity_policy=config.unitarity.model_dump(mode='json')),
             frozen_experiment=evaluator.contract,budgets=ledger.counters(),run_bounds=config.model_dump(exclude={'provider'}))
         diagnostics=latest_feedback(memory,out)
+        from .response_capability import capability_queue,FEEDBACK_RULE
+        ctx['capability_gaps']=capability_queue(memory)
+        ctx['capability_feedback_rule']=FEEDBACK_RULE
         if diagnostics is not None:ctx['fit_diagnostics']=diagnostics
         if config.search_policy != 'off':
             ctx['search_policy']=policy_module(config).select_context(memory,s['round'],config)

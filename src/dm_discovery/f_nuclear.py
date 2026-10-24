@@ -133,7 +133,10 @@ def recoil_rate(card,energy,bank,*,return_audit=False):
         A= isotope['A'];ma=isotope['nuclear_mass_GeV'];J=SPINS.get(A,0.)
         q=np.sqrt(2*ma*e*KEV_GEV);c=coefficients(-q*q)
         active=set((np.where(np.any(c!=0,axis=(0,2)))[0]+1).tolist());operators.update(active)
-        if not active<=set(SUPPORTED):raise NotImplementedError('Missing natural-Xe Phi-double-prime/current response for '+str(sorted(active-set(SUPPORTED))))
+        if not active<=set(SUPPORTED):
+            from .response_capability import MissingNuclearResponse
+            raise MissingNuclearResponse('Missing natural-Xe Phi-double-prime/current response for '+str(sorted(active-set(SUPPORTED))),
+                operators=sorted(active-set(SUPPORTED)),backend='legacy_hybrid')
         W=bank.tables(A,e).copy() if A in SPINS else np.zeros((len(e),8,2,2))
         charge=np.array([A,2*54-A]);W[:,0]=(2*J+1)/(16*np.pi)*helm_squared(q,A)[:,None,None]*np.outer(charge,charge)
         a0,a1=response_amplitudes(c,q,W,J)

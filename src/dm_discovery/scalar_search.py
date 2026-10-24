@@ -54,8 +54,10 @@ def weights(card,bank,grid,acceptance,tolerance=1e-5,rate_function=rate):
 
 class ScalarForward(SharedForward):
     rate_function=staticmethod(rate)
+    def _weights(self,card):
+        return weights(card,self.bank,self.grid,self.acceptance,rate_function=self.rate_function)
     def __call__(self,card,*,direct=False):
-        w,audit=weights(card,self.bank,self.grid,self.acceptance,rate_function=self.rate_function)
+        w,audit=self._weights(card)
         if direct:
             use=w>0;values=logsumexp(self.logs[:,use]+np.log(w[use])[None,:,None,None],axis=1)
         else:

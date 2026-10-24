@@ -35,6 +35,8 @@ def attach(evaluator,manifest):
     evaluator.forwards={}
     for family,cls in (('scalar',ScalarForward),('fermion',SharedForward),('fermion_local',SharedForward),('vector',VectorForward)):
         obj=object.__new__(cls);obj.__dict__.update(state);evaluator.forwards[family]=obj
+    from .search_nuclear import install
+    install(evaluator)
 
 
 def prepare(evaluator,out):

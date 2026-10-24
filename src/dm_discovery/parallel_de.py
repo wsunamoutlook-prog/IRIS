@@ -28,6 +28,7 @@ def worker_environment(key_env):
     """spawn inherits this environment before importing numpy or provider code."""
     overrides={k:'1' for k in THREAD_ENV}
     overrides.update(OPENAI_API_KEY=None,DM_OPENAI_ENV_FILE=None,
+                     ANTHROPIC_API_KEY=None,DM_ANTHROPIC_ENV_FILE=None,
                      LANGSMITH_TRACING='false',LANGCHAIN_TRACING_V2='false')
     overrides[key_env]=None
     before={k:os.environ.get(k) for k in overrides}

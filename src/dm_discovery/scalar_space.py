@@ -302,7 +302,8 @@ def matching_check(card,scaled=False):
 def nuclear_gate(card):
     compile_space(card)
     if any(t.direction=='DA' and any(getattr(t,n+i).polynomial() for n in ('proton','neutron') for i in ('','_imag')) for t in card.terms):
-        raise NotImplementedError('O3 needs consistent natural-Xe Phi-double-prime and M interference; Xe124/Xe126 inputs missing')
+        from .response_capability import MissingNuclearResponse
+        raise MissingNuclearResponse('O3 needs consistent natural-Xe Phi-double-prime and M interference; Xe124/Xe126 inputs missing',operators=[3],backend='legacy_hybrid')
     return dict(status='eligible_leading_subset',operators=[1,7,10],complete_scalar_nuclear_space=False)
 
 

@@ -424,7 +424,8 @@ def rate(card,energy,bank,return_audit=False):
     for iso in nuclei('Xe'):
         A=iso['A'];ma=iso['nuclear_mass_GeV'];J=SPINS.get(A,0.);q=np.sqrt(2*ma*e*KEV_GEV);c=fn(-q*q)
         if any(key[0]=='P' and key[2]!=key[1] and np.any(value) for key,value in c.items()):
-            raise NotImplementedError('Phi-double-prime/M interference needs a consistent all-isotope nuclear bank; frozen hybrid cannot score it')
+            from .response_capability import MissingNuclearResponse
+            raise MissingNuclearResponse('Phi-double-prime/M interference needs a consistent all-isotope nuclear bank; frozen hybrid cannot score it',backend='legacy_hybrid',spin=1)
         currents.update(key for key,value in c.items() if np.any(value))
         reverse={('S',1,0):4,('S',1,1):9,('S',1,2):6,('D',1,0):8,('M',1,1):11,('O',1,1):14}
         spin_ops.update(reverse[key] for key,value in c.items() if key in reverse and np.any(value))

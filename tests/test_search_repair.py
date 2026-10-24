@@ -53,7 +53,7 @@ def test_evaluated_reward_equal_for_frozen_mass_and_zero_seed(tmp_path):
     a=candidate(seed=0);b=candidate(seed=.4);frozen=candidate(seed=.4,free=False)
     trial=a.at([.4]);assert trial.identity==b.card().identity==frozen.card().identity
     cfg=UnifiedConfig(analysis_id='cost')
-    e=object.__new__(UnifiedEvaluator);e.config=cfg;e.ledger=WorkLedger(tmp_path,cfg)
+    e=object.__new__(UnifiedEvaluator);e.config=cfg;e.ledger=WorkLedger(tmp_path,cfg);e.contract={}
     calls=[]
     def physical(item,card):
         calls.append(1);return dict(status='scored',q=8.,reward=None,card=card.model_dump(mode='json'))

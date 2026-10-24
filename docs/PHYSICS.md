@@ -1,5 +1,141 @@
 # Implemented physics and conventions
 
+## Contact nuclear-response integration (2026-10-24, evaluator 0.26.0)
+
+The default `UnifiedConfig.nuclear_response=consistent_gcn_contacts` now connects
+the previously separate all-current response to the unified/contact evaluator,
+including its shared-memory parallel worker path. `legacy_hybrid` remains an
+explicit run-level baseline. LZ events, detector kernels, selection, background
+templates/constraints, halo, matching and unitarity rules are unchanged.
+Old score/resume contracts cannot be reused under the changed source/policy.
+Existing cluster jobs retain their archived 0.25.0 implementations.
+
+For contact candidates, all eight nuclear channels for Xe128/129/130/131/132/
+134/136 use one common GCN density, including M, Phi-double-prime and M-Phi
+interference. Consequently even old O1 predictions can change from the prior
+Helm model; this is a nuclear-model change, not data tuning. The positive
+quadrature includes the nuclear-bank knots as well as halo/detector knots.
+Spin-0/half standard currents and the already-matched spin-1 rank-0/1/2 currents
+share this dispatch; this adds no new relativistic matching certificate.
+
+Xe124 and Xe126 still have no verified full density in the available public
+dmscatter package. They retain only the historical Helm M approximation and
+exact J=0 spin/parity selection rules. A nonzero Phi-driving current on an open
+missing isotope blocks the whole point; it is never discarded. Both exact
+two-body and retained NR thresholds must close the isotope before it can be
+omitted. Correlated Phi cancellation without an exact certificate is also
+unscored; an underflowed squared coefficient is not a certificate of zero.
+Thus this integration is NOT complete natural-xenon coverage, especially for
+elastic/exothermic Phi-coupled models. High-q nuclear uncertainties remain
+uncalibrated. The response range remains 1..700 keV.
+
+The new policy is explicitly contacts-only. Adding a pole/loop cannot select
+another nuclear model for the same candidate: it returns a capability gap.
+Existing registered exchange support is reproducible under an explicitly
+separate `legacy_hybrid` run. General s dependence, O2 and extra intrinsic
+velocity currents remain outside this closure.
+
+Missing inputs now raise `MissingNuclearResponse`: status unsupported_physics,
+failure_class missing_nuclear_response, category capability_gap, q/reward null,
+physical_exclusion false. Unified and Claude-contact contexts retain a separate
+capability queue and explicit instructions against negative physical-family
+updates. Resolved unitarity failures and numerical failures remain distinct.
+This is durable feedback, not model-weight training or a guarantee about an
+LLM's reasoning. See NUCLEAR_RESPONSE_CLOSURE_GOALS_20261024.md and the report.
+
+## Finite local-contact catalog (2026-10-23, evaluator 0.24.2)
+
+`local_contact_space.py` gives indexed regular Dirac contact coordinates through
+nucleon-level d<=8. Exact tensor antisymmetry and dummy-index/momentum relabeling
+map the existing 714 raw contractions to 240 representatives (10/48/182 at
+grades 6/7/8), including 186 proved raw zeros. No sampled rank is used to delete
+terms. This is a redundant finite ansatz, not a minimal on-shell/SCT quotient or
+a complete SM EFT. The old nine contractions and their constant/linear-t
+coefficients have an exact embedding, separately for p/n and species entries.
+Coefficient aggregation uses exact sums of stored binary64 values before final
+rounding; nonzero range loss is a numerical failure. Existing pole objects are
+preserved, not generalized. Hermitian species and finite tree/cut gates remain
+necessary; catalog membership alone does not certify physical consistency.
+
+Independent Weyl, full-spin, Lorentz, unit-rescaling, inverse-channel and cut
+checks pass; pointwise rank 16 is only a diagnostic. Additional structures still
+need validated nuclear matching before experimental scoring. The old adapter,
+data/background and likelihood are unchanged. No new fits or API calls occurred.
+See LOCAL_CONTACT_EXPANSION_REPORT_20261023.md for evidence and limitations.
+
+## Registered correlated-F nuclear adapter (2026-10-23, evaluator 0.24.1)
+
+`bootstrap_adapter.py` connects a declared subset of CorrelatedF to the existing
+FCandidate nuclear/likelihood route. It registers real Dirac SS/SP/PS/PP/VV/VA/
+AV/AA/TT contractions with constant/linear t dressing, plus factorized tree
+scalar t exchange. An elastic model has only its first diagonal block; a
+nondegenerate transition has both diagonal tree blocks zero. Other declared
+channels, complex transitions, general s dependence, other contractions and
+loops are unsupported here and are not silently removed. This coverage list
+does not restrict the formal CorrelatedF construction to these nine tensors.
+
+Each DE trial passes the inverse adapter and a forward/reverse full-spin
+identity check before the unchanged native matching, population, finite-domain
+unitarity hard gate, response and nuisance likelihood. Splitting is carried
+separately from the pair of external masses to avoid subtracting two TeV masses.
+An unrepresentable nonzero splitting is a numerical failure. Exact duplicate
+polynomial cancellations are reduced before the new construction; unstable
+interference remains unscored, not a physical exclusion or normalized signal.
+
+`bootstrap_search.py` supplies a bounded offline comparison policy, not a live
+LLM policy. Its correlated-construction prior differs from the independently
+switched 16-direction control. Both receive the same tree/t-only restriction,
+branch schedule, parameter bounds, scalar-pole controls, DE point cap and frozen
+experiment. Raw q and coordinate-dependent reward must be reported separately.
+No new general nuclear currents, full loops, crossed-channel certification,
+spin-0/vector bootstrap adapter or complete S-matrix proof is claimed.
+
+Data/background/halo and production physics modules are unchanged. The adapter
+version and source fingerprint separate new score/resume contracts from old
+results. Experimental outputs remain approximate_recast, global_pvalue=null.
+See BOOTSTRAP_ADAPTER_GOALS_20261023.md for the predeclared pilot and tolerances.
+
+## Isolated correlated-F bootstrap stage (2026-10-23, evaluator 0.24.0)
+
+`bootstrap_f.py` constructs a finite amplitude-first grammar for two distinct
+Dirac states and a point proton/neutron. Hermitian species matrices multiply
+the existing redundant d<=8 Lorentz contractions; S/P scalar-pole residues are
+products of declared three-point vertices. The entire F vector is the generic
+chart transform of this local/pole construction. It is not independent scalar
+function sampling, a minimal contact quotient, or a proven complete UV space.
+Coordinate-singular points retain regular spin-resolved amplitudes and return
+no F; cancellation errors remain numerical failures. The explicit legacy AA
+identity has six correlated components, not a three-direction restriction.
+Equal-propagator scalar residues are combined exactly as rational products of
+the stored vertex parameters before checking poles. Exact zero residues carry
+no pole; a one-ulp nonzero residue is retained. Distinct masses/self-energies
+are not merged, and nonzero binary64 range loss raises a numerical error.
+
+The declared distinct-X/Y scalar self-energy uses fixed value/slope subtractions
+at zero, no resummation, and only order g_chi*g_N*kappa^2. In the new constructor,
+an exact-threshold specialization analytically integrates the logarithmic
+singularity using A-z*x*(1-x)=((mx+my)*x-my)^2. It repairs a hierarchical-mass
+threshold quadrature failure without modifying the old evaluator helper.
+
+`bootstrap_unitarity.py` projects every open declared species/helicity channel,
+including explicitly supplied diagonal tree terms. S_J=I+2ia_J with
+sqrt(beta_i beta_f)/(32pi) projection. Doubled quadrature, finite-angle
+reconstruction and inverse-channel Hermiticity precede the hard |eig a0|<=1/2
+test. It also constructs the required Im a1=a0^dagger a0 and compares forward
+spin-resolved blocks to independent solid-angle two-body phase space,
+dPhi2=beta dOmega/(32pi^2). This absorptive obligation is NOT a complete loop
+amplitude: real dispersive terms, other cuts, counterterms and crossing remain
+necessary. Tree-level real amplitudes are not tested against exact all-order
+unitarity as if no higher-order absorption existed.
+
+This stage is isolated from the production likelihood/search. The existing
+spin-0/vector evaluators and LZ data, backgrounds and nuclear responses remain
+unchanged. New benchmark products are synthetic_test (no observations fitted);
+the old experimental inference remains approximate_recast, global_pvalue=null.
+Version/source changes invalidate old caches and validation/resume contracts;
+old results remain preserved. Neither a new fit ranking nor a full S-matrix
+certificate is implied. Scope and evidence are in BOOTSTRAP_AMPLITUDE_REPORT_20261023.md.
+
 ## Three-spin CPL proposal integration (2026-10-22, evaluator 0.23.0)
 
 `cpl_policy.py` samples independent generic direction masks (4/16/36), finite
@@ -1296,6 +1432,29 @@ All attempt tolerances, KKT residuals and actual evaluation counts are retained.
 Numerical failures carry no physical score, remain in memory, and permit other
 candidate evaluations. Unknown work and a failed shared null remain blockers.
 Source/version/profile-policy identities prevent reuse of old score caches.
+
+### Finite contact on-shell reduction and matching (2026-10-23, evaluator 0.25.0)
+
+`contact_onshell.py` applies exact momentum contractions, unequal-mass Dirac,
+Gordon and dual-Gordon identities to the 240 tensor-canonical representatives
+of the 714 raw d<=8 point-nucleon Dirac constructions. The rewrite leaves 48
+bare regular tensors (10/16/22 with 0/1/2 explicit momenta); 28 representatives
+vanish identically for all external masses. This is not a complete minimal
+SCT/Fierz quotient. In particular, an elastic-null tensor is not removed when
+it remains nonzero for unequal incoming/outgoing dark masses.
+
+`contact_adapter.py` maps only registered regular remainders and allowed
+t dressing into the existing native amplitude and nuclear evaluator. It keeps
+all per-point matching, higher-current rejection, cancellation, coupled-channel
+unitarity and profile-convergence checks. Finite benchmark admission (45 elastic,
+39 endo/exo tensors) does not certify all parameter values or mixtures. General
+s dressing, missing intrinsic-velocity nuclear responses and generic loop
+matching remain unsupported. No O1 surrogate or modified background is used.
+
+The paired Claude pilot searches real Dirac contact amplitudes only, keeping
+the nine old structures exactly available. Independent full-spin Weyl checks
+and finite NR checks are distinct from experimental approximate_recast fits.
+See LOCAL_ONSHELL_MATCHING_GOALS_20261023.md for bounds, priors and budgets.
 
 Parallel startup certification separately requires exact scientific values,
 typed outcomes, budgets and input hashes, plus successful controls for every

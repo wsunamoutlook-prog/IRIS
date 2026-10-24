@@ -257,6 +257,7 @@ class UnifiedConfig(Strict):
     max_polynomial_degree: int = Field(default=8, ge=0, le=16)
     seed: int = Field(default=20261018, ge=0, le=2**31-1)
     background: Literal['neutron_tagged'] = 'neutron_tagged'
+    nuclear_response: Literal['legacy_hybrid','consistent_gcn_contacts'] = 'consistent_gcn_contacts'
     unitarity: UnitarityPolicy = Field(default_factory=UnitarityPolicy)
 
     @model_validator(mode='after')

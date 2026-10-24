@@ -241,6 +241,7 @@ def test_shared_forward_arrays_are_exact_readonly_and_hash_checked(tmp_path):
     evaluator=object.__new__(UnifiedEvaluator)
     evaluator.root=Path(__file__).resolve().parents[1]
     evaluator.contract=dict(dataset_hash='synthetic-shared-array-fixture')
+    evaluator.config=UnifiedConfig(analysis_id='shared_arrays')
     arrays={name:np.arange(12,dtype=np.float64).reshape(3,4) for name in ARRAYS}
     evaluator.forwards={'scalar':SimpleNamespace(**arrays,hash='fixture-forward')}
     manifest=prepare(evaluator,tmp_path)

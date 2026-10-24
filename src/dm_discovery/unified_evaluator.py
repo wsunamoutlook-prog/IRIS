@@ -18,6 +18,7 @@ from .unitarity_gate import audit as unitarity_audit, enforce, GateFailure
 from .fit_feedback import build_feedback, grid_metadata, VERSION as FEEDBACK_VERSION
 from .splitting_domain import kinematic_screen, splitting_search_policy
 from .search_semantics import structural_cost, REWARD_VERSION
+from .response_capability import MissingNuclearResponse
 
 
 PROFILE_POLICY='kkt-preserving-ftol-refinement-1'
@@ -88,11 +89,17 @@ class UnifiedEvaluator:
             splitting_search=splitting_search_policy(),
             inference_tier='approximate_recast',official_reproduction=False,global_pvalue=None,
             background_scope='latest EC measurement/efficiency bank + tagged neutron constraint + DUNE atmospheric template; no invented tail broadening')
+        from .search_nuclear import contract as nuclear_contract
+        self.contract['nuclear_response_policy']=config.nuclear_response
+        self.contract['contact_nuclear_response']=(nuclear_contract(self.root)
+            if config.nuclear_response=='consistent_gcn_contacts' else {'version':'legacy_hybrid'})
     def load_forward(self):
         if not self.forwards:
             first=ScalarForward(self.root);self.forwards['scalar']=first
             for family,cls in (('fermion',SharedForward),('fermion_local',SharedForward),('vector',VectorForward)):
                 obj=object.__new__(cls);obj.__dict__.update(first.__dict__);self.forwards[family]=obj
+            from .search_nuclear import install
+            install(self)
     def profile(self,engine,fixed,warm,label):
         attempts=[]
         for attempt,ftol in enumerate(PROFILE_FTOLS):
@@ -121,6 +128,7 @@ class UnifiedEvaluator:
         return self.null
     def evaluate(self,item,card):
         identity=dict(family=item.family,card=card.identity,normalization=item.normalization,
+            nuclear_response_contract={k:self.contract.get(k) for k in ('nuclear_response_policy','contact_nuclear_response')},
             unitarity_policy=self.config.unitarity.model_dump(mode='json'),feedback_version=FEEDBACK_VERSION,
             splitting_search=splitting_search_policy(),profile_policy=PROFILE_POLICY)
         def calculate():
@@ -128,6 +136,11 @@ class UnifiedEvaluator:
             except GateFailure as e:
                 return dict(status=e.status,failure_class=e.status,failure=e.feedback,reason=str(e),reward=None,q=None,
                     card=card.model_dump(mode='json'),family=item.family,spin=SPINS[item.family],optimizer_action='reject_parameter_point')
+            except MissingNuclearResponse as e:
+                return dict(status='unsupported_physics',failure_class='missing_nuclear_response',
+                    failure=e.feedback,reason=str(e),reward=None,q=None,
+                    card=card.model_dump(mode='json'),family=item.family,spin=SPINS[item.family],
+                    optimizer_action='Record missing nuclear input; no physical-family penalty or physical exclusion.')
             except NotImplementedError as e:
                 return dict(status='unsupported_physics',failure_class='unsupported_physics',reward=None,q=None,reason=str(e),
                     failure=dict(stage='physics',code='unsupported_physics',reason=str(e)),card=card.model_dump(mode='json'),family=item.family)

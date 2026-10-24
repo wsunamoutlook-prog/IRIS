@@ -93,7 +93,7 @@ def test_fixed_particle_stops_before_likelihood(monkeypatch):
     (ValueError('unknown domain'),'unsupported_physics')])
 def test_failure_classes_are_durable_and_unscored(tmp_path,exception,status):
     b,c=saved('s0');item=UnifiedCandidate(id='fail',family='scalar',amplitude_json=c.model_dump_json(),rationale='regression')
-    e=object.__new__(UnifiedEvaluator);e.config=UnifiedConfig(analysis_id='fail');e.ledger=WorkLedger(tmp_path,e.config)
+    e=object.__new__(UnifiedEvaluator);e.config=UnifiedConfig(analysis_id='fail');e.ledger=WorkLedger(tmp_path,e.config);e.contract={}
     def fail(*args):raise exception
     e._evaluate=fail
     row=e.evaluate(item,c)

@@ -126,6 +126,7 @@ def test_unsupported_points_never_reach_a_profile_or_get_reward(family,mass,delt
     item=candidate(family,mass,delta,coordinates=[])
     evaluator=object.__new__(UnifiedEvaluator)
     evaluator.config=UnifiedConfig(analysis_id='kinematic_guard')
+    evaluator.contract={}
     evaluator.ledger=WorkLedger(tmp_path,evaluator.config)
     # No experiment/forward/profile is attached: reaching it would fail.
     result=evaluator.evaluate(item,item.card())
