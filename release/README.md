@@ -1,6 +1,6 @@
 # Latest source publication
 
-This publication contains the source used by `project_proposal_skip2`, current tests/configs, all frozen runtime inputs and transitive test fixtures, research documentation, and compact campaign evidence. Large historical run outputs remain on disk and in prior Git history. No history is rewritten.
+This publication contains the source used by `project_proposal_skip2`, current tests/configs, all frozen runtime inputs and transitive test fixtures, research documentation, and compact campaign evidence. Large historical run outputs remain on disk; previously committed artifacts also remain in Git history. No history is rewritten.
 
 The cluster stopped at C47 context construction; A closed A93 before exiting. The context-budget failure remains unresolved. Publishing does not submit or restart jobs. See the current [status](../docs/AC_SM200_CLUSTER_STATUS_20261103.md).
 

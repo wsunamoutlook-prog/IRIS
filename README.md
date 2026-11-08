@@ -2,7 +2,8 @@
 
 当前版本：`AC-SM200-proposal-skip-4`，JSON 传输 `SM-prompt-JSON-5`，
 物理 evaluator `deterministic-evaluator-0.30.1`。本仓库的 `main` 对应最新源码、
-测试、配置、公开输入和必要的验证记录；大型历史运行目录留在本地及 Git 历史中。
+测试、配置、公开输入和必要的验证记录；大型历史运行目录保留在本地，
+已提交过的内容也保留在 Git 历史中。
 部署文件清单及发布验证见 [release](release/README.md)。
 
 ## 当前集群状态
