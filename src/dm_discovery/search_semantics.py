@@ -1,4 +1,5 @@
 """Search bookkeeping, not new physics or a quotient by all on-shell identities."""
+from .search_objective import value as score_value
 from collections import Counter, defaultdict
 from fractions import Fraction
 import json
@@ -100,26 +101,26 @@ def coverage(memory):
         meaning='attempts and scored points are separate; a failed sector is not physically excluded; coverage does not certify completeness')
 
 
-def representative_indices(memory):
+def representative_indices(memory,metric='q'):
     """Best per native mechanism, then best per sector, then recent unscored."""
     best={};unscored={}
     for i,row in enumerate(memory):
         d=row_description(row)
         if not d:continue
         key=d['mechanism_id'];b=row.get('best')
-        if b and b.get('reward') is not None:
-            if key not in best or b['reward']>memory[best[key]]['best']['reward']:best[key]=i
+        if score_value(b,metric) is not None:
+            if key not in best or b[metric]>memory[best[key]]['best'][metric]:best[key]=i
         else:unscored[key]=i
-    ranked=sorted(best.values(),key=lambda i:(-memory[i]['best']['reward'],i))
+    ranked=sorted(best.values(),key=lambda i:(-memory[i]['best'][metric],i))
     sectors={}
     for i in ranked:sectors.setdefault(row_description(memory[i])['sector'],i)
     return list(dict.fromkeys(list(sectors.values())+ranked+list(unscored.values())))
 
 
-def coverage_view(memory,limit=32):
+def coverage_view(memory,limit=32,metric='q'):
     c=coverage(memory)
     all_mechanisms=c['mechanisms']
-    selected=list(dict.fromkeys(row_description(memory[i])['mechanism_id'] for i in representative_indices(memory)))[:limit]
+    selected=list(dict.fromkeys(row_description(memory[i])['mechanism_id'] for i in representative_indices(memory,metric)))[:limit]
     c['mechanisms']={k:all_mechanisms[k] for k in selected}
     for s,v in c['sectors'].items():
         v['scored_mechanism_count']=len(v.pop('mechanisms'))

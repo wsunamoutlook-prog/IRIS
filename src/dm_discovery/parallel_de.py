@@ -142,19 +142,21 @@ class ParallelDEPool:
     def __exit__(self,kind,value,tb):
         self.close(abort=self.broken or kind is not None)
 
-    def evaluate(self,item,values,round_index,start_index=0):
+    def evaluate(self,item,values,round_index,start_index=0,work_kind='de'):
         """Return wrapped DE results in input order, regardless of finish order."""
         if self.broken:raise IncompleteWork('Parallel runtime already failed')
+        if work_kind not in ('de','point') or work_kind not in self.ledger.kinds:
+            raise ValueError('Unsupported parameter evaluation ledger kind')
         values=[list(map(float,x)) for x in values]
         identities=[dict(round=round_index,candidate=item.identity,index=start_index+i,x=x)
                     for i,x in enumerate(values)]
         answers=[None]*len(values);pending=[]
         # Check cached/unknown reservations before dispatching any work.
         for i,identity in enumerate(identities):
-            if ('de',digest(identity)) in self.ledger.reserved:
-                answers[i]=self.ledger.reserve('de',identity)
+            if (work_kind,digest(identity)) in self.ledger.reserved:
+                answers[i]=self.ledger.reserve(work_kind,identity)
             else:pending.append(i)
-        if self.ledger._counts['de']+len(pending)>self.config.max_de_calls:
+        if self.ledger._counts[work_kind]+len(pending)>self.config.max_de_calls:
             raise BudgetExceeded('DE generation exceeds remaining point budget')
         if not pending:return answers
         try:self.start()
@@ -167,7 +169,7 @@ class ParallelDEPool:
         try:
             with worker_environment(self.config.provider.key_env):
                 for i in pending:
-                    self.ledger.reserve('de',identities[i])
+                    self.ledger.reserve(work_kind,identities[i])
                     parent,child=self.context.Pipe()
                     # Keep child open until the executor has pickled it. Closing
                     # it immediately after submit races the asynchronous feeder.
@@ -220,7 +222,7 @@ class ParallelDEPool:
                                 for waiting in waiters.pop(pair,[]):
                                     waiting.send(dict(action='error',type='IncompleteWork',reason='Owning worker did not complete reserved work'))
                     else:
-                        answers[i]=self.ledger.complete('de',identities[i],packet['result'])
+                        answers[i]=self.ledger.complete(work_kind,identities[i],packet['result'])
                     pipes.pop(parent,None);parent.close();child.close();active.pop(future)
             if deferred_error is not None:raise deferred_error
         except BaseException:

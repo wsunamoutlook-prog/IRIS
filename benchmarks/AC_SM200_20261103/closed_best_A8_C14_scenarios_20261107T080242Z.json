@@ -1,0 +1,37 @@
+{
+  "at_utc": "2026-11-07T08:02:42.953652+00:00",
+  "arms": {
+    "A": {
+      "round": 8,
+      "round_path": "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/proposal_skip_campaign2/run_A/rounds/0008.json",
+      "round_file_sha256": "9654d76b93ec8f3fdf3d1f61bacefcc33fbf8024eb1aa3ceddcb81a7ee17a51d",
+      "sm_choice": {
+        "companion_prediction": "If the structure helps, the q gain should come from a few high-S1c, high-log10S2c science bins, such as bin 888 near S1c 500-550 and log10S2c about 3.96. The fitted signal should be a few events. The prompt, delayed, AC_UDT and MSSI_disjoint controls should stay near delta_q = 0. The neutron-tagged and atmospheric auxiliary NLLs should change little. The recoil spectrum should have a high-energy cutoff set by the release energy, with no low-recoil threshold cutoff.",
+        "focus": "neutron",
+        "kind": "dm_plus_background",
+        "process": null,
+        "rationale": "The only eligible cell is fermion:exo:C:single:any, which is unseen, so this run covers it. I use one Dirac vector-vector contact (c_347bb985, degree 1) with no poles on the reference background. Its exo finite-matching error is small (about 2.5e-4). Exothermic scattering releases internal energy, so a ~100 GeV state with a splitting near -500 keV can give recoils of a few hundred keV without relativistic incident DM. That may suit the rare high-S1c, high-S2c event. The endo scalar and vector VV-type cells gave q of 8.7 to 9.5, and the elastic cell gave 7.3. This tests whether an exothermic spectrum does better. DE refines the continuous parameters from this seed.",
+        "required_inputs": [],
+        "scenario": "reference"
+      },
+      "q": 10.26058503819013,
+      "reward": 9.960585038190128
+    },
+    "C": {
+      "round": 14,
+      "round_path": "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/proposal_skip_campaign2/run_C/rounds/0014.json",
+      "round_file_sha256": "4477947f45d265d57c4f36659ff38cbe463932229930ef65d3e8ebe70edb3430",
+      "sm_choice": {
+        "companion_prediction": "Expect q of about 8-9, comparable to the single-SS endothermic best, with any gain from AA small because SD scattering couples only to odd isotopes. Gains should sit in the few high-S1 science bins (S1c above about 400 phd, log10S2c about 3.9-4.0). Prompt, delayed, AC_UDT and MSSI_disjoint delta_q should stay near zero, and q_aux should stay far below q_bins. q should decline for f below about 0.95 and for masses below about 300 GeV. Large AA coefficients (2.5) may raise unsupported-physics failures. Sign flips of AA should change q only mildly.",
+        "focus": "neutron",
+        "kind": "dm_plus_background",
+        "process": null,
+        "rationale": "The only eligible cell is fermion:endo:C:multi:any, so I use two degree-0 Dirac contacts with no poles: SS (c_4795...), the best single-contact endothermic structure at q about 8.76, and AA (c_c0ae...). SS keeps the coherent SI recoil that the rare high-S1 bins appear to prefer. AA adds an odd-isotope (Xe129/131) spin-dependent channel with a different form factor and p/n pattern. Endothermic splitting near the Xe halo ceiling (f 0.93-0.995) and masses of 250 GeV to 6 TeV follow the best earlier points. Couplings are kept moderate to limit unsupported-physics failures. The 750 points are 15 masses x 5 splittings x 10 SS/AA coupling patterns, all fixed before scoring.",
+        "required_inputs": [],
+        "scenario": "reference"
+      },
+      "q": 8.971997962391924,
+      "reward": 8.646997962391925
+    }
+  }
+}

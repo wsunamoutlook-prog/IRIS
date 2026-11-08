@@ -12,20 +12,56 @@ from .amplitude_extensions import TransitionPoint
 from .partial_waves import helicity_matrix,HELICITY_DIFFERENCE,wigner_d,reconstruct
 
 
+def _transition_root(difference, estimate, span, max_expansions=32):
+    """Bracket the exact CM energy equation, retaining the old valid interval.
+
+    The NR estimate is a starting coordinate, not a physical-domain bound.
+    For positive external masses and q, the exact rationalized difference
+    tends to -2q/+2q as z tends to -/+ infinity. Failure of this finite
+    numerical search therefore must not be labelled a physical exclusion.
+    """
+    for expansion in range(max_expansions + 1):
+        a, b = estimate - span, estimate + span
+        fa, fb = difference(a), difference(b)
+        if not np.isfinite([a, b, fa, fb]).all():
+            raise ArithmeticError('transition_qv: nonfinite root bracket')
+        if fa == 0:
+            return a
+        if fb == 0:
+            return b
+        if np.signbit(fa) != np.signbit(fb):
+            try:
+                # Same tolerance as the original solver. Only the bracket
+                # may change; matching and unitarity gates are independent.
+                return brentq(difference, a, b, xtol=1e-15)
+            except (ValueError, RuntimeError) as error:
+                raise ArithmeticError(
+                    f'transition_qv: exact root solve failed in [{a}, {b}]'
+                ) from error
+        span *= 2
+    raise ArithmeticError(
+        f'transition_qv: root bracket unresolved after {max_expansions} '
+        f'expansions; interval=[{a}, {b}], residuals=[{fa}, {fb}]'
+    )
+
+
 def transition_qv(m,q,v,delta):
     """Exact CM on-shell momenta in q-aligned axes; v is transverse p/mu.
 
     Rationalized energy differences avoid subtracting two TeV energies.
     The q-perpendicular velocity coincides with v_inel at the retained NR order.
     """
+    if not np.isfinite([m,q,v,delta]).all():
+        raise ValueError('Transition coordinates require finite masses, momentum and velocity')
     if q<=0:raise ValueError('A transition q-aligned chart requires q>0')
+    if m<=0 or m+delta<=0:raise ValueError('Transition external masses must be positive')
     n=MN_GEV;mb=m+delta;mu=m*n/(m+n);x=mu*v
     def energies(z):return np.hypot(m,np.hypot(x,z)),np.hypot(mb,np.hypot(x,z-q)),np.hypot(n,np.hypot(x,z)),np.hypot(n,np.hypot(x,z-q))
     def difference(z):
         ei,ef,ni,nf=energies(z);D=2*z*q-q*q
         return (D-delta*(2*m+delta))/(ei+ef)+D/(ni+nf)
     estimate=q/2+mu*delta/q;span=abs(estimate)+q+abs(delta)+1
-    z=brentq(difference,estimate-span,estimate+span,xtol=1e-15)
+    z=_transition_root(difference,estimate,span)
     ei,ef,ni,nf=energies(z);de=-(2*z*q-q*q)/(ni+nf)
     vectors=np.array([[ei,x,0,z],[ni,-x,0,-z],[ef,x,0,z-q],[nf,-x,0,q-z]])
     return SimpleNamespace(m_chi=m,m_chi_out=mb,m_target=n,s=(ei+ni)**2,t=de*de-q*q,
@@ -125,6 +161,10 @@ def transition_audit(card):
                 if reconstruction>1e-8:raise ArithmeticError('Transition F reconstruction failed')
                 projection=dict(projection,relative_error=reconstruction)
             checks.append(dict(nucleon=nucleon,hermiticity_error=err,chart_status=projection['status'],reconstruction_error=projection['relative_error']))
+        from .pole_partials import eligible,legacy_check
+        if eligible(card,'fermion'):
+            waves[nucleon]=legacy_check(card,nucleon,(.001,.01,.1))
+            continue
         attempts=[]
         for J in (8,12,16):
             checked=transition_check(lambda k:card.matrix(k,nucleon),m,mb,n,j_max=J)

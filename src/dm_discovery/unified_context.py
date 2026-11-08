@@ -1,4 +1,5 @@
 """Bounded provider view of full, immutable search memory; no learned summary."""
+from .search_objective import value as score_value
 from collections import Counter
 import copy
 import json
@@ -19,6 +20,11 @@ def _small_failure(row):
 
 def _small_entry(row, *, keep_card=True):
     out=copy.deepcopy(row)
+    for name in ('best_q','best_reward'):
+        if out.get(name):
+            out[name].pop('population',None)
+            card=out[name].pop('card',None)
+            if card is not None:out[name].update(card_omitted=True,card_hash=digest(card))
     if out.get('family_reflection'):
         audit=out['family_reflection']
         out['family_reflection']={k:audit[k] for k in ('status','reason','family_id','required_support') if k in audit}
@@ -52,7 +58,8 @@ def _small_entry(row, *, keep_card=True):
 def bounded_context(context, max_bytes):
     """The hash always identifies full memory, even when the sent view is smaller."""
     memory=context['memory'];out=dict(context)
-    out['physics_coverage']=coverage_view(memory)
+    metric=context.get('search_objective',{}).get('metric','q')
+    out['physics_coverage']=coverage_view(memory,metric=metric)
     if out.get('search_policy'):
         out['search_policy']=dict(out['search_policy'])
         out['search_policy'].pop('coverage',None)
@@ -63,10 +70,10 @@ def bounded_context(context, max_bytes):
     totals=Counter();best={};failures={};validation=[]
     for i,row in enumerate(memory):
         totals.update(row.get('outcome_counts',{}))
-        b=row.get('best');reward=b.get('reward') if b else None
-        if b and b.get('status','scored')=='scored' and isinstance(reward,(int,float)) and math.isfinite(reward):
+        b=row.get('best');score=score_value(b,metric)
+        if score is not None:
             family=row.get('family',b.get('family','unknown'))
-            if family not in best or reward>memory[best[family]]['best']['reward']:best[family]=i
+            if family not in best or score>memory[best[family]]['best'][metric]:best[family]=i
         for failure in row.get('failures',[]):
             f=failure.get('failure',{});w=f.get('witness',f)
             key=(failure.get('status'),f.get('code'),w.get('nucleon'))
@@ -75,14 +82,14 @@ def bounded_context(context, max_bytes):
             validation.append(dict(round=row['round'],validation_error=row['validation_error'][:700]))
     priority={'physical_rejection':0,'numerical_unresolved':1,'unsupported_physics':2}
     witnesses=sorted(failures.values(),key=lambda r:(priority.get(r.get('status'),3),-r['round']))[:4]
-    representatives=representative_indices(memory)
+    representatives=representative_indices(memory,metric)
     out.update(memory=[],history_summary=dict(outcome_counts=dict(totals),failure_witnesses=witnesses,
         physical_representatives=[dict(round=memory[i]['round'],candidate_id=memory[i].get('candidate_id'),
             sector=row_description(memory[i])['sector'],mechanism_id=row_description(memory[i])['mechanism_id'],
             q=(memory[i].get('best') or {}).get('q'),reward=(memory[i].get('best') or {}).get('reward')) for i in representatives[:32]],
         recent_validation_errors=validation[-2:],
         best_by_family={family:dict(candidate_id=memory[i].get('candidate_id'),round=memory[i]['round'],
-            reward=memory[i]['best']['reward'],q=memory[i]['best'].get('q')) for family,i in best.items()}))
+            metric=metric,reward=memory[i]['best'].get('reward'),q=memory[i]['best'].get('q')) for family,i in best.items()}))
     out['memory_selection'].update(compacted=True,sent_entries=0,selected_indices=[])
     if len(encode_context(out).encode())>max_bytes:
         raise ValueError('Context budget cannot hold grammar and essential feedback (including complete bin maps when present); raise max_context_bytes before a new run')

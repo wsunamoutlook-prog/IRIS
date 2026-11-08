@@ -22,27 +22,9 @@ def load_config_file(path):
     return json.loads(path.read_text()) if path.suffix.lower()=='.json' else yaml.safe_load(path.read_text())
 
 
-def validate(root, config_path):
-    from .search import source_fingerprint
-    cfg=yaml.safe_load(Path(config_path).read_text())
-    if cfg != {"suite":"all","official_reproduction":"blocked_until_payload_validated"}:
-        raise ValueError("Unknown validation configuration; tolerances are fixed in tests")
-    logdir=root/"logs";logdir.mkdir(exist_ok=True)
-    result=subprocess.run([sys.executable,"-m","pytest","-q","--junitxml",str(logdir/"pytest.xml")],cwd=root,text=True,capture_output=True)
-    output=result.stdout+result.stderr
-    (logdir/"pytest.log").write_text(output)
-    print(output)
-    tree=ET.parse(logdir/"pytest.xml")
-    suites=list(tree.getroot())
-    total=sum(int(s.get("tests",0)) for s in suites)
-    fail=sum(int(s.get("failures",0))+int(s.get("errors",0)) for s in suites)
-    skip=sum(int(s.get("skipped",0)) for s in suites)
-    summary=dict(status="passed" if result.returncode==0 else "failed",tests=total,failed=fail,skipped=skip,
-                 passed=total-fail-skip,source_hash=source_fingerprint(root),official_reproduction="blocked",
-                 unsupported=["natural-Xe archive completion", "high-energy LZ reproduction","general UV grammar","live-provider search-quality validation"])
-    write_json(logdir/"validation_summary.json",summary)
-    (logdir/"validation_report.md").write_text(f"# Validation\n\nEngineering: {summary['status']}. {summary['passed']} passed, {fail} failed, {skip} skipped.\n\nOfficial numerical reproduction: **blocked**, not counted as a passing or skipped test.\n\nTest tolerances are declared in tests before execution. Exact spinor traces and independent velocity quadrature are tested. DirectDM is separately probed in benchmarks/directdm_probe.json; its ODE warning prevents accepting it as a general validated backend.\n\nUnsupported: "+", ".join(summary["unsupported"])+".\n")
-    return result.returncode
+def validate(root, config_path, workers=1):
+    from .validation_runner import run_validation
+    return run_validation(root,config_path,workers)
 
 
 def main(argv=None):
@@ -51,6 +33,7 @@ def main(argv=None):
     sub.add_parser("doctor");sub.add_parser("audit-data")
     for name in ("validate","reproduce","scan","agent","backend-audit","evaluate","calibrate-search","joint-profile","portal-evaluate","joint-physical-fit"):
         q=sub.add_parser(name);q.add_argument("--config",required=True)
+        if name=='validate':q.add_argument('--workers',type=int,default=1)
         if name in ("evaluate","portal-evaluate"):q.add_argument("--model",required=True)
         if name in ("scan","agent","joint-physical-fit"):
             q.add_argument("--resume",default=None)
@@ -88,7 +71,7 @@ def main(argv=None):
             from .audit import audit
             d=audit(root);print(json.dumps({"audit_hash":d["audit_hash"],"experimental_inference":d["experimental_inference"]}))
         elif args.command=="validate":
-            return validate(root,args.config)
+            return validate(root,args.config,args.workers)
         elif args.command=="amplitude-smoke-search":
             from .amplitude_search import run_smoke
             print(json.dumps(run_smoke(root,Path(args.output).resolve(),seed=args.seed,

@@ -86,6 +86,7 @@ class UnifiedCandidate(Strict):
     coordinates: tuple[Coordinate, ...] = Field(default=(), max_length=1000)
     normalization: Literal['profiled_amplitude', 'fixed_particle'] = 'profiled_amplitude'
     family_runtime_json: str | None = Field(default=None, max_length=40000)
+    sm_scenario: Literal['reference','ec_selection_split','atmospheric_free_bands','joint_SM','mssi_transfer_half','mssi_transfer_double'] | None = None
 
     def runtime(self):
         return None if self.family_runtime_json is None else FamilyRuntime.model_validate(strict_json(self.family_runtime_json))
@@ -149,7 +150,8 @@ class UnifiedCandidate(Strict):
     def identity(self):
         return digest(dict(family=self.family, card=self.card().identity,
                            coordinates=[x.model_dump() for x in self.coordinates], normalization=self.normalization,
-                           **({} if self.family_runtime_json is None else {'family_runtime':self.runtime().model_dump(mode='json')})))
+                           **({} if self.family_runtime_json is None else {'family_runtime':self.runtime().model_dump(mode='json')}),
+                           **({} if self.sm_scenario is None else {'sm_scenario':self.sm_scenario})))
 
     def optimizer_coordinates(self):
         card=self.card();d = self.parameter_data(); initial=[]; bounds=[]
@@ -234,6 +236,7 @@ class UnifiedProposal(Strict):
 
 
 class UnifiedConfig(Strict):
+    detector_response: Literal['legacy_moments','eft2024_moments'] = 'legacy_moments'
     analysis_id: str = Field(pattern=r'^[A-Za-z][A-Za-z0-9_-]{0,79}$')
     provider: ProviderConfig = ProviderConfig(kind='mock', max_output_tokens=4096, max_context_bytes=300000)
     max_rounds: int = Field(default=5, ge=1, le=500)
@@ -253,6 +256,7 @@ class UnifiedConfig(Strict):
     max_profile_calls: int = Field(default=250, ge=1, le=750003)
     max_profile_evaluations: int = Field(default=5000, ge=50, le=10000)
     max_total_reserved_evaluations: int = Field(default=1250000, ge=50, le=3750015000)
+    search_metric: Literal['q', 'reward'] = 'q'
     complexity_weight: float = Field(default=.05, ge=0, le=10)
     max_polynomial_degree: int = Field(default=8, ge=0, le=16)
     seed: int = Field(default=20261018, ge=0, le=2**31-1)

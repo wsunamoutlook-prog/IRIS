@@ -1,235 +1,73 @@
 # DM Discovery — amplitude-first scattering
 
-2026-10-19 本地更新：统一 agent 的 spin 0、1/2、1 入射质量范围为 **1 GeV–100 TeV**；
-新提案的质量 DE 坐标必须为 `log10(mass_GeV)`。默认 mock 的通用三自旋分支也使用
-全区间对数坐标；注册 Higgsino 寿命分支保留原适用范围。这是搜索范围，不是热丰度或
-全通道 unitarity 认证。[目标](docs/MASS_DOMAIN_LOG_GOALS_20261019.md)与
-[验证报告](docs/MASS_DOMAIN_LOG_REPORT_20261019.md)。
-已完成 28 轮的真实 API 集群任务继续暂停，保留旧源码/范围/断点，尚未部署或续跑此更新。
+当前版本：`AC-SM200-proposal-skip-4`，JSON 传输 `SM-prompt-JSON-5`，
+物理 evaluator `deterministic-evaluator-0.30.1`。本仓库的 `main` 对应最新源码、
+测试、配置、公开输入和必要的验证记录；大型历史运行目录留在本地及 Git 历史中。
+部署文件清单及发布验证见 [release](release/README.md)。
 
-质量分裂候选范围为 **−200 MeV 至 +1 MeV**；弹性点单独处理，吸热分支随试探质量
-限制在氙靶晕速度运动学阈值内，放热分支用 `asinh(delta_keV / 1 keV)` 搜索。
-该范围不代表全部可评分；超出已验证的 NR、核响应或寿命范围时明确返回不支持。
-详见[质量分裂范围与验证报告](docs/SPLITTING_DOMAIN_REPORT_20261019.md)。
+## 当前集群状态
 
-下一轮配置为 [`configs/unified_live500_de500_sol61_20261019.json`](configs/unified_live500_de500_sol61_20261019.json)：
-每个连续参数提案最多 **500 次 DE 评估**（25 个种群成员，初始种群加 19 代）；
-500 个提案最多 250000 次 DE 评估，API 上限仍为 500 次。
-Agent 接收参数边界、优化进度和失败原因反馈，选择下一轮参数子集、范围及初值。
-[反馈验证](docs/AGENT_DE_PARAMETER_REPORT_20261019.md)和[预算说明](docs/DE500_BUDGET_20261019.md)
-记录适用范围。旧集群脚本仍引用历史配置；新配置需要新运行目录及当前源码验证，尚未启动。
+**2026-11-08 00:27 EST 实查：A/C 均已停止，尚未恢复。**
+C 在第 47 轮构建上下文时，必要内容为 280,770 字节，超过内部可用的
+276,000 字节，未发起该轮模型调用。共享 STOP 随后使 A 完成第 93 轮后退出。
+这是上下文预算问题；这次发布没有改变运行协议、提交新作业或恢复定时监控。
 
-另已加入真正按 DE 参数点并行的
-[`unified_live500_de500_parallel8_sol61_20261019.json`](configs/unified_live500_de500_parallel8_sol61_20261019.json)：
-最多 8 个完整物理评分同时计算，使用 deferred 整代更新、单一记账/反馈协调进程和
-只读共享响应数组，500 次评估预算不变。它不同于此前仅并行 unitarity 能量点的适配器。
-集群入口为 `cluster/de_parallel8.sbatch`（8 CPU、32 GiB）；
-[执行与验证说明](docs/DE_PARALLEL8_USAGE_20261019.md)。该入口尚未提交，旧任务继续暂停。
+| 组别 | 已完成轮数 | 已完成参数点尝试 | 最佳轮次 | 最佳 q |
+|---|---:|---:|---:|---:|
+| A：agent 结构＋DE400 | 93 | 34,000 | 75 | 10.388241173843653 |
+| C：750 显式点＋250 宽探索点 | 46 | 40,000 | 42 | 9.118293228415041 |
 
-新增至少 25% 探索的最新配置为
-[`unified_live500_de500_explore25_parallel8_sol61_20261019.json`](configs/unified_live500_de500_explore25_parallel8_sol61_20261019.json)。
-8 CPU 动态共用，每四个提案至少一个探索；重复探索不计入合格配额，下一轮继续补齐。
-其余轮次按排名加权选择高分结构，再用 DE 优化。记录新结构、新质量/分裂区域及实际评估数，
-不因新颖性额外加分。
-[配额、去重范围与使用说明](docs/EXPLORATION_QUOTA_USAGE_20261019.md)。
+A 已完成 54/54 类初始覆盖，进入自适应选择；C 第 46 轮开始时覆盖 39/54 类。
+A75 最佳点为 Dirac 放热散射，质量 595 GeV、分裂 −172.02006177882527 keV；
+C42 为 spin-1 吸热散射，质量 360 GeV、分裂 +313.40464511250144 keV。
+两者都使用 `dm_plus_background / reference`。
 
-最新准备的配置为
-[`unified_live500_freflect20_explore25_parallel8_sol61_20261019.json`](configs/unified_live500_freflect20_explore25_parallel8_sol61_20261019.json)：
-每完成 20 轮，下一次提案可附带一个 F 函数族建议，也可不提。原生函数的关联参数构造
-经过编译器核查及种子匹配/unitarity 检查后注册，后续 DE 保留关联；未知解析原语仍待支持，
-不伪造评分。25% 探索配额、500 次 API 上限、原数据和背景不变。
-新集群入口默认引用此配置，但没有提交或续跑。
-见[目标](docs/F_FAMILY_REFLECTION_GOALS_20261019.md)和
-[函数族规则、验证范围与使用说明](docs/F_FAMILY_REFLECTION_USAGE_20261019.md)，
-以及[实现与最终验证报告](docs/F_FAMILY_REFLECTION_REPORT_20261019.md)。
+完整候选、评分分解与溯源见
+[最佳点记录](benchmarks/AC_SM200_20261103/closed_best_A75_C42_20261108T052832Z.json)，
+作业退出原因及历次状态见 [集群状态](docs/AC_SM200_CLUSTER_STATUS_20261103.md)。
+q 是此条件似然中的改善量，不能直接作为全局显著性或发现结论。
 
-当前本地 evaluator 合约为 `0.21.3`（2026-10-19）。massive spin-0、spin-1/2、spin-1
-已在明确声明的子空间接通振幅、NR 匹配、核反冲、探测器响应和条件 LZ 似然；
-三者作为替代假设分别拟合。新增 spin-1 包含全部三个物理极化，generic 振幅坐标数为 36，
-但坐标完备不等于所有方向都有核匹配和实验评分。最新版本扩展了五类单核子流、
-rank≤2 响应与部分 pole/loop 构造；精确支持范围和未解决项见下列报告，不能称为全理论空间已完成。
+## 搜索范围与运行规则
 
-新增统一 LangGraph 闭环：三种自旋的振幅提案 → DE → 寿命/入射占比与
-物理检查 → 同一套最新背景似然 → reward/反馈 → 下一轮。SQLite 支持跨进程恢复；
-Responses API 接口采用显式 opt-in。旧源码的真实 API 集群任务已运行 28 轮后暂停；
-上述新范围、参数反馈和 DE 预算尚未用于真实 API 搜索。
+- 搜索 spin 0、1/2、1 的有限 contact、scalar-t pole 及相干混合振幅。
+- 54 类是结构分类，不是 54 个具体振幅，也不等于穷尽全部理论形式。
+- 初始覆盖后至少保留 25% 结构探索；A 每个 DM 结构用 400 点 DE，
+  C 每个 DM 结构用 750 个模型显式不同参数点加 250 个程序宽探索点。
+- 已记录且无评分的数值未解点、已收到但无效的提案会记账后跳过。
+  未知基础设施错误仍会停止，历史结果和预算不会清零或退款。
+- 当前数据推断等级为 `approximate_recast`，`global_pvalue=null`。
+  官方完整二维似然复现及一般 UV 完备性仍未建立。
 
-最新检查将有限能区的 unitarity 作为硬约束：物理失败、数值未解决和不支持的
-物理均不进入排名，并把原因传回 memory。真实 API 接入前使用 `unified-preflight`
-核验环境和输入；API 超时/报错停止，不自动重试，长历史使用保留完整哈希的有界摘要。
-启动预检不调用 API；旧任务的真实 API 调用记录不等于新配置已验证或搜索已收敛。
+物理范围见 [PHYSICS](docs/PHYSICS.md)，运行协议与修复证据见
+[SM200 目标](docs/AC_SM200_CLUSTER_GOAL_20261103.md)和
+[提案跳过报告](docs/AC_SM200_PROPOSAL_SKIP_REPORT_20261106.md)。
+旧版入口、结果及开发记录见 [历史 README](docs/README_HISTORY_THROUGH_20261107.md)；
+其中的“当前”及测试数量指对应历史日期。
 
-反馈现含完整 2,869 个 bin 的观测/预测、Poisson deviance 残差与逐 bin 的
-likelihood 改善/恶化，辅助约束单独计入并重建总 q。三种 spin 共用搜索历史；
-反馈不改变评分或背景。原精度数组留在不可变产物，下一轮接收显式舍入的完整数组。
-新配置使用 300 kB 上下文预算，不能把残差当显著性或独立验证。
+## 安装与验证
 
-- [硬约束能区、耦合通道与验证范围](docs/UNITARITY_HARD_GATE_REPORT_20261018.md)
-- [Agent 整条链路接入审计](docs/AGENT_READINESS_REPORT_20261018.md)
-- [二维反馈目标与冻结范围](docs/BIN_FEEDBACK_GOALS_20261018.md)
-- [二维反馈、六轮混合 mock 与逐 bin 验证报告](docs/BIN_FEEDBACK_REPORT_20261018.md)
-
-固定质量扫描已完成 36 个质量/自旋单元：50–5000 GeV，三种自旋分别优化质量分裂
-与有限 F 系数，并 profile 同一套背景参数。数据和背景版本保持不变。本轮仅扫描此前
-胜出的 P / SP / I×P 振幅族及线性 t dressing，不代表全部自旋基底或任意 F。
-网格内最佳点在 750 GeV，但 500–5000 GeV 的最佳 q 差别仅约 0.131，呈现宽的条件退化带；
-这不是质量测量、置信区间或连续参数的全局最优证明。39 次原始优化器对照全部通过，
-最大 |delta q| 为 4.21e-9；完整 36 单元复用检查没有新增物理调用。独立调用账本见报告。
-
-- [质量扫描目标与固定搜索范围](docs/MASS_PROFILE_GOALS_20261018.md)
-- [质量扫描结果、数值复核与适用范围](docs/MASS_PROFILE_REPORT_20261018.md)
-- [质量扫描独立优化器检查与验证方案](docs/MASS_PROFILE_VERIFICATION_20261018.md)
-- [每种自旋 20 轮有限搜索报告](docs/ASSISTANT_60_ROUND_REPORT_20261018.md)
-
-本轮入口：
-
-- [统一 LangGraph 目标](docs/LANGGRAPH_UNIFIED_AGENT_GOALS_20261018.md)
-- [运行、断点恢复与 API 接口说明](docs/LANGGRAPH_UNIFIED_AGENT_USAGE_20261018.md)
-- [统一闭环交付报告](docs/LANGGRAPH_UNIFIED_AGENT_REPORT_20261018.md)
-- [上一轮寿命、占比与 F 数值可靠性报告](docs/POPULATION_RELIABILITY_REPORT_20261018.md)
-
-- [目标和冻结输入](docs/THREE_SPIN_EXTENSION_GOALS_20261017.md)
-- [三自旋扩展的振幅、匹配及验证范围](docs/THREE_SPIN_EXTENSION_PHYSICS_20261017.md)
-- [三自旋有限搜索报告、参数与验证证据](benchmarks/three_spin_extension_delivery_final_20261017/REPORT.md)
-- [当前技术 note 的 LaTeX 主文件](docs/AImplitude_Technical_Note_20261016/main.tex)（目录名保留，已补充质量和质量分裂范围）
-
-当前源码的完整回归为 **1293 passed / 0 failed / 0 skipped**，包含原有 500 轮 mock 闭环。
-F 函数族机制另完成 65 轮八进程/串行/恢复重放：17 个探索、48 个利用，注册一个关联函数族，
-实际使用 7 次，并覆盖待支持和不提出分支；评估与反馈精确一致。这些重放使用数学测试目标，
-没有真实 API 调用或实验拟合。当前验证与离线预检证据位于
-`logs/f_family_reflection_20261019/summary.json`。
-上一轮的[探索配额报告](docs/EXPLORATION_QUOTA_REPORT_20261019.md)及
-`logs/exploration_quota_20261019/summary.json` 保留当时的 500 槽配额和 20 轮重放证据。
-此前的[并行验证报告](docs/DE_PARALLEL8_REPORT_20261019.md)记录三种自旋固定点的串并行精确一致性，
-以及 8 点一批的本机冷启动 3.25 倍、已初始化 5.15 倍提速；这不是整场搜索的速度保证。
-此前执行层的源码、数据与性能证据保留在 `logs/de_parallel8_20261019/summary.json`。
-LZ 仍为 **approximate_recast**，`global_pvalue=null`；并行不构成新的物理验证或发现。
-有限 DE 预算下的最佳候选不等于已证明的全局最优。历史结果与源码快照保留。
-
-```bash
-.venv/bin/python -m dm_discovery validate --config configs/validation.yaml
-.venv/bin/python -m dm_discovery unified-preflight --config configs/unified_agent_mock_20261018.json
-.venv/bin/python benchmarks/irreducible_reference_20261017.py --output benchmarks/irreducible_reference_next
-```
-
-## 仓库与环境
-
-本仓库保留源码、测试、配置、公开数据及其来源/哈希、第三方软件许可、研究说明、
-LaTeX 源文件和插图、历史运行与源码快照。历史结果保持原样；其中记录的旧绝对路径
-仅是运行溯源信息，不能直接当作新机器的路径。旧打包 ZIP/PDF 也不保证与最新 note 源文件同步。
-三自旋汇总目录的 20 个目录链接已改为相对路径，链接目标与研究结果不变，便于在其他机器打开。
-
-`.venv/`、`.venv-wimpydd/`、`.runtime/`、`cache/`、`tmp/`、临时编译文件及凭据
-不纳入 Git；建立仓库不会删除这些本地文件。虚拟环境不是可跨机器复制的安装包，
-新机器需按下方锁定依赖重建。GitHub 仓库默认保持私有；没有为第三方材料重新授予许可。
-
-约 296 MiB 的原始中子数据 ZIP 使用 **Git LFS**。克隆后先运行：
+需要 Git LFS、Python 3.12 和 Python 3.10；后者用于独立的 WimPyDD 环境。
+大型公开数据归档和 EFT2024 响应数组使用 Git LFS，必须先取回真实内容。
 
 ```bash
 git lfs install --local
 git lfs pull
 python3.12 -m venv .venv
-.venv/bin/python -m pip install -r requirements.lock
+.venv/bin/python -m pip install -r requirements.lock -r requirements-validation.lock
 .venv/bin/python -m pip install --no-build-isolation --no-deps -e .
 python3.10 -m venv .venv-wimpydd
 .venv-wimpydd/bin/python -m pip install -r requirements-wimpydd.lock
-.venv/bin/python -m dm_discovery doctor
-```
-
-需要预先安装 Git LFS、Python 3.12 与 Python 3.10。归档后端和特定扩展还需遵守对应
-报告的依赖与输入说明；仅安装主环境不代表每个历史 benchmark 均可直接重跑。
-未通过正式 validator 前不要启动扫描。创建 Git 仓库不新增物理验证，也不改变历史测试结果。
-
-以下保留 v0.4 的原始说明和命令，**其中“当前”、测试数和功能状态均指当时版本**，
-不代表上方当前版本的能力清单。具体科学主张应以相应运行的版本、输入哈希和范围说明为准。
-
-## 历史说明：deterministic pipeline v0.4
-
-已经实现受控模型到解析振幅/NR 匹配、核响应、能谱、合成探测器、似然及有限搜索的计算链，新增一个固定 d5 Dirac Higgs portal 和连续联合物理拟合。主物理搜索仍为 **synthetic_test**；另外完成了 XENON1T 公开固定模板的 **approximate_recast**。完整 LZ 复现仍 blocked。
-
-当前结果见 [第五轮报告](FIFTH_ROUND_REPORT.md)、[能力矩阵](capability_matrix.csv) 和 [逐点基准](benchmark_comparison.csv)。256项完整回归通过；独立物理比较、固定实验模板限制、SM前向链和联合物理拟合分别留档，不能互相替代。历史237项及141份拟合产物已按实际ID复核。接口与范围见 [计算链设计](docs/DETERMINISTIC_PIPELINE.md)、[物理约定](docs/PHYSICS.md) 和 [资料清单](docs/DATA_HANDOFF_CHECKLIST.md)。
-
-## 运行
-
-```bash
-cd '/Users/sunwenrong/Desktop/AI WIMP/dm_discovery'
 .venv/bin/python -m dm_discovery doctor
 .venv/bin/python -m dm_discovery validate --config configs/validation.yaml
-
-# 单个 AA 核子模型：逐阶段计算并保存内容哈希
-.venv/bin/python -m dm_discovery evaluate --model configs/models/axial_nucleon.json --config configs/expanded_xe129.yaml
-
-# 纯 Xe-129 注入、纯 Xe-131 背景基准：各 15 个候选
-.venv/bin/python -m dm_discovery scan --config configs/expanded_xe129.yaml
-.venv/bin/python -m dm_discovery scan --config configs/expanded_xe131.yaml
-
-# 独立有符号 p/n 耦合拟合
-.venv/bin/python -m dm_discovery scan --config configs/expanded_couplings.yaml
-
-# 20 份背景模拟数据，每份重跑整个声明的有限搜索
-.venv/bin/python -m dm_discovery calibrate-search --config configs/search_calibration.yaml
-
-# 独立的双样本统计组件：共享 nuisance、相关高斯辅助观测
-.venv/bin/python -m dm_discovery joint-profile --config configs/joint_synthetic.yaml
-
-# 一个实际SM规范不变模型的完整前向链
-.venv/bin/python -m dm_discovery portal-evaluate --model configs/models/higgs_portal_d5.json --config configs/round5_portal.yaml
-
-# 两个互斥合成样本，连续拟合上游C，最多60次物理调用
-.venv/bin/python -m dm_discovery joint-physical-fit --config configs/round5_joint_physical.yaml
 ```
 
-上述本地命令无需 API key、GPU 或付费许可证。`agent` 仍运行 grammar_random，没有真实 LLM 或自适应提案闭环。XENON参考包另外需要 `.runtime/xenon-benchmark` 中锁定的 tqdm 4.67.1，安装记录保留在第五轮日志。
+327 项当前运行协议回归已在本地和集群通过；1976 项完整科学验证来自
+2026-11-05 集群运行，后续部署通过源码、输入和环境校验明确复用。
+它们不代表已解决上面的 C47 上下文预算故障。最新发布检查见
+[release](release/README.md)，不能用历史测试数量代替新环境的验证。
 
-保留的 Helm 天然氙低能基准：`scan --config configs/smoke.yaml`。该后端继续只支持 O1/O11 与特殊 O1 非弹性通道，不因新后端存在而静默切换。
-
-## 数据审计与实验门槛
-
-```bash
-.venv/bin/python -m dm_discovery audit-data
-.venv/bin/python -m dm_discovery reproduce --config configs/reference.yaml
-# 拿到官方 ZIP/tar 后，只读盘点（用实际文件路径替换）
-.venv/bin/python -m dm_discovery inspect-release --archive /path/to/official-release.zip
-```
-
-`reproduce` 当前正确返回退出码 2 和 blocked。数据包盘点不等于身份、响应或似然已验证，也不会自动启用实验拟合。
-
-## 结果和复现
-
-每次扫描在 `runs/synthetic_test/<run_id>/` 创建独立目录，包含背景-only 的排名、全部参数评估、失败与约束覆盖表、不可变 attempt、最佳点阶段产物、诊断图、运行清单和源码 ZIP 快照。单点评估在 `evaluations/synthetic_test/`，完整搜索模拟试验在 `calibrations/synthetic_test/`，独立的联合似然测试在 `joint_runs/synthetic_test/`。
-
-```bash
-.venv/bin/python -m dm_discovery scan --config configs/expanded_xe129.yaml --resume <run_id>
-.venv/bin/python -m dm_discovery report --run-id <run_id>
-```
-
-恢复要求原始配置和源码指纹一致，跳过已提交 attempt，未完成 attempt 保留既有最佳有效点并用剩余预算重新优化；不是恢复优化器内部迭代状态。调用前先写预算账本，完成后另存参数记录，中断但未返回的调用仍计入预算。截断账本、SQLite/JSON 不一致或损坏的源码快照会停止恢复，保留文件供检查。源码指纹包含依赖声明和 lock 文件；仍需使用相同已安装环境。共享核响应缓存会等待正在构建它的任务；同一 run 仍拒绝两个进程同时写入。
-
-旧版本报告可直接阅读；当前代码会拒绝重新生成源码、evaluator 或 likelihood 版本不同的旧报告。请使用对应源码快照和环境复现历史运行。
-
-主拟合的墙钟超时在 evaluator 调用边界检查，不能强制中断一次卡死的本地 C 调用。旧 WimPyDD 的导出工作已放进独立子进程，设 90 秒上限；缓存锁等待上限 95 秒。
-
-## 环境
-
-主 `.venv` 为 Python 3.12，`requirements.lock` 固定依赖。归档工具使用独立 Python 3.10 的 `.venv-wimpydd`，依赖固定在 `requirements-wimpydd.lock`。原出版社 ZIP、提取源及许可位于 data/raw/software 与 vendor，并有哈希核验。复现时需一并保留；源码快照只引用大型归档的哈希。
-
-```bash
-python3.12 -m venv .venv
-.venv/bin/python -m pip install -r requirements.lock
-.venv/bin/python -m pip install --no-build-isolation --no-deps -e .
-python3.10 -m venv .venv-wimpydd
-.venv-wimpydd/bin/python -m pip install -r requirements-wimpydd.lock
-```
-
-DirectDM 保留独立兼容性探针，尚未作为通用夸克匹配/RG 后端启用。
-
-## 边界
-
-- 新归档后端：仅纯 Xe-129/Xe-131、弹性、0–38 keV 内且满足 q/contact guard。不是 LZ 2026 的核响应或探测器。
-- O1/O4/O6/O10/O11 与最多双算符组合；SS/VV/AA/SP/PS/PP 为核子级、Dirac、leading-nonzero-order 模板，非 UV 完备模型。
-- SM实例只支持一个CP-even d5 portal，tree EW/LO QCD，固定hadronic输入；d≤4 mediator和完整d≤7 EFT仍未实现。p/n与质量在拟合中保持上游关系。
-- 15 个候选包含单算符、组合及相对论匹配等价模型，不代表 15 个新理论。
-- 优化器不认证全局最优；不跨配置/靶材/数据合并排名。耦合可按固定比例或独立 pn 有限盒状边界拟合，halo 固定。
-- `joint-profile` 保留固定模板组件；新增 `joint-physical-fit` 已连物理后端、样本选择、连续上游参数及共享背景profile。旧 `scan/agent` 仍是单样本路径；真实实验联合似然未接入。详见 [接口与约定](docs/JOINT_LIKELIHOOD.md)。
-- 归档负响应仍拒绝，正小响应也标 `accuracy_unverified`；不能用它们给出有精度保证的排除或科学排序。
-- 外部约束仍 incomplete_coverage。固定模板 toys 与整套搜索的条件合成 calibration 都不构成 LZ 发现显著性、精确覆盖率或任意理论搜索的全局显著性。
+科学源码 SHA-256：
+`d55f14e6f7a5df3867414e4a0571093aa73110c43c99077676f765e4bd5301e3`。
+数据 SHA-256：
+`7a59d16e50a64c24278c0e408ab5174a55b9c7e81a5903e5ae9c1e4580b3685e`。
+凭据、虚拟环境、缓存和运行数据库不入库；第三方数据与软件保留原许可。

@@ -1,0 +1,1375 @@
+{
+  "at": "2026-11-04T11:21:26.585174+00:00",
+  "project": "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project_prompt1",
+  "base": "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/prompt_campaign1",
+  "queue": {
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "accounting": {
+    "code": 0,
+    "stdout": "8333551|COMPLETED|0:0|00:45:58|2026-11-04T04:52:39|2026-11-04T05:38:37|8|55:05.777\n8333551.batch|COMPLETED|0:0|00:45:58|2026-11-04T04:52:39|2026-11-04T05:38:37|8|55:05.777\n8333551.extern|COMPLETED|0:0|00:45:58|2026-11-04T04:52:39|2026-11-04T05:38:37|8|00:00:00\n8333552|FAILED|75:0|00:28:54|2026-11-04T05:39:03|2026-11-04T06:07:57|8|02:58:12\n8333552.batch|FAILED|75:0|00:28:54|2026-11-04T05:39:03|2026-11-04T06:07:57|8|02:58:12\n8333552.extern|COMPLETED|0:0|00:28:54|2026-11-04T05:39:03|2026-11-04T06:07:57|8|00:00:00\n8333553|FAILED|75:0|00:02:38|2026-11-04T05:39:03|2026-11-04T05:41:41|8|00:14.007\n8333553.batch|FAILED|75:0|00:02:38|2026-11-04T05:39:03|2026-11-04T05:41:41|8|00:14.007\n8333553.extern|COMPLETED|0:0|00:02:38|2026-11-04T05:39:03|2026-11-04T05:41:41|8|00:00:00\n",
+    "stderr": ""
+  },
+  "cpu": {
+    "code": 0,
+    "stdout": "",
+    "stderr": "sstat: error: couldn't get steps for job 8333551\nsstat: error: couldn't get steps for job 8333552\nsstat: error: couldn't get steps for job 8333553\n"
+  },
+  "validation_summary.json": {
+    "coverage_complete": true,
+    "failed": 0,
+    "official_reproduction": "blocked",
+    "passed": 1967,
+    "phases": [
+      {
+        "collected": 1591,
+        "coverage_complete": true,
+        "exit_code": 0,
+        "finished": 1591,
+        "name": "parallel",
+        "pytest_workers": 8,
+        "wall_seconds": 1496.2272467426956
+      },
+      {
+        "collected": 376,
+        "coverage_complete": true,
+        "exit_code": 0,
+        "finished": 376,
+        "name": "internal_pools",
+        "pytest_workers": 1,
+        "wall_seconds": 584.3874400295317
+      }
+    ],
+    "requested_workers": 8,
+    "run_directory": "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project_prompt1/logs/validation_runs/20261104T095308Z_bf78691d",
+    "skipped": 0,
+    "source_hash": "9345031b6ca4f1421173c5f38c0c9ad865a03951266cb0aca4ce9c1d5a68eb27",
+    "source_unchanged": true,
+    "status": "passed",
+    "tests": 1967,
+    "unsupported": [
+      "natural-Xe archive completion",
+      "high-energy LZ reproduction",
+      "general UV grammar",
+      "live-provider search-quality validation"
+    ],
+    "wall_seconds": 2080.739398173988
+  },
+  "ac_sm200_preparation.json": {
+    "base": "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/prompt_campaign1",
+    "checks": "benchmarks/AC_SM200_checks/8333551",
+    "configs": {
+      "A": {
+        "api_budget": 200,
+        "arm": "A",
+        "batch_size": 24,
+        "complete_allocation": true,
+        "context_bytes": 300000,
+        "detector_response": "eft2024_moments",
+        "generations": 15,
+        "memory_points": 24,
+        "point_budget": 80000,
+        "pole_search": true,
+        "population": 25,
+        "rounds": 200,
+        "search_metric": "q",
+        "seed": 2026102802,
+        "sm_competition": true,
+        "structure_policy": "agent_structure_v1",
+        "theory_scope": "three_spin_contact",
+        "workers": 8
+      },
+      "C": {
+        "api_budget": 200,
+        "arm": "C",
+        "batch_size": 1000,
+        "complete_allocation": false,
+        "context_bytes": 300000,
+        "detector_response": "eft2024_moments",
+        "generations": 3,
+        "memory_points": 24,
+        "point_budget": 200000,
+        "pole_search": true,
+        "population": 25,
+        "rounds": 200,
+        "search_metric": "q",
+        "seed": 2026102802,
+        "sm_competition": true,
+        "structure_policy": "agent_structure_c_v1",
+        "theory_scope": "three_spin_contact",
+        "workers": 8
+      }
+    },
+    "dataset_hash": "7a59d16e50a64c24278c0e408ab5174a55b9c7e81a5903e5ae9c1e4580b3685e",
+    "deployment_manifest_sha256": "2dfbb993cfd43c4660b73e6672b10d0cba228b0481dc7d6e2b334dfac12daf73",
+    "evaluator_version": "deterministic-evaluator-0.30.0",
+    "evidence_sha256": {
+      "benchmarks/AC_SM200_checks/8333551/fixed_forward/summary.json": "e2c7c7dec8007d9558ff775d30c60a44db63dbf79ceb03d24c440c8c881d9394",
+      "benchmarks/AC_SM200_checks/8333551/matching/summary.json": "c1207555a3ef0a7297812f6fbb663c7b7bc5098c042d1bd97f1bea7ae86d4688",
+      "benchmarks/AC_SM200_checks/8333551/poles/summary.json": "e248db0da990df1610dbf150ed97bcd209e740421eed7273dd308877084a3fd0",
+      "benchmarks/AC_SM200_checks/8333551/sm_profiles/summary.json": "3cad04e49a486d87ef1c1c14d88a7278d0ba5309e549a90e6133eb687d8c5d33",
+      "expected_SM_experiment.json": "a9dd99e445c7b25b8ac1be9683a185868ffd87f49a6b2c427637ddf012ca84fc",
+      "expected_experiment.json": "b079d3ab791a1278b108a17e39e12c2a8940d9b2d9168aa390e93739a0bc1fec",
+      "logs/ac_sm200_related.xml": "136c8a8538544c86ad29beb4c78553fe0f497dfef011355e83f092971a61605e",
+      "logs/validation_summary.json": "3209faa2222b0f179b220b3095b5cd84540f2e2348a5ab6d0906e866dbc3f3d1"
+    },
+    "experiment_hash": "4a1a1a305fd68c194f559c38725b01a728ee9c190a3bfb8efde3b66cb18e30cf",
+    "global_pvalue": null,
+    "inference_tier": "approximate_recast",
+    "offline_wire_checks": [
+      {
+        "actual_provider_calls": 0,
+        "arm": "A",
+        "kind": "dm_plus_background",
+        "mock_points": 1,
+        "round": 1,
+        "schema_bytes": 4060,
+        "server_grammar_requested": false,
+        "wire_bytes": 71989
+      },
+      {
+        "actual_provider_calls": 0,
+        "arm": "A",
+        "kind": "sm_process",
+        "mock_points": 0,
+        "round": 1,
+        "schema_bytes": 4060,
+        "server_grammar_requested": false,
+        "wire_bytes": 71989
+      },
+      {
+        "actual_provider_calls": 0,
+        "arm": "A",
+        "kind": "dm_plus_background",
+        "mock_points": 1,
+        "round": 200,
+        "schema_bytes": 4060,
+        "server_grammar_requested": false,
+        "wire_bytes": 75558
+      },
+      {
+        "actual_provider_calls": 0,
+        "arm": "C",
+        "kind": "dm_plus_background",
+        "mock_points": 750,
+        "round": 1,
+        "schema_bytes": 4139,
+        "server_grammar_requested": false,
+        "wire_bytes": 82891
+      },
+      {
+        "actual_provider_calls": 0,
+        "arm": "C",
+        "kind": "sm_process",
+        "mock_points": 0,
+        "round": 1,
+        "schema_bytes": 4139,
+        "server_grammar_requested": false,
+        "wire_bytes": 82891
+      },
+      {
+        "actual_provider_calls": 0,
+        "arm": "C",
+        "kind": "dm_plus_background",
+        "mock_points": 750,
+        "round": 200,
+        "schema_bytes": 4139,
+        "server_grammar_requested": false,
+        "wire_bytes": 86462
+      }
+    ],
+    "outputs": {
+      "A": "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/prompt_campaign1/run_A",
+      "C": "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/prompt_campaign1/run_C"
+    },
+    "protocol": "AC-SM200-fail-stop-1",
+    "protocols": {
+      "A": {
+        "SM_DM_quota": null,
+        "SM_process_points_per_proposal": 1,
+        "automatic_monitoring": false,
+        "automatic_retry": false,
+        "coverage_detail": "54",
+        "deployment_protocol": "AC-SM200-fail-stop-1",
+        "driver_hashes": {
+          "a_agent_structure.py": "18bbd7130fd888fa8cd7e05669d9df8b3bb69e981f542b0c310c39a054e63dac",
+          "a_de400_20261030.py": "a7bba6cadce73ebb9a90e8a48a86f4f1c60c1daf3997381785cc9ed6d2999303",
+          "a_history_transport.py": "5a9d619036f0422444801af20a9faccc92d8eacd60aaf1223d63b00b00eb726e",
+          "ac_sm200_20261103.py": "3eaf91d9fe41a42c064f82bdfbf5c37e70282451ae7d07bfe58e89762b22a07d",
+          "ac_sm200_prompt_repair.py": "49f1d0db43746e2fb69b43329712cfb7a9c998ddeca9cc387d1bb77787d3d7fd",
+          "ac_sm200_schema_repair.py": "d3b46984ea3853f5e2be53a131c235c07a5f5ac0515e74daf3b4e6a2c2d97f8f",
+          "c_agent_structure.py": "6b6c345e58137601dba23af2e978652ee88f6a91ce30afeef64f4d341406c0f0",
+          "c_agent_transport.py": "2b8bff85349f020cd9fdccc62ed661dae017a0c6da1dfcc045e8561ba73b9e69",
+          "c_novelty_20261029.py": "9a5e53555167f79f62a9685be9463c25535a566a88217792eddc9c74e5edc05b",
+          "joint_sonnet.py": "e29b73fbfb283189c0c210608c48f86fce6e1f95ae0102cdf2b2bf10ef859143",
+          "sm_prompt_json.py": "2f19c0b7b422a81cd2f226810176bb1d60aa1962e2717441ac61106e4b6e505f",
+          "sm_sonnet_transport.py": "9ee189d9e4fb10593fdc371d07a688f47f645d139a25bafb58c5811232c59779"
+        },
+        "fault_policy": "stop both arms before further proposals after a diagnosed fault; retain in-flight batch and budget",
+        "global_pvalue": null,
+        "historical_parameters_imported": false,
+        "minimum_structural_exploration_fraction": 0.25,
+        "model": "claude-sonnet-5-5",
+        "parameter_points_per_DM_structure": 400,
+        "parameter_policy": "DE400",
+        "physical_point_limit_per_arm": 80000,
+        "proposals_per_arm": 200,
+        "sm_competition": "AC-SM-competition-2",
+        "version": "A-agent-structure-1"
+      },
+      "C": {
+        "SM_DM_quota": null,
+        "SM_process_points_per_proposal": 1,
+        "automatic_monitoring": false,
+        "automatic_retry": false,
+        "coverage_detail": "54",
+        "deployment_protocol": "AC-SM200-fail-stop-1",
+        "driver_hashes": {
+          "a_agent_structure.py": "18bbd7130fd888fa8cd7e05669d9df8b3bb69e981f542b0c310c39a054e63dac",
+          "a_de400_20261030.py": "a7bba6cadce73ebb9a90e8a48a86f4f1c60c1daf3997381785cc9ed6d2999303",
+          "a_history_transport.py": "5a9d619036f0422444801af20a9faccc92d8eacd60aaf1223d63b00b00eb726e",
+          "ac_sm200_20261103.py": "3eaf91d9fe41a42c064f82bdfbf5c37e70282451ae7d07bfe58e89762b22a07d",
+          "ac_sm200_prompt_repair.py": "49f1d0db43746e2fb69b43329712cfb7a9c998ddeca9cc387d1bb77787d3d7fd",
+          "ac_sm200_schema_repair.py": "d3b46984ea3853f5e2be53a131c235c07a5f5ac0515e74daf3b4e6a2c2d97f8f",
+          "c_agent_structure.py": "6b6c345e58137601dba23af2e978652ee88f6a91ce30afeef64f4d341406c0f0",
+          "c_agent_transport.py": "2b8bff85349f020cd9fdccc62ed661dae017a0c6da1dfcc045e8561ba73b9e69",
+          "c_novelty_20261029.py": "9a5e53555167f79f62a9685be9463c25535a566a88217792eddc9c74e5edc05b",
+          "joint_sonnet.py": "e29b73fbfb283189c0c210608c48f86fce6e1f95ae0102cdf2b2bf10ef859143",
+          "sm_prompt_json.py": "2f19c0b7b422a81cd2f226810176bb1d60aa1962e2717441ac61106e4b6e505f",
+          "sm_sonnet_transport.py": "9ee189d9e4fb10593fdc371d07a688f47f645d139a25bafb58c5811232c59779"
+        },
+        "fault_policy": "stop both arms before further proposals after a diagnosed fault; retain in-flight batch and budget",
+        "global_pvalue": null,
+        "historical_parameters_imported": false,
+        "minimum_structural_exploration_fraction": 0.25,
+        "model": "claude-sonnet-5-5",
+        "parameter_points_per_DM_structure": 1000,
+        "parameter_policy": "750_explicit_plus_250_exploration_no_refill",
+        "physical_point_limit_per_arm": 200000,
+        "proposals_per_arm": 200,
+        "sm_competition": "AC-SM-competition-2",
+        "version": "C-agent-structure-1"
+      }
+    },
+    "real_provider_calls": 0,
+    "search_parameter_points": 0,
+    "source_hash": "9345031b6ca4f1421173c5f38c0c9ad865a03951266cb0aca4ce9c1d5a68eb27",
+    "status": "passed"
+  },
+  "continuation_prepared.json": {
+    "actual_history_preflight": {
+      "A": {
+        "actual_provider_calls": 0,
+        "context_hash": "9198535bdd0d5787433fd5ed092cacb4082ebea5d778c85c77da10bb61a704ff",
+        "mock_points": 1,
+        "next_round": 3,
+        "outbound_bytes": 97632,
+        "physical_points": 0,
+        "schema_bytes": 4060,
+        "schema_hash": "37773d547354b84cf5b7f501f04397e400ea32d751336c1b138cbfcee3dcdfc3",
+        "server_grammar_requested": false,
+        "startup_contract_verified": true,
+        "status": "passed"
+      },
+      "C": {
+        "actual_provider_calls": 0,
+        "context_hash": "f0abf272c5770a4dbbf9a7f9fe7e95bf05664e0ad337c96c734e3c2325a95a16",
+        "mock_points": 750,
+        "next_round": 2,
+        "outbound_bytes": 128776,
+        "physical_points": 0,
+        "schema_bytes": 4139,
+        "schema_hash": "0f58c006932742838c29be724941b6518af6e1fc4831b38067e30c14e0ced7af",
+        "server_grammar_requested": false,
+        "startup_contract_verified": true,
+        "status": "passed"
+      }
+    },
+    "arms": {
+      "A": {
+        "arm": "A",
+        "configuration_unchanged": true,
+        "experiment_unchanged": true,
+        "historical_memory_preserved": true,
+        "inherited_point_attempts": 0,
+        "inherited_provider_reservations": 2,
+        "known_rejection_recovery": {
+          "action": "advance_next_round_no_refund_no_retry",
+          "charged_provider_key": "21be1ddae40881bc2a489be329197f91e7e2e59a5eebf510de48a34550114ec9",
+          "failure": {
+            "code": "http_error",
+            "error_type": "invalid_request_error",
+            "http_status": 400,
+            "message": "The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools.",
+            "outcome_unknown": false
+          },
+          "rejected_round": 2,
+          "result_hash": "d40aefc493bc460c34435466899339063fc927123ab733a3c64449ba0c55a128",
+          "round_hash": "91476a6156770c4e6c70693f5ecc1b2337fb41ac1d09f0f7f9fdca922fa70302"
+        },
+        "new_contract_hash": "d2ca6b1cd18f57b4c68af0aaeed3bbc82ebff65a002b2a8ea9ed1d04355d07b9",
+        "next_round": 3,
+        "old_contract_hash": "dfbdbc0d8218a8248196fa2aa98a3e8d759ef1c1987331d88ae7dca347567a2c",
+        "parent": "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/schema_campaign1/run_A",
+        "remaining_provider_slots": 198,
+        "source_unchanged": true,
+        "total_point_cap": 80000,
+        "total_provider_cap": 200,
+        "version": "SM200-prompt-JSON-recovery-1"
+      },
+      "C": {
+        "arm": "C",
+        "configuration_unchanged": true,
+        "experiment_unchanged": true,
+        "historical_memory_preserved": true,
+        "inherited_point_attempts": 0,
+        "inherited_provider_reservations": 1,
+        "known_rejection_recovery": {
+          "action": "advance_next_round_no_refund_no_retry",
+          "charged_provider_key": "ef862f855aa84a94b958267361c4b2f6fd1ce6664b02591edf56e22ab2fdd291",
+          "failure": {
+            "code": "http_error",
+            "error_type": "invalid_request_error",
+            "http_status": 400,
+            "message": "The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools.",
+            "outcome_unknown": false
+          },
+          "rejected_round": 1,
+          "result_hash": "73b78e7a7b2c543711194ed17d5f45a0924149f6bc00b66b496ea8b3db966c80",
+          "round_hash": "91ca6e9db4d73664d93c78f8c9d6c6d4dbbe8a7c8c92011cca9609634f4d5564"
+        },
+        "new_contract_hash": "3d25a884c76afa06fb86a16eb2998deaf252b50f24221652d83fd8c120f7fe69",
+        "next_round": 2,
+        "old_contract_hash": "0784c391133564c2d3cf2a07939d3d8e3f10a1e3c877701216168696147987b3",
+        "parent": "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/schema_campaign1/run_C",
+        "remaining_provider_slots": 199,
+        "source_unchanged": true,
+        "total_point_cap": 200000,
+        "total_provider_cap": 200,
+        "version": "SM200-prompt-JSON-recovery-1"
+      }
+    },
+    "base": "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/prompt_campaign1",
+    "parent": "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/schema_campaign1",
+    "preparation_hash": "140f2fddc4c16e4329c313524e753412a3fe1abbc0df50839e60a15477750f5e",
+    "project": "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project_prompt1",
+    "real_api_calls": 0,
+    "source_hash": "9345031b6ca4f1421173c5f38c0c9ad865a03951266cb0aca4ce9c1d5a68eb27",
+    "status": "passed",
+    "version": "SM200-prompt-JSON-recovery-1"
+  },
+  "STOP_AC.json": {
+    "status": "repair_required",
+    "arm": "C",
+    "round": 2,
+    "reason": {
+      "kind": "invalid_proposal",
+      "detail": "proposal_transport: [{\"type\": \"string_too_short\", \"loc\": [\"companion_prediction\"], \"msg\": \"String should have at least 1 character\", \"ctx\": {\"min_length\": 1}}]"
+    },
+    "utc": "2026-11-04T10:41:40.869553+00:00",
+    "no_automatic_retry": true
+  },
+  "scheduler_logs": {
+    "A_8333552.err": {
+      "bytes": 0,
+      "mtime": "2026-11-04T10:39:06.185831+00:00",
+      "tail": [],
+      "error_lines": []
+    },
+    "A_8333552.out": {
+      "bytes": 633,
+      "mtime": "2026-11-04T10:39:39.695360+00:00",
+      "tail": [
+        "## SLURM PROLOG ###############################################################",
+        "##    Job ID : 8333552",
+        "##  Job Name : AImplitude-A-SM200",
+        "##  Nodelist : node2338",
+        "##      CPUs : 1",
+        "##  Mem/Node : 32768 MB",
+        "## Directory : /oscar/home/wsun47",
+        "##   Job Started : Wed Nov  4 05:39:06 AM EST 2026",
+        "###############################################################################",
+        "{\"status\": \"passed\", \"source_hash\": \"9345031b6ca4f1421173c5f38c0c9ad865a03951266cb0aca4ce9c1d5a68eb27\", \"files_checked\": 4228, \"real_api_calls\": 0}",
+        "{\"event\": \"starting_round\", \"arm\": \"A\", \"round\": 3, \"completed_rounds\": 2, \"utc\": \"2026-11-04T10:39:39.210284+00:00\"}"
+      ],
+      "error_lines": []
+    },
+    "C_8333553.err": {
+      "bytes": 0,
+      "mtime": "2026-11-04T10:39:06.145462+00:00",
+      "tail": [],
+      "error_lines": []
+    },
+    "C_8333553.out": {
+      "bytes": 633,
+      "mtime": "2026-11-04T10:40:19.667482+00:00",
+      "tail": [
+        "## SLURM PROLOG ###############################################################",
+        "##    Job ID : 8333553",
+        "##  Job Name : AImplitude-C-SM200",
+        "##  Nodelist : node2341",
+        "##      CPUs : 1",
+        "##  Mem/Node : 32768 MB",
+        "## Directory : /oscar/home/wsun47",
+        "##   Job Started : Wed Nov  4 05:39:06 AM EST 2026",
+        "###############################################################################",
+        "{\"status\": \"passed\", \"source_hash\": \"9345031b6ca4f1421173c5f38c0c9ad865a03951266cb0aca4ce9c1d5a68eb27\", \"files_checked\": 4228, \"real_api_calls\": 0}",
+        "{\"event\": \"starting_round\", \"arm\": \"C\", \"round\": 2, \"completed_rounds\": 1, \"utc\": \"2026-11-04T10:39:45.082198+00:00\"}"
+      ],
+      "error_lines": []
+    },
+    "check_8333551.err": {
+      "bytes": 0,
+      "mtime": "2026-11-04T09:52:40.949153+00:00",
+      "tail": [],
+      "error_lines": []
+    },
+    "check_8333551.out": {
+      "bytes": 392422,
+      "mtime": "2026-11-04T10:38:37.273917+00:00",
+      "tail": [
+        "      \"charged_provider_key\": \"ef862f855aa84a94b958267361c4b2f6fd1ce6664b02591edf56e22ab2fdd291\",",
+        "      \"result_hash\": \"73b78e7a7b2c543711194ed17d5f45a0924149f6bc00b66b496ea8b3db966c80\",",
+        "      \"round_hash\": \"91ca6e9db4d73664d93c78f8c9d6c6d4dbbe8a7c8c92011cca9609634f4d5564\",",
+        "      \"failure\": {",
+        "        \"code\": \"http_error\",",
+        "        \"outcome_unknown\": false,",
+        "        \"http_status\": 400,",
+        "        \"error_type\": \"invalid_request_error\",",
+        "        \"message\": \"The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools.\"",
+        "      },",
+        "      \"action\": \"advance_next_round_no_refund_no_retry\"",
+        "    },",
+        "    \"configuration_unchanged\": true,",
+        "    \"experiment_unchanged\": true,",
+        "    \"source_unchanged\": true,",
+        "    \"historical_memory_preserved\": true",
+        "  }",
+        "}"
+      ],
+      "error_lines": []
+    }
+  },
+  "arms": {
+    "A": {
+      "exists": true,
+      "round_count": 3,
+      "last_rows": [
+        {
+          "round": 1,
+          "provider_failure": {
+            "code": "http_error",
+            "error_type": "invalid_request_error",
+            "http_status": 400,
+            "message": "The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools.",
+            "outcome_unknown": false
+          },
+          "validation_error": null,
+          "points_ref": null
+        },
+        {
+          "round": 2,
+          "provider_failure": {
+            "code": "http_error",
+            "error_type": "invalid_request_error",
+            "http_status": 400,
+            "message": "The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools.",
+            "outcome_unknown": false
+          },
+          "validation_error": null,
+          "points_ref": null
+        },
+        {
+          "round": 3,
+          "provider_failure": null,
+          "validation_error": null,
+          "points_ref": {
+            "hash": "69f627fba175d302006cd554e33ca3ea3daab1fff183df0a5613923d6d93019e",
+            "path": "points/0003.json"
+          },
+          "best": {
+            "amplitude_scale": 6.209504376974275,
+            "background_scenario": "reference",
+            "card": {
+              "coefficient_GeV_minus2": 1e-08,
+              "delta_keV": 0.0,
+              "exchanges": [],
+              "halo": {
+                "rho_GeV_cm3": 0.3,
+                "scenario": "SHM",
+                "v0_kms": 220.0,
+                "vesc_kms": 544.0,
+                "vlab_kms": 232.0
+              },
+              "mass_GeV": 2347.1589664116027,
+              "max_dimension": 12,
+              "name": "joint_A_3",
+              "population": {
+                "age_seconds": 0.0,
+                "decay_model": "specified_lifetime",
+                "incoming_mass_fraction": 1.0,
+                "initial_excited_number_fraction": 0.5,
+                "lifetime_seconds": null,
+                "mode": "conditional",
+                "total_mass_fraction": 1.0
+              },
+              "reference_GeV": 0.25,
+              "species": "complex_elastic",
+              "terms": [
+                {
+                  "chart_direction": null,
+                  "contact": null,
+                  "direction": "V",
+                  "neutron": {
+                    "args": [
+                      {
+                        "args": [],
+                        "op": "constant",
+                        "power": null,
+                        "value": -0.0874536359120417
+                      },
+                      {
+                        "args": [
+                          {
+                            "args": [],
+                            "op": "constant",
+                            "power": null,
+                            "value": 0.45724983687153564
+                          },
+                          {
+                            "args": [],
+                            "op": "x",
+                            "power": null,
+                            "value": null
+                          }
+                        ],
+                        "op": "multiply",
+                        "power": null,
+                        "value": null
+                      }
+                    ],
+                    "op": "add",
+                    "power": null,
+                    "value": null
+                  },
+                  "neutron_imag": {
+                    "args": [],
+                    "op": "constant",
+                    "power": null,
+                    "value": 0.0
+                  },
+                  "proton": {
+                    "args": [
+                      {
+                        "args": [],
+                        "op": "constant",
+                        "power": null,
+                        "value": 0.11643981991202246
+                      },
+                      {
+                        "args": [
+                          {
+                            "args": [],
+                            "op": "constant",
+                            "power": null,
+                            "value": -0.970034257186799
+                          },
+                          {
+                            "args": [],
+                            "op": "x",
+                            "power": null,
+                            "value": null
+                          }
+                        ],
+                        "op": "multiply",
+                        "power": null,
+                        "value": null
+                      }
+                    ],
+                    "op": "add",
+                    "power": null,
+                    "value": null
+                  },
+                  "proton_imag": {
+                    "args": [],
+                    "op": "constant",
+                    "power": null,
+                    "value": 0.0
+                  },
+                  "tensor": "I"
+                }
+              ]
+            },
+            "complexity": {
+              "components": {
+                "covariants": 1,
+                "exchange_blocks": 0,
+                "mass_scale": 1,
+                "normalization_scale": 1,
+                "polynomial_slots": 4,
+                "transition_splitting": 0
+              },
+              "coordinate_dependent": true,
+              "definition": "evaluated nonzero native covariants + 0.5 real polynomial slots + 4 exchanges + mass + normalization + nonzero splitting; fixed and optimized slots charged alike; not AIC/BIC",
+              "equivalence_scope": "exact polynomial algebra and identical-covariant grouping; not a general on-shell/basis quotient",
+              "optimizer_subset_dependent": false,
+              "score": 5.0,
+              "seed_dependent": false,
+              "version": "evaluated-structural-cost-2"
+            },
+            "cross_background_model_rank": false,
+            "family": "vector",
+            "fit_feedback_ref": {
+              "hash": "edab170a3e3d04fe41245d90829ed9ef0a53814a62a988110025d519b929db65",
+              "path": "work/physics/a13c9cf1e3467c9ae55580fccab1a37925bf47a68f18b9b3a2bdb48925e9d4fd.json"
+            },
+            "fit_feedback_summary": {
+              "auxiliary_nll": 2.2320972164747426,
+              "auxiliary_nll_null": 2.69295623652531,
+              "largest_gains": [
+                {
+                  "S1c_edges": [
+                    500.0,
+                    550.0
+                  ],
+                  "bin": 888,
+                  "delta_q": 8.135362898030493,
+                  "expected": 0.018294912495534846,
+                  "ix": 15,
+                  "iy": 48,
+                  "log10S2c_edges": [
+                    3.95,
+                    3.9750000000000005
+                  ],
+                  "nll": 4.0194271759895255,
+                  "observed": 1.0,
+                  "residual": 2.4574080556511264,
+                  "sample": "science"
+                },
+                {
+                  "S1c_edges": [
+                    40.0,
+                    60.0
+                  ],
+                  "bin": 147,
+                  "delta_q": 0.4041805410979089,
+                  "expected": 0.4898081004438658,
+                  "ix": 2,
+                  "iy": 35,
+                  "log10S2c_edges": [
+                    3.625,
+                    3.6500000000000004
+                  ],
+                  "nll": 2.6104384736686472,
+                  "observed": 2.0,
+                  "residual": 1.614673746754181,
+                  "sample": "science"
+                },
+                {
+                  "S1c_edges": [
+                    40.0,
+                    60.0
+                  ],
+                  "bin": 146,
+                  "delta_q": 0.39335647988203504,
+                  "expected": 0.26947443535036786,
+                  "ix": 2,
+                  "iy": 34,
+                  "log10S2c_edges": [
+                    3.6,
+                    3.625
+                  ],
+                  "nll": 1.580756188036271,
+                  "observed": 1.0,
+                  "residual": 1.0777348356959342,
+                  "sample": "science"
+                },
+                {
+                  "S1c_edges": [
+                    60.0,
+                    80.0
+                  ],
+                  "bin": 204,
+                  "delta_q": 0.33527988823860966,
+                  "expected": 0.19118384243482123,
+                  "ix": 3,
+                  "iy": 36,
+                  "log10S2c_edges": [
+                    3.6500000000000004,
+                    3.6750000000000003
+                  ],
+                  "nll": 4.193370599054183,
+                  "observed": 2.0,
+                  "residual": 2.402714206731266,
+                  "sample": "science"
+                },
+                {
+                  "S1c_edges": [
+                    80.0,
+                    100.0
+                  ],
+                  "bin": 266,
+                  "delta_q": 0.2735013381171296,
+                  "expected": 0.18743323549276816,
+                  "ix": 4,
+                  "iy": 42,
+                  "log10S2c_edges": [
+                    3.8000000000000003,
+                    3.825
+                  ],
+                  "nll": 1.8617658098469434,
+                  "observed": 1.0,
+                  "residual": 1.3128334318160422,
+                  "sample": "science"
+                },
+                {
+                  "S1c_edges": [
+                    20.0,
+                    40.0
+                  ],
+                  "bin": 86,
+                  "delta_q": 0.24031823604711877,
+                  "expected": 0.6150914138161924,
+                  "ix": 1,
+                  "iy": 30,
+                  "log10S2c_edges": [
+                    3.5,
+                    3.5250000000000004
+                  ],
+                  "nll": 2.280207358116076,
+                  "observed": 2.0,
+                  "residual": 1.3952451674713098,
+                  "sample": "science"
+                },
+                {
+                  "S1c_edges": [
+                    3.0,
+                    20.0
+                  ],
+                  "bin": 18,
+                  "delta_q": 0.09642610402207974,
+                  "expected": 0.19661236565863588,
+                  "ix": 0,
+                  "iy": 18,
+                  "log10S2c_edges": [
+                    3.2,
+                    3.225
+                  ],
+                  "nll": 1.823133541354119,
+                  "observed": 1.0,
+                  "residual": 1.2830693990226085,
+                  "sample": "science"
+                },
+                {
+                  "S1c_edges": [
+                    100.0,
+                    125.0
+                  ],
+                  "bin": 325,
+                  "delta_q": 0.08639633356693821,
+                  "expected": 0.23952985146998473,
+                  "ix": 5,
+                  "iy": 45,
+                  "log10S2c_edges": [
+                    3.875,
+                    3.9000000000000004
+                  ],
+                  "nll": 6.318521008012828,
+                  "observed": 3.0,
+                  "residual": 3.105671716324539,
+                  "sample": "science"
+                }
+              ],
+              "largest_losses": [
+                {
+                  "S1c_edges": [
+                    100.0,
+                    125.0
+                  ],
+                  "bin": 324,
+                  "delta_q": -1.502230487771917,
+                  "expected": 0.005004377070235557,
+                  "ix": 5,
+                  "iy": 44,
+                  "log10S2c_edges": [
+                    3.8500000000000005,
+                    3.875
+                  ],
+                  "nll": 5.302446712522561,
+                  "observed": 1.0,
+                  "residual": 2.9334098631192203,
+                  "sample": "delayed"
+                },
+                {
+                  "S1c_edges": [
+                    3.0,
+                    20.0
+                  ],
+                  "bin": 19,
+                  "delta_q": -0.26616134494953414,
+                  "expected": 0.01377581873399291,
+                  "ix": 0,
+                  "iy": 19,
+                  "log10S2c_edges": [
+                    3.225,
+                    3.25
+                  ],
+                  "nll": 4.298616308218884,
+                  "observed": 1.0,
+                  "residual": 2.5685078579669107,
+                  "sample": "prompt"
+                },
+                {
+                  "S1c_edges": [
+                    100.0,
+                    125.0
+                  ],
+                  "bin": 321,
+                  "delta_q": -0.1303232455768506,
+                  "expected": 0.06971573870585428,
+                  "ix": 5,
+                  "iy": 41,
+                  "log10S2c_edges": [
+                    3.7750000000000004,
+                    3.8000000000000003
+                  ],
+                  "nll": 0.06971573870585428,
+                  "observed": 0.0,
+                  "residual": -0.37340524555997945,
+                  "sample": "science"
+                },
+                {
+                  "S1c_edges": [
+                    80.0,
+                    100.0
+                  ],
+                  "bin": 264,
+                  "delta_q": -0.12725281747606737,
+                  "expected": 0.12131530396330839,
+                  "ix": 4,
+                  "iy": 40,
+                  "log10S2c_edges": [
+                    3.75,
+                    3.7750000000000004
+                  ],
+                  "nll": 0.12131530396330839,
+                  "observed": 0.0,
+                  "residual": -0.49257548449614985,
+                  "sample": "science"
+                },
+                {
+                  "S1c_edges": [
+                    80.0,
+                    100.0
+                  ],
+                  "bin": 263,
+                  "delta_q": -0.12441774590848685,
+                  "expected": 0.11121469422515635,
+                  "ix": 4,
+                  "iy": 39,
+                  "log10S2c_edges": [
+                    3.725,
+                    3.75
+                  ],
+                  "nll": 0.11121469422515635,
+                  "observed": 0.0,
+                  "residual": -0.4716242025705559,
+                  "sample": "science"
+                },
+                {
+                  "S1c_edges": [
+                    100.0,
+                    125.0
+                  ],
+                  "bin": 322,
+                  "delta_q": -0.11785743251399741,
+                  "expected": 0.0665475956917848,
+                  "ix": 5,
+                  "iy": 42,
+                  "log10S2c_edges": [
+                    3.8000000000000003,
+                    3.825
+                  ],
+                  "nll": 0.0665475956917848,
+                  "observed": 0.0,
+                  "residual": -0.36482213664136337,
+                  "sample": "science"
+                },
+                {
+                  "S1c_edges": [
+                    400.0,
+                    450.0
+                  ],
+                  "bin": 777,
+                  "delta_q": -0.11040208156794566,
+                  "expected": 0.055976634023223316,
+                  "ix": 13,
+                  "iy": 49,
+                  "log10S2c_edges": [
+                    3.9750000000000005,
+                    4.0
+                  ],
+                  "nll": 0.055976634023223316,
+                  "observed": 0.0,
+                  "residual": -0.33459418411928,
+                  "sample": "science"
+                },
+                {
+                  "S1c_edges": [
+                    350.0,
+                    400.0
+                  ],
+                  "bin": 720,
+                  "delta_q": -0.10836097470764737,
+                  "expected": 0.05548488572589856,
+                  "ix": 12,
+                  "iy": 48,
+                  "log10S2c_edges": [
+                    3.95,
+                    3.9750000000000005
+                  ],
+                  "nll": 0.05548488572589856,
+                  "observed": 0.0,
+                  "residual": -0.33312125637941076,
+                  "sample": "science"
+                }
+              ],
+              "q": 7.3468379459336575,
+              "q_aux": 0.9217180401011351,
+              "q_bins": 6.425119905832449,
+              "reconstruction_error": -7.37188088351104e-14,
+              "samples": [
+                {
+                  "layout": "S1c_log10S2c",
+                  "name": "science",
+                  "shape": [
+                    17,
+                    56
+                  ],
+                  "totals": {
+                    "delta_q": 5.583975672250711,
+                    "expected": 1713.820114740452,
+                    "expected_null": 1711.849348948987,
+                    "nll": 370.6259939005919,
+                    "nll_null": 373.4179817367172,
+                    "observed": 1710
+                  }
+                },
+                {
+                  "layout": "S1c_log10S2c",
+                  "name": "prompt",
+                  "shape": [
+                    17,
+                    56
+                  ],
+                  "totals": {
+                    "delta_q": -0.12062223072692567,
+                    "expected": 66.00304899413922,
+                    "expected_null": 65.94788852321767,
+                    "nll": 101.16504789868371,
+                    "nll_null": 101.10473678332025,
+                    "observed": 66
+                  }
+                },
+                {
+                  "layout": "S1c_log10S2c",
+                  "name": "delayed",
+                  "shape": [
+                    17,
+                    56
+                  ],
+                  "totals": {
+                    "delta_q": 0.9657127500151583,
+                    "expected": 50.971267051261314,
+                    "expected_null": 52.237324427490215,
+                    "nll": 98.54043711206579,
+                    "nll_null": 99.02329348707336,
+                    "observed": 55
+                  }
+                },
+                {
+                  "layout": "indexed_control",
+                  "name": "AC_UDT",
+                  "shape": [
+                    1
+                  ],
+                  "totals": {
+                    "delta_q": -0.0037134582400180083,
+                    "expected": 1.9549756804152247,
+                    "expected_null": 1.9584580432433059,
+                    "nll": 1.735601888619334,
+                    "nll_null": 1.7337451594993252,
+                    "observed": 3
+                  }
+                },
+                {
+                  "layout": "indexed_control",
+                  "name": "MSSI_disjoint",
+                  "shape": [
+                    12
+                  ],
+                  "totals": {
+                    "delta_q": -0.00023282746647665126,
+                    "expected": 24.96514940248788,
+                    "expected_null": 24.97295965530127,
+                    "nll": 12.696008934403169,
+                    "nll_null": 12.69589252066993,
+                    "observed": 25
+                  }
+                }
+              ],
+              "worst_residuals": [
+                {
+                  "S1c_edges": [
+                    150.0,
+                    175.0
+                  ],
+                  "bin": 443,
+                  "delta_q": -0.04018074196193666,
+                  "expected": 1.461266016387552,
+                  "ix": 7,
+                  "iy": 51,
+                  "log10S2c_edges": [
+                    4.025,
+                    4.050000000000001
+                  ],
+                  "nll": 7.331305016034628,
+                  "observed": 7.0,
+                  "residual": 3.294697163126349,
+                  "sample": "science"
+                },
+                {
+                  "S1c_edges": [
+                    175.0,
+                    200.0
+                  ],
+                  "bin": 498,
+                  "delta_q": -0.022185562307429407,
+                  "expected": 0.060965349896110674,
+                  "ix": 8,
+                  "iy": 50,
+                  "log10S2c_edges": [
+                    4.0,
+                    4.025
+                  ],
+                  "nll": 6.349011751839108,
+                  "observed": 2.0,
+                  "residual": 3.175581500260717,
+                  "sample": "science"
+                },
+                {
+                  "S1c_edges": [
+                    100.0,
+                    125.0
+                  ],
+                  "bin": 325,
+                  "delta_q": 0.08639633356693821,
+                  "expected": 0.23952985146998473,
+                  "ix": 5,
+                  "iy": 45,
+                  "log10S2c_edges": [
+                    3.875,
+                    3.9000000000000004
+                  ],
+                  "nll": 6.318521008012828,
+                  "observed": 3.0,
+                  "residual": 3.105671716324539,
+                  "sample": "science"
+                },
+                {
+                  "S1c_edges": [
+                    100.0,
+                    125.0
+                  ],
+                  "bin": 324,
+                  "delta_q": -1.502230487771917,
+                  "expected": 0.005004377070235557,
+                  "ix": 5,
+                  "iy": 44,
+                  "log10S2c_edges": [
+                    3.8500000000000005,
+                    3.875
+                  ],
+                  "nll": 5.302446712522561,
+                  "observed": 1.0,
+                  "residual": 2.9334098631192203,
+                  "sample": "delayed"
+                },
+                {
+                  "S1c_edges": [
+                    3.0,
+                    20.0
+                  ],
+                  "bin": 34,
+                  "delta_q": -0.0027467802774694405,
+                  "expected": 0.5806976980121298,
+                  "ix": 0,
+                  "iy": 34,
+                  "log10S2c_edges": [
+                    3.6,
+                    3.625
+                  ],
+                  "nll": 5.932851411449127,
+                  "observed": 4.0,
+                  "residual": 2.932567143504388,
+                  "sample": "delayed"
+                },
+                {
+                  "S1c_edges": [
+                    20.0,
+                    40.0
+                  ],
+                  "bin": 103,
+                  "delta_q": 0.05573690565263689,
+                  "expected": 6.367150305997404,
+                  "ix": 1,
+                  "iy": 47,
+                  "log10S2c_edges": [
+                    3.9250000000000003,
+                    3.95
+                  ],
+                  "nll": 5.642243379646413,
+                  "observed": 14.0,
+                  "residual": 2.6068466819210316,
+                  "sample": "science"
+                },
+                {
+                  "S1c_edges": [
+                    40.0,
+                    60.0
+                  ],
+                  "bin": 155,
+                  "delta_q": 0.02913199837766456,
+                  "expected": 24.672865039746146,
+                  "ix": 2,
+                  "iy": 43,
+                  "log10S2c_edges": [
+                    3.825,
+                    3.8500000000000005
+                  ],
+                  "nll": 5.5508761341338335,
+                  "observed": 13.0,
+                  "residual": -2.5857509269109396,
+                  "sample": "science"
+                },
+                {
+                  "S1c_edges": [
+                    3.0,
+                    20.0
+                  ],
+                  "bin": 19,
+                  "delta_q": -0.26616134494953414,
+                  "expected": 0.01377581873399291,
+                  "ix": 0,
+                  "iy": 19,
+                  "log10S2c_edges": [
+                    3.225,
+                    3.25
+                  ],
+                  "nll": 4.298616308218884,
+                  "observed": 1.0,
+                  "residual": 2.5685078579669107,
+                  "sample": "prompt"
+                }
+              ]
+            },
+            "fitted_partial_wave": 4.3754786950401303e-07,
+            "normalization": "profiled_amplitude",
+            "normalization_cap": {
+              "active": false,
+              "maximum_amplitude_scale": 7095800.036705839,
+              "meaning": "Hard feasible interval, not a penalty or repair of fixed-particle normalization",
+              "profile_upper": 100.0,
+              "selected_count": 4919830866583.788
+            },
+            "paired_null_hash": "dcd4f60df1441c74a69aac77c4cff82cd52cd62ea081636301b289d1952bcfb2",
+            "paired_null_nll": 590.6686059238053,
+            "population": {
+              "fixed_particle_normalization": false,
+              "incoming_mass_fraction": 1.0,
+              "log_incoming_mass_fraction": 0.0,
+              "mode": "conditional",
+              "relic_density_predicted": false,
+              "status": "conditional_assumption"
+            },
+            "profile_limit_active": false,
+            "q": 7.3468379459336575,
+            "q_definition": "2*(NLL_H0_same_background - NLL_H1_same_background)",
+            "reward": 7.0968379459336575,
+            "scenario_tier": "reference_conditional_recast",
+            "selected_signal_count": 3.767569836845113,
+            "spin": 1.0,
+            "status": "scored",
+            "unitarity_summary": {
+              "channels": {
+                "dark_states": 1,
+                "diagonal_tree_amplitudes": "supplied_elastic_amplitude",
+                "full_s_matrix_certificate": false,
+                "included": [
+                  "chi N -> chi N"
+                ],
+                "loop_diagonal_zero_assumed": false,
+                "omitted": "additional elastic interactions, other species, hadronic production, crossed high-energy channels, radiation",
+                "scope": "minimal_nucleon_tree",
+                "separate_charge_sectors": [
+                  "proton",
+                  "neutron"
+                ]
+              },
+              "continuous_energy_certificate": false,
+              "full_s_matrix_certificate": false,
+              "limit": 0.5,
+              "margin": 0.4999995624521305,
+              "measured_norm": 4.3754786950401303e-07,
+              "policy_hash": "7a85333f6168e0fd58123e691fcddbff6db069b685e98bc8f85adf0e4fe26cb5",
+              "status": "passed_tested_hard_gate",
+              "witness": {
+                "J": 1.5,
+                "Jmax": 4.5,
+                "bound": 7.04642179054584e-08,
+                "channel_dimension": 6,
+                "forward_reconstruction": 2.2112554590707415e-14,
+                "hermiticity": 1.1044783553946126e-16,
+                "kinetic_GeV": 0.5,
+                "nucleon": "proton",
+                "quadrature": 4.100375894402499e-15,
+                "quadrature_order": 64,
+                "reconstruction": 2.2112554590707415e-14,
+                "reverse_reconstruction": null,
+                "sqrt_s_GeV": 2348.597885165943
+              }
+            }
+          }
+        }
+      ],
+      "ledger_event_counts": {
+        "reserved:provider": 3,
+        "completed:provider": 3,
+        "reserved:profile": 444,
+        "completed:profile": 444,
+        "reserved:de": 400,
+        "reserved:physics": 399,
+        "completed:physics": 399,
+        "completed:de": 400
+      },
+      "last_provider_events": [
+        {
+          "previous": "99700480847df96f425d47cd95fc8654c7b411ec7930e303950defcc4c5816e2",
+          "event": "reserved",
+          "kind": "provider",
+          "key": "21be1ddae40881bc2a489be329197f91e7e2e59a5eebf510de48a34550114ec9",
+          "identity": {
+            "round": 2,
+            "context": "4c34caa12769a75f9ecaf1e12bd7333badce428790ebbaed0979456ebb12aade",
+            "version": "joint-structure-coefficient-5"
+          },
+          "units": 32768,
+          "hash": "519fc2a8f8525cefa5da2315ff74878069d4436ba1c7a677b3e10e62fd658512"
+        },
+        {
+          "previous": "519fc2a8f8525cefa5da2315ff74878069d4436ba1c7a677b3e10e62fd658512",
+          "event": "completed",
+          "kind": "provider",
+          "key": "21be1ddae40881bc2a489be329197f91e7e2e59a5eebf510de48a34550114ec9",
+          "result_hash": "d40aefc493bc460c34435466899339063fc927123ab733a3c64449ba0c55a128",
+          "hash": "042e14e507358a193c095e1da3124d294b81fd959d68a5ae13856619619718e3"
+        },
+        {
+          "previous": "042e14e507358a193c095e1da3124d294b81fd959d68a5ae13856619619718e3",
+          "event": "reserved",
+          "kind": "provider",
+          "key": "6cc071d1f6090dacb5403f2946b71414eda5e17ad5207ce6917c4377ce649b6b",
+          "identity": {
+            "round": 3,
+            "context": "9198535bdd0d5787433fd5ed092cacb4082ebea5d778c85c77da10bb61a704ff",
+            "version": "joint-structure-coefficient-5"
+          },
+          "units": 32768,
+          "hash": "0c5437a9acabfead0285ccdb8e5329b7ddf3583cd9b55e6d62b5751df8e98325"
+        },
+        {
+          "previous": "0c5437a9acabfead0285ccdb8e5329b7ddf3583cd9b55e6d62b5751df8e98325",
+          "event": "completed",
+          "kind": "provider",
+          "key": "6cc071d1f6090dacb5403f2946b71414eda5e17ad5207ce6917c4377ce649b6b",
+          "result_hash": "68a47fad3badb351ec4cc35d76bb9092418983b48d5ff60826ba754d1f0f6958",
+          "hash": "241e79e461c23ab9702a351726bd40354ee2654f97047e820c97b4dc4c6d4ebe"
+        }
+      ]
+    },
+    "C": {
+      "exists": true,
+      "round_count": 2,
+      "last_rows": [
+        {
+          "round": 1,
+          "provider_failure": {
+            "code": "http_error",
+            "error_type": "invalid_request_error",
+            "http_status": 400,
+            "message": "The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools.",
+            "outcome_unknown": false
+          },
+          "validation_error": null,
+          "points_ref": null
+        },
+        {
+          "round": 2,
+          "provider_failure": null,
+          "validation_error": "proposal_transport: [{\"type\": \"string_too_short\", \"loc\": [\"companion_prediction\"], \"msg\": \"String should have at least 1 character\", \"ctx\": {\"min_length\": 1}}]",
+          "points_ref": null
+        }
+      ],
+      "ledger_event_counts": {
+        "reserved:provider": 2,
+        "completed:provider": 2
+      },
+      "last_provider_events": [
+        {
+          "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+          "event": "reserved",
+          "kind": "provider",
+          "key": "ef862f855aa84a94b958267361c4b2f6fd1ce6664b02591edf56e22ab2fdd291",
+          "identity": {
+            "round": 1,
+            "context": "5dad52f0ea321e3de401326030134f2175bee87b0f0fd4908b9d5b433a1c4865",
+            "version": "joint-structure-coefficient-5"
+          },
+          "units": 65536,
+          "hash": "8407b716f40ece8713bb275fb53aa8d5cf7bfdf74ff51d57f144cb89ff89c80c"
+        },
+        {
+          "previous": "8407b716f40ece8713bb275fb53aa8d5cf7bfdf74ff51d57f144cb89ff89c80c",
+          "event": "completed",
+          "kind": "provider",
+          "key": "ef862f855aa84a94b958267361c4b2f6fd1ce6664b02591edf56e22ab2fdd291",
+          "result_hash": "73b78e7a7b2c543711194ed17d5f45a0924149f6bc00b66b496ea8b3db966c80",
+          "hash": "8966096bc11fb81144267d4e0af9bfc9555dfdbca74c0a2c2de69453dac26e26"
+        },
+        {
+          "previous": "8966096bc11fb81144267d4e0af9bfc9555dfdbca74c0a2c2de69453dac26e26",
+          "event": "reserved",
+          "kind": "provider",
+          "key": "2bf162e6079c20a85b10aa006309910af15c23dcf09975d0390499df9f822612",
+          "identity": {
+            "round": 2,
+            "context": "f0abf272c5770a4dbbf9a7f9fe7e95bf05664e0ad337c96c734e3c2325a95a16",
+            "version": "joint-structure-coefficient-5"
+          },
+          "units": 65536,
+          "hash": "e075b37bb5484ccda3168ba28692d4e70b5a3d723f14ddeea591ac6278c1efcb"
+        },
+        {
+          "previous": "e075b37bb5484ccda3168ba28692d4e70b5a3d723f14ddeea591ac6278c1efcb",
+          "event": "completed",
+          "kind": "provider",
+          "key": "2bf162e6079c20a85b10aa006309910af15c23dcf09975d0390499df9f822612",
+          "result_hash": "91691e23b3264db34a8153f2f007176a02c5348f9a975e19d5ea2d07f48bb81e",
+          "hash": "6fc8bb382bc6f2ef6c6efeb2adf9c2243de61573cd214d06cbb08d8cdfcb42af"
+        }
+      ]
+    }
+  }
+}

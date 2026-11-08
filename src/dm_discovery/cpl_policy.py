@@ -5,6 +5,7 @@ than redrawn. Registered scalar-pair loops include their tree pole. Indexed
 contact masks have no K cap; exchange residues are sewn, never independently
 invented. The coordinator is empirical adaptation, not an LLM-trained policy.
 """
+from .search_objective import value as score_value
 import json
 import math
 from collections import Counter
@@ -25,7 +26,7 @@ EXCHANGE_DIRECTIONS = {'scalar':(0,1), 'fermion':(0,1,4,5), 'vector':(16,17)}
 class CPLPolicyConfig(Strict):
     warmup_rounds: int = Field(default=32,ge=4,le=500)
     learning_scale: float = Field(default=32.,gt=0)
-    reward_temperature: float = Field(default=2.,gt=0)
+    reward_temperature: float = Field(default=2.,gt=0, description='Softmax temperature for search_metric; legacy field name retained')
     coefficient_bound: float = Field(default=4.,gt=0,le=100.)
     reference_GeV: float = Field(default=.25,gt=0)
     max_monomials: int = Field(default=6,ge=1,le=12)
@@ -49,12 +50,10 @@ class UnsupportedConstruction(ValueError):
         super().__init__(reason)
 
 
-def _training_rows(memory):
+def _training_rows(memory,metric='q'):
     return [r for r in memory if r.get('search_audit',{}).get('version')==VERSION
             and r['search_audit'].get('admitted') and r.get('best')
-            and r['best'].get('status')=='scored'
-            and isinstance(r['best'].get('reward'),(int,float))
-            and math.isfinite(r['best']['reward'])]
+            and score_value(r['best'],metric) is not None]
 
 
 def _probabilities(rows,weights,key,choices,alpha):
@@ -67,8 +66,8 @@ def _probabilities(rows,weights,key,choices,alpha):
 
 
 def distribution(memory,config):
-    rows=_training_rows(memory);o=config.cpl_policy
-    rewards=np.array([r['best']['reward'] for r in rows])
+    rows=_training_rows(memory,config.search_metric);o=config.cpl_policy
+    rewards=np.array([r['best'][config.search_metric] for r in rows])
     w=np.exp((rewards-rewards.max())/o.reward_temperature) if len(rows) else np.array([])
     if len(w):w/=sum(w)
     alpha=len(rows)/(len(rows)+o.learning_scale)
@@ -104,7 +103,7 @@ def select_context(memory,round_index,config):
     warm=round_index<=o.warmup_rounds
     quota=not warm and (round_index-o.warmup_rounds-1)%4==0
     uniform=warm or quota or not state['scored_training_rows']
-    phase='warmup_uniform' if warm else 'quota_uniform' if quota else 'fallback_uniform' if uniform else 'reward_adaptive'
+    phase='warmup_uniform' if warm else 'quota_uniform' if quota else 'fallback_uniform' if uniform else config.search_metric+'_adaptive'
     seed=int(digest(dict(version=VERSION,seed=config.seed,round=round_index))[:16],16)
     rng=np.random.default_rng(seed)
     def choice(values,key):return str(rng.choice(values,p=None if uniform else state[key]))
@@ -144,7 +143,7 @@ def select_context(memory,round_index,config):
     draw=dict(family=family,mask=mask,sectors=sector,variables=variables,branch=branch,
         functions=functions,exchanges=exchanges,mass_GeV=mass,delta_keV=delta,round=round_index,
         max_degree=config.max_polynomial_degree,options=o.model_dump(mode='json'))
-    return dict(version=VERSION,mode='explore' if uniform else 'exploit',phase=phase,uniform=uniform,
+    return dict(version=VERSION,search_metric=config.search_metric,mode='explore' if uniform else 'exploit',phase=phase,uniform=uniform,
         seed=seed,draw=draw,draw_hash=digest(draw),learning=state,actual_activation_probability=probabilities,
         instructions=[
             'Return use_policy_candidate=true with empty candidates/family_candidates and the given round/memory_hash. The coordinator compiles this immutable finite draw.',

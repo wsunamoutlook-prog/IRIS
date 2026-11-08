@@ -111,6 +111,8 @@ def _reconstruction(fine,beta,info,matrix,family):
 
 
 def _point(card,family,N,energy,policy):
+    from .pole_partials import eligible,resolved_point
+    if eligible(card,family):return resolved_point(card,family,N,energy,policy)
     m=card.mass_GeV;mb=m+card.delta_keV*1e-6;w=max(m,mb)+MN_GEV+energy
     if family in ('scalar','vector'):
         matrix=lambda p:card.matrix(p,N,tree=True)

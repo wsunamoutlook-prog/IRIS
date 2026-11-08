@@ -1,0 +1,58 @@
+{
+  "at_utc": "2026-11-08T05:35:14.505647+00:00",
+  "status": "failed",
+  "clean_export": "/private/tmp/dm_discovery_release_20261108",
+  "exported_file_count": 5408,
+  "inputs_unchanged": true,
+  "source": {
+    "imported_from": "/private/tmp/dm_discovery_release_20261108/src/dm_discovery/__init__.py",
+    "source_hash": "d55f14e6f7a5df3867414e4a0571093aa73110c43c99077676f765e4bd5301e3"
+  },
+  "deployed_paths_checked": 4281,
+  "documentation_differences": [
+    "README.md",
+    "docs/AC_SM200_VALIDATION_RECOVERY_REPORT_20261104.md"
+  ],
+  "collection_exit_code": 0,
+  "collection_summary": "1976 tests collected in 2.67s",
+  "operational_exit_code": 1,
+  "operational_tests": {
+    "tests": 327,
+    "failures": 4,
+    "errors": 0,
+    "skipped": 0
+  },
+  "command": [
+    "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/.venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "-n",
+    "4",
+    "--dist",
+    "worksteal",
+    "cluster/test_ac_sm200_20261103.py",
+    "cluster/test_sm_sonnet_transport.py",
+    "cluster/test_sm_prompt_json.py",
+    "cluster/test_sm_prompt_constraints.py",
+    "cluster/test_ac_sm200_validation_repair.py",
+    "cluster/test_ac_sm200_fence_repair.py",
+    "cluster/test_ac_sm200_unitarity_skip.py",
+    "cluster/test_ac_sm200_numerical_skip.py",
+    "cluster/test_ac_sm200_proposal_skip.py",
+    "cluster/test_ac_sm200_wrapper_continue.py",
+    "cluster/test_a_history_transport.py",
+    "cluster/test_c_agent_transport.py",
+    "cluster/test_ac_sonnet_20261028.py",
+    "--junitxml=release/operational.xml"
+  ],
+  "wall_seconds": 124.6841538749868,
+  "real_api_calls": 0,
+  "cluster_jobs_changed": false,
+  "fresh_full_scientific_validation": false,
+  "retained_scientific_validation": {
+    "tests": 1976,
+    "evidence": "benchmarks/AC_SM200_20261103/bare_wrapper_cluster_evidence_20261107/project/logs/validation_summary.json"
+  },
+  "known_unresolved_failure": "C47 context budget overflow; search has not been resumed"
+}

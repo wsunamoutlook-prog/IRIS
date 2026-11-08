@@ -3,6 +3,7 @@
 Novelty is relative to declared coordinates in this run, not a theorem that two
 amplitudes are physically inequivalent. Parameter cells cover m and delta only.
 """
+from .search_objective import value as score_value
 from collections import defaultdict
 from fractions import Fraction
 import json
@@ -142,10 +143,10 @@ def select_context(memory, round_index, config):
     champions = {}
     for row in memory:
         a = row.get('search_audit', {}); b = row.get('best')
-        if not b or not a.get('admitted') or not isinstance(b.get('reward'), (int, float)) or not math.isfinite(b['reward']): continue
+        if not a.get('admitted') or score_value(b,config.search_metric) is None: continue
         key = a['structure_id']
-        if key not in champions or b['reward'] > champions[key]['best']['reward']: champions[key] = row
-    ordered = sorted(champions.values(), key=lambda r: (-r['best']['reward'], r['round']))
+        if key not in champions or b[config.search_metric] > champions[key]['best'][config.search_metric]: champions[key] = row
+    ordered = sorted(champions.values(), key=lambda r: (-r['best'][config.search_metric], r['round']))
     # Reserve representation for distinct spin/branch sectors and mechanisms.
     # Polynomial variants of PP no longer occupy all parent slots.
     sectors={};mechanisms={}
@@ -159,7 +160,7 @@ def select_context(memory, round_index, config):
         key=row['search_audit']['structure_id']
         if key not in seen:ranked.append(row);seen.add(key)
     ranked=ranked[:max(8,len(sectors))]
-    ranked.sort(key=lambda r:(-r['best']['reward'],r['round']))
+    ranked.sort(key=lambda r:(-r['best'][config.search_metric],r['round']))
     cov=coverage(memory)
     target=min(SECTORS,key=lambda s:(cov['sectors'][s]['scored'],cov['sectors'][s]['attempted'],SECTORS.index(s)))
     # Alternate genuinely new covariant content and unrestricted native
@@ -175,14 +176,14 @@ def select_context(memory, round_index, config):
         if a.get('fitted_family_candidate'):
             parent=dict(a['fitted_family_candidate'],id='parent',rationale='Refine this score-selected correlated F family')
     elif mode == 'exploit': mode = 'explore'  # no scored parent, no invented reward
-    return dict(version=VERSION, mode=mode, minimum_exploration_fraction=.25,
+    return dict(version=VERSION, search_metric=config.search_metric, mode=mode, minimum_exploration_fraction=.25,
         counts=dict(attempted=len(audits), admitted=len(admitted), admitted_exploration=explored),
         known_structure_ids=sorted(known),
         recent_parameter_cells={k: sorted(v) for k, v in list(known.items())[-8:]},
         selected_parent=parent, selected_parent_structure_id=structure_id_from_row(chosen) if parent else None,
         parent_ranking=[dict(round=r['round'], candidate_id=r['candidate_id'], structure_id=structure_id_from_row(r),
-                            reward=r['best']['reward'], rank_weight=1/(i+1)) for i, r in enumerate(ranked)],
-        coverage=coverage_view(memory), coverage_target=target if mode=='explore' else None,
+                            q=r['best'].get('q'), reward=r['best'].get('reward'), score=r['best'][config.search_metric], rank_weight=1/(i+1)) for i, r in enumerate(ranked)],
+        coverage=coverage_view(memory,metric=config.search_metric), coverage_target=target if mode=='explore' else None,
         known_mechanism_ids=sorted(cov['mechanisms']),
         require_new_mechanism=new_mechanism if mode=='explore' else False,
         instructions=[

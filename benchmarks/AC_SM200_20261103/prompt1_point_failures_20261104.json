@@ -1,0 +1,994 @@
+{
+  "point_count": 400,
+  "point_keys": [
+    "active_terms",
+    "background_scenario",
+    "branch",
+    "coordinate_values",
+    "delta_keV",
+    "family",
+    "id",
+    "label",
+    "origin",
+    "parameters",
+    "q",
+    "result",
+    "reward",
+    "round",
+    "spin",
+    "status",
+    "structure_id"
+  ],
+  "failures": [
+    {
+      "active_terms": 1,
+      "background_scenario": "reference",
+      "branch": "elastic",
+      "coordinate_values": [
+        0.020232221672342288,
+        -3.6732200658981538,
+        -1.4439927571867428,
+        2.6244336607503858,
+        -2.7059024557561244
+      ],
+      "delta_keV": 0.0,
+      "family": "vector",
+      "id": "r0003_p0034",
+      "label": "de_34",
+      "origin": "de",
+      "parameters": {
+        "label": "de_34",
+        "mass_GeV": 1.0476886080469625,
+        "selected": [
+          {
+            "degree": 1,
+            "neutron0": 2.6244336607503858,
+            "neutron1": -2.7059024557561244,
+            "proton0": -3.6732200658981538,
+            "proton1": -1.4439927571867428,
+            "tensor_id": "s1_I_V"
+          }
+        ],
+        "splitting_coordinate": 0.0
+      },
+      "q": null,
+      "result": {
+        "background_scenario": "reference",
+        "card": {
+          "coefficient_GeV_minus2": 1e-08,
+          "delta_keV": 0.0,
+          "exchanges": [],
+          "halo": {
+            "rho_GeV_cm3": 0.3,
+            "scenario": "SHM",
+            "v0_kms": 220.0,
+            "vesc_kms": 544.0,
+            "vlab_kms": 232.0
+          },
+          "mass_GeV": 1.0476886080469625,
+          "max_dimension": 12,
+          "name": "joint_A_3",
+          "population": {
+            "age_seconds": 0.0,
+            "decay_model": "specified_lifetime",
+            "incoming_mass_fraction": 1.0,
+            "initial_excited_number_fraction": 0.5,
+            "lifetime_seconds": null,
+            "mode": "conditional",
+            "total_mass_fraction": 1.0
+          },
+          "reference_GeV": 0.25,
+          "species": "complex_elastic",
+          "terms": [
+            {
+              "chart_direction": null,
+              "contact": null,
+              "direction": "V",
+              "neutron": {
+                "args": [
+                  {
+                    "args": [],
+                    "op": "constant",
+                    "power": null,
+                    "value": 2.6244336607503858
+                  },
+                  {
+                    "args": [
+                      {
+                        "args": [],
+                        "op": "constant",
+                        "power": null,
+                        "value": -2.7059024557561244
+                      },
+                      {
+                        "args": [],
+                        "op": "x",
+                        "power": null,
+                        "value": null
+                      }
+                    ],
+                    "op": "multiply",
+                    "power": null,
+                    "value": null
+                  }
+                ],
+                "op": "add",
+                "power": null,
+                "value": null
+              },
+              "neutron_imag": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.0
+              },
+              "proton": {
+                "args": [
+                  {
+                    "args": [],
+                    "op": "constant",
+                    "power": null,
+                    "value": -3.6732200658981538
+                  },
+                  {
+                    "args": [
+                      {
+                        "args": [],
+                        "op": "constant",
+                        "power": null,
+                        "value": -1.4439927571867428
+                      },
+                      {
+                        "args": [],
+                        "op": "x",
+                        "power": null,
+                        "value": null
+                      }
+                    ],
+                    "op": "multiply",
+                    "power": null,
+                    "value": null
+                  }
+                ],
+                "op": "add",
+                "power": null,
+                "value": null
+              },
+              "proton_imag": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.0
+              },
+              "tensor": "I"
+            }
+          ]
+        },
+        "complexity": {
+          "components": {
+            "covariants": 1,
+            "exchange_blocks": 0,
+            "mass_scale": 1,
+            "normalization_scale": 1,
+            "polynomial_slots": 4,
+            "transition_splitting": 0
+          },
+          "coordinate_dependent": true,
+          "definition": "evaluated nonzero native covariants + 0.5 real polynomial slots + 4 exchanges + mass + normalization + nonzero splitting; fixed and optimized slots charged alike; not AIC/BIC",
+          "equivalence_scope": "exact polynomial algebra and identical-covariant grouping; not a general on-shell/basis quotient",
+          "optimizer_subset_dependent": false,
+          "score": 5.0,
+          "seed_dependent": false,
+          "version": "evaluated-structural-cost-2"
+        },
+        "cross_background_model_rank": false,
+        "failure": {
+          "code": "no_kinematic_support_in_response_window",
+          "stage": "kinematic_screen",
+          "witness": {
+            "code": "no_kinematic_support_in_response_window",
+            "delta_keV": 0.0,
+            "full_NR_certificate": false,
+            "halo_max_kms": 776.0,
+            "incoming_mass_GeV": 1.0476886080469625,
+            "isotope_overlaps": [],
+            "outgoing_mass_GeV": 1.0476886080469625,
+            "physical_exclusion": false,
+            "reason": "No exact recoil support inside the frozen 1..700 keV response; outside-window migration is not modeled",
+            "response_window_keV": [
+              1.0,
+              700.0
+            ],
+            "status": "unsupported_physics",
+            "version": "branch-splitting-1"
+          }
+        },
+        "failure_class": "unsupported_physics",
+        "family": "vector",
+        "optimizer_action": "Retain as unsupported; select a covered point or extend validated physics/response. Not a physical exclusion.",
+        "paired_null_hash": "dcd4f60df1441c74a69aac77c4cff82cd52cd62ea081636301b289d1952bcfb2",
+        "paired_null_nll": 590.6686059238053,
+        "q": null,
+        "q_definition": "2*(NLL_H0_same_background - NLL_H1_same_background)",
+        "reason": "No exact recoil support inside the frozen 1..700 keV response; outside-window migration is not modeled",
+        "reward": null,
+        "scenario_tier": "reference_conditional_recast",
+        "spin": 1.0,
+        "status": "unsupported_physics"
+      },
+      "reward": null,
+      "round": 3,
+      "spin": 1.0,
+      "status": "unsupported_physics",
+      "structure_id": "b74e3e1036c43d9b4269de367b1a29b7f84db4e39a194b9890689a707483c3d5"
+    },
+    {
+      "active_terms": 1,
+      "background_scenario": "reference",
+      "branch": "elastic",
+      "coordinate_values": [
+        0.3113692518342779,
+        2.6018010258762603,
+        2.4055574142238356,
+        1.6710652509913144,
+        -1.8324101989490904
+      ],
+      "delta_keV": 0.0,
+      "family": "vector",
+      "id": "r0003_p0041",
+      "label": "de_41",
+      "origin": "de",
+      "parameters": {
+        "label": "de_41",
+        "mass_GeV": 2.048185332956049,
+        "selected": [
+          {
+            "degree": 1,
+            "neutron0": 1.6710652509913144,
+            "neutron1": -1.8324101989490904,
+            "proton0": 2.6018010258762603,
+            "proton1": 2.4055574142238356,
+            "tensor_id": "s1_I_V"
+          }
+        ],
+        "splitting_coordinate": 0.0
+      },
+      "q": null,
+      "result": {
+        "background_scenario": "reference",
+        "card": {
+          "coefficient_GeV_minus2": 1e-08,
+          "delta_keV": 0.0,
+          "exchanges": [],
+          "halo": {
+            "rho_GeV_cm3": 0.3,
+            "scenario": "SHM",
+            "v0_kms": 220.0,
+            "vesc_kms": 544.0,
+            "vlab_kms": 232.0
+          },
+          "mass_GeV": 2.048185332956049,
+          "max_dimension": 12,
+          "name": "joint_A_3",
+          "population": {
+            "age_seconds": 0.0,
+            "decay_model": "specified_lifetime",
+            "incoming_mass_fraction": 1.0,
+            "initial_excited_number_fraction": 0.5,
+            "lifetime_seconds": null,
+            "mode": "conditional",
+            "total_mass_fraction": 1.0
+          },
+          "reference_GeV": 0.25,
+          "species": "complex_elastic",
+          "terms": [
+            {
+              "chart_direction": null,
+              "contact": null,
+              "direction": "V",
+              "neutron": {
+                "args": [
+                  {
+                    "args": [],
+                    "op": "constant",
+                    "power": null,
+                    "value": 1.6710652509913144
+                  },
+                  {
+                    "args": [
+                      {
+                        "args": [],
+                        "op": "constant",
+                        "power": null,
+                        "value": -1.8324101989490904
+                      },
+                      {
+                        "args": [],
+                        "op": "x",
+                        "power": null,
+                        "value": null
+                      }
+                    ],
+                    "op": "multiply",
+                    "power": null,
+                    "value": null
+                  }
+                ],
+                "op": "add",
+                "power": null,
+                "value": null
+              },
+              "neutron_imag": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.0
+              },
+              "proton": {
+                "args": [
+                  {
+                    "args": [],
+                    "op": "constant",
+                    "power": null,
+                    "value": 2.6018010258762603
+                  },
+                  {
+                    "args": [
+                      {
+                        "args": [],
+                        "op": "constant",
+                        "power": null,
+                        "value": 2.4055574142238356
+                      },
+                      {
+                        "args": [],
+                        "op": "x",
+                        "power": null,
+                        "value": null
+                      }
+                    ],
+                    "op": "multiply",
+                    "power": null,
+                    "value": null
+                  }
+                ],
+                "op": "add",
+                "power": null,
+                "value": null
+              },
+              "proton_imag": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.0
+              },
+              "tensor": "I"
+            }
+          ]
+        },
+        "complexity": {
+          "components": {
+            "covariants": 1,
+            "exchange_blocks": 0,
+            "mass_scale": 1,
+            "normalization_scale": 1,
+            "polynomial_slots": 4,
+            "transition_splitting": 0
+          },
+          "coordinate_dependent": true,
+          "definition": "evaluated nonzero native covariants + 0.5 real polynomial slots + 4 exchanges + mass + normalization + nonzero splitting; fixed and optimized slots charged alike; not AIC/BIC",
+          "equivalence_scope": "exact polynomial algebra and identical-covariant grouping; not a general on-shell/basis quotient",
+          "optimizer_subset_dependent": false,
+          "score": 5.0,
+          "seed_dependent": false,
+          "version": "evaluated-structural-cost-2"
+        },
+        "cross_background_model_rank": false,
+        "failure": {
+          "code": "no_kinematic_support_in_response_window",
+          "stage": "kinematic_screen",
+          "witness": {
+            "code": "no_kinematic_support_in_response_window",
+            "delta_keV": 0.0,
+            "full_NR_certificate": false,
+            "halo_max_kms": 776.0,
+            "incoming_mass_GeV": 2.048185332956049,
+            "isotope_overlaps": [],
+            "outgoing_mass_GeV": 2.048185332956049,
+            "physical_exclusion": false,
+            "reason": "No exact recoil support inside the frozen 1..700 keV response; outside-window migration is not modeled",
+            "response_window_keV": [
+              1.0,
+              700.0
+            ],
+            "status": "unsupported_physics",
+            "version": "branch-splitting-1"
+          }
+        },
+        "failure_class": "unsupported_physics",
+        "family": "vector",
+        "optimizer_action": "Retain as unsupported; select a covered point or extend validated physics/response. Not a physical exclusion.",
+        "paired_null_hash": "dcd4f60df1441c74a69aac77c4cff82cd52cd62ea081636301b289d1952bcfb2",
+        "paired_null_nll": 590.6686059238053,
+        "q": null,
+        "q_definition": "2*(NLL_H0_same_background - NLL_H1_same_background)",
+        "reason": "No exact recoil support inside the frozen 1..700 keV response; outside-window migration is not modeled",
+        "reward": null,
+        "scenario_tier": "reference_conditional_recast",
+        "spin": 1.0,
+        "status": "unsupported_physics"
+      },
+      "reward": null,
+      "round": 3,
+      "spin": 1.0,
+      "status": "unsupported_physics",
+      "structure_id": "b74e3e1036c43d9b4269de367b1a29b7f84db4e39a194b9890689a707483c3d5"
+    },
+    {
+      "active_terms": 1,
+      "background_scenario": "reference",
+      "branch": "elastic",
+      "coordinate_values": [
+        4.287870558662984,
+        -2.9693191835418125,
+        3.6367448335335606,
+        0.48403691479882127,
+        1.8165174489673834
+      ],
+      "delta_keV": 0.0,
+      "family": "vector",
+      "id": "r0003_p0181",
+      "label": "de_181",
+      "origin": "de",
+      "parameters": {
+        "label": "de_181",
+        "mass_GeV": 19403.074833521503,
+        "selected": [
+          {
+            "degree": 1,
+            "neutron0": 0.48403691479882127,
+            "neutron1": 1.8165174489673834,
+            "proton0": -2.9693191835418125,
+            "proton1": 3.6367448335335606,
+            "tensor_id": "s1_I_V"
+          }
+        ],
+        "splitting_coordinate": 0.0
+      },
+      "q": null,
+      "result": {
+        "background_scenario": "reference",
+        "card": {
+          "coefficient_GeV_minus2": 1e-08,
+          "delta_keV": 0.0,
+          "exchanges": [],
+          "halo": {
+            "rho_GeV_cm3": 0.3,
+            "scenario": "SHM",
+            "v0_kms": 220.0,
+            "vesc_kms": 544.0,
+            "vlab_kms": 232.0
+          },
+          "mass_GeV": 19403.074833521503,
+          "max_dimension": 12,
+          "name": "joint_A_3",
+          "population": {
+            "age_seconds": 0.0,
+            "decay_model": "specified_lifetime",
+            "incoming_mass_fraction": 1.0,
+            "initial_excited_number_fraction": 0.5,
+            "lifetime_seconds": null,
+            "mode": "conditional",
+            "total_mass_fraction": 1.0
+          },
+          "reference_GeV": 0.25,
+          "species": "complex_elastic",
+          "terms": [
+            {
+              "chart_direction": null,
+              "contact": null,
+              "direction": "V",
+              "neutron": {
+                "args": [
+                  {
+                    "args": [],
+                    "op": "constant",
+                    "power": null,
+                    "value": 0.48403691479882127
+                  },
+                  {
+                    "args": [
+                      {
+                        "args": [],
+                        "op": "constant",
+                        "power": null,
+                        "value": 1.8165174489673834
+                      },
+                      {
+                        "args": [],
+                        "op": "x",
+                        "power": null,
+                        "value": null
+                      }
+                    ],
+                    "op": "multiply",
+                    "power": null,
+                    "value": null
+                  }
+                ],
+                "op": "add",
+                "power": null,
+                "value": null
+              },
+              "neutron_imag": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.0
+              },
+              "proton": {
+                "args": [
+                  {
+                    "args": [],
+                    "op": "constant",
+                    "power": null,
+                    "value": -2.9693191835418125
+                  },
+                  {
+                    "args": [
+                      {
+                        "args": [],
+                        "op": "constant",
+                        "power": null,
+                        "value": 3.6367448335335606
+                      },
+                      {
+                        "args": [],
+                        "op": "x",
+                        "power": null,
+                        "value": null
+                      }
+                    ],
+                    "op": "multiply",
+                    "power": null,
+                    "value": null
+                  }
+                ],
+                "op": "add",
+                "power": null,
+                "value": null
+              },
+              "proton_imag": {
+                "args": [],
+                "op": "constant",
+                "power": null,
+                "value": 0.0
+              },
+              "tensor": "I"
+            }
+          ]
+        },
+        "complexity": {
+          "components": {
+            "covariants": 1,
+            "exchange_blocks": 0,
+            "mass_scale": 1,
+            "normalization_scale": 1,
+            "polynomial_slots": 4,
+            "transition_splitting": 0
+          },
+          "coordinate_dependent": true,
+          "definition": "evaluated nonzero native covariants + 0.5 real polynomial slots + 4 exchanges + mass + normalization + nonzero splitting; fixed and optimized slots charged alike; not AIC/BIC",
+          "equivalence_scope": "exact polynomial algebra and identical-covariant grouping; not a general on-shell/basis quotient",
+          "optimizer_subset_dependent": false,
+          "score": 5.0,
+          "seed_dependent": false,
+          "version": "evaluated-structural-cost-2"
+        },
+        "cross_background_model_rank": false,
+        "failure": {
+          "code": "profile_kkt_not_converged",
+          "reason": "Profile did not converge after three budgeted precision refinements",
+          "stage": "profile",
+          "witness": {
+            "attempts": [
+              {
+                "attempt": 1,
+                "converged": false,
+                "kkt": 5.043818798178279e-05,
+                "message": "Optimization terminated successfully",
+                "nll": 590.6686059216956,
+                "objective_tolerance": 1e-10,
+                "optimizer_evaluations": 62
+              },
+              {
+                "attempt": 2,
+                "converged": false,
+                "kkt": 5.043818798178279e-05,
+                "message": "Optimization terminated successfully",
+                "nll": 590.6686059216956,
+                "objective_tolerance": 1e-12,
+                "optimizer_evaluations": 12
+              },
+              {
+                "attempt": 3,
+                "converged": false,
+                "kkt": 5.043818798178279e-05,
+                "message": "Optimization terminated successfully",
+                "nll": 590.6686059216956,
+                "objective_tolerance": 1e-13,
+                "optimizer_evaluations": 12
+              }
+            ],
+            "kkt_tolerance": 5e-05,
+            "policy": "kkt-preserving-ftol-refinement-1"
+          }
+        },
+        "failure_class": "numerical_unresolved",
+        "family": "vector",
+        "optimizer_action": "Unscored numerical failure; retain diagnostics and continue other points/proposals. Not a physical exclusion.",
+        "paired_null_hash": "dcd4f60df1441c74a69aac77c4cff82cd52cd62ea081636301b289d1952bcfb2",
+        "paired_null_nll": 590.6686059238053,
+        "q": null,
+        "q_definition": "2*(NLL_H0_same_background - NLL_H1_same_background)",
+        "reason": "Profile did not converge after three budgeted precision refinements",
+        "reward": null,
+        "scenario_tier": "reference_conditional_recast",
+        "spin": 1.0,
+        "status": "numerical_unresolved"
+      },
+      "reward": null,
+      "round": 3,
+      "spin": 1.0,
+      "status": "numerical_unresolved",
+      "structure_id": "b74e3e1036c43d9b4269de367b1a29b7f84db4e39a194b9890689a707483c3d5"
+    }
+  ],
+  "round_failures": [
+    {
+      "background_scenario": "reference",
+      "card": {
+        "coefficient_GeV_minus2": 1e-08,
+        "delta_keV": 0.0,
+        "exchanges": [],
+        "halo": {
+          "rho_GeV_cm3": 0.3,
+          "scenario": "SHM",
+          "v0_kms": 220.0,
+          "vesc_kms": 544.0,
+          "vlab_kms": 232.0
+        },
+        "mass_GeV": 19403.074833521503,
+        "max_dimension": 12,
+        "name": "joint_A_3",
+        "population": {
+          "age_seconds": 0.0,
+          "decay_model": "specified_lifetime",
+          "incoming_mass_fraction": 1.0,
+          "initial_excited_number_fraction": 0.5,
+          "lifetime_seconds": null,
+          "mode": "conditional",
+          "total_mass_fraction": 1.0
+        },
+        "reference_GeV": 0.25,
+        "species": "complex_elastic",
+        "terms": [
+          {
+            "chart_direction": null,
+            "contact": null,
+            "direction": "V",
+            "neutron": {
+              "args": [
+                {
+                  "args": [],
+                  "op": "constant",
+                  "power": null,
+                  "value": 0.48403691479882127
+                },
+                {
+                  "args": [
+                    {
+                      "args": [],
+                      "op": "constant",
+                      "power": null,
+                      "value": 1.8165174489673834
+                    },
+                    {
+                      "args": [],
+                      "op": "x",
+                      "power": null,
+                      "value": null
+                    }
+                  ],
+                  "op": "multiply",
+                  "power": null,
+                  "value": null
+                }
+              ],
+              "op": "add",
+              "power": null,
+              "value": null
+            },
+            "neutron_imag": {
+              "args": [],
+              "op": "constant",
+              "power": null,
+              "value": 0.0
+            },
+            "proton": {
+              "args": [
+                {
+                  "args": [],
+                  "op": "constant",
+                  "power": null,
+                  "value": -2.9693191835418125
+                },
+                {
+                  "args": [
+                    {
+                      "args": [],
+                      "op": "constant",
+                      "power": null,
+                      "value": 3.6367448335335606
+                    },
+                    {
+                      "args": [],
+                      "op": "x",
+                      "power": null,
+                      "value": null
+                    }
+                  ],
+                  "op": "multiply",
+                  "power": null,
+                  "value": null
+                }
+              ],
+              "op": "add",
+              "power": null,
+              "value": null
+            },
+            "proton_imag": {
+              "args": [],
+              "op": "constant",
+              "power": null,
+              "value": 0.0
+            },
+            "tensor": "I"
+          }
+        ]
+      },
+      "complexity": {
+        "components": {
+          "covariants": 1,
+          "exchange_blocks": 0,
+          "mass_scale": 1,
+          "normalization_scale": 1,
+          "polynomial_slots": 4,
+          "transition_splitting": 0
+        },
+        "coordinate_dependent": true,
+        "definition": "evaluated nonzero native covariants + 0.5 real polynomial slots + 4 exchanges + mass + normalization + nonzero splitting; fixed and optimized slots charged alike; not AIC/BIC",
+        "equivalence_scope": "exact polynomial algebra and identical-covariant grouping; not a general on-shell/basis quotient",
+        "optimizer_subset_dependent": false,
+        "score": 5.0,
+        "seed_dependent": false,
+        "version": "evaluated-structural-cost-2"
+      },
+      "cross_background_model_rank": false,
+      "failure": {
+        "code": "profile_kkt_not_converged",
+        "reason": "Profile did not converge after three budgeted precision refinements",
+        "stage": "profile",
+        "witness": {
+          "attempts": [
+            {
+              "attempt": 1,
+              "converged": false,
+              "kkt": 5.043818798178279e-05,
+              "message": "Optimization terminated successfully",
+              "nll": 590.6686059216956,
+              "objective_tolerance": 1e-10,
+              "optimizer_evaluations": 62
+            },
+            {
+              "attempt": 2,
+              "converged": false,
+              "kkt": 5.043818798178279e-05,
+              "message": "Optimization terminated successfully",
+              "nll": 590.6686059216956,
+              "objective_tolerance": 1e-12,
+              "optimizer_evaluations": 12
+            },
+            {
+              "attempt": 3,
+              "converged": false,
+              "kkt": 5.043818798178279e-05,
+              "message": "Optimization terminated successfully",
+              "nll": 590.6686059216956,
+              "objective_tolerance": 1e-13,
+              "optimizer_evaluations": 12
+            }
+          ],
+          "kkt_tolerance": 5e-05,
+          "policy": "kkt-preserving-ftol-refinement-1"
+        }
+      },
+      "failure_class": "numerical_unresolved",
+      "family": "vector",
+      "optimizer_action": "Unscored numerical failure; retain diagnostics and continue other points/proposals. Not a physical exclusion.",
+      "paired_null_hash": "dcd4f60df1441c74a69aac77c4cff82cd52cd62ea081636301b289d1952bcfb2",
+      "paired_null_nll": 590.6686059238053,
+      "q": null,
+      "q_definition": "2*(NLL_H0_same_background - NLL_H1_same_background)",
+      "reason": "Profile did not converge after three budgeted precision refinements",
+      "reward": null,
+      "scenario_tier": "reference_conditional_recast",
+      "spin": 1.0,
+      "status": "numerical_unresolved"
+    },
+    {
+      "background_scenario": "reference",
+      "card": {
+        "coefficient_GeV_minus2": 1e-08,
+        "delta_keV": 0.0,
+        "exchanges": [],
+        "halo": {
+          "rho_GeV_cm3": 0.3,
+          "scenario": "SHM",
+          "v0_kms": 220.0,
+          "vesc_kms": 544.0,
+          "vlab_kms": 232.0
+        },
+        "mass_GeV": 1.0476886080469625,
+        "max_dimension": 12,
+        "name": "joint_A_3",
+        "population": {
+          "age_seconds": 0.0,
+          "decay_model": "specified_lifetime",
+          "incoming_mass_fraction": 1.0,
+          "initial_excited_number_fraction": 0.5,
+          "lifetime_seconds": null,
+          "mode": "conditional",
+          "total_mass_fraction": 1.0
+        },
+        "reference_GeV": 0.25,
+        "species": "complex_elastic",
+        "terms": [
+          {
+            "chart_direction": null,
+            "contact": null,
+            "direction": "V",
+            "neutron": {
+              "args": [
+                {
+                  "args": [],
+                  "op": "constant",
+                  "power": null,
+                  "value": 2.6244336607503858
+                },
+                {
+                  "args": [
+                    {
+                      "args": [],
+                      "op": "constant",
+                      "power": null,
+                      "value": -2.7059024557561244
+                    },
+                    {
+                      "args": [],
+                      "op": "x",
+                      "power": null,
+                      "value": null
+                    }
+                  ],
+                  "op": "multiply",
+                  "power": null,
+                  "value": null
+                }
+              ],
+              "op": "add",
+              "power": null,
+              "value": null
+            },
+            "neutron_imag": {
+              "args": [],
+              "op": "constant",
+              "power": null,
+              "value": 0.0
+            },
+            "proton": {
+              "args": [
+                {
+                  "args": [],
+                  "op": "constant",
+                  "power": null,
+                  "value": -3.6732200658981538
+                },
+                {
+                  "args": [
+                    {
+                      "args": [],
+                      "op": "constant",
+                      "power": null,
+                      "value": -1.4439927571867428
+                    },
+                    {
+                      "args": [],
+                      "op": "x",
+                      "power": null,
+                      "value": null
+                    }
+                  ],
+                  "op": "multiply",
+                  "power": null,
+                  "value": null
+                }
+              ],
+              "op": "add",
+              "power": null,
+              "value": null
+            },
+            "proton_imag": {
+              "args": [],
+              "op": "constant",
+              "power": null,
+              "value": 0.0
+            },
+            "tensor": "I"
+          }
+        ]
+      },
+      "complexity": {
+        "components": {
+          "covariants": 1,
+          "exchange_blocks": 0,
+          "mass_scale": 1,
+          "normalization_scale": 1,
+          "polynomial_slots": 4,
+          "transition_splitting": 0
+        },
+        "coordinate_dependent": true,
+        "definition": "evaluated nonzero native covariants + 0.5 real polynomial slots + 4 exchanges + mass + normalization + nonzero splitting; fixed and optimized slots charged alike; not AIC/BIC",
+        "equivalence_scope": "exact polynomial algebra and identical-covariant grouping; not a general on-shell/basis quotient",
+        "optimizer_subset_dependent": false,
+        "score": 5.0,
+        "seed_dependent": false,
+        "version": "evaluated-structural-cost-2"
+      },
+      "cross_background_model_rank": false,
+      "failure": {
+        "code": "no_kinematic_support_in_response_window",
+        "stage": "kinematic_screen",
+        "witness": {
+          "code": "no_kinematic_support_in_response_window",
+          "delta_keV": 0.0,
+          "full_NR_certificate": false,
+          "halo_max_kms": 776.0,
+          "incoming_mass_GeV": 1.0476886080469625,
+          "isotope_overlaps": [],
+          "outgoing_mass_GeV": 1.0476886080469625,
+          "physical_exclusion": false,
+          "reason": "No exact recoil support inside the frozen 1..700 keV response; outside-window migration is not modeled",
+          "response_window_keV": [
+            1.0,
+            700.0
+          ],
+          "status": "unsupported_physics",
+          "version": "branch-splitting-1"
+        }
+      },
+      "failure_class": "unsupported_physics",
+      "family": "vector",
+      "optimizer_action": "Retain as unsupported; select a covered point or extend validated physics/response. Not a physical exclusion.",
+      "paired_null_hash": "dcd4f60df1441c74a69aac77c4cff82cd52cd62ea081636301b289d1952bcfb2",
+      "paired_null_nll": 590.6686059238053,
+      "q": null,
+      "q_definition": "2*(NLL_H0_same_background - NLL_H1_same_background)",
+      "reason": "No exact recoil support inside the frozen 1..700 keV response; outside-window migration is not modeled",
+      "reward": null,
+      "scenario_tier": "reference_conditional_recast",
+      "spin": 1.0,
+      "status": "unsupported_physics"
+    }
+  ]
+}

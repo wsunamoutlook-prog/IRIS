@@ -22,7 +22,7 @@ def row(policy, reward=1., status='scored'):
     item=materialize(policy)
     return dict(round=policy['draw']['round'],family='fermion',
         search_audit=check_candidate(item,policy),
-        best=dict(status=status,reward=reward,card=item.card().model_dump(mode='json')))
+        best=dict(status=status,q=reward,reward=reward,card=item.card().model_dump(mode='json')))
 
 
 def forced(policy, mask, degree=0):

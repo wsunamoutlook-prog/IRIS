@@ -1,0 +1,118 @@
+{
+  "kind": "public_data_availability_audit",
+  "checked_date": "2026-10-25",
+  "inference_tier": "not_applicable",
+  "physics_evaluator_executed": false,
+  "production_data_or_background_modified": false,
+  "official_extended_release": {
+    "url": "https://www.hepdata.net/record/ins3199115?version=1",
+    "record": 182472,
+    "version": 1,
+    "version_count": 1,
+    "table_count": 46,
+    "event_counts": {
+      "science": 1710,
+      "prompt_veto": 66,
+      "delayed_veto": 55
+    },
+    "archive_sha256": "c1191aea9ee7935ca1e7a13368227dea8710f5b3bb0433007f88f886073bc91c",
+    "identical_to_existing_archive": true,
+    "additional_resources": false,
+    "contents": "Three S1c/log(S2c) event tables and 43 operator-limit tables."
+  },
+  "availability": [
+    {
+      "item": "Science and two veto event coordinates",
+      "status": "public_numeric_download_verified",
+      "source": "HEPData 182472 v1"
+    },
+    {
+      "item": "NEST EFT2024 detector configuration",
+      "status": "public_source_verified",
+      "source": "NEST 541b6430dae6ea289cf110c99f174a9187f7fdee/include/Detectors/LZ_WS2024.hh; SetEFT2024Configuration",
+      "remaining": "Exact collaboration execution configuration, calibration selections/weights and percentile construction are not established by presence of the header."
+    },
+    {
+      "item": "Extended-analysis NR efficiency",
+      "status": "public_figure",
+      "source": "arXiv:2609.02823v1 Fig S2",
+      "remaining": "No numerical table or selected response migration/variation package found in current release."
+    },
+    {
+      "item": "ER/EC recombination measurements",
+      "status": "public_paper_tables_figures",
+      "source": "arXiv:2503.05679v3; official extended-analysis supplement",
+      "remaining": "No selected two-dimensional EC tail PDFs/calibration likelihood located."
+    },
+    {
+      "item": "AC MSSI neutron backgrounds",
+      "status": "public_rates_controls_descriptions_and_contours",
+      "source": "arXiv:2609.02823v1",
+      "remaining": "No downloadable complete selected component PDFs and correlated variation/transfer package located."
+    },
+    {
+      "item": "Joint likelihood",
+      "status": "public_mathematical_definition",
+      "source": "arXiv:2609.02823v1 Eq 3",
+      "remaining": "No executable official workspace or complete set of required component PDFs and nuisance variations located."
+    },
+    {
+      "item": "Older WS2024 NR efficiency",
+      "status": "public_numeric_download_verified",
+      "source": "HEPData 155182 v2",
+      "range_keVnr": [
+        0,
+        100
+      ],
+      "remaining": "Different analysis; cannot substitute for extended ROI high-energy response."
+    },
+    {
+      "item": "Older SR1 ER efficiency",
+      "status": "public_numeric_download_verified",
+      "source": "HEPData 144761 v1",
+      "range_keVee": [
+        0,
+        20
+      ],
+      "remaining": "Different run and cuts; does not establish high-energy leakage-parent efficiency."
+    },
+    {
+      "item": "Independent ER tail reconstruction",
+      "status": "third_party_code_and_derived_simulation_download_verified",
+      "source": "arXiv:2610.27105v1; Zenodo 23551593 v1.0.0",
+      "remaining": "Not collaboration calibration data; code not executed in this audit; not a validated replacement for selected likelihood templates."
+    }
+  ],
+  "third_party_archive": {
+    "url": "https://zenodo.org/records/23551593",
+    "release_date": "2026-10-22",
+    "version": "v1.0.0",
+    "archive_sha256": "7ca2fa351bea5ecb29cf17beb6702fab8d47646b1a31d0fa38180926aae8b2cf",
+    "published_md5_verified": true,
+    "includes": [
+      "NEST C++ drivers",
+      "24-energy simulated leakage summaries",
+      "digitized beta spectra with provenance",
+      "digitized ER band percentiles",
+      "band reconstruction caveat notes"
+    ],
+    "original_v001_also_downloaded": true,
+    "caveats": [
+      "arXiv v1 section 4 states event coordinates were not released; this conflicts with verified HEPData 182472 v1 contents.",
+      "Author band-reconstruction notes explicitly do not claim a completed Fig 2 reproduction.",
+      "No simulated tail modification in this archive is adopted as a measured response."
+    ]
+  },
+  "suggested_specific_requests": [
+    "Minimal reproducible Fig 2 configuration: exact NEST commit, runtime skewness override, energy range, source/position weighting, selections and percentile definition.",
+    "Selected response kernel or representative monoenergetic templates with efficiency and uncertainty variations, especially 200-330 keVnr.",
+    "Selected ER/EC, AC, MSSI and neutron component PDFs for science and both veto samples with rate/transfer constraints; calibration histograms or fitted response covariance if shareable.",
+    "An official likelihood workspace or fixed-model benchmark with component normalization and nuisance conventions, as an alternative to supplying all underlying files."
+  ],
+  "limitations": [
+    "Not found means not located in the checked official release, cited source links and public repositories; not a proof of worldwide absence.",
+    "HEPData free-text search returned unrelated results and was not treated as negative evidence.",
+    "Direct LZ website and APS requests sometimes returned HTTP 403/access errors; LZ publication index was readable through web tool; failed requests are not evidence of unavailable data.",
+    "No email sent, no cluster/API runs, no new physical inference."
+  ]
+}

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="8" time="1.749" timestamp="2026-11-06T22:55:05.015782-05:00" hostname="NagisadeMBP-10"><testcase classname="cluster.test_ac_sm200_wrapper_continue" name="test_only_framing_driver_can_change[budget]" time="0.006" /><testcase classname="cluster.test_ac_sm200_wrapper_continue" name="test_only_framing_driver_can_change[physics_driver]" time="0.002" /><testcase classname="cluster.test_ac_sm200_wrapper_continue" name="test_only_framing_driver_can_change[skip_policy]" time="0.002" /><testcase classname="cluster.test_ac_sm200_wrapper_continue" name="test_only_framing_driver_can_change[inventory]" time="0.002" /><testcase classname="cluster.test_ac_sm200_wrapper_continue" name="test_closed_checkpoint_and_budget_preserved_without_replaying[A]" time="0.151"><failure message="ValueError: Expected an intact closed boundary with remaining budget">tmp_path = PosixPath('/private/var/folders/kd/45zs93s16ms778dxf8805w2w0000gn/T/pytest-of-sunwenrong/pytest-59/test_closed_checkpoint_and_bud0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x1088f3f20&gt;, arm = 'A'
+
+    @pytest.mark.parametrize('arm',['A','C'])
+    def test_closed_checkpoint_and_budget_preserved_without_replaying(tmp_path,monkeypatch,arm):
+        parent,base,cfg=fixture(tmp_path,monkeypatch,arm)
+        source=parent/f'run_{arm}';before=(source/'work.jsonl').read_bytes()
+        old_contract=(source/'contract.json').read_bytes()
+&gt;       record=fix.clone_arm(ROOT,base,parent,arm,dict(checks='unused-fixture'))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+cluster/test_ac_sm200_wrapper_continue.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+cluster/ac_sm200_wrapper_continue.py:151: in clone_arm
+    before, history = boundary(root, source, arm, cfg, ledger)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/Users/sunwenrong/Desktop/AI WIMP/dm_discovery')
+out = PosixPath('/private/var/folders/kd/45zs93s16ms778dxf8805w2w0000gn/T/pytest-of-sunwenrong/pytest-59/test_closed_checkpoint_and_bud0/parent/run_A')
+arm = 'A'
+cfg = JointConfig(sm_competition=True, arm='A', theory_scope='three_spin_contact', pole_search=True, detector_response='eft2...True, population=25, generations=15, point_budget=800, api_budget=2, workers=1, memory_points=24, context_bytes=300000)
+ledger = &lt;dm_discovery.joint_search.JointLedger object at 0x1163f1760&gt;
+
+    def boundary(root, out, arm, cfg, ledger):
+        rows = [json.loads(p.read_text()) for p in sorted((out/'rounds').glob('*.json'))]
+        with closing(sqlite3.connect('file:'+str(out/'checkpoints.sqlite')+'?mode=ro',
+                                    uri=True, check_same_thread=False)) as conn:
+            saver = js.SqliteSaver(conn, serde=js.JsonPlusSerializer(allowed_msgpack_modules=[]))
+            app = js.build_graph(root, cfg, out, [], ledger, None, None).compile(checkpointer=saver)
+            state = app.get_state(dict(configurable={'thread_id':'joint_'+arm}))
+        n = len(rows)
+        if (not n or n &gt;= cfg.api_budget or state.next != ('context',)
+                or state.values.get('round') != n+1 or state.values.get('memory') != rows
+                or state.values.get('provider_failure')
+                or set(ledger.reserved) != set(ledger.completed)):
+&gt;           raise ValueError('Expected an intact closed boundary with remaining budget')
+E           ValueError: Expected an intact closed boundary with remaining budget
+
+cluster/ac_sm200_wrapper_continue.py:63: ValueError</failure></testcase><testcase classname="cluster.test_ac_sm200_wrapper_continue" name="test_closed_checkpoint_and_budget_preserved_without_replaying[C]" time="0.063"><failure message="ValueError: Expected an intact closed boundary with remaining budget">tmp_path = PosixPath('/private/var/folders/kd/45zs93s16ms778dxf8805w2w0000gn/T/pytest-of-sunwenrong/pytest-59/test_closed_checkpoint_and_bud1')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x1163f03e0&gt;, arm = 'C'
+
+    @pytest.mark.parametrize('arm',['A','C'])
+    def test_closed_checkpoint_and_budget_preserved_without_replaying(tmp_path,monkeypatch,arm):
+        parent,base,cfg=fixture(tmp_path,monkeypatch,arm)
+        source=parent/f'run_{arm}';before=(source/'work.jsonl').read_bytes()
+        old_contract=(source/'contract.json').read_bytes()
+&gt;       record=fix.clone_arm(ROOT,base,parent,arm,dict(checks='unused-fixture'))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+cluster/test_ac_sm200_wrapper_continue.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+cluster/ac_sm200_wrapper_continue.py:151: in clone_arm
+    before, history = boundary(root, source, arm, cfg, ledger)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/Users/sunwenrong/Desktop/AI WIMP/dm_discovery')
+out = PosixPath('/private/var/folders/kd/45zs93s16ms778dxf8805w2w0000gn/T/pytest-of-sunwenrong/pytest-59/test_closed_checkpoint_and_bud1/parent/run_C')
+arm = 'C'
+cfg = JointConfig(sm_competition=True, arm='C', theory_scope='three_spin_contact', pole_search=True, detector_response='eft2...alse, population=25, generations=3, point_budget=2000, api_budget=2, workers=1, memory_points=24, context_bytes=300000)
+ledger = &lt;dm_discovery.joint_search.JointLedger object at 0x1163356d0&gt;
+
+    def boundary(root, out, arm, cfg, ledger):
+        rows = [json.loads(p.read_text()) for p in sorted((out/'rounds').glob('*.json'))]
+        with closing(sqlite3.connect('file:'+str(out/'checkpoints.sqlite')+'?mode=ro',
+                                    uri=True, check_same_thread=False)) as conn:
+            saver = js.SqliteSaver(conn, serde=js.JsonPlusSerializer(allowed_msgpack_modules=[]))
+            app = js.build_graph(root, cfg, out, [], ledger, None, None).compile(checkpointer=saver)
+            state = app.get_state(dict(configurable={'thread_id':'joint_'+arm}))
+        n = len(rows)
+        if (not n or n &gt;= cfg.api_budget or state.next != ('context',)
+                or state.values.get('round') != n+1 or state.values.get('memory') != rows
+                or state.values.get('provider_failure')
+                or set(ledger.reserved) != set(ledger.completed)):
+&gt;           raise ValueError('Expected an intact closed boundary with remaining budget')
+E           ValueError: Expected an intact closed boundary with remaining budget
+
+cluster/ac_sm200_wrapper_continue.py:63: ValueError</failure></testcase><testcase classname="cluster.test_ac_sm200_wrapper_continue" name="test_unknown_or_corrupt_work_stops_before_copy[pending_work]" time="0.053" /><testcase classname="cluster.test_ac_sm200_wrapper_continue" name="test_unknown_or_corrupt_work_stops_before_copy[changed_result]" time="0.058" /></testsuite></testsuites>

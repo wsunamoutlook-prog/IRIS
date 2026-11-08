@@ -46,7 +46,7 @@ def test_all_spin_and_population_transport():
 
 def test_feedback_changes_F_and_mass_not_just_round():
     base=proposal(2)['candidates'][0]['amplitude_json']
-    m=[dict(best=dict(reward=3,card=dict(mass_GeV=1200)))]
+    m=[dict(best=dict(q=3,reward=3,card=dict(mass_GeV=1200)))]
     other=json.loads(UnifiedMockProvider().propose(context(2,m))['text'])['candidates'][0]['amplitude_json']
     assert json.loads(other)['mass_GeV']==1250
     assert json.loads(base)['blocks'][0]['neutron']!=json.loads(other)['blocks'][0]['neutron']

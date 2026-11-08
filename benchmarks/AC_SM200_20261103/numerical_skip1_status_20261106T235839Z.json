@@ -1,0 +1,355 @@
+{
+  "at_utc": "2026-11-06T23:58:36.203330+00:00",
+  "project": "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project_numerical_skip1",
+  "base": "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/numerical_skip_campaign1",
+  "jobs": [
+    "8408004",
+    "8408005",
+    "8408006"
+  ],
+  "queue": {
+    "returncode": 0,
+    "stdout": "JOBID|NAME|STATE|CPUS|TIME|NODELIST(REASON)",
+    "stderr": ""
+  },
+  "accounting": {
+    "returncode": 0,
+    "stdout": "JobID|State|ExitCode|Elapsed|AllocCPUS|TotalCPU\n8408004|COMPLETED|0:0|01:08:55|8|00:00:00\n8408005|FAILED|75:0|03:23:53|8|00:00:00\n8408006|FAILED|75:0|03:09:13|8|00:00:00",
+    "stderr": ""
+  },
+  "stop": {
+    "status": "repair_required",
+    "arm": "C",
+    "round": 12,
+    "reason": {
+      "kind": "invalid_proposal",
+      "detail": "proposal_transport: Expecting value: line 2 column 1 (char 1)"
+    },
+    "utc": "2026-11-05T23:02:49.296503+00:00",
+    "no_automatic_retry": true
+  },
+  "validation": {
+    "coverage_complete": true,
+    "failed": 0,
+    "official_reproduction": "blocked",
+    "passed": 1976,
+    "phases": [
+      {
+        "collected": 1600,
+        "coverage_complete": true,
+        "exit_code": 0,
+        "finished": 1600,
+        "name": "parallel",
+        "pytest_workers": 8,
+        "wall_seconds": 1213.470702348277
+      },
+      {
+        "collected": 376,
+        "coverage_complete": true,
+        "exit_code": 0,
+        "finished": 376,
+        "name": "internal_pools",
+        "pytest_workers": 1,
+        "wall_seconds": 556.0296209994704
+      }
+    ],
+    "requested_workers": 8,
+    "run_directory": "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project_numerical_skip1/logs/validation_runs/20261105T184503Z_7846ecea",
+    "skipped": 0,
+    "source_hash": "d55f14e6f7a5df3867414e4a0571093aa73110c43c99077676f765e4bd5301e3",
+    "source_unchanged": true,
+    "status": "passed",
+    "tests": 1976,
+    "unsupported": [
+      "natural-Xe archive completion",
+      "high-energy LZ reproduction",
+      "general UV grammar",
+      "live-provider search-quality validation"
+    ],
+    "wall_seconds": 1769.6475527677685
+  },
+  "arms": {
+    "A": {
+      "closed_rounds": 19,
+      "closed_batches": 16,
+      "reserved": {
+        "provider": 19,
+        "profile": 6309,
+        "de": 6400,
+        "physics": 6398
+      },
+      "completed": {
+        "provider": 19,
+        "profile": 6309,
+        "physics": 6398,
+        "de": 6400
+      },
+      "partial_journal_tail": false,
+      "pause": {
+        "budget_preserved": true,
+        "reason": "Shared campaign stop marker; no next proposal",
+        "status": "paused_for_repair"
+      },
+      "latest_provider": {
+        "round": 19,
+        "is_new_since_repair": true,
+        "completed": true,
+        "wrapper_status": "returned",
+        "transport_attempted": true,
+        "response_received": true,
+        "format_error": null,
+        "provider_failure": null,
+        "usage": {
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "input_tokens": 70394,
+          "output_tokens": 2159
+        },
+        "point_selection": null
+      },
+      "latest_closed": {
+        "round": 19,
+        "evaluations": 400,
+        "outcome_counts": {
+          "scored": 386,
+          "unsupported_physics": 14
+        },
+        "validation_error": null,
+        "provider_failure": null,
+        "sm_choice": {
+          "companion_prediction": "The fit should be dominated by a small positive delta_q from science bin 888 (S1c 500-550, log10S2c about 3.96). Because the elastic spectrum falls steeply with recoil, it should also add signal at low S1c, where it must be tolerated by the bulk science bins, with prompt, delayed, AC_UDT and MSSI_disjoint delta_q near 0. The neutron-tagged and atmospheric auxiliary NLLs should change little. I expect q to be at or below the elastic contact results (about 7), with no exothermic-style extension to high energy.",
+          "focus": "neutron",
+          "kind": "dm_plus_background",
+          "process": null,
+          "rationale": "The only eligible cell is scalar:elastic:P:none:1, so I use no contacts and one registered scalar t-pole (phi0). The residue is the outer product of a dark scalar-density endpoint and isoscalar nucleon scalar-density endpoints, so the signal is coherent and A-enhanced. A heavy 500 GeV mediator keeps the pole nearly flat over the recoil range (|t| well below M^2). A light mediator would peak the spectrum at low recoil, which is the wrong shape for the rare high-S1c event. The dark mass is 500 GeV, which allows elastic recoils up to about 1 MeV in the halo tail. The dark P and nucleon P endpoints are left at zero because they are velocity-suppressed. Elastic contact-only structures in this run reached only q of about 6.8 to 7.3, so this is a coverage-driven structural test, not an expectation of an improvement. Data, background, response and unitarity are unchanged.",
+          "required_inputs": [],
+          "scenario": "reference"
+        }
+      },
+      "best_q": {
+        "round": 8,
+        "q": 10.26058503819013,
+        "reward": 9.960585038190128,
+        "q_bins": null,
+        "q_aux": null,
+        "inference_tier": null,
+        "evaluator_version": null,
+        "dataset_hash": null
+      },
+      "best_reward": {
+        "round": 8,
+        "q": 10.26058503819013,
+        "reward": 9.960585038190128,
+        "q_bins": null,
+        "q_aux": null,
+        "inference_tier": null,
+        "evaluator_version": null,
+        "dataset_hash": null
+      }
+    },
+    "C": {
+      "closed_rounds": 12,
+      "closed_batches": 9,
+      "reserved": {
+        "provider": 12,
+        "profile": 8889,
+        "point": 9000,
+        "physics": 9000
+      },
+      "completed": {
+        "provider": 12,
+        "profile": 8889,
+        "physics": 9000,
+        "point": 9000
+      },
+      "partial_journal_tail": false,
+      "pause": {
+        "budget_preserved": true,
+        "reason": "Diagnosed prior-round fault; inspect STOP_AC.json",
+        "status": "paused_for_repair"
+      },
+      "latest_provider": {
+        "round": 12,
+        "is_new_since_repair": true,
+        "completed": true,
+        "wrapper_status": "returned",
+        "transport_attempted": true,
+        "response_received": true,
+        "format_error": "Expecting value: line 2 column 1 (char 1)",
+        "provider_failure": null,
+        "usage": {
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "input_tokens": 151132,
+          "output_tokens": 22335
+        },
+        "point_selection": null
+      },
+      "latest_closed": {
+        "round": 12,
+        "evaluations": null,
+        "outcome_counts": null,
+        "validation_error": "proposal_transport: Expecting value: line 2 column 1 (char 1)",
+        "provider_failure": null,
+        "sm_choice": null
+      },
+      "best_q": {
+        "round": 6,
+        "q": 8.880984557248667,
+        "reward": 8.630984557248667,
+        "q_bins": null,
+        "q_aux": null,
+        "inference_tier": null,
+        "evaluator_version": null,
+        "dataset_hash": null
+      },
+      "best_reward": {
+        "round": 6,
+        "q": 8.880984557248667,
+        "reward": 8.630984557248667,
+        "q_bins": null,
+        "q_aux": null,
+        "inference_tier": null,
+        "evaluator_version": null,
+        "dataset_hash": null
+      }
+    }
+  },
+  "logs": {
+    "A_8408005.err": {
+      "bytes": 0,
+      "tail": ""
+    },
+    "A_8408005.out": {
+      "bytes": 1688,
+      "tail": "## SLURM PROLOG ###############################################################\n##    Job ID : 8408005\n##  Job Name : AImplitude-A-SM200\n##  Nodelist : node1924\n##      CPUs : 1\n##  Mem/Node : 32768 MB\n## Directory : /oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103\n##   Job Started : Thu Nov  5 02:53:38 PM EST 2026\n###############################################################################\n{\"status\": \"passed\", \"source_hash\": \"d55f14e6f7a5df3867414e4a0571093aa73110c43c99077676f765e4bd5301e3\", \"files_checked\": 4266, \"real_api_calls\": 0}\n{\"event\": \"continuing_after_unscored_numerical_results\", \"arm\": \"A\", \"previous_round\": 11, \"count\": 2, \"physical_exclusion\": false, \"retries\": 0, \"budget_refunded\": false}\n{\"event\": \"starting_round\", \"arm\": \"A\", \"round\": 12, \"completed_rounds\": 11, \"utc\": \"2026-11-05T19:57:20.713023+00:00\"}\n{\"event\": \"starting_round\", \"arm\": \"A\", \"round\": 13, \"completed_rounds\": 12, \"utc\": \"2026-11-05T20:29:33.127390+00:00\"}\n{\"event\": \"starting_round\", \"arm\": \"A\", \"round\": 14, \"completed_rounds\": 13, \"utc\": \"2026-11-05T20:53:19.007661+00:00\"}\n{\"event\": \"starting_round\", \"arm\": \"A\", \"round\": 15, \"completed_rounds\": 14, \"utc\": \"2026-11-05T21:17:04.793786+00:00\"}\n{\"event\": \"starting_round\", \"arm\": \"A\", \"round\": 16, \"completed_rounds\": 15, \"utc\": \"2026-11-05T21:50:56.372878+00:00\"}\n{\"event\": \"starting_round\", \"arm\": \"A\", \"round\": 17, \"completed_rounds\": 16, \"utc\": \"2026-11-05T22:12:32.289805+00:00\"}\n{\"event\": \"starting_round\", \"arm\": \"A\", \"round\": 18, \"completed_rounds\": 17, \"utc\": \"2026-11-05T22:36:10.318742+00:00\"}\n{\"event\": \"starting_round\", \"arm\": \"A\", \"round\": 19, \"completed_rounds\": 18, \"utc\": \"2026-11-05T23:00:37.286692+00:00\"}\n"
+    },
+    "C_8408006.err": {
+      "bytes": 0,
+      "tail": ""
+    },
+    "C_8408006.out": {
+      "bytes": 1325,
+      "tail": "## SLURM PROLOG ###############################################################\n##    Job ID : 8408006\n##  Job Name : AImplitude-C-SM200\n##  Nodelist : node1953\n##      CPUs : 1\n##  Mem/Node : 32768 MB\n## Directory : /oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103\n##   Job Started : Thu Nov  5 02:53:38 PM EST 2026\n###############################################################################\n{\"status\": \"passed\", \"source_hash\": \"d55f14e6f7a5df3867414e4a0571093aa73110c43c99077676f765e4bd5301e3\", \"files_checked\": 4266, \"real_api_calls\": 0}\n{\"event\": \"starting_round\", \"arm\": \"C\", \"round\": 8, \"completed_rounds\": 7, \"utc\": \"2026-11-05T19:58:59.772239+00:00\"}\n{\"event\": \"starting_round\", \"arm\": \"C\", \"round\": 9, \"completed_rounds\": 8, \"utc\": \"2026-11-05T20:44:02.313418+00:00\"}\n{\"event\": \"starting_round\", \"arm\": \"C\", \"round\": 10, \"completed_rounds\": 9, \"utc\": \"2026-11-05T21:45:55.981809+00:00\"}\n{\"event\": \"continuing_after_unscored_numerical_results\", \"arm\": \"C\", \"previous_round\": 10, \"count\": 150, \"physical_exclusion\": false, \"retries\": 0, \"budget_refunded\": false}\n{\"event\": \"starting_round\", \"arm\": \"C\", \"round\": 11, \"completed_rounds\": 10, \"utc\": \"2026-11-05T22:17:46.763654+00:00\"}\n{\"event\": \"starting_round\", \"arm\": \"C\", \"round\": 12, \"completed_rounds\": 11, \"utc\": \"2026-11-05T23:00:34.450373+00:00\"}\n"
+    },
+    "check_8408004.err": {
+      "bytes": 0,
+      "tail": ""
+    },
+    "check_8408004.out": {
+      "bytes": 420311,
+      "tail": "ault_policy\": \"skip classified unscored unitarity points; stop both arms for other diagnosed faults; retain all work and budget\",\n        \"global_pvalue\": null,\n        \"historical_parameters_imported\": false,\n        \"minimum_structural_exploration_fraction\": 0.25,\n        \"model\": \"claude-sonnet-5-5\",\n        \"parameter_points_per_DM_structure\": 1000,\n        \"parameter_policy\": \"750_explicit_plus_250_exploration_no_refill\",\n        \"physical_point_limit_per_arm\": 200000,\n        \"proposals_per_arm\": 200,\n        \"sm_competition\": \"AC-SM-competition-2\",\n        \"unitarity_numerical_policy\": {\n          \"budget_refund\": false,\n          \"codes\": [\n            \"amplitude_numerics\",\n            \"partial_wave_not_converged\",\n            \"unresolved_threshold\"\n          ],\n          \"physical_exclusion\": false,\n          \"q\": null,\n          \"retry\": false,\n          \"reward\": null,\n          \"stage\": \"unitarity\",\n          \"status\": \"numerical_unresolved\",\n          \"version\": 1\n        },\n        \"version\": \"C-agent-structure-1\"\n      },\n      \"source_hash\": \"d55f14e6f7a5df3867414e4a0571093aa73110c43c99077676f765e4bd5301e3\",\n      \"next_round\": 8\n    },\n    \"next_round\": 8,\n    \"old_contract_hash\": \"3970588abf0171329e92bc5c83e62dcba4de273a5c0cda2f47ae05ddd59b7b2f\",\n    \"new_contract_hash\": \"f7e2a3a41abde8d1909cef56c2eb71e1bc68fd2a13591175faa2c5eb51035daa\",\n    \"remaining_provider_slots\": 193,\n    \"total_provider_cap\": 200,\n    \"total_point_cap\": 200000,\n    \"scientific_source_unchanged\": true,\n    \"configuration_unchanged\": true,\n    \"experimental_inputs_unchanged\": true,\n    \"history_preserved\": true,\n    \"checkpoint_state_preserved\": true,\n    \"real_api_calls\": 0,\n    \"physical_scores\": 0,\n    \"failed_calls_refunded\": false,\n    \"unscored_points_replayed\": false\n  }\n}\n"
+    }
+  },
+  "ac_sm200_preparation.json": {
+    "status": "passed",
+    "source_hash": "d55f14e6f7a5df3867414e4a0571093aa73110c43c99077676f765e4bd5301e3",
+    "checks": "benchmarks/AC_SM200_checks/8408004",
+    "base": "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/numerical_skip_campaign1",
+    "real_provider_calls": 0
+  },
+  "continuation": {
+    "status": "passed",
+    "version": "SM200-numerical-skip-continuation-1",
+    "source_hash": "d55f14e6f7a5df3867414e4a0571093aa73110c43c99077676f765e4bd5301e3",
+    "actual_history_preflight": {
+      "A": {
+        "actual_provider_calls": 0,
+        "context_hash": "491b18e2b9dc04adf698315b85ee60b65375e17dc0d5de4d85be9e05a5edfd5a",
+        "mock_points": 1,
+        "next_round": 12,
+        "outbound_bytes": 157462,
+        "physical_points": 0,
+        "schema_bytes": 4135,
+        "schema_hash": "709297113169bc7f51816b1745e1dde952f0f9f92fbd0d1995b75d74fe6311c9",
+        "server_grammar_requested": false,
+        "startup_contract_verified": true,
+        "status": "passed"
+      },
+      "C": {
+        "actual_provider_calls": 0,
+        "context_hash": "85c9d06c44a98243338cd3c19507356648238dd72a4cd810ccc762e8c1a860db",
+        "mock_points": 750,
+        "next_round": 8,
+        "outbound_bytes": 136576,
+        "physical_points": 0,
+        "schema_bytes": 4214,
+        "schema_hash": "b5d169d9818ef193a7be882967ab914ea44e17bddcda133476351732c6a4eef6",
+        "server_grammar_requested": false,
+        "startup_contract_verified": true,
+        "status": "passed"
+      }
+    }
+  },
+  "validation_progress": {
+    "internal_pools/pytest.log": {
+      "bytes": 39581,
+      "tail": "ee_spin_poles.py::test_DE_generations_include_pole_coordinates[D] PASSED [ 98%]\ntests/test_three_spin_poles.py::test_feedback_records_pole_changes_not_identical_contacts PASSED [ 98%]\ntests/test_three_spin_poles.py::test_C_parallel_pole_only_and_resume PASSED [ 98%]\ntests/test_validation_parallel.py::test_partition_and_allocation_limit PASSED [ 99%]\ntests/test_validation_parallel.py::test_serial_parallel_coverage_and_worker_evidence PASSED [ 99%]\ntests/test_validation_parallel.py::test_failure_does_not_publish_pass PASSED [ 99%]\ntests/test_validation_parallel.py::test_source_change_invalidates_otherwise_passing_run PASSED [100%]\n\n- generated xml file: /oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project_numerical_skip1/logs/validation_runs/20261105T184503Z_7846ecea/internal_pools/pytest.xml -\n======================= 376 passed in 553.45s (0:09:13) ========================\n"
+    },
+    "parallel/pytest.log": {
+      "bytes": 321717,
+      "tail": "ents_full_matrix[TV-0] \n[gw7] [ 99%] PASSED tests/test_vector_currents.py::test_vector_current_exact_inverse_matching_and_partial_waves[JV--100] \n[gw3] [ 99%] PASSED tests/test_vector_extension.py::test_symmetric_polarization_currents_full_matrix[TA-350] \n[gw0] [ 99%] PASSED tests/test_vector_extension.py::test_symmetric_polarization_currents_full_matrix[TV-0] \n[gw4] [ 99%] PASSED tests/test_live500_campaign.py::test_500_slots_schema_and_uninterrupted_graph \ntests/test_live500_campaign.py::test_500_live_contract_and_payload_are_bounded \n[gw4] [100%] PASSED tests/test_live500_campaign.py::test_500_live_contract_and_payload_are_bounded \n\n- generated xml file: /oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project_numerical_skip1/logs/validation_runs/20261105T184503Z_7846ecea/parallel/pytest.xml -\n====================== 1600 passed in 1210.74s (0:20:10) =======================\n"
+    }
+  },
+  "phase_progress": {
+    "internal_pools": {
+      "collected": 376,
+      "completed": 376,
+      "workers_seen": [
+        "main"
+      ],
+      "last_test": "tests/test_validation_parallel.py::test_source_change_invalidates_otherwise_passing_run",
+      "time": 1793906072.6387434
+    },
+    "parallel": {
+      "collected": 1600,
+      "completed": 1600,
+      "workers_seen": [
+        "gw0",
+        "gw1",
+        "gw2",
+        "gw3",
+        "gw4",
+        "gw5",
+        "gw6",
+        "gw7"
+      ],
+      "last_test": "tests/test_live500_campaign.py::test_500_live_contract_and_payload_are_bounded",
+      "time": 1793905516.2201192
+    }
+  },
+  "test_failures": [],
+  "cpu_stats": {
+    "returncode": 0,
+    "stdout": "JobID|AveCPU|AveRSS|MaxRSS",
+    "stderr": "sstat: error: couldn't get steps for job 8408004"
+  },
+  "checks": {
+    "matching": {
+      "status": "passed",
+      "source_hash": "d55f14e6f7a5df3867414e4a0571093aa73110c43c99077676f765e4bd5301e3",
+      "failed": null
+    },
+    "poles": {
+      "status": "passed",
+      "source_hash": "d55f14e6f7a5df3867414e4a0571093aa73110c43c99077676f765e4bd5301e3",
+      "failed": null
+    },
+    "fixed_forward": {
+      "status": "passed",
+      "source_hash": "d55f14e6f7a5df3867414e4a0571093aa73110c43c99077676f765e4bd5301e3",
+      "failed": null
+    },
+    "sm_profiles": {
+      "status": "passed",
+      "source_hash": "d55f14e6f7a5df3867414e4a0571093aa73110c43c99077676f765e4bd5301e3",
+      "failed": null
+    }
+  },
+  "related_tests": {
+    "tests": 282,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

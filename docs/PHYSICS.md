@@ -1,5 +1,51 @@
 # Implemented physics and conventions
 
+## Explicit SM external-state candidates (2026-11-03, evaluator 0.30.0)
+
+The opt-in A/C SM mode now accepts `sm_process` cards independently of DM.
+Neutron--Xe elastic scattering uses the archived nine-isotope ENDF/B-VIII.0
+cross sections/angular probabilities to obtain the unpolarized invariant
+`|M|^2 = 32 pi M K(K+2mn) d sigma/dT` in GeV units. The complete complex
+neutron amplitude is not determined by these data. Incident 0.5--20 MeV
+populations may contain up to four explicit energies with positive unit-sum
+incoming weights; these are conditional arrival spectra, not validated sources.
+
+The neutrino vector-charge amplitude is
+`-GF Qw F/(2 sqrt(2)) [ubar gamma^mu(1-gamma5)u](P+P')_mu`.
+Its independent squared-current contraction gives
+`d sigma/dT = GF^2 M Qw^2 F^2/(4 pi) (1-T/Tmax)`.
+The implementation retains the existing Helm charge-only convention, exact
+elastic endpoint, fixed archived atmospheric flux and inherited normalization
+constraint. It does not add axial/inelastic or neutron-producing channels.
+Both NR channels fold into the frozen 1--700 keV response and replace the old
+corresponding component, with DM strength fixed to zero. All other backgrounds,
+observations, auxiliary constraints and thresholds remain unchanged.
+Distinct incident species (neutron, neutrino, DM) contribute separate event
+rates, not coherent cross-species amplitude interference. A future combined
+DM+explicit-source comparison must use a non-duplicated component partition and
+calibrated model comparison; this release's new process cards test SM-only
+hypotheses with the remaining background components present.
+
+Free-electron Compton (tree QED) and flavor-resolved neutrino--electron
+(leading Fermi theory, fixed effective weak-angle convention) squared-amplitude
+kernels are also implemented. LZ evaluation explicitly stops at missing
+source/atomic/material/selected-ER inputs; an NR response is never substituted.
+Neutron source transport, multiplicity and energy-dependent veto response also
+remain missing for a source-level interpretation. This is not complete SM
+coverage or an independent reproduction of the experiment.
+
+An SM process proposal costs one explicit process point and bounded nuisance
+profiles in both A/C; the DM 400-DE/750-agent-plus-250-exploration allocations
+are unchanged. SM process diagnostics contain separate sample/auxiliary NLLs;
+q/reward are null because the existing DM-only statistic cannot rank these
+different hypotheses. Versioned caches preserve all failed attempts on resume.
+See `SM_PROCESS_AMPLITUDE_GOAL_20261103.md` and its validation report.
+
+Primary conventions: [CEvNS nuclear responses](https://arxiv.org/abs/2007.08529),
+[ENDF/B-VIII.0](https://www.nndc.bnl.gov/endf-b8.0/download.html),
+[neutrino-electron theory](https://arxiv.org/abs/1907.03379), and
+[Geant4 Compton reference](https://geant4.web.cern.ch/documentation/dev/prm_html/PhysicsReferenceManual/electromagnetic/gamma_incident/compton/compton.html).
+
 ## Contact nuclear-response integration (2026-10-24, evaluator 0.26.0)
 
 The default `UnifiedConfig.nuclear_response=consistent_gcn_contacts` now connects
@@ -1460,3 +1506,45 @@ Parallel startup certification separately requires exact scientific values,
 typed outcomes, budgets and input hashes, plus successful controls for every
 spin. A known numerical failure at one control point no longer falsifies
 execution equivalence; missing scored controls or unknown work still fail.
+
+### Light scalar t-pole numerics (2026-10-27, evaluator 0.28.1)
+
+The registered spin-0/Dirac/spin-1 scalar t-exchange route uses the exact
+denominator `M_phi^2-t`, including forward/inverse transitions. At fixed energy,
+write it as `d+B(1-z)`, where `d=M_phi^2-t_forward>0`, `B=2 p_in p_out>0` and
+`z=cos(theta)`. `pole_partials.py` factors each helicity element into its known
+half-angle powers times a finite polynomial numerator. It uses orthonormal
+Jacobi recurrences for Wigner functions and backward continued fractions for
+the integrals of that polynomial divided by the exact denominator. Doubling
+the continued-fraction depth checks integral convergence. Independent Born
+integration and high-precision polynomial controls test this numerical route.
+
+Adaptive J reaches 4096 (4096.5 for half-integer partial waves). The exact
+propagator Chebyshev remainder bounds all omitted partial waves: with
+`eta=acosh(1+d/B)`, the propagator tail after polynomial degree L is bounded by
+`2 exp[-eta(L+1)]/[sqrt(d(d+2B)) (1-exp(-eta))]`. Multiply by the l1 norm of
+the numerator's Chebyshev coefficients and the bounded half-angle factors;
+the Frobenius amplitude envelope times `sqrt(beta_in beta_out)/(16 pi)` bounds
+each omitted partial-wave operator norm. This is an analytic tail bound for
+the finite reduced numerator. Its floating-point reduction is checked on
+separate full-spin points, not claimed to be an arbitrary-function proof.
+Exactly equal pole masses are combined coherently before this bound; nearby
+unequal masses are not merged or assigned an artificial width.
+
+The original four relative angular reconstruction tests, reverse-channel
+checks, all 21 default energy nodes through 0.5 GeV, and eigenvalue limit 1/2
+are unchanged. Added endpoint tests use an absolute, angular-amplitude-scaled
+error at symmetry zeros, where relative error is undefined. This does not
+alter the original tests or the physical gate. The original finite coupled
+nucleon channel hypothesis remains explicit: this is not full all-channel,
+continuous-energy or loop-level unitarity. The old polynomial-only path is
+unchanged. Preliminary native audits and the final shared gate both dispatch
+registered poles to the new numerical route.
+
+Extreme opposite-residue cancellations can still exhaust the finite numerical
+budget or fail the existing native amplitude precision check. They remain
+`numerical_unresolved`, never physical exclusions and never assigned q/reward.
+See LIGHT_POLE_NUMERICS_GOALS_20261027.md and the companion report for exact
+controls and limitations. The evaluator/source identity invalidates old score
+caches and certificates; old result files are retained. No data, background,
+response, mass/parameter prior, pole grammar, or loop capability is changed.

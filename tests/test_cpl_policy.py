@@ -128,7 +128,7 @@ def test_seven_sector_draws_replay_and_no_failure_reweighting():
     cfg=config(max_polynomial_degree=0);rows=[]
     for f in COUNTS:
         p=control(f);item=materialize(p)
-        rows.append(dict(search_audit=check_candidate(item,p),best=dict(status='scored',reward=9.,card=item.card().model_dump(mode='json'))))
+        rows.append(dict(search_audit=check_candidate(item,p),best=dict(status='scored',q=9.,reward=9.,card=item.card().model_dump(mode='json'))))
     state=distribution(rows,cfg)
     assert state['scored_training_rows']==3
     failed=copy.deepcopy(rows[0]);failed['best']['status']='unsupported_physics';failed['best']['reward']=-1e100

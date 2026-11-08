@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import TypedDict
 from collections import Counter
 import numpy as np
-from scipy.optimize import differential_evolution
+from .scored_de import differential_evolution
 from langgraph.graph import StateGraph,START,END
 from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
@@ -22,6 +22,7 @@ from .unified_ledger import WorkLedger
 from .unified_provider import grammar,make_provider,GRAMMAR_VERSION
 from .unified_context import bounded_context
 from .fit_feedback import latest_feedback,check_feedback_budget
+from .search_objective import value as score_value, winner, specification
 from .unified_evaluator import UnifiedEvaluator
 from .optimization_feedback import summarize as optimization_summary
 from . import EVALUATOR_VERSION
@@ -45,7 +46,8 @@ class State(TypedDict,total=False):
 def compact(row):
     keys=('status','reward','q','reason','family','spin','card','selected_signal_count','amplitude_scale','population','normalization','profile_limit_active',
           'failure_class','failure','optimizer_action','unitarity_summary','normalization_cap','fitted_partial_wave',
-          'fit_feedback_summary','fit_feedback_ref','complexity')
+          'fit_feedback_summary','fit_feedback_ref','complexity','background_scenario','scenario_tier',
+          'paired_null_hash','paired_null_nll','q_definition','cross_background_model_rank')
     return {k:row[k] for k in keys if k in row}
 
 
@@ -78,13 +80,14 @@ def policy_module(config):
     return exploration_policy
 
 
-def optimize(item,config,ledger,evaluator,round_index,parallel=None):
+def optimize(item,config,ledger,evaluator,round_index,parallel=None,initial_population=None):
     if config.de_workers>1 and parallel is None:
         from .parallel_de import ParallelDEPool
         with ParallelDEPool(getattr(evaluator,'root',Path.cwd()),config,ledger,evaluator) as pool:
-            return optimize(item,config,ledger,evaluator,round_index,parallel=pool)
-    initial,bounds=item.optimizer_coordinates();rows=[];visited_cells=set()
+            return optimize(item,config,ledger,evaluator,round_index,parallel=pool,initial_population=initial_population)
+    initial,bounds=item.optimizer_coordinates();rows=[];visited_cells=set();scored_count=0
     def consume(x,result):
+        nonlocal scored_count
         row=result['value'] if result['status']=='returned' else dict(status='unresolved',reward=None,q=None,reason=result.get('reason',result['error_type']))
         rows.append(dict(x=x,**row))
         if config.search_policy != 'off':
@@ -92,7 +95,9 @@ def optimize(item,config,ledger,evaluator,round_index,parallel=None):
             try:visited_cells.add(parameter_cell(item.at(x)))
             except (ValueError,KeyError,TypeError,ArithmeticError):pass
         # An optimizer sentinel is never saved as a physical score/reward.
-        return -row['reward'] if row.get('status')=='scored' and row.get('reward') is not None else 1e100
+        score=score_value(row,config.search_metric)
+        if score is not None:scored_count+=1
+        return -score if score is not None else 1e100
     def objective(x):
         x=np.asarray(x).tolist()
         ident=dict(round=round_index,candidate=item.identity,index=len(rows),x=x)
@@ -111,20 +116,34 @@ def optimize(item,config,ledger,evaluator,round_index,parallel=None):
     if bounds:
         rng=np.random.default_rng(config.seed+round_index*100+int(item.identity[:8],16))
         bb=np.asarray(bounds);pop=rng.uniform(bb[:,0],bb[:,1],size=(config.de_population,len(bounds)));pop[0]=initial
+        if initial_population is not None:
+            proposed=np.asarray(initial_population,dtype=float)
+            if (proposed.shape!=pop.shape or not np.isfinite(proposed).all()
+                    or np.any(proposed<bb[:,0]) or np.any(proposed>bb[:,1])):
+                raise ValueError('Initial population must have the configured shape and stay inside coordinate bounds')
+            pop=proposed.copy()
         de=differential_evolution(objective,bounds,init=pop,rng=rng,maxiter=config.de_generations,polish=False,tol=0,atol=0,
-            workers=ordered_map if parallel is not None else 1,updating=config.de_updating)
+            workers=ordered_map if parallel is not None else 1,updating=config.de_updating,
+            can_converge=lambda:scored_count>0)
         success=bool(de.success)
         solver=dict(success=success,generations=int(de.nit),evaluations=int(de.nfev),message=str(de.message))
     elif parallel is not None:ordered_map(None,[[]])
     else:objective([])
     solver['updating']=config.de_updating
-    valid=[r for r in rows if r.get('status')=='scored' and r.get('reward') is not None]
-    best=max(valid,key=lambda r:r['reward']) if valid else None
+    solver['convergence_requires_scored_point']=True
+    valid=[r for r in rows if score_value(r,config.search_metric) is not None]
+    best=winner(valid,config.search_metric)
+    feedback=optimization_summary(item,rows,best,config,solver)
     result=dict(candidate_id=item.id,proposal=item.model_dump(mode='json'),evaluations=len(rows),scored=len(valid),
-        best=compact(best) if best else None,best_coordinates=best['x'] if best else None,DE_converged=success,global_optimum_certified=False,
-        optimization_feedback=optimization_summary(item,rows,best,config,solver),
+        best=compact(best) if best else None,best_coordinates=best['x'] if best else None,
+        DE_converged=bool(success and best is not None),DE_solver_success=success,
+        optimizer_status=feedback['optimizer_status'],global_optimum_certified=False,
+        optimization_feedback=feedback,
         outcome_counts=dict(Counter(r['status'] for r in rows)),
-        failures=[compact(r) for r in rows if r.get('status')!='scored' or r.get('reward') is None],point_hashes=[digest(r) for r in rows])
+        failures=[compact(r) for r in rows if score_value(r,config.search_metric) is None],point_hashes=[digest(r) for r in rows])
+    result.update(search_objective=specification(config.search_metric),
+        best_q=compact(winner(rows,'q')) if winner(rows,'q') is not None else None,
+        best_reward=compact(winner(rows,'reward')) if winner(rows,'reward') is not None else None)
     if config.search_policy != 'off':result['visited_parameter_cells']=sorted(visited_cells)
     if item.family_runtime_json and best is not None:
         result['fitted_family_candidate']=item.fitted(best['x']).model_dump(mode='json')
@@ -140,12 +159,12 @@ def build_graph(config,ledger,evaluator,provider,out,parallel=None):
         return execute
     def context(s):
         memory=s['memory'];ctx=dict(round=s['round'],memory=memory,memory_hash=digest(memory),candidate_budget=config.candidates_per_round,
-            grammar=grammar(),reward=dict(formula='Only feasible scored candidates: signed q minus complexity_weight * evaluated_structural_cost',complexity_weight=config.complexity_weight,
+            grammar=grammar(),search_objective=specification(config.search_metric),reward=dict(role='primary' if config.search_metric=='reward' else 'post_fit_diagnostic',formula='Only feasible scored candidates: signed q minus complexity_weight * evaluated_structural_cost',complexity_weight=config.complexity_weight,
                 version='evaluated-structural-cost-2',cost='nonzero canonical native covariants + 0.5 real polynomial slots + 4 exchanges + mass + normalization + nonzero splitting; independent of DE subset/seed; not AIC/BIC',
                 hard_gate='Physical rejection, numerical failure and unsupported physics cannot buy acceptance with fit improvement',
                 unitarity_policy=config.unitarity.model_dump(mode='json')),
             frozen_experiment=evaluator.contract,budgets=ledger.counters(),run_bounds=config.model_dump(exclude={'provider'}))
-        diagnostics=latest_feedback(memory,out)
+        diagnostics=latest_feedback(memory,out,config.search_metric)
         from .response_capability import capability_queue,FEEDBACK_RULE
         ctx['capability_gaps']=capability_queue(memory)
         ctx['capability_feedback_rule']=FEEDBACK_RULE
@@ -210,7 +229,18 @@ def build_graph(config,ledger,evaluator,provider,out,parallel=None):
         immutable(out/'rounds'/f'{s["round"]}_{item.id}.json',result)
         return dict(results=s['results']+[result],candidate_index=s['candidate_index']+1)
     def remember(s):
+        def champion_ref(result,metric):
+            best=result.get('best_'+metric)
+            if best is None:return None
+            # Full winners already live in the immutable round artifact. Avoid
+            # tripling large cards/bin diagnostics in every graph checkpoint.
+            return dict(status=best['status'],q=best.get('q'),reward=best.get('reward'),
+                card_hash=digest(best['card']) if 'card' in best else None,
+                full_result_ref=f'rounds/{s["round"]}_{result["candidate_id"]}.json',
+                result_field='best_'+metric)
         entries=[dict(round=s['round'],candidate_id=r['candidate_id'],family=r['proposal']['family'],best=r['best'],evaluations=r['evaluations'],
+            best_q=champion_ref(r,'q'),best_reward=champion_ref(r,'reward'),
+            search_objective=specification(config.search_metric),
             optimization_feedback=r['optimization_feedback'],
             failures=failure_memory(r['failures']),outcome_counts=r['outcome_counts']) for r in s['results']]
         if config.search_policy != 'off':
@@ -273,7 +303,7 @@ def _run(root,config,out,*,resume=False,proposal_path=None,allow_live=False,paus
         warm=json.loads((root/'benchmarks/sm_comparison_v1_20261015/neutron_tagged/null/fit.json').read_text())['evaluation']['parameters']
         if not isinstance(warm,dict) or set(warm)!=set(evaluator.exp.make(evaluator.dummy,config.background).names):
             raise ValueError('Saved null-profile names differ from frozen likelihood; run unified-preflight')
-    contract=dict(version=GRAMMAR_VERSION,source_hash=source,evaluator_version=EVALUATOR_VERSION,
+    contract=dict(version=GRAMMAR_VERSION,source_hash=source,evaluator_version=EVALUATOR_VERSION,search_objective=specification(config.search_metric),
         config=config.model_dump(mode='json'),experiment=evaluator.contract,
         dependencies={name:version(name) for name in ('langgraph','langgraph-checkpoint','langgraph-checkpoint-sqlite','numpy','scipy')},
         provider_evidence='offline_transport' if getattr(provider,'offline',False) else config.provider.kind)
@@ -315,6 +345,10 @@ def _run(root,config,out,*,resume=False,proposal_path=None,allow_live=False,paus
             memory=state.get('memory',[]),next_nodes=list(after.next),counters=ledger.counters(),error=error,
             inference_tier=evaluator.contract.get('inference_tier'),global_pvalue=None,live_quality_validated=False)
         memory=state.get('memory',[])
+        summary['search_metric']=config.search_metric
+        summary['best_score']=max((r['best'][config.search_metric] for r in memory if score_value(r.get('best'),config.search_metric) is not None),default=None)
+        for metric in ('q','reward'):
+            summary['best_'+metric]=max((r['best_'+metric][metric] for r in memory if score_value(r.get('best_'+metric),metric) is not None),default=None)
         summary['scored_candidates']=sum(bool(r.get('best')) for r in memory)
         summary['has_scored_result']=summary['scored_candidates']>0
         summary['proposal_validation_failures']=sum(bool(r.get('validation_error')) and not r.get('provider_failure') and not r.get('construction_failure') for r in memory)

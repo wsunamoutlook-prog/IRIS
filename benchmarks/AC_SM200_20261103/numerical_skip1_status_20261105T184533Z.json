@@ -1,0 +1,68 @@
+{
+  "at_utc": "2026-11-05T18:45:33.188956+00:00",
+  "project": "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project_numerical_skip1",
+  "base": "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/numerical_skip_campaign1",
+  "jobs": [
+    "8408004",
+    "8408005",
+    "8408006"
+  ],
+  "queue": {
+    "returncode": 0,
+    "stdout": "JOBID|NAME|STATE|CPUS|TIME|NODELIST(REASON)\n8408006|AImplitude-C-SM200|PENDING|8|0:00|(Dependency)\n8408005|AImplitude-A-SM200|PENDING|8|0:00|(Dependency)\n8408004|AImplitude-SM200-check|RUNNING|8|1:00|node1802",
+    "stderr": ""
+  },
+  "accounting": {
+    "returncode": 0,
+    "stdout": "JobID|State|ExitCode|Elapsed|AllocCPUS|TotalCPU\n8408004|RUNNING|0:0|00:01:00|8|00:00:00\n8408005|PENDING|0:0|00:00:00|0|00:00:00\n8408006|PENDING|0:0|00:00:00|0|00:00:00",
+    "stderr": ""
+  },
+  "stop": null,
+  "validation": {
+    "run_directory": "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project_numerical_skip1/logs/validation_runs/20261105T184503Z_7846ecea",
+    "source_hash": "d55f14e6f7a5df3867414e4a0571093aa73110c43c99077676f765e4bd5301e3",
+    "status": "running"
+  },
+  "arms": {},
+  "logs": {
+    "check_8408004.err": {
+      "bytes": 0,
+      "tail": ""
+    },
+    "check_8408004.out": {
+      "bytes": 1180,
+      "tail": "## SLURM PROLOG ###############################################################\n##    Job ID : 8408004\n##  Job Name : AImplitude-SM200-check\n##  Nodelist : node1802\n##      CPUs : 1\n##  Mem/Node : 32768 MB\n## Directory : /oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103\n##   Job Started : Thu Nov  5 01:44:35 PM EST 2026\n###############################################################################\n{\n  \"status\": \"passed\",\n  \"main_python\": [\n    3,\n    13,\n    5\n  ],\n  \"legacy\": {\n    \"version\": [\n      3,\n      10,\n      19\n    ],\n    \"getargspec\": true,\n    \"packages\": {\n      \"contourpy\": \"1.3.2\",\n      \"cycler\": \"0.12.1\",\n      \"directdm\": \"2.2.2\",\n      \"fonttools\": \"4.65.0\",\n      \"kiwisolver\": \"1.5.1\",\n      \"matplotlib\": \"3.8.4\",\n      \"numpy\": \"1.26.4\",\n      \"packaging\": \"26.3\",\n      \"pillow\": \"12.3.0\",\n      \"pyparsing\": \"3.3.2\",\n      \"python-dateutil\": \"2.9.0.post0\",\n      \"scipy\": \"1.11.4\",\n      \"six\": \"1.17.0\"\n    }\n  },\n  \"errors\": []\n}\n{\"status\": \"passed\", \"source_hash\": \"d55f14e6f7a5df3867414e4a0571093aa73110c43c99077676f765e4bd5301e3\", \"files_checked\": 4266, \"real_api_calls\": 0}\nVALIDATION PHASE parallel: 70 files, 8 pytest workers\n"
+    }
+  },
+  "validation_progress": {
+    "parallel/pytest.log": {
+      "bytes": 0,
+      "tail": ""
+    }
+  },
+  "phase_progress": {
+    "parallel": {
+      "collected": 1600,
+      "completed": 882,
+      "workers_seen": [
+        "gw0",
+        "gw1",
+        "gw2",
+        "gw3",
+        "gw4",
+        "gw5",
+        "gw6",
+        "gw7"
+      ],
+      "last_test": "tests/test_atmospheric_neutrino.py::test_independent_scalar_quad_vs_production[700.0]",
+      "time": 1793904333.117644
+    }
+  },
+  "test_failures": [],
+  "cpu_stats": {
+    "returncode": 0,
+    "stdout": "JobID|AveCPU|AveRSS|MaxRSS\n8408004.batch|00:03:02|3823976K|3824340K",
+    "stderr": ""
+  },
+  "checks": {}
+}

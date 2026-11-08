@@ -125,6 +125,23 @@ def test_500_point_parallel_budget_and_saved_replay(root,tmp_path):
     assert again==result and WorkLedger(ledger.out,cfg).counters()==before
 
 
+def test_all_unscorable_400_points_have_exact_serial_parallel_budget(root,tmp_path):
+    (root/'fixture.json').write_text('{"mode":"numerical_first"}')
+    results=[]
+    for workers in (1,2):
+        cfg=config(de_workers=workers,de_population=25,de_generations=15,
+                   max_de_calls=400,max_physics_calls=400,max_profile_calls=401)
+        ledger,evaluator=setup(root,tmp_path/f'invalid400_{workers}',cfg)
+        result=optimize(item(1),cfg,ledger,evaluator,1)
+        assert result['evaluations']==400 and result['scored']==0
+        assert result['DE_converged'] is False and result['DE_solver_success'] is False
+        assert result['optimizer_status']=='no_scored_point'
+        assert ledger.counters()['reserved']['de']==400
+        assert result['outcome_counts']=={'numerical_unresolved':400}
+        results.append(result)
+    assert results[0]==results[1]
+
+
 def test_parallel_mixed_mock_feedback_and_pause_resume(root,tmp_path):
     cfg=config(de_workers=2,max_rounds=3,de_population=5,de_generations=0)
     kw=dict(evaluator_factory=ParallelFixture)

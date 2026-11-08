@@ -135,20 +135,22 @@ def provider_view(feedback):
     return out
 
 
-def latest_feedback(memory, out):
+def latest_feedback(memory, out, metric='q'):
     """Load only trusted, hashed result artifacts; the provider cannot read paths."""
-    available=[r for r in memory if (r.get('best') or {}).get('fit_feedback_ref')]
+    from .search_objective import value
+    available=[r for r in memory if (r.get('best') or {}).get('fit_feedback_ref') and value(r['best'],metric) is not None]
     if not available:return None
     last=max(r['round'] for r in available)
-    row=max((r for r in available if r['round']==last),key=lambda r:r['best']['reward'])
+    row=max((r for r in available if r['round']==last),key=lambda r:r['best'][metric])
     ref=row['best']['fit_feedback_ref'];path=Path(out)/ref['path']
     if path.resolve().parent!=(Path(out)/'work/physics').resolve() or len(path.stem)!=64:
         raise ValueError('Untrusted feedback artifact path')
     raw=json.loads(path.read_text())['value']['fit_feedback']
     if digest(raw)!=ref['hash']:raise ValueError('Changed feedback artifact')
     view=provider_view(raw)
+    if row.get('sm_choice'):view['background_scenario']=row['sm_choice']['scenario']
     view['selection']=dict(round=last,candidate_id=row['candidate_id'],family=row['family'],
-        rule='Best rewarded scored candidate from the most recent round with a scored result; not necessarily historical best',
+        metric=metric,rule='Best '+metric+' scored candidate from the most recent round with a scored result; not necessarily historical best',
         full_precision_artifact=ref['path'])
     return view
 

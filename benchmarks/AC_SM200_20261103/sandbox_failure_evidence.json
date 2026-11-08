@@ -1,0 +1,519 @@
+[
+  {
+    "path": "/private/var/folders/kd/45zs93s16ms778dxf8805w2w0000gn/T/pytest-of-sunwenrong/pytest-29/test_real_graph_large_batch_bu0/C/summary.json",
+    "summary": {
+      "allocation_updates": 0,
+      "api_calls_reserved": 0,
+      "api_transport_attempts": 0,
+      "arm": "C",
+      "best_q": null,
+      "best_reward": null,
+      "best_score": null,
+      "combination_counts": {},
+      "contract": {
+        "config": {
+          "api_budget": 1,
+          "arm": "C",
+          "batch_size": 1000,
+          "complete_allocation": true,
+          "context_bytes": 300000,
+          "detector_response": "eft2024_moments",
+          "generations": 3,
+          "memory_points": 24,
+          "point_budget": 1000,
+          "pole_search": true,
+          "population": 25,
+          "rounds": 1,
+          "search_metric": "q",
+          "seed": 2026102802,
+          "sm_competition": false,
+          "structure_policy": "interleaved_v1",
+          "theory_scope": "three_spin_contact",
+          "workers": 2
+        },
+        "evaluator_version": "deterministic-evaluator-0.30.0",
+        "experiment": {
+          "background_hash": "no-experimental-background",
+          "dataset_hash": "joint-mathematical-fixture-v1",
+          "inference_tier": "synthetic_test",
+          "nuclear_response_policy": "consistent_gcn_contacts"
+        },
+        "global_pvalue": null,
+        "inventory_hash": "90eae70c42e91be4dd59b49fd272f4cf32996892ab4f95a87f261d910a5dc2c3",
+        "learning_quality_validated": false,
+        "physical": false,
+        "pole_certificate_hash": null,
+        "pole_grammar": {
+          "certificate": "Finite Born/matching controls; every actual point still passes native numerical/matching/unitarity gates",
+          "classes": [
+            "C",
+            "P",
+            "CP"
+          ],
+          "endpoint_coordinate_bounds": [
+            -4,
+            4
+          ],
+          "fermion_native_endpoint_scale": 2.5e-05,
+          "mass_measure": "log10",
+          "max_scalar_t_poles": 2,
+          "mediator_mass_GeV": [
+            0.01,
+            1000.0
+          ],
+          "no_double_counting": "Contacts are independent local remainders; never append the same pole Taylor series automatically.",
+          "normalization": "Common fitted amplitude scale multiplies contact AND pole. Endpoint products, not individual couplings, are identifiable.",
+          "omissions": [
+            "loops",
+            "massless exchange",
+            "vector/higher-spin mediators",
+            "s/u exchange",
+            "general complex species sectors"
+          ],
+          "residue": "outer product of shared dark S/P and independent proton/neutron S/P; real Hermitian minimal channels",
+          "scalar_vector_normalization": "G_ref Lambda_ref^2 times mass-normalized scalar density; vector polarization I only",
+          "version": "three-spin-factorized-scalar-poles-1"
+        },
+        "protocol": {
+          "fixture": "750_full_vector_points"
+        },
+        "provider": "FixedMock",
+        "runtime": {
+          "analysis_id": "joint_C",
+          "background": "neutron_tagged",
+          "candidates_per_round": 1,
+          "complexity_weight": 0.05,
+          "cpl_policy": {
+            "coefficient_bound": 4.0,
+            "fermion_vertex_bound": 0.001,
+            "kappa_max_GeV": 10.0,
+            "learning_scale": 32.0,
+            "loop_mass_max_GeV": 1000.0,
+            "loop_mass_min_GeV": 0.01,
+            "max_exchanges": 4,
+            "max_monomials": 6,
+            "mediator_max_GeV": 1000.0,
+            "mediator_min_GeV": 0.01,
+            "reference_GeV": 0.25,
+            "reward_temperature": 2.0,
+            "warmup_rounds": 32
+          },
+          "de_generations": 3,
+          "de_population": 25,
+          "de_updating": "deferred",
+          "de_worker_timeout_seconds": 3600.0,
+          "de_workers": 2,
+          "detector_response": "eft2024_moments",
+          "f16_policy": {
+            "coefficient_bound": 4.0,
+            "learning_scale": 32.0,
+            "reference_GeV": 0.25,
+            "reward_temperature": 2.0,
+            "warmup_rounds": 32
+          },
+          "family_reflection": "off",
+          "max_de_calls": 1000,
+          "max_family_validations": 24,
+          "max_physics_calls": 1000,
+          "max_polynomial_degree": 1,
+          "max_profile_calls": 7003,
+          "max_profile_evaluations": 5000,
+          "max_rounds": 1,
+          "max_total_reserved_evaluations": 35015000,
+          "nuclear_response": "consistent_gcn_contacts",
+          "provider": {
+            "key_env": "OPENAI_API_KEY",
+            "kind": "mock",
+            "max_api_calls": 0,
+            "max_context_bytes": 50000,
+            "max_output_tokens": 8192,
+            "model": null,
+            "reasoning_effort": null,
+            "service_tier": null,
+            "timeout_seconds": 45
+          },
+          "search_metric": "q",
+          "search_policy": "off",
+          "seed": 2026102802,
+          "unitarity": {
+            "channels": "minimal_nucleon_tree",
+            "comparison_rtol": 1e-10,
+            "energies_GeV": [
+              1e-05,
+              0.0001,
+              0.001,
+              0.003,
+              0.01,
+              0.03,
+              0.06,
+              0.1,
+              0.2,
+              0.3,
+              0.5
+            ],
+            "geometric_midpoints": true,
+            "hermiticity_rtol": 2e-08,
+            "limit": 0.5,
+            "quadrature_rtol": 2e-08,
+            "reconstruction_rtol": 2e-07,
+            "version": "finite-coupled-tree-1"
+          }
+        },
+        "search_objective": {
+          "direction": "maximize",
+          "global_pvalue": null,
+          "hard_gates": "All existing physics, unitarity, support and numerical checks remain mandatory. Invalid, unsupported or unresolved points are not eligible, regardless of a score field.",
+          "instruction": "Maximize the existing signed q among feasible scored points. Complexity and reward are post-fit diagnostics only; do not use them to penalize DE, select parents or favor simpler proposals.",
+          "metric": "q",
+          "tie_break": "First evaluated point; no hidden complexity tie-break",
+          "version": "explicit-search-metric-1"
+        },
+        "source_hash": "9345031b6ca4f1421173c5f38c0c9ad865a03951266cb0aca4ce9c1d5a68eb27",
+        "transport_output_token_limit": null,
+        "version": "joint-structure-coefficient-5"
+      },
+      "coverage": {
+        "forced_structure_exploration": 0,
+        "phases": {},
+        "proposed_K": {},
+        "unique_supports": 0
+      },
+      "de_point_evaluations": 0,
+      "direct_point_evaluations": 100,
+      "error": {
+        "reason": "Worker process lost: PermissionError",
+        "type": "IncompleteWork"
+      },
+      "global_pvalue": null,
+      "inference_tier": "synthetic_test",
+      "learning_quality_validated": false,
+      "main_search_arm": "C",
+      "memory_enabled": true,
+      "mock_calls": 1,
+      "next_nodes": [
+        "evaluate"
+      ],
+      "outcome_counts": {},
+      "point_evaluations": 100,
+      "relationship_counts": {},
+      "reported_tokens": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "reserved_work": {
+        "de": 0,
+        "physics": 0,
+        "point": 100,
+        "profile": 0,
+        "provider": 1
+      },
+      "rounds_completed": 0,
+      "search_metric": "q",
+      "spin_allocation": {
+        "fermion": {
+          "allocated_points": 0,
+          "attempted_points": 0,
+          "best_q": null,
+          "outcomes": {},
+          "point_wall_seconds": 0.0,
+          "proposals": 0,
+          "scored_points": 0
+        },
+        "scalar": {
+          "allocated_points": 0,
+          "attempted_points": 0,
+          "best_q": null,
+          "outcomes": {},
+          "point_wall_seconds": 0.0,
+          "proposals": 0,
+          "scored_points": 0
+        },
+        "vector": {
+          "allocated_points": 0,
+          "attempted_points": 0,
+          "best_q": null,
+          "outcomes": {},
+          "point_wall_seconds": 0.0,
+          "proposals": 0,
+          "scored_points": 0
+        }
+      },
+      "status": "blocked",
+      "stop_reason": "provider_or_infrastructure_failure",
+      "timing": {
+        "completed_point_wall_seconds": 0,
+        "coordinator_cpu_seconds": 10.247725000000003,
+        "this_invocation_wall_seconds": 10.826240916998358,
+        "worker_cpu_note": "Not measured; do not infer total CPU cost from coordinator CPU time",
+        "worker_cpu_seconds": null
+      },
+      "unresolved_work": 100
+    }
+  },
+  {
+    "path": "/private/var/folders/kd/45zs93s16ms778dxf8805w2w0000gn/T/pytest-of-sunwenrong/pytest-29/test_runner_unequal_budget_exp0/A/summary.json",
+    "summary": {
+      "allocation_updates": 0,
+      "api_calls_reserved": 0,
+      "api_transport_attempts": 0,
+      "arm": "A",
+      "best_q": null,
+      "best_reward": null,
+      "best_score": null,
+      "combination_counts": {},
+      "contract": {
+        "config": {
+          "api_budget": 1,
+          "arm": "A",
+          "batch_size": 24,
+          "complete_allocation": true,
+          "context_bytes": 300000,
+          "detector_response": "eft2024_moments",
+          "generations": 3,
+          "memory_points": 24,
+          "point_budget": 100,
+          "pole_search": true,
+          "population": 25,
+          "rounds": 1,
+          "search_metric": "q",
+          "seed": 2026102802,
+          "sm_competition": false,
+          "structure_policy": "interleaved_v1",
+          "theory_scope": "three_spin_contact",
+          "workers": 2
+        },
+        "evaluator_version": "deterministic-evaluator-0.30.0",
+        "experiment": {
+          "background_hash": "no-experimental-background",
+          "dataset_hash": "joint-mathematical-fixture-v1",
+          "inference_tier": "synthetic_test",
+          "nuclear_response_policy": "consistent_gcn_contacts"
+        },
+        "global_pvalue": null,
+        "inventory_hash": "90eae70c42e91be4dd59b49fd272f4cf32996892ab4f95a87f261d910a5dc2c3",
+        "learning_quality_validated": false,
+        "physical": false,
+        "pole_certificate_hash": null,
+        "pole_grammar": {
+          "certificate": "Finite Born/matching controls; every actual point still passes native numerical/matching/unitarity gates",
+          "classes": [
+            "C",
+            "P",
+            "CP"
+          ],
+          "endpoint_coordinate_bounds": [
+            -4,
+            4
+          ],
+          "fermion_native_endpoint_scale": 2.5e-05,
+          "mass_measure": "log10",
+          "max_scalar_t_poles": 2,
+          "mediator_mass_GeV": [
+            0.01,
+            1000.0
+          ],
+          "no_double_counting": "Contacts are independent local remainders; never append the same pole Taylor series automatically.",
+          "normalization": "Common fitted amplitude scale multiplies contact AND pole. Endpoint products, not individual couplings, are identifiable.",
+          "omissions": [
+            "loops",
+            "massless exchange",
+            "vector/higher-spin mediators",
+            "s/u exchange",
+            "general complex species sectors"
+          ],
+          "residue": "outer product of shared dark S/P and independent proton/neutron S/P; real Hermitian minimal channels",
+          "scalar_vector_normalization": "G_ref Lambda_ref^2 times mass-normalized scalar density; vector polarization I only",
+          "version": "three-spin-factorized-scalar-poles-1"
+        },
+        "protocol": {
+          "driver_hashes": {
+            "ac100_runner_20261028.py": "559363c2565ad55141f57054d49b58a61318dc0f6e57d2afcef9d1c47c84ceea",
+            "ac_shared_schedule.py": "a5350fe328e660b597af45c6e125a06a3886023b921e0d835561338cff3208fd",
+            "ac_sonnet_runner_20261028.py": "ab394c175184c8bf213f025787dd5160543caf3f18c8f2b841c289be8bae1a16",
+            "joint_sonnet.py": "bcca9d40cb7cb26ac7d9bba30adf8a4a90d529d8e7809a94ac425fa4242da45f"
+          },
+          "equal_physical_budget": false,
+          "global_pvalue": null,
+          "interpretation": "Same precommitted score-independent structures; isolates arm-local parameter search. Not adaptive structure learning.",
+          "intra_batch_feedback": false,
+          "model": "claude-sonnet-5-5",
+          "parameter_points_per_slot": 100,
+          "physical_point_limit_per_arm": 100,
+          "proposals_per_arm": 1,
+          "schedule_hash": "2883a65c544d9bdbed258952704e00fafce0dc4281e79ca9fca707936a794f99",
+          "version": "AC-matched-Sonnet55-A100-C1000-v1"
+        },
+        "provider": "FixedMock",
+        "runtime": {
+          "analysis_id": "joint_A",
+          "background": "neutron_tagged",
+          "candidates_per_round": 1,
+          "complexity_weight": 0.05,
+          "cpl_policy": {
+            "coefficient_bound": 4.0,
+            "fermion_vertex_bound": 0.001,
+            "kappa_max_GeV": 10.0,
+            "learning_scale": 32.0,
+            "loop_mass_max_GeV": 1000.0,
+            "loop_mass_min_GeV": 0.01,
+            "max_exchanges": 4,
+            "max_monomials": 6,
+            "mediator_max_GeV": 1000.0,
+            "mediator_min_GeV": 0.01,
+            "reference_GeV": 0.25,
+            "reward_temperature": 2.0,
+            "warmup_rounds": 32
+          },
+          "de_generations": 3,
+          "de_population": 25,
+          "de_updating": "deferred",
+          "de_worker_timeout_seconds": 3600.0,
+          "de_workers": 2,
+          "detector_response": "eft2024_moments",
+          "f16_policy": {
+            "coefficient_bound": 4.0,
+            "learning_scale": 32.0,
+            "reference_GeV": 0.25,
+            "reward_temperature": 2.0,
+            "warmup_rounds": 32
+          },
+          "family_reflection": "off",
+          "max_de_calls": 100,
+          "max_family_validations": 24,
+          "max_physics_calls": 100,
+          "max_polynomial_degree": 1,
+          "max_profile_calls": 703,
+          "max_profile_evaluations": 5000,
+          "max_rounds": 1,
+          "max_total_reserved_evaluations": 3515000,
+          "nuclear_response": "consistent_gcn_contacts",
+          "provider": {
+            "key_env": "OPENAI_API_KEY",
+            "kind": "mock",
+            "max_api_calls": 0,
+            "max_context_bytes": 50000,
+            "max_output_tokens": 8192,
+            "model": null,
+            "reasoning_effort": null,
+            "service_tier": null,
+            "timeout_seconds": 45
+          },
+          "search_metric": "q",
+          "search_policy": "off",
+          "seed": 2026102802,
+          "unitarity": {
+            "channels": "minimal_nucleon_tree",
+            "comparison_rtol": 1e-10,
+            "energies_GeV": [
+              1e-05,
+              0.0001,
+              0.001,
+              0.003,
+              0.01,
+              0.03,
+              0.06,
+              0.1,
+              0.2,
+              0.3,
+              0.5
+            ],
+            "geometric_midpoints": true,
+            "hermiticity_rtol": 2e-08,
+            "limit": 0.5,
+            "quadrature_rtol": 2e-08,
+            "reconstruction_rtol": 2e-07,
+            "version": "finite-coupled-tree-1"
+          }
+        },
+        "search_objective": {
+          "direction": "maximize",
+          "global_pvalue": null,
+          "hard_gates": "All existing physics, unitarity, support and numerical checks remain mandatory. Invalid, unsupported or unresolved points are not eligible, regardless of a score field.",
+          "instruction": "Maximize the existing signed q among feasible scored points. Complexity and reward are post-fit diagnostics only; do not use them to penalize DE, select parents or favor simpler proposals.",
+          "metric": "q",
+          "tie_break": "First evaluated point; no hidden complexity tie-break",
+          "version": "explicit-search-metric-1"
+        },
+        "source_hash": "9345031b6ca4f1421173c5f38c0c9ad865a03951266cb0aca4ce9c1d5a68eb27",
+        "transport_output_token_limit": null,
+        "version": "joint-structure-coefficient-5"
+      },
+      "coverage": {
+        "forced_structure_exploration": 0,
+        "phases": {},
+        "proposed_K": {},
+        "unique_supports": 0
+      },
+      "de_point_evaluations": 25,
+      "direct_point_evaluations": 0,
+      "error": {
+        "reason": "Worker process lost: PermissionError",
+        "type": "IncompleteWork"
+      },
+      "global_pvalue": null,
+      "inference_tier": "synthetic_test",
+      "learning_quality_validated": false,
+      "main_search_arm": "C",
+      "memory_enabled": true,
+      "mock_calls": 1,
+      "next_nodes": [
+        "evaluate"
+      ],
+      "outcome_counts": {},
+      "point_evaluations": 25,
+      "relationship_counts": {},
+      "reported_tokens": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "reserved_work": {
+        "de": 25,
+        "physics": 0,
+        "point": 0,
+        "profile": 0,
+        "provider": 1
+      },
+      "rounds_completed": 0,
+      "search_metric": "q",
+      "spin_allocation": {
+        "fermion": {
+          "allocated_points": 0,
+          "attempted_points": 0,
+          "best_q": null,
+          "outcomes": {},
+          "point_wall_seconds": 0.0,
+          "proposals": 0,
+          "scored_points": 0
+        },
+        "scalar": {
+          "allocated_points": 0,
+          "attempted_points": 0,
+          "best_q": null,
+          "outcomes": {},
+          "point_wall_seconds": 0.0,
+          "proposals": 0,
+          "scored_points": 0
+        },
+        "vector": {
+          "allocated_points": 0,
+          "attempted_points": 0,
+          "best_q": null,
+          "outcomes": {},
+          "point_wall_seconds": 0.0,
+          "proposals": 0,
+          "scored_points": 0
+        }
+      },
+      "status": "blocked",
+      "stop_reason": "provider_or_infrastructure_failure",
+      "timing": {
+        "completed_point_wall_seconds": 0,
+        "coordinator_cpu_seconds": 0.07788800000000151,
+        "this_invocation_wall_seconds": 0.1278735419982695,
+        "worker_cpu_note": "Not measured; do not infer total CPU cost from coordinator CPU time",
+        "worker_cpu_seconds": null
+      },
+      "unresolved_work": 25
+    }
+  }
+]

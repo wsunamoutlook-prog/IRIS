@@ -105,6 +105,59 @@ def test_all_invalid_population_cannot_claim_optimization_success(tmp_path):
     result=optimize(item('scalar',160.,100.,200.),cfg,WorkLedger(tmp_path,cfg),Invalid(),1)
     feedback=result['optimization_feedback']
     assert result['best'] is None
+    assert result['DE_converged'] is False and result['DE_solver_success'] is False
+    assert result['optimizer_status']=='no_scored_point'
     assert feedback['optimizer_status']=='no_scored_point'
     assert all(g['best_reward_so_far'] is None for g in feedback['progress'])
     assert feedback['global_optimum_certified'] is False
+
+
+@pytest.mark.parametrize('status',['unsupported_physics','numerical_unresolved','physical_rejection'])
+def test_unscorable_population_uses_full_400_de_attempts_without_sentinel_leak(tmp_path,status):
+    class Invalid:
+        def evaluate(self,*args):return dict(status=status,q=None,reward=None)
+    cfg=UnifiedConfig(analysis_id='invalid_de400',de_population=25,de_generations=15,max_de_calls=400)
+    ledger=WorkLedger(tmp_path,cfg)
+    result=optimize(item('scalar',160.,100.,200.),cfg,ledger,Invalid(),1)
+    assert result['evaluations']==400 and result['scored']==0
+    assert result['outcome_counts']=={status:400}
+    assert result['optimization_feedback']['solver']['generations']==15
+    assert result['DE_converged'] is False and result['DE_solver_success'] is False
+    assert result['optimizer_status']=='no_scored_point'
+    assert result['best_q'] is result['best_reward'] is None
+    assert all(f['q'] is None and f['reward'] is None for f in result['failures'])
+    json.dumps(result,allow_nan=False)
+    journal=(tmp_path/'work.jsonl').read_bytes()
+    class NoReevaluation:
+        def evaluate(self,*args):pytest.fail('Completed attempt must not be replayed')
+    assert optimize(item('scalar',160.,100.,200.),cfg,WorkLedger(tmp_path,cfg),NoReevaluation(),1)==result
+    assert (tmp_path/'work.jsonl').read_bytes()==journal
+
+
+def test_flat_scored_population_is_distinct_from_no_scored_point(tmp_path):
+    class Flat:
+        def evaluate(self,*args):return dict(status='scored',q=-2.,reward=-3.)
+    cfg=UnifiedConfig(analysis_id='flat_scored',de_population=25,de_generations=15,max_de_calls=400)
+    result=optimize(item('scalar',160.,100.,200.),cfg,WorkLedger(tmp_path,cfg),Flat(),1)
+    assert result['evaluations']==50 and result['DE_converged'] is True
+    assert result['DE_solver_success'] is True and result['optimizer_status']=='population_tolerance'
+    assert result['best']['q']==-2. and result['best']['reward']==-3.
+    assert result['global_optimum_certified'] is False
+
+
+def test_mixed_validity_uses_q_and_never_promotes_invalid_points(tmp_path):
+    class Mixed:
+        def evaluate(self,proposal,card):
+            if card.mass_GeV<150:
+                return dict(status='numerical_unresolved',q=None,reward=None)
+            q=-(card.mass_GeV-175.)**2
+            return dict(status='scored',q=q,reward=-q-100000.)
+    cfg=UnifiedConfig(analysis_id='mixed_de400',search_metric='q',de_population=25,
+        de_generations=15,max_de_calls=400,de_updating='deferred')
+    result=optimize(item('scalar',160.,100.,200.),cfg,WorkLedger(tmp_path,cfg),Mixed(),1)
+    assert result['outcome_counts']['numerical_unresolved']>0 and result['scored']>0
+    assert result['best']==result['best_q']
+    assert result['best']['q']>-.1
+    assert result['best_reward']['q']<result['best_q']['q']
+    assert result['best']['reward']==-result['best']['q']-100000.
+    json.dumps(result,allow_nan=False)

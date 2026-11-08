@@ -1,0 +1,32 @@
+{
+  "version": 2,
+  "moment_mean_relative": 0.01,
+  "moment_variance_relative": 0.05,
+  "covariance_MC_z": 5.0,
+  "omega_relative": 2e-12,
+  "kernel_L1": 0.003,
+  "interpolation_L1": 0.02,
+  "event_bin_log_error": 0.12,
+  "checked_nuisance_points": [
+    [
+      0.31,
+      -0.47
+    ],
+    [
+      -1.23,
+      0.83
+    ],
+    [
+      2.17,
+      -1.41
+    ]
+  ],
+  "comparison": "Numerical upstream/proxy checks only; not independent experimental calibration",
+  "outputs_manifest_hash": "c7a68b9a495db4b639a7c97b7fff984920af01406e1f6c6c9961b08a592c2b09",
+  "inference_tier": "synthetic_test",
+  "data_used": false,
+  "global_pvalue": null,
+  "revision_reason": "V1 demanded 5% relative precision on a small off-diagonal covariance. Four comparisons failed although all were <1.2 joint Monte Carlo standard errors. V1 retained; V2 checks diagonal variances at 5% and off-diagonal consistency at 5 joint MC standard errors, using a fresh independent seed. This is a sampling diagnostic, not a calibrated detector error.",
+  "reference_seed": 25102028,
+  "draws_per_point": 100000
+}

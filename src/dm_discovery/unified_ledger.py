@@ -85,6 +85,9 @@ class WorkLedger:
             return result
         limits=dict(provider=self.config.max_rounds,de=self.config.max_de_calls,
                     physics=self.config.max_physics_calls,profile=self.config.max_profile_calls)
+        # Optional joint-search subclass records direct agent points separately
+        # from DE. The base ledger's kinds and historical counters are unchanged.
+        limits['point']=self.config.max_de_calls
         limits['family_validation']=self.config.max_family_validations
         if kind=='provider' and self.config.provider.kind=='openai_responses':
             limits[kind]=min(limits[kind],self.config.provider.max_api_calls)

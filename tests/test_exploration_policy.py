@@ -30,7 +30,7 @@ def entry(p, round_index=1, mode='explore', reward=1., cells=None):
         visited_cells=cells or [parameter_cell(p.card())],
         coordinates=[c.model_dump(mode='json') for c in p.coordinates],normalization=p.normalization)
     return dict(round=round_index,candidate_id=p.id,family=p.family,search_audit=a,
-                best=dict(status='scored',reward=reward,card=p.card().model_dump(mode='json')))
+                best=dict(status='scored',q=reward,reward=reward,card=p.card().model_dump(mode='json')))
 
 
 def cfg(**kw):return UnifiedConfig(analysis_id='exploration-fixture',search_policy='quarter_exploration',**kw)

@@ -1,9 +1,10 @@
 """Indexed F-vector sampling, with an explicit finite probability measure.
 
 The coordinator draws the proposal. A provider cannot replace the draw by a
-favorite named interaction. Reward adaptation is statistical policy state,
+favorite named interaction. Selected-metric adaptation is statistical policy state,
 not LLM training, a completeness proof, or experimental validation.
 """
+from .search_objective import value as score_value
 import json
 import math
 from collections import Counter
@@ -17,32 +18,31 @@ VERSION = 'f16-uniform-adaptive-1'
 class F16PolicyConfig(Strict):
     warmup_rounds: int = Field(default=32, ge=4, le=500)
     learning_scale: float = Field(default=32., gt=0)
-    reward_temperature: float = Field(default=2., gt=0)
+    reward_temperature: float = Field(default=2., gt=0, description='Softmax temperature for search_metric; legacy field name retained')
     coefficient_bound: float = Field(default=4., gt=0, le=100.)
     reference_GeV: float = Field(default=.25, gt=0)
 
 
-def _training_rows(memory):
+def _training_rows(memory,metric='q'):
     rows=[]
     for row in memory:
         audit=row.get('search_audit',{});best=row.get('best') or {}
-        reward=best.get('reward')
+        score=score_value(best,metric)
         if (audit.get('version')==VERSION and audit.get('admitted') and
-                best.get('status')=='scored' and isinstance(reward,(int,float)) and
-                math.isfinite(reward) and best.get('card')):
+                score is not None and best.get('card')):
             rows.append(row)
     return rows
 
 
 def distribution(memory, config):
-    """Full-history reward weights; no unsupported/numerical sentinel scores."""
-    rows=_training_rows(memory);n=len(rows);options=config.f16_policy
+    """Full-history selected-metric weights; no unsupported/numerical sentinel scores."""
+    rows=_training_rows(memory,config.search_metric);n=len(rows);options=config.f16_policy
     degree=config.max_polynomial_degree
     uniform=np.full(degree+1,1/(degree+1))
     if not rows:
         return dict(scored_training_rows=0,learning_fraction=0.,activation=[.5]*16,
                     degree=[[uniform.tolist(),uniform.tolist()] for _ in range(16)]),rows,np.array([])
-    rewards=np.array([r['best']['reward'] for r in rows])
+    rewards=np.array([r['best'][config.search_metric] for r in rows])
     weights=np.exp((rewards-rewards.max())/options.reward_temperature);weights/=weights.sum()
     alpha=n/(n+options.learning_scale)
     masks=np.array([r['search_audit']['mask'] for r in rows],float)
@@ -73,7 +73,7 @@ def select_context(memory, round_index, config):
     warmup=round_index<=o.warmup_rounds
     quota=not warmup and (round_index-o.warmup_rounds-1)%4==0
     uniform=warmup or quota or not rows
-    phase='warmup_uniform' if warmup else 'quota_uniform' if quota else 'fallback_uniform' if not rows else 'reward_adaptive'
+    phase='warmup_uniform' if warmup else 'quota_uniform' if quota else 'fallback_uniform' if not rows else config.search_metric+'_adaptive'
     seed=int(digest(dict(version=VERSION,seed=config.seed,round=round_index))[:16],16)
     rng=np.random.default_rng(seed)
     p=[.5]*16 if uniform else state['activation']
@@ -113,14 +113,14 @@ def select_context(memory, round_index, config):
     draw=dict(mask=mask,degrees=degrees,functions=functions,mass_GeV=mass,delta_keV=delta,
               branch=branch,reference_GeV=o.reference_GeV,coefficient_bound=o.coefficient_bound,
               max_degree=degree,round=round_index)
-    return dict(version=VERSION,mode='explore' if uniform else 'exploit',phase=phase,uniform=uniform,
+    return dict(version=VERSION,search_metric=config.search_metric,mode='explore' if uniform else 'exploit',phase=phase,uniform=uniform,
         seed=seed,draw=draw,draw_hash=digest(draw),learning=state,
         actual_activation_probability=p,
         instructions=[
             'Return use_policy_candidate=true, candidates=[], family_candidates=[]; copy round and memory_hash. Explain feedback in strategy. The coordinator compiles the recorded draw, so no large AST must be copied.',
             'Do not replace indexed directions by named contacts, change the mask, freeze coefficients, or substitute a favorite structure. This policy has no K limit.',
             'Uniform means independent Bernoulli(1/2) directions, independent uniform polynomial degrees 0..run max and real coefficients in the recorded box; not a uniform measure on all functions.',
-            'Reward adaptation uses this run only. Unsupported/numerical failures are diagnostic, not negative physics rewards. All-zero masks are explicit null proposals.',
+            'Objective-metric adaptation uses this run only. Unsupported/numerical failures are diagnostic, not negative physics rewards. All-zero masks are explicit null proposals.',
             'This finite policy samples real t-polynomial generic-chart coefficients, not all local contacts/poles/cuts. General nuclear scoring and UV completion are not implied.',
             'Agent interpretation remains in strategy/memory; empirical proposal adaptation is not model-weight training.'])
 

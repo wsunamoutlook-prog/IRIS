@@ -132,3 +132,30 @@ DE 当前优化 **reward=q−已有复杂度惩罚**；同时单独保存原始 
 - [O3/O12/O15 核响应接入报告及限制](docs/NUCLEAR_RESPONSE_CLOSURE_REPORT_20261024.md)
 
 本次决定是**保留搜索策略供后面对照**，不等于现在启动新版 500 组实验；部署、重跑和新的 API 预算另按用户后续指令执行。
+
+## 7. D100 同预算对照（2026-10-24 新授权）
+
+用户随后授权新增 D 组：沿用本文的随机提案规则，取前 100 个提案，
+使用与当前 A/B/C 相同的 0.26.0 evaluator、O3/O12 响应、数据和背景。
+每个有效提案分配 100 个参数点，DE 早停后用独立随机点补足；总上限
+10,000 点，**不追加旧 500 组方案的前五名精修**。无 API、无 memory，
+不根据得分改变后续抽样。8 CPU、32 GB、72 小时；作业 7905009。
+旧随机500与 A/B/C 不变。抽样先验的稠密性及其与 B/C 单项预覆盖的差异
+必须在对照中保留说明。
+
+目标：[D100_RANDOM_BASELINE_GOALS_20261024.md](docs/D100_RANDOM_BASELINE_GOALS_20261024.md)。
+部署：[D100_RANDOM_BASELINE_LAUNCH_20261024.md](docs/D100_RANDOM_BASELINE_LAUNCH_20261024.md)。
+
+## 8. 三自旋 D 对照（2026-10-25，本地验证协议）
+
+新统一入口 `dm_discovery.multi_spin_search --arm D` 为 C 主搜索提供随机对照。
+复用独立 Bernoulli(1/2) 开关、随机次数/系数和 DE，不读取分数 memory，
+不调用 provider。spin 0、1/2、1 按提案点预算均分，D 不随结果改变自旋份额。
+已登记但有限核匹配未通过的构造列为 capability gap，不能给物理排除分。
+新模板选项为 `eft2024_moments`；它同时重建受影响的信号和背景模板，
+仍然是 conditional approximate recast，尚未复现官方 ER 极端尾。
+默认 100 提案、每有效提案 100 点；q 是优化目标，reward 是后处理诊断。
+
+这是**新协议、新输出目录**，不改变上文已部署 D 的源代码、数据、任务或排序。
+本次只本地验证，未启动新的随机集群任务。详情及可执行命令见
+[ABCD_THREE_SPIN_RUN_20261025.md](docs/ABCD_THREE_SPIN_RUN_20261025.md)。

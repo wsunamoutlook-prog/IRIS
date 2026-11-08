@@ -1,0 +1,1101 @@
+{
+  "local_utc": "20261104T080421Z",
+  "ssh_returncode": 0,
+  "ssh_stderr": "",
+  "remote": {
+    "utc": "2026-11-04T08:04:19.501250+00:00",
+    "project": "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project",
+    "base": "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/repaired_campaign1",
+    "squeue": {
+      "returncode": 0,
+      "stdout": "             JOBID                             NAME        STATE         TIME   CPUS                     NODELIST(REASON)\n",
+      "stderr": ""
+    },
+    "sacct": {
+      "returncode": 0,
+      "stdout": "JobID|State|ExitCode|Elapsed|NCPUS|TotalCPU|Start|End\n8317518|COMPLETED|0:0|00:41:21|8|49:58.783|2026-11-03T21:25:37|2026-11-03T22:06:58\n8317518.batch|COMPLETED|0:0|00:41:21|8|49:58.783|2026-11-03T21:25:37|2026-11-03T22:06:58\n8317518.extern|COMPLETED|0:0|00:41:21|8|00:00:00|2026-11-03T21:25:37|2026-11-03T22:06:58\n8317519|FAILED|2:0|00:00:47|8|00:15.908|2026-11-03T22:07:06|2026-11-03T22:07:53\n8317519.batch|FAILED|2:0|00:00:47|8|00:15.908|2026-11-03T22:07:06|2026-11-03T22:07:53\n8317519.extern|COMPLETED|0:0|00:00:47|8|00:00:00|2026-11-03T22:07:06|2026-11-03T22:07:53\n8317520|FAILED|75:0|00:00:48|8|00:13.643|2026-11-03T22:07:06|2026-11-03T22:07:54\n8317520.batch|FAILED|75:0|00:00:48|8|00:13.643|2026-11-03T22:07:06|2026-11-03T22:07:54\n8317520.extern|COMPLETED|0:0|00:00:48|8|00:00:00|2026-11-03T22:07:06|2026-11-03T22:07:54\n",
+      "stderr": ""
+    },
+    "sstat": {
+      "returncode": 0,
+      "stdout": "JobID|AveCPU|AveRSS|MaxRSS\n",
+      "stderr": "sstat: error: couldn't get steps for job 8317518\nsstat: error: couldn't get steps for job 8317519\nsstat: error: couldn't get steps for job 8317520\n"
+    },
+    "validation": {
+      "coverage_complete": true,
+      "failed": 0,
+      "official_reproduction": "blocked",
+      "passed": 1967,
+      "phases": [
+        {
+          "collected": 1591,
+          "coverage_complete": true,
+          "exit_code": 0,
+          "finished": 1591,
+          "name": "parallel",
+          "pytest_workers": 8,
+          "wall_seconds": 1421.1753259412944
+        },
+        {
+          "collected": 376,
+          "coverage_complete": true,
+          "exit_code": 0,
+          "finished": 376,
+          "name": "internal_pools",
+          "pytest_workers": 1,
+          "wall_seconds": 573.2919266596437
+        }
+      ],
+      "requested_workers": 8,
+      "run_directory": "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project/logs/validation_runs/20261104T022608Z_e8fe09ec",
+      "skipped": 0,
+      "source_hash": "9345031b6ca4f1421173c5f38c0c9ad865a03951266cb0aca4ce9c1d5a68eb27",
+      "source_unchanged": true,
+      "status": "passed",
+      "tests": 1967,
+      "unsupported": [
+        "natural-Xe archive completion",
+        "high-energy LZ reproduction",
+        "general UV grammar",
+        "live-provider search-quality validation"
+      ],
+      "wall_seconds": 1994.6029620524496
+    },
+    "preparation": {
+      "base": "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/repaired_campaign1",
+      "checks": "benchmarks/AC_SM200_checks/8317518",
+      "configs": {
+        "A": {
+          "api_budget": 200,
+          "arm": "A",
+          "batch_size": 24,
+          "complete_allocation": true,
+          "context_bytes": 300000,
+          "detector_response": "eft2024_moments",
+          "generations": 15,
+          "memory_points": 24,
+          "point_budget": 80000,
+          "pole_search": true,
+          "population": 25,
+          "rounds": 200,
+          "search_metric": "q",
+          "seed": 2026102802,
+          "sm_competition": true,
+          "structure_policy": "agent_structure_v1",
+          "theory_scope": "three_spin_contact",
+          "workers": 8
+        },
+        "C": {
+          "api_budget": 200,
+          "arm": "C",
+          "batch_size": 1000,
+          "complete_allocation": false,
+          "context_bytes": 300000,
+          "detector_response": "eft2024_moments",
+          "generations": 3,
+          "memory_points": 24,
+          "point_budget": 200000,
+          "pole_search": true,
+          "population": 25,
+          "rounds": 200,
+          "search_metric": "q",
+          "seed": 2026102802,
+          "sm_competition": true,
+          "structure_policy": "agent_structure_c_v1",
+          "theory_scope": "three_spin_contact",
+          "workers": 8
+        }
+      },
+      "dataset_hash": "7a59d16e50a64c24278c0e408ab5174a55b9c7e81a5903e5ae9c1e4580b3685e",
+      "deployment_manifest_sha256": "309fc1928155cdcf7748bdf19b685690c2c79a6dfcf9c276c14b279f0f1844df",
+      "evaluator_version": "deterministic-evaluator-0.30.0",
+      "evidence_sha256": {
+        "benchmarks/AC_SM200_checks/8317518/fixed_forward/summary.json": "e2c7c7dec8007d9558ff775d30c60a44db63dbf79ceb03d24c440c8c881d9394",
+        "benchmarks/AC_SM200_checks/8317518/matching/summary.json": "c1207555a3ef0a7297812f6fbb663c7b7bc5098c042d1bd97f1bea7ae86d4688",
+        "benchmarks/AC_SM200_checks/8317518/poles/summary.json": "e248db0da990df1610dbf150ed97bcd209e740421eed7273dd308877084a3fd0",
+        "benchmarks/AC_SM200_checks/8317518/sm_profiles/summary.json": "3cad04e49a486d87ef1c1c14d88a7278d0ba5309e549a90e6133eb687d8c5d33",
+        "expected_SM_experiment.json": "a9dd99e445c7b25b8ac1be9683a185868ffd87f49a6b2c427637ddf012ca84fc",
+        "expected_experiment.json": "b079d3ab791a1278b108a17e39e12c2a8940d9b2d9168aa390e93739a0bc1fec",
+        "logs/ac_sm200_related.xml": "49c1c30dbf3ea666098923db6bf98cc4ecb843bc67286992774361d30e95f98b",
+        "logs/validation_summary.json": "2ccf30c1f7785fb4094538c5a4c6ed324eb676ff419e6ee955e4fdb8e18c8481"
+      },
+      "experiment_hash": "4a1a1a305fd68c194f559c38725b01a728ee9c190a3bfb8efde3b66cb18e30cf",
+      "global_pvalue": null,
+      "inference_tier": "approximate_recast",
+      "offline_wire_checks": [
+        {
+          "actual_provider_calls": 0,
+          "arm": "A",
+          "kind": "dm_plus_background",
+          "mock_points": 1,
+          "round": 1,
+          "schema_bytes": 4078,
+          "wire_bytes": 66292
+        },
+        {
+          "actual_provider_calls": 0,
+          "arm": "A",
+          "kind": "sm_process",
+          "mock_points": 0,
+          "round": 1,
+          "schema_bytes": 4078,
+          "wire_bytes": 66292
+        },
+        {
+          "actual_provider_calls": 0,
+          "arm": "A",
+          "kind": "dm_plus_background",
+          "mock_points": 1,
+          "round": 200,
+          "schema_bytes": 4078,
+          "wire_bytes": 69861
+        },
+        {
+          "actual_provider_calls": 0,
+          "arm": "C",
+          "kind": "dm_plus_background",
+          "mock_points": 750,
+          "round": 1,
+          "schema_bytes": 4157,
+          "wire_bytes": 77115
+        },
+        {
+          "actual_provider_calls": 0,
+          "arm": "C",
+          "kind": "sm_process",
+          "mock_points": 0,
+          "round": 1,
+          "schema_bytes": 4157,
+          "wire_bytes": 77115
+        },
+        {
+          "actual_provider_calls": 0,
+          "arm": "C",
+          "kind": "dm_plus_background",
+          "mock_points": 750,
+          "round": 200,
+          "schema_bytes": 4157,
+          "wire_bytes": 80686
+        }
+      ],
+      "outputs": {
+        "A": "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/repaired_campaign1/run_A",
+        "C": "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/repaired_campaign1/run_C"
+      },
+      "protocol": "AC-SM200-fail-stop-1",
+      "protocols": {
+        "A": {
+          "SM_DM_quota": null,
+          "SM_process_points_per_proposal": 1,
+          "automatic_monitoring": false,
+          "automatic_retry": false,
+          "coverage_detail": "54",
+          "deployment_protocol": "AC-SM200-fail-stop-1",
+          "driver_hashes": {
+            "a_agent_structure.py": "18bbd7130fd888fa8cd7e05669d9df8b3bb69e981f542b0c310c39a054e63dac",
+            "a_de400_20261030.py": "a7bba6cadce73ebb9a90e8a48a86f4f1c60c1daf3997381785cc9ed6d2999303",
+            "a_history_transport.py": "5a9d619036f0422444801af20a9faccc92d8eacd60aaf1223d63b00b00eb726e",
+            "ac_sm200_20261103.py": "4637056af234e83ae621fa4814f678f11cd545fa7f69f6002d8be410ebb85f40",
+            "c_agent_structure.py": "6b6c345e58137601dba23af2e978652ee88f6a91ce30afeef64f4d341406c0f0",
+            "c_agent_transport.py": "2b8bff85349f020cd9fdccc62ed661dae017a0c6da1dfcc045e8561ba73b9e69",
+            "c_novelty_20261029.py": "9a5e53555167f79f62a9685be9463c25535a566a88217792eddc9c74e5edc05b",
+            "joint_sonnet.py": "bcca9d40cb7cb26ac7d9bba30adf8a4a90d529d8e7809a94ac425fa4242da45f"
+          },
+          "fault_policy": "stop both arms before further proposals after a diagnosed fault; retain in-flight batch and budget",
+          "global_pvalue": null,
+          "historical_parameters_imported": false,
+          "minimum_structural_exploration_fraction": 0.25,
+          "model": "claude-sonnet-5-5",
+          "parameter_points_per_DM_structure": 400,
+          "parameter_policy": "DE400",
+          "physical_point_limit_per_arm": 80000,
+          "proposals_per_arm": 200,
+          "sm_competition": "AC-SM-competition-2",
+          "version": "A-agent-structure-1"
+        },
+        "C": {
+          "SM_DM_quota": null,
+          "SM_process_points_per_proposal": 1,
+          "automatic_monitoring": false,
+          "automatic_retry": false,
+          "coverage_detail": "54",
+          "deployment_protocol": "AC-SM200-fail-stop-1",
+          "driver_hashes": {
+            "a_agent_structure.py": "18bbd7130fd888fa8cd7e05669d9df8b3bb69e981f542b0c310c39a054e63dac",
+            "a_de400_20261030.py": "a7bba6cadce73ebb9a90e8a48a86f4f1c60c1daf3997381785cc9ed6d2999303",
+            "a_history_transport.py": "5a9d619036f0422444801af20a9faccc92d8eacd60aaf1223d63b00b00eb726e",
+            "ac_sm200_20261103.py": "4637056af234e83ae621fa4814f678f11cd545fa7f69f6002d8be410ebb85f40",
+            "c_agent_structure.py": "6b6c345e58137601dba23af2e978652ee88f6a91ce30afeef64f4d341406c0f0",
+            "c_agent_transport.py": "2b8bff85349f020cd9fdccc62ed661dae017a0c6da1dfcc045e8561ba73b9e69",
+            "c_novelty_20261029.py": "9a5e53555167f79f62a9685be9463c25535a566a88217792eddc9c74e5edc05b",
+            "joint_sonnet.py": "bcca9d40cb7cb26ac7d9bba30adf8a4a90d529d8e7809a94ac425fa4242da45f"
+          },
+          "fault_policy": "stop both arms before further proposals after a diagnosed fault; retain in-flight batch and budget",
+          "global_pvalue": null,
+          "historical_parameters_imported": false,
+          "minimum_structural_exploration_fraction": 0.25,
+          "model": "claude-sonnet-5-5",
+          "parameter_points_per_DM_structure": 1000,
+          "parameter_policy": "750_explicit_plus_250_exploration_no_refill",
+          "physical_point_limit_per_arm": 200000,
+          "proposals_per_arm": 200,
+          "sm_competition": "AC-SM-competition-2",
+          "version": "C-agent-structure-1"
+        }
+      },
+      "real_provider_calls": 0,
+      "search_parameter_points": 0,
+      "source_hash": "9345031b6ca4f1421173c5f38c0c9ad865a03951266cb0aca4ce9c1d5a68eb27",
+      "status": "passed"
+    },
+    "stop_marker": {
+      "status": "repair_required",
+      "arm": "A",
+      "round": 1,
+      "reason": {
+        "kind": "provider_failure",
+        "detail": {
+          "code": "http_error",
+          "error_type": "invalid_request_error",
+          "http_status": 400,
+          "message": "The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools.",
+          "outcome_unknown": false
+        }
+      },
+      "utc": "2026-11-04T03:07:53.202081+00:00",
+      "no_automatic_retry": true
+    },
+    "logs": {
+      "A_8317519.err": {
+        "bytes": 0,
+        "mtime": 1793761626.8604915,
+        "tail": ""
+      },
+      "A_8317519.out": {
+        "bytes": 633,
+        "mtime": 1793761673.5238495,
+        "tail": "## SLURM PROLOG ###############################################################\n##    Job ID : 8317519\n##  Job Name : AImplitude-A-SM200\n##  Nodelist : node1835\n##      CPUs : 1\n##  Mem/Node : 32768 MB\n## Directory : /oscar/home/wsun47\n##   Job Started : Tue Nov  3 10:07:06 PM EST 2026\n###############################################################################\n{\"status\": \"passed\", \"source_hash\": \"9345031b6ca4f1421173c5f38c0c9ad865a03951266cb0aca4ce9c1d5a68eb27\", \"files_checked\": 4214, \"real_api_calls\": 0}\n{\"event\": \"starting_round\", \"arm\": \"A\", \"round\": 1, \"completed_rounds\": 0, \"utc\": \"2026-11-04T03:07:52.460831+00:00\"}\n"
+      },
+      "C_8317520.err": {
+        "bytes": 0,
+        "mtime": 1793761626.8380866,
+        "tail": ""
+      },
+      "C_8317520.out": {
+        "bytes": 515,
+        "mtime": 1793761664.18319,
+        "tail": "## SLURM PROLOG ###############################################################\n##    Job ID : 8317520\n##  Job Name : AImplitude-C-SM200\n##  Nodelist : node1846\n##      CPUs : 1\n##  Mem/Node : 32768 MB\n## Directory : /oscar/home/wsun47\n##   Job Started : Tue Nov  3 10:07:06 PM EST 2026\n###############################################################################\n{\"status\": \"passed\", \"source_hash\": \"9345031b6ca4f1421173c5f38c0c9ad865a03951266cb0aca4ce9c1d5a68eb27\", \"files_checked\": 4214, \"real_api_calls\": 0}\n"
+      },
+      "check_8317518.err": {
+        "bytes": 0,
+        "mtime": 1793759138.363021,
+        "tail": ""
+      },
+      "check_8317518.out": {
+        "bytes": 388145,
+        "mtime": 1793761618.0929902,
+        "tail": "l\n    },\n    \"C\": {\n      \"version\": \"C-agent-structure-1\",\n      \"deployment_protocol\": \"AC-SM200-fail-stop-1\",\n      \"sm_competition\": \"AC-SM-competition-2\",\n      \"model\": \"claude-sonnet-5-5\",\n      \"coverage_detail\": \"54\",\n      \"proposals_per_arm\": 200,\n      \"parameter_points_per_DM_structure\": 1000,\n      \"physical_point_limit_per_arm\": 200000,\n      \"parameter_policy\": \"750_explicit_plus_250_exploration_no_refill\",\n      \"SM_process_points_per_proposal\": 1,\n      \"SM_DM_quota\": null,\n      \"minimum_structural_exploration_fraction\": 0.25,\n      \"historical_parameters_imported\": false,\n      \"driver_hashes\": {\n        \"ac_sm200_20261103.py\": \"4637056af234e83ae621fa4814f678f11cd545fa7f69f6002d8be410ebb85f40\",\n        \"a_agent_structure.py\": \"18bbd7130fd888fa8cd7e05669d9df8b3bb69e981f542b0c310c39a054e63dac\",\n        \"c_agent_structure.py\": \"6b6c345e58137601dba23af2e978652ee88f6a91ce30afeef64f4d341406c0f0\",\n        \"a_de400_20261030.py\": \"a7bba6cadce73ebb9a90e8a48a86f4f1c60c1daf3997381785cc9ed6d2999303\",\n        \"c_novelty_20261029.py\": \"9a5e53555167f79f62a9685be9463c25535a566a88217792eddc9c74e5edc05b\",\n        \"a_history_transport.py\": \"5a9d619036f0422444801af20a9faccc92d8eacd60aaf1223d63b00b00eb726e\",\n        \"c_agent_transport.py\": \"2b8bff85349f020cd9fdccc62ed661dae017a0c6da1dfcc045e8561ba73b9e69\",\n        \"joint_sonnet.py\": \"bcca9d40cb7cb26ac7d9bba30adf8a4a90d529d8e7809a94ac425fa4242da45f\"\n      },\n      \"fault_policy\": \"stop both arms before further proposals after a diagnosed fault; retain in-flight batch and budget\",\n      \"automatic_retry\": false,\n      \"automatic_monitoring\": false,\n      \"global_pvalue\": null\n    }\n  },\n  \"outputs\": {\n    \"A\": \"/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/repaired_campaign1/run_A\",\n    \"C\": \"/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/repaired_campaign1/run_C\"\n  },\n  \"checks\": \"benchmarks/AC_SM200_checks/8317518\",\n  \"experiment_hash\": \"4a1a1a305fd68c194f559c38725b01a728ee9c190a3bfb8efde3b66cb18e30cf\",\n  \"dataset_hash\": \"7a59d16e50a64c24278c0e408ab5174a55b9c7e81a5903e5ae9c1e4580b3685e\",\n  \"deployment_manifest_sha256\": \"309fc1928155cdcf7748bdf19b685690c2c79a6dfcf9c276c14b279f0f1844df\",\n  \"evidence_sha256\": {\n    \"logs/validation_summary.json\": \"2ccf30c1f7785fb4094538c5a4c6ed324eb676ff419e6ee955e4fdb8e18c8481\",\n    \"logs/ac_sm200_related.xml\": \"49c1c30dbf3ea666098923db6bf98cc4ecb843bc67286992774361d30e95f98b\",\n    \"expected_SM_experiment.json\": \"a9dd99e445c7b25b8ac1be9683a185868ffd87f49a6b2c427637ddf012ca84fc\",\n    \"expected_experiment.json\": \"b079d3ab791a1278b108a17e39e12c2a8940d9b2d9168aa390e93739a0bc1fec\",\n    \"benchmarks/AC_SM200_checks/8317518/matching/summary.json\": \"c1207555a3ef0a7297812f6fbb663c7b7bc5098c042d1bd97f1bea7ae86d4688\",\n    \"benchmarks/AC_SM200_checks/8317518/poles/summary.json\": \"e248db0da990df1610dbf150ed97bcd209e740421eed7273dd308877084a3fd0\",\n    \"benchmarks/AC_SM200_checks/8317518/fixed_forward/summary.json\": \"e2c7c7dec8007d9558ff775d30c60a44db63dbf79ceb03d24c440c8c881d9394\",\n    \"benchmarks/AC_SM200_checks/8317518/sm_profiles/summary.json\": \"3cad04e49a486d87ef1c1c14d88a7278d0ba5309e549a90e6133eb687d8c5d33\"\n  },\n  \"offline_wire_checks\": [\n    {\n      \"arm\": \"A\",\n      \"round\": 1,\n      \"kind\": \"dm_plus_background\",\n      \"wire_bytes\": 66292,\n      \"schema_bytes\": 4078,\n      \"mock_points\": 1,\n      \"actual_provider_calls\": 0\n    },\n    {\n      \"arm\": \"A\",\n      \"round\": 1,\n      \"kind\": \"sm_process\",\n      \"wire_bytes\": 66292,\n      \"schema_bytes\": 4078,\n      \"mock_points\": 0,\n      \"actual_provider_calls\": 0\n    },\n    {\n      \"arm\": \"A\",\n      \"round\": 200,\n      \"kind\": \"dm_plus_background\",\n      \"wire_bytes\": 69861,\n      \"schema_bytes\": 4078,\n      \"mock_points\": 1,\n      \"actual_provider_calls\": 0\n    },\n    {\n      \"arm\": \"C\",\n      \"round\": 1,\n      \"kind\": \"dm_plus_background\",\n      \"wire_bytes\": 77115,\n      \"schema_bytes\": 4157,\n      \"mock_points\": 750,\n      \"actual_provider_calls\": 0\n    },\n    {\n      \"arm\": \"C\",\n      \"round\": 1,\n      \"kind\": \"sm_process\",\n      \"wire_bytes\": 77115,\n      \"schema_bytes\": 4157,\n      \"mock_points\": 0,\n      \"actual_provider_calls\": 0\n    },\n    {\n      \"arm\": \"C\",\n      \"round\": 200,\n      \"kind\": \"dm_plus_background\",\n      \"wire_bytes\": 80686,\n      \"schema_bytes\": 4157,\n      \"mock_points\": 750,\n      \"actual_provider_calls\": 0\n    }\n  ],\n  \"real_provider_calls\": 0,\n  \"search_parameter_points\": 0,\n  \"inference_tier\": \"approximate_recast\",\n  \"global_pvalue\": null\n}\n"
+      }
+    },
+    "outputs": {
+      "A": {
+        "exists": true,
+        "entries": [
+          {
+            "name": ".lock",
+            "dir": false,
+            "bytes": 0
+          },
+          {
+            "name": "checkpoints.sqlite",
+            "dir": false,
+            "bytes": 344064
+          },
+          {
+            "name": "contexts",
+            "dir": true,
+            "bytes": 4096
+          },
+          {
+            "name": "contract.json",
+            "dir": false,
+            "bytes": 30822
+          },
+          {
+            "name": "graph_trace.jsonl",
+            "dir": false,
+            "bytes": 130
+          },
+          {
+            "name": "provider_preflight.json",
+            "dir": false,
+            "bytes": 118
+          },
+          {
+            "name": "provider_transport",
+            "dir": true,
+            "bytes": 4096
+          },
+          {
+            "name": "rounds",
+            "dir": true,
+            "bytes": 4096
+          },
+          {
+            "name": "summary.json",
+            "dir": false,
+            "bytes": 35493
+          },
+          {
+            "name": "work",
+            "dir": true,
+            "bytes": 4096
+          },
+          {
+            "name": "work.jsonl",
+            "dir": false,
+            "bytes": 795
+          }
+        ],
+        "round_files": [
+          {
+            "name": "0001.json",
+            "bytes": 11651
+          }
+        ],
+        "summary.json": {
+          "allocation_updates": 0,
+          "api_calls_reserved": 1,
+          "api_transport_attempts": 1,
+          "arm": "A",
+          "best_q": null,
+          "best_reward": null,
+          "best_score": null,
+          "combination_counts": {},
+          "contract": {
+            "config": {
+              "api_budget": 200,
+              "arm": "A",
+              "batch_size": 24,
+              "complete_allocation": true,
+              "context_bytes": 300000,
+              "detector_response": "eft2024_moments",
+              "generations": 15,
+              "memory_points": 24,
+              "point_budget": 80000,
+              "pole_search": true,
+              "population": 25,
+              "rounds": 200,
+              "search_metric": "q",
+              "seed": 2026102802,
+              "sm_competition": true,
+              "structure_policy": "agent_structure_v1",
+              "theory_scope": "three_spin_contact",
+              "workers": 8
+            },
+            "evaluator_version": "deterministic-evaluator-0.30.0",
+            "experiment": {
+              "auxiliary_and_template_hash": "9a8c0dffa9c409df1ac06065dd5c48b66ec391cfcf895a082ba0248417f174b8",
+              "background_hash": "1ab06e42cc51aba39750b2500edb83ed2365d050b1d6474de9effed08e3be860",
+              "background_scenario": "neutron_tagged",
+              "background_scope": "EFT2024 upstream quanta moments, inherited conditional EC/tail/selection model; not released selected background PDFs",
+              "contact_nuclear_response": {
+                "available_isotopes": [
+                  128,
+                  129,
+                  130,
+                  131,
+                  132,
+                  134,
+                  136
+                ],
+                "bank_hash": "6155f944e43792c236c60ac2474382b652d774369b686b1486deddde82f1b0a7",
+                "exchanges": "Dirac S/P endpoints, complex scalar density, complex vector I; scalar t poles 0.01..1000 GeV. No loops or other mediators.",
+                "missing_full_densities": [
+                  124,
+                  126
+                ],
+                "missing_response_policy": "null score if an open rare isotope requires Phi-double-prime or M-Phi",
+                "nuclear_uncertainty_certified": false,
+                "rare_isotope_M": "legacy Helm, J=0 exact spin selection rules",
+                "scope": "matched contact and registered scalar t-pole one-body currents, spins 0/half/one; 1..700 keV",
+                "version": "consistent-gcn-contact-scalar-pole-search-2"
+              },
+              "dataset_hash": "7a59d16e50a64c24278c0e408ab5174a55b9c7e81a5903e5ae9c1e4580b3685e",
+              "detector_response": "eft2024_moments",
+              "event_hash": "77ee32d20a94dae39bb97e89ea7791acf0f45734a02383f5e50351ee1e4e0429",
+              "feedback_version": "profiled-bin-feedback-1",
+              "global_pvalue": null,
+              "inference_tier": "approximate_recast",
+              "kernel_hash": "c7a68b9a495db4b639a7c97b7fff984920af01406e1f6c6c9961b08a592c2b09",
+              "nuclear_manifest_hash": "fc571b9e1c5672f90c7b8e6dcc6bb27b6cd1f2244d80881728e290197db228d5",
+              "nuclear_response_policy": "consistent_gcn_contacts",
+              "official_reproduction": false,
+              "profile_policy": "kkt-preserving-ftol-refinement-1",
+              "response_manifest": {
+                "assumptions": [
+                  "Moment Gaussian/lognormal folding; extreme tails not independently calibrated.",
+                  "g1=.110+-.002 and g2=34.5+-1.1 from the paper; public card g1=.1104 is not a different independent measurement.",
+                  "Original anchor efficiency and shared gain convention retained; no new selection covariance.",
+                  "Density 2.9 g/cm3, field 97 V/cm, A=131, OldW=true; response above calibrated high energy is extrapolated.",
+                  "AC input unchanged; MSSI conditional convolution, ordinary ER, all EC lines, neutron and atmospheric templates rebuilt.",
+                  "EC high-charge-ratio .9 remains a declared conditional scenario, not calibrated tail knowledge.",
+                  "EC v3 K-shell erratum is not a new KK/I125 constraint; L/M numerical auxiliaries unchanged."
+                ],
+                "global_pvalue": null,
+                "inputs": {
+                  "benchmarks/amplitude_campaign_20261011/moment_baseline.npz": "86ec0331261abb15f71fec4deae0b9b068b3ab58ea71ec4da146e958e92d8c76",
+                  "benchmarks/atmospheric_bank_v3_20261015/band_0.npz": "959058b2459c47be53e3f652f2840f29ed435255a877b918be82d0a0e3e3f53d",
+                  "benchmarks/atmospheric_bank_v3_20261015/band_1.npz": "a307b4f217590464730e1a9715f6d3f9f284ffa654e843cbc059d8f3c2a9ee05",
+                  "benchmarks/atmospheric_bank_v3_20261015/band_2.npz": "d82c65d9588523641ab21b83a8517c5d6f00f1a090b282f03685cf251fabfbab",
+                  "benchmarks/atmospheric_bank_v3_20261015/band_3.npz": "ce243bb0a410edb11232622712d1779b8b7d9df582f3812522c3503b017b75bf",
+                  "benchmarks/atmospheric_bank_v3_20261015/dune_with.npz": "603b459fa564b75d312aaccf26328d410c587e05afebabe97a119c7ec239424c",
+                  "benchmarks/atmospheric_bank_v3_20261015/dune_without.npz": "dc44187d407b1c954600ca80d1773d6aafa8e7a8521d379a6bb213dfe366fb69",
+                  "benchmarks/atmospheric_bank_v3_20261015/manifest.json": "962f4b769f55b4a89685f3147271e90fa4e88c93f5c7b38e460e6583ab5fd20d",
+                  "benchmarks/lz_2d_response_v1_20261010/moments.csv": "7f4adbd15c54f90c5eef89835511de24a346a87f64dee8cafd2f241792c3e77d",
+                  "benchmarks/lz_ec_measured.py": "0baa3bbb0f3c2976bfbb75ec6e38d0d839689f1f323682565209288f281c6bdd",
+                  "benchmarks/lz_eft2024_prepare_20261025.py": "8396223e1413a0e8629f86347b5d97690383c66989f6b846fdc6ef9d9e2814a7",
+                  "benchmarks/lz_eft2024_response_20261025/manifest.json": "92239567f1a5ac6a45e526da4c5b31432459a8aa8c21b666087d7fbbf0d00761",
+                  "benchmarks/lz_eft2024_response_20261025/moments.csv": "71b31132169e430d2dff58c63bb4a3afd5e5b8571e62154c146c25c106cd1504",
+                  "benchmarks/sm_neutron_bank_v1_20261015/E0.npz": "b6718df3733bfe772b9f74af4688dd4cdb390d5146a9b3dac2de6ab24f95c223",
+                  "benchmarks/sm_neutron_bank_v1_20261015/E1.npz": "9e3a95acbe0f58f3881c194db74ce40f5d8ad893d36d0f83dd294771bb363709",
+                  "benchmarks/sm_neutron_bank_v1_20261015/E2.npz": "fefec27e01ac6590c14c7d2cc4c88ce94611842db53e85b13cd5093026d47f95",
+                  "benchmarks/sm_neutron_bank_v1_20261015/E3.npz": "fff0f28606f16566805de514352b5063370c7581a4b7e658fa46642935c83872",
+                  "benchmarks/sm_neutron_bank_v1_20261015/E4.npz": "a300238ba5279602503f1a77900a0eca53ea9e59b592176600d894bedffacac2",
+                  "benchmarks/sm_neutron_bank_v1_20261015/E5.npz": "4c04be4bf40b9b78a23572005ad03c2772315875ce723b569bfacf5d5cabf8fc",
+                  "benchmarks/sm_neutron_bank_v1_20261015/E6.npz": "925cc4302bce76375342006fef94ab6af4aad38a518d2b0262be11720678466a",
+                  "benchmarks/sm_neutron_bank_v1_20261015/E7.npz": "6a470435c6d42eeb8f5f82e92e947307381030ec0044ea17f76706c574dac9bb",
+                  "benchmarks/sm_neutron_bank_v1_20261015/E8.npz": "000d5d4bc4d20ccc5a27f810d4c54759292cc383fb50e54f9a5d75b74d665997",
+                  "benchmarks/sm_neutron_bank_v1_20261015/manifest.json": "37e05e31f67c91a9645ec2509a24784f24515c303dcdaaa24c70b3fcf40c7877",
+                  "configs/lz_ec_measured_inputs_20261012.json": "8744721efa9d2140188c2ae8e162c8f439620423734f00eedb1ab2fe80bf4089",
+                  "data/lz_ec_rare_sources_20261012/extracted_inputs.json": "1086988b0687fe0ad79d28d59fab737eb4a2a9793a226cf020cbb7eb64513b02",
+                  "data/lz_eft2024_public_20261025/source.json": "e81c28380253489d7ca0a43a71a515cbceaba9334fc3910927f22d1cba39abb4",
+                  "data/lz_release_network_20260922T212400Z/HEPData_182472_v1_yaml.tar.gz": "c1191aea9ee7935ca1e7a13368227dea8710f5b3bb0433007f88f886073bc91c",
+                  "src/dm_discovery/lz_2d_approx.py": "642cbc8f2588baa7526ff4a62806852f2fda2b00ed938907b59a47d67a6ec8aa",
+                  "src/dm_discovery/lz_ec_measured.py": "7c6dd49e48b87b3be1e7f0b2a5a031a2e794d957e9886339b477fcd74df35525",
+                  "src/dm_discovery/lz_eft2024.py": "5f2b377557bf53070aa2ca11eb6707f71e099b0c8315576030f69318f3684305"
+                },
+                "moment_manifest": {
+                  "OldW": true,
+                  "above_calibration": "NR above 330 keV retained model extrapolation, not validated calibration",
+                  "binary_sha256": "a7e84a0cbda4da32263821b2bb70b0f2f6804a1a6e2343050c081c1da157b16d",
+                  "density_g_cm3": 2.9,
+                  "draws_per_energy": 100000,
+                  "driver_sha256": "d3a0cf839c088c7f0fb0e27ddf6828017486d69548be3d1a6963a1ff51790f52",
+                  "field_V_cm": 97,
+                  "isotope_A": 131,
+                  "library_sha256": "61e425724b48676b266c65ce6388ed4b4fb7ba77ea6d128ad12a4443ca2fb11d",
+                  "method": "Exact upstream GetQuanta at fixed declared density/field; Gaussian/lognormal moment folding remains an approximate recast. No arbitrary tail parameter.",
+                  "moments_sha256": "71b31132169e430d2dff58c63bb4a3afd5e5b8571e62154c146c25c106cd1504",
+                  "official_reproduction": false,
+                  "seed": 25102026,
+                  "source": {
+                    "commit": "541b6430dae6ea289cf110c99f174a9187f7fdee",
+                    "scope": "public NEST EFT2024, not full selected collaboration response",
+                    "sha256": "80b25ff46a5be3a390ded5fa3d4094508ee1a0a8051db0134493d951ac0ed554",
+                    "url": "https://codeload.github.com/NESTCollaboration/nest/zip/541b6430dae6ea289cf110c99f174a9187f7fdee"
+                  },
+                  "status": "upstream_quanta_moments_not_selected_calibration"
+                },
+                "official_reproduction": false,
+                "outputs": {
+                  "I125_K.npz": "64d76182581ac04cf369c54e062b63a1cb3bc636482540eb92abb73dee7da440",
+                  "I125_L.npz": "0ee92b8589a8026320346dc207a65b580e9c5762c6d7fcb3af245e545fd4593a",
+                  "I125_M.npz": "f0943404688ca7e9e73b129a596f71689e9247784ecf71d7b7952631d85936f4",
+                  "I125_higher_low.npz": "b4b1c1ff90026ee4b15533ed7a0a5508817c33f8d21459869d2b51aeef3cd984",
+                  "Xe124_KK.npz": "f732c4ed39c3fe3e8cc5a54b9dc6911eb64652f7ec2e2cf146446ea0bf33f71f",
+                  "Xe124_KL.npz": "6ba8b5a0a3a0bc6a1cd0a62131d8e8ec9577f182c60bb8ddcbd2713f8d75f241",
+                  "Xe124_KM.npz": "9c1a6cebec6e2fa19841985194c957ac3540104d414cbc73012fd9f36604d66e",
+                  "Xe124_KN.npz": "491e17e5b9d3f59d609fc6a2acf9c6d99e6f3ce58e7fa5d6dfc4ae0acede04aa",
+                  "Xe124_KO.npz": "633702e784ced0a7a1359e405ded4d2ba5330ef5f6a4b32d0e566f3e22d00387",
+                  "Xe124_LL.npz": "3f8daf9194138fef0e894219ab680e28397b3a10480c3fe68a25a68b6e6654f7",
+                  "Xe124_LM.npz": "1f45ee155d251b81a0131f3abb954d61367044231e0810797c73a4686b968398",
+                  "Xe124_LN.npz": "a9449f3ccf930fe7057dadd623759ed7b536068e1ea0763c069a8b8c24eebeea",
+                  "Xe124_MM.npz": "ec82321ce8fa48d60545272a21cb9d4d454804620ee0a0879f29fa748c5c0b15",
+                  "atmospheric_band_0.npz": "4a56a2ec049d34809f8a8f5ed95328c37d13279081ae00e4410af4b5b4b63e92",
+                  "atmospheric_band_1.npz": "dfb59aab1cabd5264f7106430dac78dce8e061a4c0ec403f54341ac344c5bcde",
+                  "atmospheric_band_2.npz": "40caeb3fe1c443b1b00b721789537e1d9ce1f90824f7c430eeda55a114a3a303",
+                  "atmospheric_band_3.npz": "33ae23aa67e9ba0cc9171e686660346039f69966049c77f29aaac2dc76257237",
+                  "atmospheric_dune_with.npz": "cabd6659fa1f0c1f6ffd86d8569ca705d7efc10f2e703600e2959ab6873880ea",
+                  "atmospheric_dune_without.npz": "16edf4e7ea5d70ad0236057e4cd3607a9676032f66698ec648e9a2b494e9544a",
+                  "measured_config.json": "561cb7672f6180577fe52f349fb86e1f80d57025ca5165b6ef78e6978caa55ca",
+                  "neutron_E0.npz": "c4420ea001c5522bff5506b8e470cd14bbfb582414fe15e13826f0236cea560c",
+                  "neutron_E1.npz": "68210e65aa517c13fe5af690d133f9a59ad80b022178bed186ec48498f92c2da",
+                  "neutron_E2.npz": "dee133c9382ce398cd2283756f0d90abb7ace3cc4aa7dc0fa1301d90bcc79322",
+                  "neutron_E3.npz": "b49739f88f4e737dd82ec78ba8921eee08c8357ebb8456c4dc7542b32149520c",
+                  "neutron_E4.npz": "c87e6f72a7028a6e375de6ce64426e462a844b94e3c7f130907f1a5f8e295e5d",
+                  "neutron_E5.npz": "e221c3161eec43a72076d71adc9708bdccef1db193c8210473b13ce73ba6406d",
+                  "neutron_E6.npz": "dc2f155399383ae86e3dd1ddf383ec05e07632a55e865fe077aef7c7464a315d",
+                  "neutron_E7.npz": "0a78d30b088fe7b88311c1ace415af1ecc21e731734013b0b4df3b72201ae17c",
+                  "neutron_E8.npz": "0180354b8a626e6dd69cf9374858379d381086a9604287c90adb23d8f719ce88",
+                  "node_0_0.npy": "0bc6c048149da7a1a78625f5cbb15dfcefb026708728f4f2e7978f9bf7fe4a43",
+                  "node_0_1.npy": "59720ec49085b809b4fd131ace7947414c7803c6164a5b230280fd8cd8acaa46",
+                  "node_0_2.npy": "38988af2497009433617753b7af301220df3f4548859cefb3d238d166bcb97d1",
+                  "node_0_3.npy": "ee4757c67ac299e223e85253e4981c0f7927cdd28999f6bb675ea8f5eb3a241d",
+                  "node_0_4.npy": "604651a5118d5939bf85233c47bec5af753c2fb83a82b6198639a3383eef306c",
+                  "node_0_5.npy": "592a295b6e2e13bb92f58a6b6b6487969f7174f25f9c6967eb666c22564e28b5",
+                  "node_0_6.npy": "9b5b8941268585ebbb8d704441f6448e2d21c3f5c143fedc6878aa07e90f2d96",
+                  "node_1_0.npy": "170a86a732030c5fdde37dee55bec7f9dcfefbfe87544e56955ea85952c50a36",
+                  "node_1_1.npy": "af6fdb4c1f1c357fc2713fa46c4daf2ebc22cb58a59a261de7df76d8cab81392",
+                  "node_1_2.npy": "f348bca2c517caa0fed3bd6dc621b6c03ea3687068327824b9d130b25de886b7",
+                  "node_1_3.npy": "3410e211052ef9b0f8c0a88e46f4a2718678822462b181b818fce50bdfed4f51",
+                  "node_1_4.npy": "d3f99f9883a5fca33352e1b3b5f8b7c266c5e0ac29d10850065cb9fc820f8b07",
+                  "node_1_5.npy": "1dcd0df2bd09ff8ec151c256a83221f0ddbf1ed3f4b1d2b7945d412e7d4ae9bf",
+                  "node_1_6.npy": "fdbe913dcef003cccc9abc44c6a5f59ba578193f145710512f48bc0ffc210493",
+                  "node_2_0.npy": "d32ac30f19960f94e914058e117b75efc8263cc1df75118a9f4b77d27a10fa1c",
+                  "node_2_1.npy": "438b3f07bf87cab51bff3bfc87c38a39b94d457b97f293cbe872b0b04ffa2017",
+                  "node_2_2.npy": "17b9586cdf124f341cf77d81b833d5189813469c73d153477cae18f98e57096c",
+                  "node_2_3.npy": "7828787a3daa2f1c3420c1b810f9456e494fbbf9f8034ac2a796dedaf6e5b4fa",
+                  "node_2_4.npy": "2097013a6cf6a8b6f51f73462606b74dce92f44b82e8290cff48c0b7f1970ffc",
+                  "node_2_5.npy": "6e972dbf8dfc24367ad8170761caa779d7f7b8a3fe908145b6ea9a184d8eb08f",
+                  "node_2_6.npy": "a92e9e3044615c7a1a67e64aa1037157cb78d4e4a21951871e0286f4e2f67854",
+                  "node_3_0.npy": "4e5aab300b375800817010e5ecc63b8ec60e0c7920553c27f6798c8a88313480",
+                  "node_3_1.npy": "ed61c4e32f43b8ee4c091a597a027bac4ffd795a19a885e8928eb1ab5ead767b",
+                  "node_3_2.npy": "d67e6aff5b7d9d09cb9cda83e2ab55dc8c38256fac9323a6ff33f59cfa084f54",
+                  "node_3_3.npy": "581d7a6be01de7feeb063dee0fd2d92a3a3f11ed06a2715ee12c5604028f4441",
+                  "node_3_4.npy": "7786c63c1c6a37a64ffa45c9b29380e6e8a0a06a90fb464d9ce9d1aa480d6c82",
+                  "node_3_5.npy": "b2a2b74f31771cb4866b19787e915a1bf26e6f77c705a40ae1fe3a8456bab9b5",
+                  "node_3_6.npy": "29773fdebff85e87a0aecf08d838d7b542d7091f979d86a4683d5e1692a3d6ff",
+                  "node_4_0.npy": "a8387704944901f3dfc48ec3ef6e3de87798a6932479238949c5dbcd5572010b",
+                  "node_4_1.npy": "d69bc09b7f005a6b0b314120f3c59da3d2b7b7e64fb93bd9549e2710f596f071",
+                  "node_4_2.npy": "9e7c8ea96b18ef2f30f5d6ff4395524589fb877a1c159dcf63ebdfc6b79e57c0",
+                  "node_4_3.npy": "75b62e7a9c545edb74e2501db592af5fbe664760766cb6df60eb2fa19cf7960d",
+                  "node_4_4.npy": "b37f85b54195e4d4a0790392afdc75ba59054b480a3bfc6ee86efd88b1d5cb9e",
+                  "node_4_5.npy": "d29c8795b03dae869e88155311fcf8a6d0decd5b3694a9089c23297ea16da2f2",
+                  "node_4_6.npy": "c1b3c1afc9eeb9771ce90e07b2b7ffa7f9c17d11ee4f03b87380dc7ba048f11b",
+                  "node_5_0.npy": "54acff0281a7f9dadadb6456d111b9e6b65f36640f5c6f5b668e939a76283e14",
+                  "node_5_1.npy": "39db23db01c3b6ff32908cd7fa6174dcc07bbb4dbe2d4d7dd30a290e5ac3d15a",
+                  "node_5_2.npy": "4b22044d2512538ec6f377446f16bc0a5fbdf4eb4a1525250bf5fb72650acf2a",
+                  "node_5_3.npy": "e464244467bb7ad212848b781e258c06dc1b3f61590065609a869d261b76970a",
+                  "node_5_4.npy": "aabd80a6fb35a81256ef8c6a471be74f8650ada30491ae7d3d715bed52096015",
+                  "node_5_5.npy": "960f6ccd469a646662a6c713e7f3b6ba1d1fb734450d397274473de5e07d0a7e",
+                  "node_5_6.npy": "22b3928cdc4cd9655b3f21cf0b53ca29944fd8467a622ffa4f10f56d1aeb4b1b",
+                  "node_6_0.npy": "dec21d2f1361127f46a47dd8d428a5c9b96acfcea133cfae1d74164063133dc2",
+                  "node_6_1.npy": "87ac45948cb3d3d5f3eac1060d7b99736dd5479e0feb59b311b2c8250cdd63cb",
+                  "node_6_2.npy": "eb085b630732fea86feaa58492b96eeb812807637f116ee89fb1e42891ef8a0c",
+                  "node_6_3.npy": "4a282edc5d4cf7b5f166f3eb0793dfef1a25b1b9ce289791cbebb69c90afcde0",
+                  "node_6_4.npy": "e75fdcb7b8c0868f98a547f8c77d0df7654603394a4cf1d5951f3f934ad27698",
+                  "node_6_5.npy": "4235bb3ef9aa49270048ca5819e0a6e1c2a6482af95cace81c3f472f9ee41ee3",
+                  "node_6_6.npy": "476518d46d94bd2568768e6ce59975458997e4ccd4f30a18b69c88904330d9c8",
+                  "ordinary.npz": "1d5346081437d107e0d4c831185acab09cd7fba5d913be8cc217284fa1a8508f"
+                },
+                "quadrature": 48,
+                "scope": "Public NEST quanta-moment conditional recast, not full selected PDFs",
+                "version": "public-eft2024-moment-bundle-1"
+              },
+              "reward_version": "evaluated-structural-cost-2",
+              "sm_competition": {
+                "families": {
+                  "AC": {
+                    "available": "Existing accidental component with independent unphysical-drift-time control.",
+                    "missing": "New waveform-level coincidence shape and rare-tail transfer covariance."
+                  },
+                  "EC_DEC": {
+                    "available": "Existing Xe124/I125 activity, branches and measured low-shell response; optional split selection.",
+                    "missing": "High-shell joint light/charge fluctuation and selection covariance."
+                  },
+                  "MSSI": {
+                    "available": "Separate wall/RFR components and disjoint controls; optional fixed transfer factor stress.",
+                    "missing": "Selected geometry/charge-loss distributions and measured control-to-science transfer covariance."
+                  },
+                  "neutrino": {
+                    "available": "Constrained atmospheric elastic spectrum; optional free four-band stress. Existing soft NR retained.",
+                    "missing": "Validated site-specific spectral covariance and nuclear inelastic channels."
+                  },
+                  "neutron": {
+                    "available": "Nine evaluated Xe elastic incident-energy mixture components; shared veto constraints.",
+                    "missing": "Source-specific production, transport, multiplicity and energy-dependent veto; muon sources need separate transfer."
+                  },
+                  "ordinary_ER": {
+                    "available": "Existing conditional ER strips and shared calibrated gains, profiled in every scenario.",
+                    "missing": "Source-resolved selected distributions and calibrated extreme recombination tails."
+                  }
+                },
+                "registry_hash": "9c09c57efd750462ec31a8519d0f66f909ba826941e4b7e30dae3b55a55425b5",
+                "scenarios": {
+                  "atmospheric_free_bands": {
+                    "free": true,
+                    "split": false,
+                    "tier": "permissive_flux_stress",
+                    "transfer": 1.0
+                  },
+                  "ec_selection_split": {
+                    "free": false,
+                    "split": true,
+                    "tier": "uncalibrated_selection_stress",
+                    "transfer": 1.0
+                  },
+                  "joint_SM": {
+                    "free": true,
+                    "split": true,
+                    "tier": "joint_permissive_stress",
+                    "transfer": 1.0
+                  },
+                  "mssi_transfer_double": {
+                    "free": false,
+                    "split": false,
+                    "tier": "uncalibrated_transfer_stress",
+                    "transfer": 2.0
+                  },
+                  "mssi_transfer_half": {
+                    "free": false,
+                    "split": false,
+                    "tier": "uncalibrated_transfer_stress",
+                    "transfer": 0.5
+                  },
+                  "reference": {
+                    "free": false,
+                    "split": false,
+                    "tier": "reference_conditional_recast",
+                    "transfer": 1.0
+                  }
+                },
+                "scoring": "Same-scenario DM q only; cross-scenario NLL/rank is not an evidence ratio",
+                "version": "AC-SM-competition-2"
+              },
+              "sm_processes": {
+                "atmospheric_parent_manifest_hash": "2ce1245f77da92825e75bdc81338e8861b3c60c677e3a2ed46d598f0c282d5d9",
+                "capabilities": {
+                  "gamma_e_compton": {
+                    "focus": "ordinary_ER",
+                    "kernel": "Tree QED unpolarized Compton |M|^2 on a free electron",
+                    "limits": "Missing source spectrum, bound-electron/material transport and selected joint ER/veto response.",
+                    "status": "missing_selected_response"
+                  },
+                  "neutrino_e_elastic": {
+                    "focus": "neutrino",
+                    "kernel": "SM charged/neutral weak current, explicit flavor and antineutrino couplings on a free electron",
+                    "limits": "Missing source-specific flux/atomic treatment and selected joint ER/veto response. Cannot use NR kernels.",
+                    "status": "missing_selected_response"
+                  },
+                  "neutrino_xe_vector": {
+                    "focus": "neutrino",
+                    "kernel": "SM left-chiral current and nuclear weak vector charge; Helm",
+                    "limits": "Tabulated atmospheric flux, inherited rate constraint. No axial, nuclear excitation or secondary neutrons.",
+                    "status": "conditional_NR"
+                  },
+                  "neutron_xe_elastic": {
+                    "focus": "neutron",
+                    "kernel": "ENDF invariant unpolarized |M|^2; no complex phase or helicity reconstruction",
+                    "limits": "0.5..20 MeV arrival energies; fixed conditional tagging. Not a material or cosmogenic source/transport model.",
+                    "status": "conditional_NR"
+                  }
+                },
+                "files": {
+                  "data/atmospheric_neutrino_20261015/dune_with_muon_solmin.d": "845124b03c3560f9744da35a66095636b38b196d137ba1f2b557af2a03b4dc0b",
+                  "data/sm_alternatives_20261015/Xe124_endfb8.endf": "0b54c5f5059f7af09626ac4bbc0978be174bcf848715ca2727d16cad8ca0ef70",
+                  "data/sm_alternatives_20261015/Xe126_endfb8.endf": "52db599d36384ae92f792fb99954084202bb5e4146e8730ea972364cbecafe1c",
+                  "data/sm_alternatives_20261015/Xe128_endfb8.endf": "a0f272d44858acb5d6dba39562c5dcdf8822c5e8399c92dff9d58214b33d5e64",
+                  "data/sm_alternatives_20261015/Xe129_endfb8.endf": "9991de1e938984461caff084d9fe8c46296e0004cdcbf1838a543e9845944f19",
+                  "data/sm_alternatives_20261015/Xe130_endfb8.endf": "8a9c9bc9fa4afc3789216a854d97ca705caf49495997d624a64b6ee486c22b02",
+                  "data/sm_alternatives_20261015/Xe131_endfb8.endf": "2ca99a37b1a0d3e9778ab2ed2aceb4cd5c3bfad2bbf4b4b1927c30beb3e4ccf5",
+                  "data/sm_alternatives_20261015/Xe132_endfb8.endf": "8aaff7a3404c4fb78ed460fa6adc405b598f9700896d7f2f812de89008db9152",
+                  "data/sm_alternatives_20261015/Xe134_endfb8.endf": "884341592d85554a2f555aee572c5daad1d840f9a54a6fe212546bf423d51459",
+                  "data/sm_alternatives_20261015/Xe136_endfb8.endf": "d02fbbb007c6270e2f1e5307342dee89b5fac3cc250b41da3db546757cc38c32"
+                },
+                "neutron_manifest_hash": "c612f70256d537e1702076feed7236c4f83c3f5278495955e07ade464ac1bb09",
+                "sources": [
+                  "https://www.nndc.bnl.gov/endf-b8.0/download.html",
+                  "https://arxiv.org/abs/2007.08529"
+                ],
+                "version": "SM-external-state-kernels-1"
+              },
+              "spec_data_source_hash": "c1191aea9ee7935ca1e7a13368227dea8710f5b3bb0433007f88f886073bc91c",
+              "splitting_search": {
+                "branch_budget": "Agent selects a branch; no quota implied by coordinate interval length",
+                "definition": "outgoing minus incoming dark-state rest mass; not recoil energy",
+                "elastic": "fixed zero, separate discrete control",
+                "endothermic": {
+                  "coordinate": "(delta-lower)/(min(upper, Xe halo threshold at trial mass)-lower)",
+                  "optimizer_bounds": [
+                    0.0,
+                    1.0
+                  ],
+                  "proposal_bounds_unit": "keV",
+                  "scale": "endo_fraction"
+                },
+                "exothermic": {
+                  "coordinate": "asinh(delta_keV / 1 keV)",
+                  "positive_minimum_splitting": null,
+                  "scale": "asinh",
+                  "transition_scale_keV": 1.0
+                },
+                "lower_keV": -200000.0,
+                "nr_screen": {
+                  "max_outgoing_speed_c": 0.1,
+                  "max_splitting_fraction": 0.001,
+                  "meaning": "Conservative necessary expansion screens, not truncation-error bounds"
+                },
+                "parameter": "delta_keV",
+                "scope": "Frozen halo and 1..700 keV true-recoil support; no extrapolated response or lifetime",
+                "upper_keV": 1000.0,
+                "version": "branch-splitting-1"
+              },
+              "three_spin_bridge": {
+                "complete_all_spin_contact_space": false,
+                "contact_only": false,
+                "dirac": {
+                  "complex_transitions": false,
+                  "dimension_max": 8,
+                  "full_SCT_quotient": false,
+                  "global_pvalue": null,
+                  "independent_basis": false,
+                  "new_loops": false,
+                  "nuclear_validity": "conditional on unchanged per-point matching and hard gates",
+                  "onshell": "local-onshell-dirac-gordon-1",
+                  "poles": "unchanged registered scalar tree poles",
+                  "regular_tensors": 48,
+                  "s_dressing": false,
+                  "species": "Dirac, real elastic or minimal two-state transition",
+                  "spin": 0.5,
+                  "version": "local-contact-nuclear-bridge-1"
+                },
+                "loops": false,
+                "registered_scalar_t_poles": true,
+                "scalar": "Native ScalarSpace plus per-point matching",
+                "vector": "Native VectorSpace plus per-point irreducible matching"
+              },
+              "unitarity_policy": {
+                "channels": "minimal_nucleon_tree",
+                "comparison_rtol": 1e-10,
+                "energies_GeV": [
+                  1e-05,
+                  0.0001,
+                  0.001,
+                  0.003,
+                  0.01,
+                  0.03,
+                  0.06,
+                  0.1,
+                  0.2,
+                  0.3,
+                  0.5
+                ],
+                "geometric_midpoints": true,
+                "hermiticity_rtol": 2e-08,
+                "limit": 0.5,
+                "quadrature_rtol": 2e-08,
+                "reconstruction_rtol": 2e-07,
+                "version": "finite-coupled-tree-1"
+              }
+            },
+            "global_pvalue": null,
+            "inventory_hash": "2f7f72d400e3e94b94acdafcd6fea6f995c530f811bcca5dc495893bd4881f4f",
+            "learning_quality_validated": false,
+            "physical": true,
+            "pole_certificate_hash": "3c087711d86fbaa574d0d6f6995c26f6be4072fe1dcef8062f297fb9f9ea0d06",
+            "pole_grammar": {
+              "certificate": "Finite Born/matching controls; every actual point still passes native numerical/matching/unitarity gates",
+              "classes": [
+                "C",
+                "P",
+                "CP"
+              ],
+              "endpoint_coordinate_bounds": [
+                -4,
+                4
+              ],
+              "fermion_native_endpoint_scale": 2.5e-05,
+              "mass_measure": "log10",
+              "max_scalar_t_poles": 2,
+              "mediator_mass_GeV": [
+                0.01,
+                1000.0
+              ],
+              "no_double_counting": "Contacts are independent local remainders; never append the same pole Taylor series automatically.",
+              "normalization": "Common fitted amplitude scale multiplies contact AND pole. Endpoint products, not individual couplings, are identifiable.",
+              "omissions": [
+                "loops",
+                "massless exchange",
+                "vector/higher-spin mediators",
+                "s/u exchange",
+                "general complex species sectors"
+              ],
+              "residue": "outer product of shared dark S/P and independent proton/neutron S/P; real Hermitian minimal channels",
+              "scalar_vector_normalization": "G_ref Lambda_ref^2 times mass-normalized scalar density; vector polarization I only",
+              "version": "three-spin-factorized-scalar-poles-1"
+            },
+            "protocol": {
+              "SM_DM_quota": null,
+              "SM_process_points_per_proposal": 1,
+              "automatic_monitoring": false,
+              "automatic_retry": false,
+              "coverage_detail": "54",
+              "deployment_protocol": "AC-SM200-fail-stop-1",
+              "driver_hashes": {
+                "a_agent_structure.py": "18bbd7130fd888fa8cd7e05669d9df8b3bb69e981f542b0c310c39a054e63dac",
+                "a_de400_20261030.py": "a7bba6cadce73ebb9a90e8a48a86f4f1c60c1daf3997381785cc9ed6d2999303",
+                "a_history_transport.py": "5a9d619036f0422444801af20a9faccc92d8eacd60aaf1223d63b00b00eb726e",
+                "ac_sm200_20261103.py": "4637056af234e83ae621fa4814f678f11cd545fa7f69f6002d8be410ebb85f40",
+                "c_agent_structure.py": "6b6c345e58137601dba23af2e978652ee88f6a91ce30afeef64f4d341406c0f0",
+                "c_agent_transport.py": "2b8bff85349f020cd9fdccc62ed661dae017a0c6da1dfcc045e8561ba73b9e69",
+                "c_novelty_20261029.py": "9a5e53555167f79f62a9685be9463c25535a566a88217792eddc9c74e5edc05b",
+                "joint_sonnet.py": "bcca9d40cb7cb26ac7d9bba30adf8a4a90d529d8e7809a94ac425fa4242da45f"
+              },
+              "fault_policy": "stop both arms before further proposals after a diagnosed fault; retain in-flight batch and budget",
+              "global_pvalue": null,
+              "historical_parameters_imported": false,
+              "minimum_structural_exploration_fraction": 0.25,
+              "model": "claude-sonnet-5-5",
+              "parameter_points_per_DM_structure": 400,
+              "parameter_policy": "DE400",
+              "physical_point_limit_per_arm": 80000,
+              "proposals_per_arm": 200,
+              "sm_competition": "AC-SM-competition-2",
+              "version": "A-agent-structure-1"
+            },
+            "provider": "anthropic:claude-sonnet-5-5",
+            "runtime": {
+              "analysis_id": "joint_A",
+              "background": "neutron_tagged",
+              "candidates_per_round": 1,
+              "complexity_weight": 0.05,
+              "cpl_policy": {
+                "coefficient_bound": 4.0,
+                "fermion_vertex_bound": 0.001,
+                "kappa_max_GeV": 10.0,
+                "learning_scale": 32.0,
+                "loop_mass_max_GeV": 1000.0,
+                "loop_mass_min_GeV": 0.01,
+                "max_exchanges": 4,
+                "max_monomials": 6,
+                "mediator_max_GeV": 1000.0,
+                "mediator_min_GeV": 0.01,
+                "reference_GeV": 0.25,
+                "reward_temperature": 2.0,
+                "warmup_rounds": 32
+              },
+              "de_generations": 15,
+              "de_population": 25,
+              "de_updating": "deferred",
+              "de_worker_timeout_seconds": 3600.0,
+              "de_workers": 8,
+              "detector_response": "eft2024_moments",
+              "f16_policy": {
+                "coefficient_bound": 4.0,
+                "learning_scale": 32.0,
+                "reference_GeV": 0.25,
+                "reward_temperature": 2.0,
+                "warmup_rounds": 32
+              },
+              "family_reflection": "off",
+              "max_de_calls": 80000,
+              "max_family_validations": 24,
+              "max_physics_calls": 80000,
+              "max_polynomial_degree": 1,
+              "max_profile_calls": 560003,
+              "max_profile_evaluations": 5000,
+              "max_rounds": 200,
+              "max_total_reserved_evaluations": 2800015000,
+              "nuclear_response": "consistent_gcn_contacts",
+              "provider": {
+                "key_env": "OPENAI_API_KEY",
+                "kind": "assistant_file",
+                "max_api_calls": 0,
+                "max_context_bytes": 50000,
+                "max_output_tokens": 8192,
+                "model": null,
+                "reasoning_effort": null,
+                "service_tier": null,
+                "timeout_seconds": 45
+              },
+              "search_metric": "q",
+              "search_policy": "off",
+              "seed": 2026102802,
+              "unitarity": {
+                "channels": "minimal_nucleon_tree",
+                "comparison_rtol": 1e-10,
+                "energies_GeV": [
+                  1e-05,
+                  0.0001,
+                  0.001,
+                  0.003,
+                  0.01,
+                  0.03,
+                  0.06,
+                  0.1,
+                  0.2,
+                  0.3,
+                  0.5
+                ],
+                "geometric_midpoints": true,
+                "hermiticity_rtol": 2e-08,
+                "limit": 0.5,
+                "quadrature_rtol": 2e-08,
+                "reconstruction_rtol": 2e-07,
+                "version": "finite-coupled-tree-1"
+              }
+            },
+            "search_objective": {
+              "direction": "maximize",
+              "global_pvalue": null,
+              "hard_gates": "All existing physics, unitarity, support and numerical checks remain mandatory. Invalid, unsupported or unresolved points are not eligible, regardless of a score field.",
+              "instruction": "Maximize the existing signed q among feasible scored points. Complexity and reward are post-fit diagnostics only; do not use them to penalize DE, select parents or favor simpler proposals.",
+              "metric": "q",
+              "tie_break": "First evaluated point; no hidden complexity tie-break",
+              "version": "explicit-search-metric-1"
+            },
+            "source_hash": "9345031b6ca4f1421173c5f38c0c9ad865a03951266cb0aca4ce9c1d5a68eb27",
+            "transport_output_token_limit": 32768,
+            "version": "joint-structure-coefficient-5"
+          },
+          "coverage": {
+            "forced_structure_exploration": 1,
+            "phases": {
+              "category_coverage": 1
+            },
+            "proposed_K": {},
+            "unique_supports": 0
+          },
+          "de_point_evaluations": 0,
+          "direct_point_evaluations": 0,
+          "error": {
+            "code": "http_error",
+            "error_type": "invalid_request_error",
+            "http_status": 400,
+            "message": "The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools.",
+            "outcome_unknown": false
+          },
+          "global_pvalue": null,
+          "inference_tier": "approximate_recast",
+          "learning_quality_validated": false,
+          "main_search_arm": "A",
+          "memory_enabled": true,
+          "mock_calls": 0,
+          "next_nodes": [],
+          "outcome_counts": {},
+          "point_evaluations": 0,
+          "relationship_counts": {},
+          "reported_tokens": {
+            "input_tokens": 0,
+            "output_tokens": 0
+          },
+          "reserved_work": {
+            "de": 0,
+            "physics": 0,
+            "point": 0,
+            "profile": 0,
+            "provider": 1
+          },
+          "rounds_completed": 1,
+          "search_metric": "q",
+          "sm_competition": {
+            "background_rounds": 0,
+            "by_background": {
+              "atmospheric_free_bands": {
+                "background_results": [],
+                "best_q_candidate": null,
+                "best_reward_candidate": null,
+                "process_results": []
+              },
+              "ec_selection_split": {
+                "background_results": [],
+                "best_q_candidate": null,
+                "best_reward_candidate": null,
+                "process_results": []
+              },
+              "joint_SM": {
+                "background_results": [],
+                "best_q_candidate": null,
+                "best_reward_candidate": null,
+                "process_results": []
+              },
+              "mssi_transfer_double": {
+                "background_results": [],
+                "best_q_candidate": null,
+                "best_reward_candidate": null,
+                "process_results": []
+              },
+              "mssi_transfer_half": {
+                "background_results": [],
+                "best_q_candidate": null,
+                "best_reward_candidate": null,
+                "process_results": []
+              },
+              "reference": {
+                "background_results": [],
+                "best_q_candidate": null,
+                "best_reward_candidate": null,
+                "process_results": []
+              }
+            },
+            "completed_dm_batches": 0,
+            "cross_scenario_ranking": false,
+            "process_point_attempts": 0,
+            "process_rounds": 0,
+            "research_rounds": 0
+          },
+          "spin_allocation": {
+            "fermion": {
+              "allocated_points": 0,
+              "attempted_points": 0,
+              "best_q": null,
+              "outcomes": {},
+              "point_wall_seconds": 0.0,
+              "proposals": 0,
+              "scored_points": 0
+            },
+            "scalar": {
+              "allocated_points": 400,
+              "attempted_points": 0,
+              "best_q": null,
+              "outcomes": {},
+              "point_wall_seconds": 0.0,
+              "proposals": 1,
+              "scored_points": 0
+            },
+            "vector": {
+              "allocated_points": 0,
+              "attempted_points": 0,
+              "best_q": null,
+              "outcomes": {},
+              "point_wall_seconds": 0.0,
+              "proposals": 0,
+              "scored_points": 0
+            }
+          },
+          "status": "blocked",
+          "stop_reason": "provider_or_infrastructure_failure",
+          "timing": {
+            "completed_point_wall_seconds": 0,
+            "coordinator_cpu_seconds": 5.55943112,
+            "this_invocation_wall_seconds": 7.171459840610623,
+            "worker_cpu_note": "Not measured; do not infer total CPU cost from coordinator CPU time",
+            "worker_cpu_seconds": null
+          },
+          "unresolved_work": 0
+        }
+      },
+      "C": {
+        "exists": true,
+        "entries": [
+          {
+            "name": ".lock",
+            "dir": false,
+            "bytes": 0
+          },
+          {
+            "name": "boundary_pause.json",
+            "dir": false,
+            "bytes": 125
+          },
+          {
+            "name": "checkpoints.sqlite",
+            "dir": false,
+            "bytes": 20480
+          },
+          {
+            "name": "contract.json",
+            "dir": false,
+            "bytes": 30868
+          },
+          {
+            "name": "provider_preflight.json",
+            "dir": false,
+            "bytes": 118
+          }
+        ]
+      }
+    }
+  }
+}

@@ -479,6 +479,10 @@ def project(matrix,m,mb,n,w,jmax=4.5,order=32):
 
 
 def unitarity_check(card):
+    from .pole_partials import eligible
+    if eligible(card,'vector'):
+        from .unitarity_gate import audit,UnitarityPolicy
+        return audit(card,'vector',UnitarityPolicy(energies_GeV=(.001,.01,.1),geometric_midpoints=False))
     from .amplitude_extensions import TransitionPoint
     m=card.mass_GeV;mb=m+card.delta_keV*1e-6;n=MN_GEV;rows=[];mu=(.5,1.5,-.5,.5,-1.5,-.5)
     for N,energy in product(('proton','neutron'),(.001,.01,.1)):

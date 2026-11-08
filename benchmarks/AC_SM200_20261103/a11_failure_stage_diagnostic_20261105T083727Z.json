@@ -1,0 +1,50 @@
+{
+  "at_utc": "2026-11-05T08:37:27.001306+00:00",
+  "point_id": "r0011_p0185",
+  "source_evidence": "unitarity_skip1_fault_detail_20261105T083619Z.json",
+  "point_hash": "6ca832fd70bf79e4f4b4e4fa9cacd155c119a96a367d98820eb56b3b05ca5bdd",
+  "source_hash": "d55f14e6f7a5df3867414e4a0571093aa73110c43c99077676f765e4bd5301e3",
+  "evaluator_version": "deterministic-evaluator-0.30.1",
+  "dataset_hash": "7a59d16e50a64c24278c0e408ab5174a55b9c7e81a5903e5ae9c1e4580b3685e",
+  "inference_tier": "approximate_recast",
+  "global_pvalue": null,
+  "diagnostic_only": true,
+  "new_search_reservations": 0,
+  "real_api_calls": 0,
+  "full_likelihood_fits": 0,
+  "reproduced": true,
+  "error_type": "NumericalAmplitudeError",
+  "reason": "Coherent cancellation unresolved at declared precision; use a correlated stable construction",
+  "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 13, in <module>\n  File \"/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/src/dm_discovery/unified_evaluator.py\", line 44, in audits\n    wave=candidate_audit(card)\n         ^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/src/dm_discovery/f_grammar.py\", line 203, in candidate_audit\n    m=card.matrix(k,n)\n      ^^^^^^^^^^^^^^^^\n  File \"/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/src/dm_discovery/f_grammar.py\", line 161, in matrix\n    out=coherent_sum(pieces,(4,4))\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/src/dm_discovery/amplitude_numerics.py\", line 83, in coherent_sum\n    raise NumericalAmplitudeError('Coherent cancellation unresolved at declared precision; use a correlated stable construction')\ndm_discovery.amplitude_numerics.NumericalAmplitudeError: Coherent cancellation unresolved at declared precision; use a correlated stable construction\n",
+  "frames": [
+    {
+      "function": "<module>",
+      "file": "<stdin>",
+      "line": 13
+    },
+    {
+      "function": "audits",
+      "file": "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/src/dm_discovery/unified_evaluator.py",
+      "line": 44
+    },
+    {
+      "function": "candidate_audit",
+      "file": "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/src/dm_discovery/f_grammar.py",
+      "line": 203
+    },
+    {
+      "function": "matrix",
+      "file": "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/src/dm_discovery/f_grammar.py",
+      "line": 161
+    },
+    {
+      "function": "coherent_sum",
+      "file": "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/src/dm_discovery/amplitude_numerics.py",
+      "line": 83,
+      "scale": 0.023281662285450845,
+      "error": 8.271308006673495e-17,
+      "total": 5.592238933177507e-07,
+      "relative_budget": 1e-10
+    }
+  ]
+}

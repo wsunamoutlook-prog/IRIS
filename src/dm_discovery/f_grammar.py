@@ -213,7 +213,12 @@ def candidate_audit(card,*,momenta=(.02,.15,.4)):
             else:reconstruction=None
             rows.append(dict(nucleon=n,p=p,z=z,hermiticity_error=err,chart_status=f['status'],reconstruction_error=reconstruction))
         from .f_transitions import elastic_check_refined
-        waves[n]=elastic_check_refined(lambda k:card.matrix(k,n),card.mass_GeV,.93891875434,momenta)
+        from .pole_partials import eligible,legacy_check
+        if eligible(card,'fermion'):
+            mass=card.mass_GeV;target=.93891875434
+            energies=[p*p/(np.hypot(mass,p)+mass)+p*p/(np.hypot(target,p)+target) for p in momenta]
+            waves[n]=legacy_check(card,n,energies)
+        else:waves[n]=elastic_check_refined(lambda k:card.matrix(k,n),card.mass_GeV,.93891875434,momenta)
     from .f_loops import loop_checks
     cuts=loop_checks(card)
     statuses=[x['status'] for w in waves.values() for x in w['points']]

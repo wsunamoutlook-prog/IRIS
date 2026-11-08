@@ -1,4 +1,5 @@
 """Unified, data-only proposals. Mock policy is not a trained/live agent."""
+from .search_objective import winner
 import json
 import os
 import re
@@ -43,7 +44,7 @@ def grammar():
         'Use residuals to motivate bounded amplitude proposals, but do not edit data, background, masks, selection or reward. These are reused in-sample diagnostics, not independent validation or a discovery p-value. Earlier fits have summaries in memory; artifact paths are audit references, not remotely readable inputs.',
         'A valid JSON envelope does not validate amplitude_json: satisfy the native schema, including numeric leaf paths and the initial value inside every DE interval. An invalid proposal receives a validation error next round.',
         'Population is an explicit assumption/evolution card, not a relic-density prediction. Registered Higgsino lifetime requires fixed_particle normalization.',
-        'Reward is signed 2*(null NLL - fitted NLL) minus evaluated native structural cost, not significance or spin evidence. Fixed and optimized slots are charged alike. Freezing learned parameters or zero-seeding a free coefficient cannot reduce the cost of the same evaluated amplitude.'])
+        'Follow search_objective.metric for all selection and proposal preferences; with q, reward/complexity are diagnostic only. Reward is signed 2*(null NLL - fitted NLL) minus evaluated native structural cost, not significance or spin evidence. Fixed and optimized slots are charged alike. Freezing learned parameters or zero-seeding a free coefficient cannot reduce the cost of the same evaluated amplitude.'])
 
 
 class UnifiedMockProvider:
@@ -51,7 +52,7 @@ class UnifiedMockProvider:
     def propose(self,context):
         if context.get('search_policy',{}).get('version')in ('f16-uniform-adaptive-1','three-spin-cpl-1'):
             return dict(text=json.dumps(dict(round=context['round'],memory_hash=context['memory_hash'],
-                strategy='Accept the recorded indexed F-vector draw; empirical reward adaptation uses full current-run history. Offline mock, not live reasoning.',
+                strategy='Accept the recorded indexed F-vector draw; empirical objective-metric adaptation uses full current-run history. Offline mock, not live reasoning.',
                 use_policy_candidate=True,candidates=[],family_candidates=[],reflection_json=None)),
                 source=context['search_policy']['version']+'_coordinator_mock',usage=None)
         from .f_grammar import Expression
@@ -61,10 +62,11 @@ class UnifiedMockProvider:
         from .incoming_population import IncomingPopulation
         from .known_models import higgsino_transition
         from .f_matching import term
-        rows=[r for r in context['memory'] if r.get('best') and r['best'].get('card') and r['best'].get('reward') is not None]
-        best=max(rows,key=lambda r:r['best']['reward'])['best'] if rows else None
+        metric=context.get('search_objective',{}).get('metric','q')
+        rows=[r['best'] for r in context['memory'] if r.get('best') and r['best'].get('card')]
+        best=winner(rows,metric)
         mass=min(4000.,max(600.,best['card']['mass_GeV']+50)) if best else 1800.
-        slope=.05 if not best else (.10 if best['reward']>0 else -.10)
+        slope=.05 if not best else (.10 if best[metric]>0 else -.10)
         from .fit_feedback import residual_hint
         hint=residual_hint(context);slope+=hint
         c=lambda v:Expression(op='constant',value=v)
@@ -89,7 +91,7 @@ class UnifiedMockProvider:
         else:
             base='blocks' if family=='fermion_local' else 'terms'
             coords.append(dict(path=base+'.0.neutron.args.1.value',lower=-.2,upper=.2,scale='linear'))
-        reason=f'Bounded mock policy: cycle spin/registered-population coverage; previous best reward controls mass and F offset; science residual moment gives exploratory F offset {hint:.6g}. Not learned reasoning.'
+        reason=f'Bounded mock policy: cycle spin/registered-population coverage; previous best {metric} controls mass and F offset; science residual moment gives exploratory F offset {hint:.6g}. Not learned reasoning.'
         proposal=dict(round=n,memory_hash=context['memory_hash'],strategy=reason,candidates=[dict(id=f'mock_r{n}',family=family,
             amplitude_json=card.model_dump_json(),rationale=reason,coordinates=coords,normalization=norm)])
         if 'search_policy' in context:

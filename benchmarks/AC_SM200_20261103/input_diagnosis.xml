@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="5" failures="14" skipped="0" tests="19" time="9.295" timestamp="2026-11-03T21:13:48.072926-05:00" hostname="node1809.oscar.ccv.brown.edu"><testcase classname="tests.test_amplitude_agent" name="test_cached_input_corruption_detected" time="0.002"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project/benchmarks/amplitude_campaign_20261011/input_contract.json'">tests/test_amplitude_agent.py:243: in test_cached_input_corruption_detected
+    contract=verified_inputs(root)
+             ^^^^^^^^^^^^^^^^^^^^^
+src/dm_discovery/amplitude_lz_evaluator.py:129: in verified_inputs
+    old=json.loads((campaign/'input_contract.json').read_text())
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/oscar/rt/9.6/25/spack/x86_64_v3/python-3.13.5-dz6tni4uhljueyq5uhxuhlrvjovmlu4v/lib/python3.13/pathlib/_local.py:546: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/oscar/rt/9.6/25/spack/x86_64_v3/python-3.13.5-dz6tni4uhljueyq5uhxuhlrvjovmlu4v/lib/python3.13/pathlib/_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/oscar/rt/9.6/25/spack/x86_64_v3/python-3.13.5-dz6tni4uhljueyq5uhxuhlrvjovmlu4v/lib/python3.13/pathlib/_local.py:537: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project/benchmarks/amplitude_campaign_20261011/input_contract.json'</failure></testcase><testcase classname="tests.test_f_search" name="test_latest_background_and_gain_dependent_signal_regression" time="0.934"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project/benchmarks/f_signal_kernels_20261013/node_3_3.npy'">tests/test_f_search.py:185: in test_latest_background_and_gain_dependent_signal_regression
+    signal,audit,_=signal_bank(ROOT,ROOT/'benchmarks/f_signal_kernels_20261013',c,spin)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/dm_discovery/f_lz_latest.py:82: in signal_bank
+    if sha(center)!=manifest['hashes'][center.name]:raise ValueError('Signal kernel hash mismatch')
+       ^^^^^^^^^^^
+src/dm_discovery/f_nuclear.py:21: in sha
+    def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+                                     ^^^^^^^^^^^^^^^^^^^^
+/oscar/rt/9.6/25/spack/x86_64_v3/python-3.13.5-dz6tni4uhljueyq5uhxuhlrvjovmlu4v/lib/python3.13/pathlib/_abc.py:625: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+/oscar/rt/9.6/25/spack/x86_64_v3/python-3.13.5-dz6tni4uhljueyq5uhxuhlrvjovmlu4v/lib/python3.13/pathlib/_local.py:537: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project/benchmarks/f_signal_kernels_20261013/node_3_3.npy'</failure></testcase><testcase classname="tests.test_f_de" name="test_cached_forward_is_original_not_a_surrogate[800-330--0.7--0.3--0.5]" time="1.267"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project/benchmarks/f_signal_kernels_20261013/node_0_0.npy'">tests/test_f_de.py:52: in test_cached_forward_is_original_not_a_surrogate
+    cached = CachedSignal(e)
+             ^^^^^^^^^^^^^^^
+src/dm_discovery/f_de.py:128: in __init__
+    if sha(p) != manifest['hashes'][p.name]:
+       ^^^^^^
+src/dm_discovery/f_nuclear.py:21: in sha
+    def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+                                     ^^^^^^^^^^^^^^^^^^^^
+/oscar/rt/9.6/25/spack/x86_64_v3/python-3.13.5-dz6tni4uhljueyq5uhxuhlrvjovmlu4v/lib/python3.13/pathlib/_abc.py:625: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+/oscar/rt/9.6/25/spack/x86_64_v3/python-3.13.5-dz6tni4uhljueyq5uhxuhlrvjovmlu4v/lib/python3.13/pathlib/_local.py:537: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project/benchmarks/f_signal_kernels_20261013/node_0_0.npy'</failure></testcase><testcase classname="tests.test_known_models" name="test_legacy_compatibility_does_not_disable_source_integrity[amplitude_space.py]" time="0.002"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project/benchmarks/amplitude_campaign_20261011/input_contract.json'">tests/test_known_models.py:121: in test_legacy_compatibility_does_not_disable_source_integrity
+    contract=ev.verified_inputs(root)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+src/dm_discovery/amplitude_lz_evaluator.py:129: in verified_inputs
+    old=json.loads((campaign/'input_contract.json').read_text())
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/oscar/rt/9.6/25/spack/x86_64_v3/python-3.13.5-dz6tni4uhljueyq5uhxuhlrvjovmlu4v/lib/python3.13/pathlib/_local.py:546: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/oscar/rt/9.6/25/spack/x86_64_v3/python-3.13.5-dz6tni4uhljueyq5uhxuhlrvjovmlu4v/lib/python3.13/pathlib/_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/oscar/rt/9.6/25/spack/x86_64_v3/python-3.13.5-dz6tni4uhljueyq5uhxuhlrvjovmlu4v/lib/python3.13/pathlib/_local.py:537: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project/benchmarks/amplitude_campaign_20261011/input_contract.json'</failure></testcase><testcase classname="tests.test_explanation_agent" name="test_zero_strength_is_same_background_for_different_amplitudes" time="1.239"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project/benchmarks/lz_ec_measured_bank_v3_20261012/migration.json'">tests/test_explanation_agent.py:169: in test_zero_strength_is_same_background_for_different_amplitudes
+    e=ExplanationEvaluator(ROOT,tmp_path)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/dm_discovery/explanation_evaluator.py:29: in __init__
+    migration=json.loads((self.root/BANK/'migration.json').read_text())
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/oscar/rt/9.6/25/spack/x86_64_v3/python-3.13.5-dz6tni4uhljueyq5uhxuhlrvjovmlu4v/lib/python3.13/pathlib/_local.py:546: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/oscar/rt/9.6/25/spack/x86_64_v3/python-3.13.5-dz6tni4uhljueyq5uhxuhlrvjovmlu4v/lib/python3.13/pathlib/_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/oscar/rt/9.6/25/spack/x86_64_v3/python-3.13.5-dz6tni4uhljueyq5uhxuhlrvjovmlu4v/lib/python3.13/pathlib/_local.py:537: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project/benchmarks/lz_ec_measured_bank_v3_20261012/migration.json'</failure></testcase><testcase classname="tests.test_lz_de" name="test_historical_baseline_requires_matching_assumptions" time="0.001"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project/benchmarks/lz_round12_event_recast_20260917/summary.json'">tests/test_lz_de.py:115: in test_historical_baseline_requires_matching_assumptions
+    choices,sources=select_baselines(ROOT,DEConfig())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/dm_discovery/lz_de.py:290: in select_baselines
+    summary=json.loads((directory/'summary.json').read_text())
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/oscar/rt/9.6/25/spack/x86_64_v3/python-3.13.5-dz6tni4uhljueyq5uhxuhlrvjovmlu4v/lib/python3.13/pathlib/_local.py:546: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/oscar/rt/9.6/25/spack/x86_64_v3/python-3.13.5-dz6tni4uhljueyq5uhxuhlrvjovmlu4v/lib/python3.13/pathlib/_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/oscar/rt/9.6/25/spack/x86_64_v3/python-3.13.5-dz6tni4uhljueyq5uhxuhlrvjovmlu4v/lib/python3.13/pathlib/_local.py:537: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project/benchmarks/lz_round12_event_recast_20260917/summary.json'</failure></testcase><testcase classname="tests.test_lz_ec_background" name="test_ec_templates_converge[0.8]" time="0.002"><error message="failed on setup with &quot;FileNotFoundError: [Errno 2] No such file or directory: '/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project/benchmarks/lz_2d_response_v1_20261010/manifest.json'&quot;">tests/test_lz_ec_background.py:22: in response
+    return MomentResponse(ROOT/'benchmarks/lz_2d_response_v1_20261010')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/dm_discovery/lz_2d_approx.py:94: in __init__
+    self.manifest=json.loads((directory/'manifest.json').read_text())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/oscar/rt/9.6/25/spack/x86_64_v3/python-3.13.5-dz6tni4uhljueyq5uhxuhlrvjovmlu4v/lib/python3.13/pathlib/_local.py:546: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/oscar/rt/9.6/25/spack/x86_64_v3/python-3.13.5-dz6tni4uhljueyq5uhxuhlrvjovmlu4v/lib/python3.13/pathlib/_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/oscar/rt/9.6/25/spack/x86_64_v3/python-3.13.5-dz6tni4uhljueyq5uhxuhlrvjovmlu4v/lib/python3.13/pathlib/_local.py:537: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project/benchmarks/lz_2d_response_v1_20261010/manifest.json'</error></testcase><testcase classname="tests.test_lz_ec_background" name="test_ec_templates_converge[1.0]" time="0.002"><error message="failed on setup with &quot;FileNotFoundError: [Errno 2] No such file or directory: '/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project/benchmarks/lz_2d_response_v1_20261010/manifest.json'&quot;">tests/test_lz_ec_background.py:22: in response
+    return MomentResponse(ROOT/'benchmarks/lz_2d_response_v1_20261010')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/dm_discovery/lz_2d_approx.py:94: in __init__
+    self.manifest=json.loads((directory/'manifest.json').read_text())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/oscar/rt/9.6/25/spack/x86_64_v3/python-3.13.5-dz6tni4uhljueyq5uhxuhlrvjovmlu4v/lib/python3.13/pathlib/_local.py:546: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/oscar/rt/9.6/25/spack/x86_64_v3/python-3.13.5-dz6tni4uhljueyq5uhxuhlrvjovmlu4v/lib/python3.13/pathlib/_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/oscar/rt/9.6/25/spack/x86_64_v3/python-3.13.5-dz6tni4uhljueyq5uhxuhlrvjovmlu4v/lib/python3.13/pathlib/_local.py:537: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project/benchmarks/lz_2d_response_v1_20261010/manifest.json'</error></testcase><testcase classname="tests.test_known_models" name="test_legacy_compatibility_does_not_disable_source_integrity[lz_response_latent.py]" time="0.001"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project/benchmarks/amplitude_campaign_20261011/input_contract.json'">tests/test_known_models.py:121: in test_legacy_compatibility_does_not_disable_source_integrity
+    contract=ev.verified_inputs(root)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+src/dm_discovery/amplitude_lz_evaluator.py:129: in verified_inputs
+    old=json.loads((campaign/'input_contract.json').read_text())
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/oscar/rt/9.6/25/spack/x86_64_v3/python-3.13.5-dz6tni4uhljueyq5uhxuhlrvjovmlu4v/lib/python3.13/pathlib/_local.py:546: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/oscar/rt/9.6/25/spack/x86_64_v3/python-3.13.5-dz6tni4uhljueyq5uhxuhlrvjovmlu4v/lib/python3.13/pathlib/_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/oscar/rt/9.6/25/spack/x86_64_v3/python-3.13.5-dz6tni4uhljueyq5uhxuhlrvjovmlu4v/lib/python3.13/pathlib/_local.py:537: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project/benchmarks/amplitude_campaign_20261011/input_contract.json'</failure></testcase><testcase classname="tests.test_explanation_agent" name="test_real_data_contract_scenario_replacement_and_independent_nll" time="1.144"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project/benchmarks/lz_ec_measured_bank_v3_20261012/migration.json'">tests/test_explanation_agent.py:137: in test_real_data_contract_scenario_replacement_and_independent_nll
+    evaluator=ExplanationEvaluator(ROOT,tmp_path)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/dm_discovery/explanation_evaluator.py:29: in __init__
+    migration=json.loads((self.root/BANK/'migration.json').read_text())
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/oscar/rt/9.6/25/spack/x86_64_v3/python-3.13.5-dz6tni4uhljueyq5uhxuhlrvjovmlu4v/lib/python3.13/pathlib/_local.py:546: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/oscar/rt/9.6/25/spack/x86_64_v3/python-3.13.5-dz6tni4uhljueyq5uhxuhlrvjovmlu4v/lib/python3.13/pathlib/_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/oscar/rt/9.6/25/spack/x86_64_v3/python-3.13.5-dz6tni4uhljueyq5uhxuhlrvjovmlu4v/lib/python3.13/pathlib/_local.py:537: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project/benchmarks/lz_ec_measured_bank_v3_20261012/migration.json'</failure></testcase><testcase classname="tests.test_lz_ec_background" name="test_reject_ec_domain" time="0.001"><error message="failed on setup with &quot;FileNotFoundError: [Errno 2] No such file or directory: '/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project/benchmarks/lz_2d_response_v1_20261010/manifest.json'&quot;">tests/test_lz_ec_background.py:22: in response
+    return MomentResponse(ROOT/'benchmarks/lz_2d_response_v1_20261010')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/dm_discovery/lz_2d_approx.py:94: in __init__
+    self.manifest=json.loads((directory/'manifest.json').read_text())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/oscar/rt/9.6/25/spack/x86_64_v3/python-3.13.5-dz6tni4uhljueyq5uhxuhlrvjovmlu4v/lib/python3.13/pathlib/_local.py:546: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/oscar/rt/9.6/25/spack/x86_64_v3/python-3.13.5-dz6tni4uhljueyq5uhxuhlrvjovmlu4v/lib/python3.13/pathlib/_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/oscar/rt/9.6/25/spack/x86_64_v3/python-3.13.5-dz6tni4uhljueyq5uhxuhlrvjovmlu4v/lib/python3.13/pathlib/_local.py:537: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project/benchmarks/lz_2d_response_v1_20261010/manifest.json'</error></testcase><testcase classname="tests.test_lz_ec_background" name="test_ec_templates_converge[0.9]" time="0.001"><error message="failed on setup with &quot;FileNotFoundError: [Errno 2] No such file or directory: '/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project/benchmarks/lz_2d_response_v1_20261010/manifest.json'&quot;">tests/test_lz_ec_background.py:22: in response
+    return MomentResponse(ROOT/'benchmarks/lz_2d_response_v1_20261010')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/dm_discovery/lz_2d_approx.py:94: in __init__
+    self.manifest=json.loads((directory/'manifest.json').read_text())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/oscar/rt/9.6/25/spack/x86_64_v3/python-3.13.5-dz6tni4uhljueyq5uhxuhlrvjovmlu4v/lib/python3.13/pathlib/_local.py:546: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/oscar/rt/9.6/25/spack/x86_64_v3/python-3.13.5-dz6tni4uhljueyq5uhxuhlrvjovmlu4v/lib/python3.13/pathlib/_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/oscar/rt/9.6/25/spack/x86_64_v3/python-3.13.5-dz6tni4uhljueyq5uhxuhlrvjovmlu4v/lib/python3.13/pathlib/_local.py:537: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project/benchmarks/lz_2d_response_v1_20261010/manifest.json'</error></testcase><testcase classname="tests.test_lz_ec_background" name="test_ec_identity_and_energy_conservation" time="0.001"><error message="failed on setup with &quot;FileNotFoundError: [Errno 2] No such file or directory: '/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project/benchmarks/lz_2d_response_v1_20261010/manifest.json'&quot;">tests/test_lz_ec_background.py:22: in response
+    return MomentResponse(ROOT/'benchmarks/lz_2d_response_v1_20261010')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/dm_discovery/lz_2d_approx.py:94: in __init__
+    self.manifest=json.loads((directory/'manifest.json').read_text())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/oscar/rt/9.6/25/spack/x86_64_v3/python-3.13.5-dz6tni4uhljueyq5uhxuhlrvjovmlu4v/lib/python3.13/pathlib/_local.py:546: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/oscar/rt/9.6/25/spack/x86_64_v3/python-3.13.5-dz6tni4uhljueyq5uhxuhlrvjovmlu4v/lib/python3.13/pathlib/_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/oscar/rt/9.6/25/spack/x86_64_v3/python-3.13.5-dz6tni4uhljueyq5uhxuhlrvjovmlu4v/lib/python3.13/pathlib/_local.py:537: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project/benchmarks/lz_2d_response_v1_20261010/manifest.json'</error></testcase><testcase classname="tests.test_lz_ec_measured" name="test_measured_kernel_matches_old_law_without_broadening" time="0.001"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project/benchmarks/lz_2d_response_v1_20261010/manifest.json'">tests/test_lz_ec_measured.py:52: in test_measured_kernel_matches_old_law_without_broadening
+    r=MomentResponse(ROOT/'benchmarks/lz_2d_response_v1_20261010')
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/dm_discovery/lz_2d_approx.py:94: in __init__
+    self.manifest=json.loads((directory/'manifest.json').read_text())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/oscar/rt/9.6/25/spack/x86_64_v3/python-3.13.5-dz6tni4uhljueyq5uhxuhlrvjovmlu4v/lib/python3.13/pathlib/_local.py:546: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/oscar/rt/9.6/25/spack/x86_64_v3/python-3.13.5-dz6tni4uhljueyq5uhxuhlrvjovmlu4v/lib/python3.13/pathlib/_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/oscar/rt/9.6/25/spack/x86_64_v3/python-3.13.5-dz6tni4uhljueyq5uhxuhlrvjovmlu4v/lib/python3.13/pathlib/_local.py:537: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project/benchmarks/lz_2d_response_v1_20261010/manifest.json'</failure></testcase><testcase classname="tests.test_lz_joint" name="test_real_xenon_release_reproduces_saved_official_template_benchmark" time="0.026"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project/benchmarks/round5_xenon_final/summary.json'">tests/test_lz_joint.py:80: in test_real_xenon_release_reproduces_saved_official_template_benchmark
+    summary=json.loads((path.parent/'summary.json').read_text())
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/oscar/rt/9.6/25/spack/x86_64_v3/python-3.13.5-dz6tni4uhljueyq5uhxuhlrvjovmlu4v/lib/python3.13/pathlib/_local.py:546: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/oscar/rt/9.6/25/spack/x86_64_v3/python-3.13.5-dz6tni4uhljueyq5uhxuhlrvjovmlu4v/lib/python3.13/pathlib/_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/oscar/rt/9.6/25/spack/x86_64_v3/python-3.13.5-dz6tni4uhljueyq5uhxuhlrvjovmlu4v/lib/python3.13/pathlib/_local.py:537: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project/benchmarks/round5_xenon_final/summary.json'</failure></testcase><testcase classname="tests.test_lz_fermi_joint" name="test_real_forward_can_be_reserved_and_reloaded_without_numpy_or_config_loss" time="0.520"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project/benchmarks/amplitude_campaign_20261011/input_contract.json'">tests/test_lz_fermi_joint.py:90: in test_real_forward_can_be_reserved_and_reloaded_without_numpy_or_config_loss
+    helper=ConditionalLZEvaluator(ROOT,budget);ledger=Ledger(tmp_path,budget)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/dm_discovery/amplitude_lz_evaluator.py:203: in __init__
+    self.root=Path(root);self.config=config;self.contract=verified_inputs(self.root)
+                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/dm_discovery/amplitude_lz_evaluator.py:129: in verified_inputs
+    old=json.loads((campaign/'input_contract.json').read_text())
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/oscar/rt/9.6/25/spack/x86_64_v3/python-3.13.5-dz6tni4uhljueyq5uhxuhlrvjovmlu4v/lib/python3.13/pathlib/_local.py:546: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/oscar/rt/9.6/25/spack/x86_64_v3/python-3.13.5-dz6tni4uhljueyq5uhxuhlrvjovmlu4v/lib/python3.13/pathlib/_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/oscar/rt/9.6/25/spack/x86_64_v3/python-3.13.5-dz6tni4uhljueyq5uhxuhlrvjovmlu4v/lib/python3.13/pathlib/_local.py:537: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project/benchmarks/amplitude_campaign_20261011/input_contract.json'</failure></testcase><testcase classname="tests.test_known_models" name="test_legacy_compatibility_does_not_disable_source_integrity[amplitude_numerics.py]" time="0.001"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project/benchmarks/amplitude_campaign_20261011/input_contract.json'">tests/test_known_models.py:121: in test_legacy_compatibility_does_not_disable_source_integrity
+    contract=ev.verified_inputs(root)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+src/dm_discovery/amplitude_lz_evaluator.py:129: in verified_inputs
+    old=json.loads((campaign/'input_contract.json').read_text())
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/oscar/rt/9.6/25/spack/x86_64_v3/python-3.13.5-dz6tni4uhljueyq5uhxuhlrvjovmlu4v/lib/python3.13/pathlib/_local.py:546: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/oscar/rt/9.6/25/spack/x86_64_v3/python-3.13.5-dz6tni4uhljueyq5uhxuhlrvjovmlu4v/lib/python3.13/pathlib/_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/oscar/rt/9.6/25/spack/x86_64_v3/python-3.13.5-dz6tni4uhljueyq5uhxuhlrvjovmlu4v/lib/python3.13/pathlib/_local.py:537: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project/benchmarks/amplitude_campaign_20261011/input_contract.json'</failure></testcase><testcase classname="tests.test_f_de" name="test_cached_forward_is_original_not_a_surrogate[1000-350-1-0.4-0.2]" time="1.123"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project/benchmarks/f_signal_kernels_20261013/node_0_0.npy'">tests/test_f_de.py:52: in test_cached_forward_is_original_not_a_surrogate
+    cached = CachedSignal(e)
+             ^^^^^^^^^^^^^^^
+src/dm_discovery/f_de.py:128: in __init__
+    if sha(p) != manifest['hashes'][p.name]:
+       ^^^^^^
+src/dm_discovery/f_nuclear.py:21: in sha
+    def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+                                     ^^^^^^^^^^^^^^^^^^^^
+/oscar/rt/9.6/25/spack/x86_64_v3/python-3.13.5-dz6tni4uhljueyq5uhxuhlrvjovmlu4v/lib/python3.13/pathlib/_abc.py:625: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+/oscar/rt/9.6/25/spack/x86_64_v3/python-3.13.5-dz6tni4uhljueyq5uhxuhlrvjovmlu4v/lib/python3.13/pathlib/_local.py:537: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project/benchmarks/f_signal_kernels_20261013/node_0_0.npy'</failure></testcase><testcase classname="tests.test_f_extensions" name="test_near_closed_transition_energy_quadrature_against_gauss" time="0.027"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project/benchmarks/f_signal_kernels_20261013/node_3_3.npy'">tests/test_f_extensions.py:197: in test_near_closed_transition_energy_quadrature_against_gauss
+    kernel=np.load(ROOT/'benchmarks/f_signal_kernels_20261013/node_3_3.npy')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-cluster/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py:454: in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project/benchmarks/f_signal_kernels_20261013/node_3_3.npy'</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,56 @@
+{
+  "checked_utc": "2026-11-05T21:45:32Z",
+  "mode": "read_only_no_job_or_source_changes",
+  "allocated_cpus_per_arm": 8,
+  "actual_worker_processes_per_arm": 8,
+  "A": {
+    "job_id": 8408005,
+    "interval_seconds": 15.024994002655149,
+    "observed_cpu_core_equivalents": 7.9054940041247095,
+    "earlier_sample_core_equivalents": 6.227936993094217,
+    "since_resume_average_cpu_core_equivalents": 6.461689884918232,
+    "cpu_quota": "unlimited within allocated cpuset",
+    "throttled_periods": 0,
+    "observed_utilization_percent": 98.81867505155887,
+    "since_resume_average_utilization_percent": 80.77112356147789
+  },
+  "C": {
+    "job_id": 8408006,
+    "interval_seconds": 12.031031683087349,
+    "observed_cpu_core_equivalents": 7.930325720455281,
+    "since_resume_average_cpu_core_equivalents": 6.848576620230164,
+    "observed_utilization_percent": 99.12907150569102,
+    "since_resume_average_utilization_percent": 85.60720775287704
+  },
+  "closed_round_timing": {
+    "A": [
+      {
+        "round": 12,
+        "points": 400,
+        "parallel_minutes": 31.47253142260015,
+        "median_point_seconds": 31.175487435422838
+      },
+      {
+        "round": 13,
+        "points": 400,
+        "parallel_minutes": 23.418205451903244,
+        "median_point_seconds": 24.261733041144907
+      },
+      {
+        "round": 14,
+        "points": 400,
+        "parallel_minutes": 23.408542721097668,
+        "median_point_seconds": 25.061258857138455
+      }
+    ],
+    "C": [
+      {
+        "round": 8,
+        "points": 1000,
+        "parallel_minutes": 41.77672570397456,
+        "median_point_seconds": 21.531122740358114
+      }
+    ]
+  },
+  "interpretation": "Both arms can nearly saturate 8 CPU cores. Whole-job averages include startup, API waiting and batch barriers. A uses 25-point synchronous DE generations; C dispatches preselected points in 100-point chunks. Earlier lower A interval is consistent with batch-tail waiting; not evidence of a fixed CPU cap."
+}

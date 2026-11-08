@@ -22,6 +22,7 @@ from .splitting_domain import endothermic_limit_keV
 from .unified_schema import UnifiedCandidate, UnifiedConfig, Coordinate
 from .unified_agent import compact, failure_memory
 from .fit_feedback import latest_feedback
+from .search_objective import value as score_value, specification
 
 VERSION='paired-claude-contact-1'
 SEED=2026102319
@@ -106,13 +107,13 @@ def draw(arm,round_index,inventory):
         selected_support_does_not_certify_nuclear_validity=True)
 
 
-def make_context(arm,round_index,inventory,memory,out,contract):
+def make_context(arm,round_index,inventory,memory,out,contract,metric='q'):
     policy=draw(arm,round_index,inventory)
     view=[]
     # All rounds remain visible; full cards for current best and latest scored.
-    scored=[i for i,r in enumerate(memory) if r.get('best')]
+    scored=[i for i,r in enumerate(memory) if score_value(r.get('best'),metric) is not None]
     keep=set(scored[-1:])
-    if scored:keep.add(max(scored,key=lambda i:memory[i]['best']['q']))
+    if scored:keep.add(max(scored,key=lambda i:memory[i]['best'][metric]))
     for i,row in enumerate(memory):
         r={k:row[k] for k in ('round','candidate_id','family','selected','branch','evaluations','outcome_counts','validation_error','provider_failure') if k in row}
         if row.get('best'):
@@ -124,7 +125,7 @@ def make_context(arm,round_index,inventory,memory,out,contract):
         view.append(r)
     context=dict(version=VERSION,round=round_index,memory_hash=digest(memory),memory=view,
         memory_scope='Only this arm, this campaign; no historical winners. Full immutable rounds on disk.',
-        policy=policy,contract=contract,
+        policy=policy,contract=contract,search_objective=specification(metric),
         grammar=dict(formula='M_N=1e-8 GeV^-2 sum_alpha [c_alpha0^N+c_alpha1^N x] C_alpha, x=-t/(0.25 GeV)^2',
             covariants='C_alpha = fully contracted (ubar_chi Gamma_left u_chi)(ubar_N Gamma_right u_N) times momenta/ref^n; P=i gamma5, T=sigma; each q carries i; metric +---; k=p1+p3, l=p2+p4, q=p1-p3.',
             dimension='[C_alpha]=2, [M]=0; each explicit momentum divided by ref; n_mom+2 degree<=2 (d_op<=8).',
@@ -139,9 +140,9 @@ def make_context(arm,round_index,inventory,memory,out,contract):
             normalization='Overall positive signal normalization is profiled under the unchanged finite-domain unitarity ceiling. Native reference coefficient is not a measured coupling.',
             experiment='Full frozen LZ two-dimensional conditional approximate recast, including measured EC/neutron/atmospheric auxiliary constraints. The rare high-recoil event motivates the search but ALL fitted bins/background constraints enter.',
             kinematics='NR nuclear scattering: vmin(E)=abs(mA*E/mu+delta)/sqrt(2*mA*E). Endothermic thresholds select high halo speeds; exothermic splittings release internal mass energy. Large nuclear recoil does not imply relativistic incident DM.',
-            objective='Reward is raw q minus existing coordinate-dependent complexity cost; use both. No reward for physical rejection, unsupported matching or unresolved numerical failures. Not a significance or proof of global optimum.',
+            objective=specification(metric)['instruction']+' Failures cannot score. Neither metric is a significance or proof of global optimum.',
             instructions='If forced_support is a list, use exactly that list. Otherwise choose any nonempty allowed subset. Initial parameters seed 500-point DE; DE also profiles background through evaluator. Learn from failures and full bin maps; do not weaken any gate.'),
-        fit_diagnostics=latest_feedback(memory,out) if memory else None,
+        fit_diagnostics=latest_feedback(memory,out,metric) if memory else None,
         optimizer=dict(max_points=500,population=25,generations=19,polish=False,
                        note='Identical upper budgets; actual counts and early convergence recorded. Coordinates/dimensions differ between selected structures.'),
         global_pvalue=None)

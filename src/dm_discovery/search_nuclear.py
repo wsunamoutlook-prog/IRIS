@@ -18,7 +18,7 @@ from .scalar_search import ScalarForward
 from .spin_comparison import energy_knots
 from .f_energy import aggregate
 
-VERSION='consistent-gcn-contact-search-1'
+VERSION='consistent-gcn-contact-scalar-pole-search-2'
 BANK_PATH='benchmarks/complete_nuclear_gcn_refined_v1_20261016'
 
 
@@ -27,8 +27,8 @@ def contract(root):
     return dict(version=VERSION,bank_hash=bank.hash,available_isotopes=sorted(bank.W),
         missing_full_densities=[124,126],rare_isotope_M='legacy Helm, J=0 exact spin selection rules',
         missing_response_policy='null score if an open rare isotope requires Phi-double-prime or M-Phi',
-        scope='matched contact one-body currents, spins 0/half/one; 1..700 keV',
-        exchanges='not certified in this contact policy; use explicit legacy_hybrid in a separate run',
+        scope='matched contact and registered scalar t-pole one-body currents, spins 0/half/one; 1..700 keV',
+        exchanges='Dirac S/P endpoints, complex scalar density, complex vector I; scalar t poles 0.01..1000 GeV. No loops or other mediators.',
         nuclear_uncertainty_certified=False)
 
 
@@ -82,7 +82,8 @@ def isotope_response(card,iso,e,currents,spin,bank):
 
 
 def rate(card,energy,bank,return_audit=False):
-    if card.exchanges:raise NotImplementedError('Consistent contact backend does not certify pole/loop matching')
+    from .three_spin_poles import require_registered
+    require_registered(card)
     e=np.asarray(energy,float)
     if e.ndim!=1 or not len(e) or not np.isfinite(e).all() or np.any(e<1) or np.any(e>700):
         raise MissingNuclearResponse('No nuclear response extrapolation outside 1..700 keV',energy_domain_keV=[1,700])
@@ -136,9 +137,8 @@ class DispatchForward:
     def __getattr__(self,name):
         return getattr(self.legacy,name)
     def __call__(self,card,**kwargs):
-        if card.exchanges:
-            raise MissingNuclearResponse('Pole/loop nuclear integration is not certified under the consistent contact policy',
-                required_support='exchange_response_validation',backend=VERSION)
+        from .three_spin_poles import require_registered
+        require_registered(card)
         result=self.contact(card,**kwargs)
         result[1]['nuclear_dispatch']=VERSION
         return result

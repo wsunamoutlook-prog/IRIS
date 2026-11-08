@@ -1,0 +1,5 @@
+{
+  "upload_returncode": 1,
+  "upload_stdout": "",
+  "upload_stderr": "  File \"<string>\", line 1\n    from pathlib import Path import json,sys,base64,hashlib root=Path('/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103') allowed={'schema_repair_plan_20261104.json','schema_repair_patch_20261104.tar.gz','stage_schema_repair_20261104.py'} files=json.load(sys.stdin) assert set(files)==allowed for name,encoded in files.items(): data=base64.b64decode(encoded,validate=True);p=root/name if p.exists():assert p.read_bytes()==data,'Existing upload differs' else: with p.open('xb') as f:f.write(data) print(name,len(data),hashlib.sha256(data).hexdigest()) \n                             ^\nSyntaxError: invalid syntax\n"
+}

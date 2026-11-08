@@ -1,0 +1,174 @@
+{
+  "status": "submitted_with_validation_dependency",
+  "created_at": "2026-11-04T02:04:55.425998+00:00",
+  "project": "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project",
+  "base": "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103",
+  "outputs": {
+    "A": "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/run_A",
+    "C": "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/run_C"
+  },
+  "source_hash": "9345031b6ca4f1421173c5f38c0c9ad865a03951266cb0aca4ce9c1d5a68eb27",
+  "provider": "anthropic:claude-sonnet-5-5",
+  "model": "claude-sonnet-5-5",
+  "configs": {
+    "A": {
+      "sm_competition": true,
+      "arm": "A",
+      "theory_scope": "three_spin_contact",
+      "pole_search": true,
+      "detector_response": "eft2024_moments",
+      "search_metric": "q",
+      "structure_policy": "agent_structure_v1",
+      "rounds": 200,
+      "seed": 2026102802,
+      "batch_size": 24,
+      "complete_allocation": true,
+      "population": 25,
+      "generations": 15,
+      "point_budget": 80000,
+      "api_budget": 200,
+      "workers": 8,
+      "memory_points": 24,
+      "context_bytes": 300000
+    },
+    "C": {
+      "sm_competition": true,
+      "arm": "C",
+      "theory_scope": "three_spin_contact",
+      "pole_search": true,
+      "detector_response": "eft2024_moments",
+      "search_metric": "q",
+      "structure_policy": "agent_structure_c_v1",
+      "rounds": 200,
+      "seed": 2026102802,
+      "batch_size": 1000,
+      "complete_allocation": false,
+      "population": 25,
+      "generations": 3,
+      "point_budget": 200000,
+      "api_budget": 200,
+      "workers": 8,
+      "memory_points": 24,
+      "context_bytes": 300000
+    }
+  },
+  "protocols": {
+    "A": {
+      "version": "A-agent-structure-1",
+      "deployment_protocol": "AC-SM200-fail-stop-1",
+      "sm_competition": "AC-SM-competition-2",
+      "model": "claude-sonnet-5-5",
+      "coverage_detail": "54",
+      "proposals_per_arm": 200,
+      "parameter_points_per_DM_structure": 400,
+      "physical_point_limit_per_arm": 80000,
+      "parameter_policy": "DE400",
+      "SM_process_points_per_proposal": 1,
+      "SM_DM_quota": null,
+      "minimum_structural_exploration_fraction": 0.25,
+      "historical_parameters_imported": false,
+      "driver_hashes": {
+        "ac_sm200_20261103.py": "4637056af234e83ae621fa4814f678f11cd545fa7f69f6002d8be410ebb85f40",
+        "a_agent_structure.py": "18bbd7130fd888fa8cd7e05669d9df8b3bb69e981f542b0c310c39a054e63dac",
+        "c_agent_structure.py": "6b6c345e58137601dba23af2e978652ee88f6a91ce30afeef64f4d341406c0f0",
+        "a_de400_20261030.py": "a7bba6cadce73ebb9a90e8a48a86f4f1c60c1daf3997381785cc9ed6d2999303",
+        "c_novelty_20261029.py": "9a5e53555167f79f62a9685be9463c25535a566a88217792eddc9c74e5edc05b",
+        "a_history_transport.py": "5a9d619036f0422444801af20a9faccc92d8eacd60aaf1223d63b00b00eb726e",
+        "c_agent_transport.py": "2b8bff85349f020cd9fdccc62ed661dae017a0c6da1dfcc045e8561ba73b9e69",
+        "joint_sonnet.py": "bcca9d40cb7cb26ac7d9bba30adf8a4a90d529d8e7809a94ac425fa4242da45f"
+      },
+      "fault_policy": "stop both arms before further proposals after a diagnosed fault; retain in-flight batch and budget",
+      "automatic_retry": false,
+      "automatic_monitoring": false,
+      "global_pvalue": null
+    },
+    "C": {
+      "version": "C-agent-structure-1",
+      "deployment_protocol": "AC-SM200-fail-stop-1",
+      "sm_competition": "AC-SM-competition-2",
+      "model": "claude-sonnet-5-5",
+      "coverage_detail": "54",
+      "proposals_per_arm": 200,
+      "parameter_points_per_DM_structure": 1000,
+      "physical_point_limit_per_arm": 200000,
+      "parameter_policy": "750_explicit_plus_250_exploration_no_refill",
+      "SM_process_points_per_proposal": 1,
+      "SM_DM_quota": null,
+      "minimum_structural_exploration_fraction": 0.25,
+      "historical_parameters_imported": false,
+      "driver_hashes": {
+        "ac_sm200_20261103.py": "4637056af234e83ae621fa4814f678f11cd545fa7f69f6002d8be410ebb85f40",
+        "a_agent_structure.py": "18bbd7130fd888fa8cd7e05669d9df8b3bb69e981f542b0c310c39a054e63dac",
+        "c_agent_structure.py": "6b6c345e58137601dba23af2e978652ee88f6a91ce30afeef64f4d341406c0f0",
+        "a_de400_20261030.py": "a7bba6cadce73ebb9a90e8a48a86f4f1c60c1daf3997381785cc9ed6d2999303",
+        "c_novelty_20261029.py": "9a5e53555167f79f62a9685be9463c25535a566a88217792eddc9c74e5edc05b",
+        "a_history_transport.py": "5a9d619036f0422444801af20a9faccc92d8eacd60aaf1223d63b00b00eb726e",
+        "c_agent_transport.py": "2b8bff85349f020cd9fdccc62ed661dae017a0c6da1dfcc045e8561ba73b9e69",
+        "joint_sonnet.py": "bcca9d40cb7cb26ac7d9bba30adf8a4a90d529d8e7809a94ac425fa4242da45f"
+      },
+      "fault_policy": "stop both arms before further proposals after a diagnosed fault; retain in-flight batch and budget",
+      "automatic_retry": false,
+      "automatic_monitoring": false,
+      "global_pvalue": null
+    }
+  },
+  "CPUs_per_job": 8,
+  "search_time_limit": "72:00:00",
+  "delivery_plan_sha256": "5a9284858ebaff5c8a50e26ba1da9a014a3f91afa6aaceaa99695bf25140c9d5",
+  "manifest_sha256": "71a57535d65270078e3b2d1dd9144550c78711213df981579f9c018e39701eb3",
+  "automatic_monitoring": false,
+  "previous_campaigns_modified": false,
+  "real_api_calls_during_staging": 0,
+  "environment_parent": "/oscar/scratch/wsun47/aimplitude_ac100_sonnet55_20261028/project_explicit750_20261031",
+  "existing_queue_at_staging": [],
+  "jobs": {
+    "preparation": {
+      "status": "submitted",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--output=/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/scheduler_logs/check_%j.out",
+        "--error=/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/scheduler_logs/check_%j.err",
+        "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project/cluster/ac_sm200_prepare_20261103.sbatch",
+        "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project",
+        "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103"
+      ],
+      "job_id": "8316770"
+    },
+    "A": {
+      "status": "submitted",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--job-name=AImplitude-A-SM200",
+        "--dependency=afterok:8316770",
+        "--kill-on-invalid-dep=yes",
+        "--output=/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/scheduler_logs/A_%j.out",
+        "--error=/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/scheduler_logs/A_%j.err",
+        "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project/cluster/ac_sm200_run_20261103.sbatch",
+        "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project",
+        "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103",
+        "A"
+      ],
+      "job_id": "8316771"
+    },
+    "C": {
+      "status": "submitted",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--job-name=AImplitude-C-SM200",
+        "--dependency=afterok:8316770",
+        "--kill-on-invalid-dep=yes",
+        "--output=/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/scheduler_logs/C_%j.out",
+        "--error=/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/scheduler_logs/C_%j.err",
+        "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project/cluster/ac_sm200_run_20261103.sbatch",
+        "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project",
+        "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103",
+        "C"
+      ],
+      "job_id": "8316772"
+    }
+  },
+  "complete": true
+}

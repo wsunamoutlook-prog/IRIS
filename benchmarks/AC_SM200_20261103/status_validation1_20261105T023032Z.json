@@ -1,0 +1,369 @@
+{
+  "checked_at_utc": "2026-11-05T02:30:32.220017+00:00",
+  "diagnostic_finished_by_utc": "2026-11-05 02:32:21 UTC",
+  "submission": "submission_validation1.json",
+  "project": "project_validation1",
+  "output": "validation_campaign1",
+  "model": "anthropic:claude-sonnet-5-5",
+  "source_hash": "d55f14e6f7a5df3867414e4a0571093aa73110c43c99077676f765e4bd5301e3",
+  "dataset_hash": "7a59d16e50a64c24278c0e408ab5174a55b9c7e81a5903e5ae9c1e4580b3685e",
+  "evaluator_version": "deterministic-evaluator-0.30.1",
+  "inference_tier": "approximate_recast",
+  "global_pvalue": null,
+  "slurm_accounting_local_est": [
+    "8336012|COMPLETED|0:0|00:50:47|8|2026-11-04T06:50:10|2026-11-04T07:40:57",
+    "8336013|FAILED|75:0|01:13:17|8|2026-11-04T07:41:13|2026-11-04T08:54:30",
+    "8336014|FAILED|75:0|01:32:39|8|2026-11-04T07:41:13|2026-11-04T09:13:52"
+  ],
+  "validation": {
+    "status": "passed",
+    "passed": 1976,
+    "failed": 0,
+    "tests": 1976,
+    "skipped": 0,
+    "coverage_complete": true,
+    "source_unchanged": true,
+    "source_hash": "d55f14e6f7a5df3867414e4a0571093aa73110c43c99077676f765e4bd5301e3",
+    "run_directory": "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project_validation1/logs/validation_runs/20261104T115038Z_a5200a50",
+    "phases": [
+      {
+        "collected": 1600,
+        "coverage_complete": true,
+        "exit_code": 0,
+        "finished": 1600,
+        "name": "parallel",
+        "pytest_workers": 8,
+        "wall_seconds": 1587.2589933909476
+      },
+      {
+        "collected": 376,
+        "coverage_complete": true,
+        "exit_code": 0,
+        "finished": 376,
+        "name": "internal_pools",
+        "pytest_workers": 1,
+        "wall_seconds": 632.0284900255501
+      }
+    ]
+  },
+  "preparation": {
+    "status": "passed",
+    "source_hash": "d55f14e6f7a5df3867414e4a0571093aa73110c43c99077676f765e4bd5301e3",
+    "evaluator_version": "deterministic-evaluator-0.30.1",
+    "checks": "benchmarks/AC_SM200_checks/8336012",
+    "base": "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/validation_campaign1"
+  },
+  "continuation_preparation": {
+    "status": "passed",
+    "source_hash": "d55f14e6f7a5df3867414e4a0571093aa73110c43c99077676f765e4bd5301e3",
+    "base": "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/validation_campaign1"
+  },
+  "stop": {
+    "status": "repair_required",
+    "round": 7,
+    "arm": "A",
+    "reason": {
+      "kind": "invalid_proposal",
+      "detail": "ValueError: SM proposal requires the exact explanation envelope"
+    }
+  },
+  "arms": {
+    "A": {
+      "provider_slots_used": 7,
+      "provider_slots_closed": 7,
+      "proposal_slots_remaining": 193,
+      "closed_dm_batches": 4,
+      "completed_parameter_attempts": 1600,
+      "outcomes": {
+        "numerical_unresolved": 1,
+        "scored": 1558,
+        "unsupported_physics": 41
+      },
+      "ledger_counts": {
+        "provider_reserved": 7,
+        "provider_completed": 7,
+        "profile_reserved": 1681,
+        "profile_completed": 1681,
+        "de_reserved": 1600,
+        "physics_reserved": 1599,
+        "physics_completed": 1599,
+        "de_completed": 1600
+      },
+      "pause": {
+        "reason": "Diagnosed prior-round fault; inspect STOP_AC.json",
+        "status": "paused_for_repair"
+      },
+      "reference_leaders": {
+        "q": {
+          "round": 4,
+          "q": 9.542383424780382,
+          "reward": 9.242383424780382
+        },
+        "reward": {
+          "round": 4,
+          "q": 9.542383424780382,
+          "reward": 9.242383424780382
+        }
+      },
+      "round_4_winning_point": {
+        "q_aux": 1.6225559311234328,
+        "q_bins": 7.919827493657064,
+        "candidate_hash": "3379b70676d11021f5f1d113acf43e9d9828079aadec610fad0b1d8c7da1e39b",
+        "same_candidate_for_best_q_and_reward": true,
+        "exact_matches_in_verified_points_file": 1
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "validation_error": null,
+          "provider_failure": {
+            "code": "http_error",
+            "error_type": "invalid_request_error",
+            "http_status": 400,
+            "message": "The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools.",
+            "outcome_unknown": false
+          },
+          "kind": null,
+          "scenario": null,
+          "ref": false
+        },
+        {
+          "round": 2,
+          "validation_error": null,
+          "provider_failure": {
+            "code": "http_error",
+            "error_type": "invalid_request_error",
+            "http_status": 400,
+            "message": "The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools.",
+            "outcome_unknown": false
+          },
+          "kind": null,
+          "scenario": null,
+          "ref": false
+        },
+        {
+          "round": 3,
+          "evaluations": 400,
+          "outcome_counts": {
+            "numerical_unresolved": 1,
+            "scored": 397,
+            "unsupported_physics": 2
+          },
+          "validation_error": null,
+          "provider_failure": null,
+          "kind": "dm_plus_background",
+          "scenario": "reference",
+          "ref": true,
+          "verified_points": 400
+        },
+        {
+          "round": 4,
+          "evaluations": 400,
+          "outcome_counts": {
+            "scored": 387,
+            "unsupported_physics": 13
+          },
+          "validation_error": null,
+          "provider_failure": null,
+          "kind": "dm_plus_background",
+          "scenario": "reference",
+          "ref": true,
+          "verified_points": 400,
+          "fit_feedback_summary": {
+            "q_aux": 1.6225559311234328,
+            "q_bins": 7.919827493657064
+          },
+          "q": 9.542383424780382,
+          "reward": 9.242383424780382,
+          "same_both": true,
+          "candidate_hash": "3379b70676d11021f5f1d113acf43e9d9828079aadec610fad0b1d8c7da1e39b",
+          "matched_point": 1
+        },
+        {
+          "round": 5,
+          "evaluations": 400,
+          "outcome_counts": {
+            "scored": 388,
+            "unsupported_physics": 12
+          },
+          "validation_error": null,
+          "provider_failure": null,
+          "kind": "dm_plus_background",
+          "scenario": "reference",
+          "ref": true,
+          "verified_points": 400
+        },
+        {
+          "round": 6,
+          "evaluations": 400,
+          "outcome_counts": {
+            "scored": 386,
+            "unsupported_physics": 14
+          },
+          "validation_error": null,
+          "provider_failure": null,
+          "kind": "dm_plus_background",
+          "scenario": "reference",
+          "ref": true,
+          "verified_points": 400
+        },
+        {
+          "round": 7,
+          "validation_error": "ValueError: SM proposal requires the exact explanation envelope",
+          "provider_failure": null,
+          "kind": null,
+          "scenario": null,
+          "ref": false
+        }
+      ]
+    },
+    "C": {
+      "provider_slots_used": 4,
+      "provider_slots_closed": 4,
+      "proposal_slots_remaining": 196,
+      "closed_dm_batches": 2,
+      "completed_parameter_attempts": 2000,
+      "outcomes": {
+        "scored": 1928,
+        "unsupported_physics": 72
+      },
+      "ledger_counts": {
+        "provider_reserved": 4,
+        "provider_completed": 4,
+        "profile_reserved": 2108,
+        "profile_completed": 2108,
+        "point_reserved": 2000,
+        "physics_reserved": 2000,
+        "physics_completed": 2000,
+        "point_completed": 2000
+      },
+      "pause": {
+        "reason": "Shared campaign stop marker; no next proposal",
+        "status": "paused_for_repair"
+      },
+      "reference_leaders": {
+        "q": {
+          "round": 4,
+          "q": 8.67346078555579,
+          "reward": 8.42346078555579
+        },
+        "reward": {
+          "round": 4,
+          "q": 8.67346078555579,
+          "reward": 8.42346078555579
+        }
+      },
+      "round_4_winning_point": {
+        "q_aux": 0.12534071182819062,
+        "q_bins": 8.548120073727658,
+        "candidate_hash": "450c4a27aed6d402253b467f32534e2f4a95dc2f2acbc06f08ec8eb1675f56b5",
+        "same_candidate_for_best_q_and_reward": true,
+        "exact_matches_in_verified_points_file": 1
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "validation_error": null,
+          "provider_failure": {
+            "code": "http_error",
+            "error_type": "invalid_request_error",
+            "http_status": 400,
+            "message": "The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools.",
+            "outcome_unknown": false
+          },
+          "kind": null,
+          "scenario": null,
+          "ref": false
+        },
+        {
+          "round": 2,
+          "validation_error": "proposal_transport: [{\"type\": \"string_too_short\", \"loc\": [\"companion_prediction\"], \"msg\": \"String should have at least 1 character\", \"ctx\": {\"min_length\": 1}}]",
+          "provider_failure": null,
+          "kind": null,
+          "scenario": null,
+          "ref": false
+        },
+        {
+          "round": 3,
+          "evaluations": 1000,
+          "outcome_counts": {
+            "scored": 961,
+            "unsupported_physics": 39
+          },
+          "validation_error": null,
+          "provider_failure": null,
+          "kind": "dm_plus_background",
+          "scenario": "reference",
+          "ref": true,
+          "verified_points": 1000
+        },
+        {
+          "round": 4,
+          "evaluations": 1000,
+          "outcome_counts": {
+            "scored": 967,
+            "unsupported_physics": 33
+          },
+          "validation_error": null,
+          "provider_failure": null,
+          "kind": "dm_plus_background",
+          "scenario": "reference",
+          "ref": true,
+          "verified_points": 1000,
+          "fit_feedback_summary": {
+            "q_aux": 0.12534071182819062,
+            "q_bins": 8.548120073727658
+          },
+          "q": 8.67346078555579,
+          "reward": 8.42346078555579,
+          "same_both": true,
+          "candidate_hash": "450c4a27aed6d402253b467f32534e2f4a95dc2f2acbc06f08ec8eb1675f56b5",
+          "matched_point": 1
+        }
+      ]
+    }
+  },
+  "a7_wire_observation": {
+    "stop_reason": "end_turn",
+    "utf8_bytes": 2360,
+    "usage": {
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "input_tokens": 63590,
+      "output_tokens": 1816
+    },
+    "begin_char": "`",
+    "fence": true,
+    "occurrences_open_brace": 5,
+    "end_char": "`",
+    "wire_file_hash": "6f7542af40d7e5950d26066efeafc676b25c1cffe6a1459daa56c7e784ea6160",
+    "receipt": {
+      "format_error": "Expecting value: line 1 column 1 (char 0)",
+      "known_output_failure": null,
+      "json_response_mode": "SM-prompt-JSON-2"
+    },
+    "parser": "Expecting value: line 1 column 1 (char 0)",
+    "single_block_json_keys": [
+      "amplitude",
+      "explanation",
+      "memory_hash",
+      "round"
+    ]
+  },
+  "a7_readonly_inner_content_check": {
+    "charged_round": 7,
+    "wire_input_hash": "120fc3907d6bff634b02a49cd3b8887d4e216906025c031e22447a025ff6d1d0",
+    "stop_marker_hash": "e1cbf0a2202b09fa3877bae4da1490e31d2184b8b96744e5a6453b828734560d",
+    "checks_passed": [
+      "single_fenced_block_strict_inner_json",
+      "exact_wire_schema",
+      "native_explanation_and_round_binding",
+      "allowed_structure",
+      "native_proposal"
+    ],
+    "provider_calls_made_in_this_diagnostic": 0,
+    "points_scored_in_this_diagnostic": 0,
+    "choice_kind": "dm_plus_background"
+  },
+  "query_scope": "One status check including an offline read-only diagnostic. No production changes, jobs, generations or recurring monitor."
+}

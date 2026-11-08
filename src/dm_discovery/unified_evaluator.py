@@ -21,7 +21,7 @@ from .search_semantics import structural_cost, REWARD_VERSION
 from .response_capability import MissingNuclearResponse
 
 
-PROFILE_POLICY='kkt-preserving-ftol-refinement-1'
+PROFILE_POLICY='kkt-preserving-terminal-tie-2'
 PROFILE_FTOLS=(1e-10,1e-12,1e-13)
 
 
@@ -127,7 +127,15 @@ class UnifiedEvaluator:
             self.null=self.profile(engine,{'signal_strength':0.},warm,'shared_null')
         return self.null
     def evaluate(self,item,card):
-        identity=dict(family=item.family,card=card.identity,normalization=item.normalization,
+        scenario=getattr(item,'sm_scenario',None)
+        if scenario is not None and self.contract.get('active_sm_scenario')!=scenario:
+            raise ValueError('SM candidate requires its scenario-bound evaluator')
+        # Numeric repairs must not reuse cached failures from earlier engines.
+        # The inherited work journal remains immutable and fully budgeted.
+        from . import EVALUATOR_VERSION
+        identity=dict(evaluator_version=EVALUATOR_VERSION,
+            family=item.family,card=card.identity,normalization=item.normalization,
+            detector_contract={k:self.contract.get(k) for k in ('detector_response','kernel_hash','background_hash','auxiliary_and_template_hash')},
             nuclear_response_contract={k:self.contract.get(k) for k in ('nuclear_response_policy','contact_nuclear_response')},
             unitarity_policy=self.config.unitarity.model_dump(mode='json'),feedback_version=FEEDBACK_VERSION,
             splitting_search=splitting_search_policy(),profile_policy=PROFILE_POLICY)

@@ -1,0 +1,4109 @@
+{
+  "at_utc": "2026-11-05T06:36:42.735214+00:00",
+  "arms": {
+    "A": {
+      "rounds": [
+        {
+          "round": 1,
+          "evaluations": null,
+          "outcome_counts": null,
+          "validation_error": null,
+          "provider_failure": {
+            "code": "http_error",
+            "error_type": "invalid_request_error",
+            "http_status": 400,
+            "message": "The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools.",
+            "outcome_unknown": false
+          },
+          "sm_choice": null
+        },
+        {
+          "round": 2,
+          "evaluations": null,
+          "outcome_counts": null,
+          "validation_error": null,
+          "provider_failure": {
+            "code": "http_error",
+            "error_type": "invalid_request_error",
+            "http_status": 400,
+            "message": "The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools.",
+            "outcome_unknown": false
+          },
+          "sm_choice": null
+        },
+        {
+          "round": 3,
+          "evaluations": 400,
+          "outcome_counts": {
+            "numerical_unresolved": 1,
+            "scored": 397,
+            "unsupported_physics": 2
+          },
+          "validation_error": null,
+          "provider_failure": null,
+          "sm_choice": {
+            "companion_prediction": "A coherent vector-current contact with linear-t growth would add a harder nuclear-recoil tail than the background. The neutron and atmospheric auxiliary constraints should limit how large it can be.",
+            "focus": "neutron",
+            "kind": "dm_plus_background",
+            "process": null,
+            "rationale": "Test a spin-1 elastic single-contact C-class amplitude on top of the reference conditional background. The structure is s1_I_V with degree 1, so the linear-t term can shape the high-recoil tail. It was chosen because its finite matching control is clean (max relative error about 2e-4). No poles are used, which keeps the category as C/single. No within-run scores exist yet, so this is a coverage-motivated choice.",
+            "required_inputs": [],
+            "scenario": "reference"
+          }
+        },
+        {
+          "round": 4,
+          "evaluations": 400,
+          "outcome_counts": {
+            "scored": 387,
+            "unsupported_physics": 13
+          },
+          "validation_error": null,
+          "provider_failure": null,
+          "sm_choice": {
+            "companion_prediction": "If this structure helps, the gain should come from a few high-S1c, high-log10S2c science bins, while the prompt and delayed samples and the AC_UDT and MSSI_disjoint controls stay at delta_q near 0. The fitted signal should be a small expected count. The neutron-tagged and atmospheric auxiliary NLLs should change little. The signal should vanish below roughly 10 keV recoil because of the endothermic threshold.",
+            "focus": "neutron",
+            "kind": "dm_plus_background",
+            "process": null,
+            "rationale": "Coverage requires the scalar:endo:C:single cell, so I test a single scalar vector-direction contact (s0_V, degree 1) with no poles on the reference background. The branch is endothermic, so the heavy ~2 TeV state needs high halo speeds to scatter. That should give a recoil spectrum harder than the elastic case, which may suit the rare high-S1 event while the neutron and atmospheric controls stay satisfied. s0_V has a small finite matching error (about 2e-4) in the endo branch. The splitting coordinate is moderate (0.4) to stay inside the Xe endothermic ceiling. No scalar-cell evidence exists yet, so this is a coverage-driven seed that DE then refines.",
+            "required_inputs": [],
+            "scenario": "reference"
+          }
+        },
+        {
+          "round": 5,
+          "evaluations": 400,
+          "outcome_counts": {
+            "scored": 388,
+            "unsupported_physics": 12
+          },
+          "validation_error": null,
+          "provider_failure": null,
+          "sm_choice": {
+            "companion_prediction": "If the structure helps, the q gain should come from a few high-S1c, high-log10S2c science bins, such as bin 888. The fitted signal should be a few events. The prompt, delayed, AC_UDT and MSSI_disjoint controls should stay at delta_q near 0. The neutron-tagged and atmospheric auxiliary NLLs should change little. The signal should have a sharp low-recoil cutoff from the endothermic threshold.",
+            "focus": "neutron",
+            "kind": "dm_plus_background",
+            "process": null,
+            "rationale": "The only eligible cell is fermion:endo:C:single:any. I test one Dirac vector-vector contact (c_347bb985, degree 1) with no poles on the reference background. The endothermic scalar s0_V cell gave the best q so far (9.54), so I carry that physical idea over. A heavy state (~13 TeV) needs a high-speed halo tail to up-scatter. That gives a harder recoil spectrum, which may suit the rare high-S1c, high-S2c event while the neutron and atmospheric constraints stay satisfied. This contact has the lowest finite matching error in the endo branch (about 2e-4). The linear-t term lets DE shape the high-recoil tail. This is a seed only; DE refines the continuous parameters.",
+            "required_inputs": [],
+            "scenario": "reference"
+          }
+        },
+        {
+          "round": 6,
+          "evaluations": 400,
+          "outcome_counts": {
+            "scored": 386,
+            "unsupported_physics": 14
+          },
+          "validation_error": null,
+          "provider_failure": null,
+          "sm_choice": {
+            "companion_prediction": "If the structure helps, the q gain should come from a few high-S1c, high-log10S2c science bins, such as bin 888 near S1c 500-550 and log10S2c about 3.96. The fitted signal should be a few events. The prompt, delayed, AC_UDT and MSSI_disjoint controls should stay near delta_q = 0. The neutron-tagged and atmospheric auxiliary NLLs should change little. The recoil spectrum should show a sharp low-energy cutoff from the endothermic threshold.",
+            "focus": "neutron",
+            "kind": "dm_plus_background",
+            "process": null,
+            "rationale": "The only eligible cell is vector:endo:C:single:any, which is unseen, so this run covers it. I use one regular spin-1 vector-current contact (s1_I_V, degree 1) with no poles on the reference background. The scalar endothermic s0_V contact gave the best q so far (9.54, heavy state, splitting about 166 keV). The elastic s1_I_V contact gave 7.35. This tests whether an endothermic threshold improves the same vector structure. A heavy state needs the high-speed halo tail to up-scatter, which gives a harder recoil spectrum that may suit the rare high-S1c, high-S2c bin. The finite matching error for s1_I_V in the endo branch is about 4e-4. DE refines the continuous parameters from this seed.",
+            "required_inputs": [],
+            "scenario": "reference"
+          }
+        },
+        {
+          "round": 7,
+          "evaluations": null,
+          "outcome_counts": null,
+          "validation_error": "ValueError: SM proposal requires the exact explanation envelope",
+          "provider_failure": null,
+          "sm_choice": null
+        },
+        {
+          "round": 8,
+          "evaluations": 400,
+          "outcome_counts": {
+            "scored": 362,
+            "unsupported_physics": 38
+          },
+          "validation_error": null,
+          "provider_failure": null,
+          "sm_choice": {
+            "companion_prediction": "If the structure helps, the q gain should come from a few high-S1c, high-log10S2c science bins, such as bin 888 near S1c 500-550 and log10S2c about 3.96. The fitted signal should be a few events. The prompt, delayed, AC_UDT and MSSI_disjoint controls should stay near delta_q = 0. The neutron-tagged and atmospheric auxiliary NLLs should change little. The recoil spectrum should have a high-energy cutoff set by the release energy, with no low-recoil threshold cutoff.",
+            "focus": "neutron",
+            "kind": "dm_plus_background",
+            "process": null,
+            "rationale": "The only eligible cell is fermion:exo:C:single:any, which is unseen, so this run covers it. I use one Dirac vector-vector contact (c_347bb985, degree 1) with no poles on the reference background. Its exo finite-matching error is small (about 2.5e-4). Exothermic scattering releases internal energy, so a ~100 GeV state with a splitting near -500 keV can give recoils of a few hundred keV without relativistic incident DM. That may suit the rare high-S1c, high-S2c event. The endo scalar and vector VV-type cells gave q of 8.7 to 9.5, and the elastic cell gave 7.3. This tests whether an exothermic spectrum does better. DE refines the continuous parameters from this seed.",
+            "required_inputs": [],
+            "scenario": "reference"
+          }
+        },
+        {
+          "round": 9,
+          "evaluations": 400,
+          "outcome_counts": {
+            "scored": 351,
+            "unsupported_physics": 49
+          },
+          "validation_error": null,
+          "provider_failure": null,
+          "sm_choice": {
+            "companion_prediction": "If the structure helps, the q gain should come mostly from the high-S1c, high-log10S2c science bin 888 (S1c 500-550, log10S2c about 3.96), with a fitted signal of a few events. The prompt, delayed, AC_UDT and MSSI_disjoint controls should stay near delta_q = 0. The neutron-tagged and atmospheric auxiliary NLLs should change little. The recoil spectrum should have no low-energy threshold cutoff and a high-energy cutoff set by the release energy.",
+            "focus": "neutron",
+            "kind": "dm_plus_background",
+            "process": null,
+            "rationale": "The only eligible cell is vector:exo:C:single:any, which is unseen, so this run covers it. I use one regular spin-1 vector-current contact (s1_I_V, degree 1) with no poles on the reference background. The exothermic Dirac VV contact gave the best q so far (10.26) at a mass of about 6 TeV and a splitting of about -170 keV. Elastic and endothermic s1_I_V gave 7.35 and 8.66. This tests whether the exothermic kinematics also help the vector current. Released internal energy can produce hard recoils without relativistic incident DM, which may suit the rare high-S1c, high-S2c event. The finite matching error for s1_I_V in the exo branch is about 4e-4. DE refines the continuous parameters from this seed.",
+            "required_inputs": [],
+            "scenario": "reference"
+          }
+        },
+        {
+          "round": 10,
+          "evaluations": 400,
+          "outcome_counts": {
+            "numerical_unresolved": 1,
+            "scored": 326,
+            "unsupported_physics": 73
+          },
+          "validation_error": null,
+          "provider_failure": null,
+          "sm_choice": {
+            "companion_prediction": "If the structure helps, the q gain should come mainly from the high-S1c, high-log10S2c science bin 888 (S1c 500-550, log10S2c about 3.96), with a fitted signal of a few events. The prompt, delayed, AC_UDT and MSSI_disjoint controls should stay near delta_q = 0. The neutron-tagged and atmospheric auxiliary NLLs should change little. The recoil spectrum should fall smoothly with no threshold cutoff, since the elastic branch has zero splitting.",
+            "focus": "neutron",
+            "kind": "dm_plus_background",
+            "process": null,
+            "rationale": "The only eligible cell is scalar:elastic:C:multi:any, which is unseen, so this run covers it. I use two coherent scalar contacts with no poles: s0_V (degree 1) and s0_S (degree 0), on the reference background. The scalar endothermic s0_V contact gave q=9.54 and the best exothermic cells reached about 10.3. Elastic single-contact vector gave 7.35. This tests whether two interfering scalar contacts with different proton and neutron weights help elastic scattering. A heavy state of about 200 GeV can reach hundreds of keV recoils in the halo tail. DE refines the continuous parameters from this seed.",
+            "required_inputs": [],
+            "scenario": "reference"
+          }
+        }
+      ],
+      "latest_round_sha256": "8dd14ba22f678b740c2c74950ae26a788d02beac16bf41f4d79f26807800491f",
+      "latest_details": {
+        "family": "scalar",
+        "branch": "elastic",
+        "interaction_class": "C",
+        "poles": [],
+        "points_ref": {
+          "hash": "af3e7b78060f0940850e5363162bc04bd7e2edfb407411830c2a74db23c3e4dc",
+          "path": "points/0010.json"
+        },
+        "best_q": {
+          "amplitude_scale": 0.9675293772192491,
+          "background_scenario": "reference",
+          "card": {
+            "coefficient_GeV_minus2": 1e-08,
+            "delta_keV": 0.0,
+            "exchanges": [],
+            "halo": {
+              "rho_GeV_cm3": 0.3,
+              "scenario": "SHM",
+              "v0_kms": 220.0,
+              "vesc_kms": 544.0,
+              "vlab_kms": 232.0
+            },
+            "mass_GeV": 946.1018567741598,
+            "max_dimension": 12,
+            "name": "joint_A_10",
+            "population": {
+              "age_seconds": 0.0,
+              "decay_model": "specified_lifetime",
+              "incoming_mass_fraction": 1.0,
+              "initial_excited_number_fraction": 0.5,
+              "lifetime_seconds": null,
+              "mode": "conditional",
+              "total_mass_fraction": 1.0
+            },
+            "reference_GeV": 0.25,
+            "species": "complex_elastic",
+            "terms": [
+              {
+                "direction": "S",
+                "neutron": {
+                  "args": [],
+                  "op": "constant",
+                  "power": null,
+                  "value": 3.036658748166605
+                },
+                "neutron_imag": {
+                  "args": [],
+                  "op": "constant",
+                  "power": null,
+                  "value": 0.0
+                },
+                "proton": {
+                  "args": [],
+                  "op": "constant",
+                  "power": null,
+                  "value": -0.15244428326756232
+                },
+                "proton_imag": {
+                  "args": [],
+                  "op": "constant",
+                  "power": null,
+                  "value": 0.0
+                }
+              },
+              {
+                "direction": "V",
+                "neutron": {
+                  "args": [
+                    {
+                      "args": [],
+                      "op": "constant",
+                      "power": null,
+                      "value": -2.942921974252694
+                    },
+                    {
+                      "args": [
+                        {
+                          "args": [],
+                          "op": "constant",
+                          "power": null,
+                          "value": 0.6193988998694735
+                        },
+                        {
+                          "args": [],
+                          "op": "x",
+                          "power": null,
+                          "value": null
+                        }
+                      ],
+                      "op": "multiply",
+                      "power": null,
+                      "value": null
+                    }
+                  ],
+                  "op": "add",
+                  "power": null,
+                  "value": null
+                },
+                "neutron_imag": {
+                  "args": [],
+                  "op": "constant",
+                  "power": null,
+                  "value": 0.0
+                },
+                "proton": {
+                  "args": [
+                    {
+                      "args": [],
+                      "op": "constant",
+                      "power": null,
+                      "value": 0.048084849868685
+                    },
+                    {
+                      "args": [
+                        {
+                          "args": [],
+                          "op": "constant",
+                          "power": null,
+                          "value": -2.705589254205817
+                        },
+                        {
+                          "args": [],
+                          "op": "x",
+                          "power": null,
+                          "value": null
+                        }
+                      ],
+                      "op": "multiply",
+                      "power": null,
+                      "value": null
+                    }
+                  ],
+                  "op": "add",
+                  "power": null,
+                  "value": null
+                },
+                "proton_imag": {
+                  "args": [],
+                  "op": "constant",
+                  "power": null,
+                  "value": 0.0
+                }
+              }
+            ]
+          },
+          "complexity": {
+            "components": {
+              "covariants": 2,
+              "exchange_blocks": 0,
+              "mass_scale": 1,
+              "normalization_scale": 1,
+              "polynomial_slots": 6,
+              "transition_splitting": 0
+            },
+            "coordinate_dependent": true,
+            "definition": "evaluated nonzero native covariants + 0.5 real polynomial slots + 4 exchanges + mass + normalization + nonzero splitting; fixed and optimized slots charged alike; not AIC/BIC",
+            "equivalence_scope": "exact polynomial algebra and identical-covariant grouping; not a general on-shell/basis quotient",
+            "optimizer_subset_dependent": false,
+            "score": 7.0,
+            "seed_dependent": false,
+            "version": "evaluated-structural-cost-2"
+          },
+          "cross_background_model_rank": false,
+          "family": "scalar",
+          "fit_feedback_ref": {
+            "hash": "0f9227e36830bdd40d40b5cd05309dff57b4d6ce3b76504e966663e355399a88",
+            "path": "work/physics/f9329f7b1f8fcf40790bb2841e62e8d6ec69f9953ce330e3739c89a2aae1ad94.json"
+          },
+          "fit_feedback_summary": {
+            "auxiliary_nll": 2.0685795656432067,
+            "auxiliary_nll_null": 2.69295623652531,
+            "largest_gains": [
+              {
+                "S1c_edges": [
+                  500.0,
+                  550.0
+                ],
+                "bin": 888,
+                "delta_q": 7.522447025278664,
+                "expected": 0.013400209974748487,
+                "ix": 15,
+                "iy": 48,
+                "log10S2c_edges": [
+                  3.95,
+                  3.9750000000000005
+                ],
+                "nll": 4.325885112365439,
+                "observed": 1.0,
+                "residual": 2.5791026006599425,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  60.0,
+                  80.0
+                ],
+                "bin": 204,
+                "delta_q": 0.7375940603189974,
+                "expected": 0.21381941897899182,
+                "ix": 3,
+                "iy": 36,
+                "log10S2c_edges": [
+                  3.6500000000000004,
+                  3.6750000000000003
+                ],
+                "nll": 3.992213513013989,
+                "observed": 2.0,
+                "residual": 2.317481690790214,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  40.0,
+                  60.0
+                ],
+                "bin": 147,
+                "delta_q": 0.6244709256410772,
+                "expected": 0.5273448175560962,
+                "ix": 2,
+                "iy": 35,
+                "log10S2c_edges": [
+                  3.625,
+                  3.6500000000000004
+                ],
+                "nll": 2.500293281397063,
+                "observed": 2.0,
+                "residual": 1.544953372731364,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  40.0,
+                  60.0
+                ],
+                "bin": 146,
+                "delta_q": 0.5704654965231302,
+                "expected": 0.30510615018505804,
+                "ix": 2,
+                "iy": 34,
+                "log10S2c_edges": [
+                  3.6,
+                  3.625
+                ],
+                "nll": 1.4922016797157236,
+                "observed": 1.0,
+                "residual": 0.99217103335637,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  80.0,
+                  100.0
+                ],
+                "bin": 266,
+                "delta_q": 0.4315881850717689,
+                "expected": 0.20682105416941826,
+                "ix": 4,
+                "iy": 42,
+                "log10S2c_edges": [
+                  3.8000000000000003,
+                  3.825
+                ],
+                "nll": 1.7827223863696238,
+                "observed": 1.0,
+                "residual": 1.251177354630129,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  20.0,
+                  40.0
+                ],
+                "bin": 86,
+                "delta_q": 0.2805206577029489,
+                "expected": 0.6241137746718068,
+                "ix": 1,
+                "iy": 30,
+                "log10S2c_edges": [
+                  3.5,
+                  3.5250000000000004
+                ],
+                "nll": 2.260106147288161,
+                "observed": 2.0,
+                "residual": 1.3807630700798068,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  100.0,
+                  125.0
+                ],
+                "bin": 325,
+                "delta_q": 0.12637993431181016,
+                "expected": 0.2412714153653344,
+                "ix": 5,
+                "iy": 45,
+                "log10S2c_edges": [
+                  3.875,
+                  3.9000000000000004
+                ],
+                "nll": 6.298529207640392,
+                "observed": 3.0,
+                "residual": 3.0992278407424863,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  20.0,
+                  40.0
+                ],
+                "bin": 103,
+                "delta_q": 0.09897862396008605,
+                "expected": 6.385232944571153,
+                "ix": 1,
+                "iy": 47,
+                "log10S2c_edges": [
+                  3.9250000000000003,
+                  3.95
+                ],
+                "nll": 5.620622520492688,
+                "observed": 14.0,
+                "residual": 2.598539571516132,
+                "sample": "science"
+              }
+            ],
+            "largest_losses": [
+              {
+                "S1c_edges": [
+                  100.0,
+                  125.0
+                ],
+                "bin": 324,
+                "delta_q": -1.4767751238300422,
+                "expected": 0.005068804815606632,
+                "ix": 5,
+                "iy": 44,
+                "log10S2c_edges": [
+                  3.8500000000000005,
+                  3.875
+                ],
+                "nll": 5.289719030551623,
+                "observed": 1.0,
+                "residual": 2.929067780216642,
+                "sample": "delayed"
+              },
+              {
+                "S1c_edges": [
+                  3.0,
+                  20.0
+                ],
+                "bin": 19,
+                "delta_q": -0.28810747950257465,
+                "expected": 0.013623405538791388,
+                "ix": 0,
+                "iy": 19,
+                "log10S2c_edges": [
+                  3.225,
+                  3.25
+                ],
+                "nll": 4.309589375495404,
+                "observed": 1.0,
+                "residual": 2.5727764673579414,
+                "sample": "prompt"
+              },
+              {
+                "S1c_edges": [
+                  80.0,
+                  100.0
+                ],
+                "bin": 264,
+                "delta_q": -0.2179636538400157,
+                "expected": 0.16667072214528256,
+                "ix": 4,
+                "iy": 40,
+                "log10S2c_edges": [
+                  3.75,
+                  3.7750000000000004
+                ],
+                "nll": 0.16667072214528256,
+                "observed": 0.0,
+                "residual": -0.5773572934419077,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  100.0,
+                  125.0
+                ],
+                "bin": 321,
+                "delta_q": -0.21540524544818762,
+                "expected": 0.11225673864152279,
+                "ix": 5,
+                "iy": 41,
+                "log10S2c_edges": [
+                  3.7750000000000004,
+                  3.8000000000000003
+                ],
+                "nll": 0.11225673864152279,
+                "observed": 0.0,
+                "residual": -0.4738285315206816,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  80.0,
+                  100.0
+                ],
+                "bin": 263,
+                "delta_q": -0.2148507125501054,
+                "expected": 0.15643117754596564,
+                "ix": 4,
+                "iy": 39,
+                "log10S2c_edges": [
+                  3.725,
+                  3.75
+                ],
+                "nll": 0.15643117754596564,
+                "observed": 0.0,
+                "residual": -0.5593410007248988,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  100.0,
+                  125.0
+                ],
+                "bin": 322,
+                "delta_q": -0.1922634777012412,
+                "expected": 0.10375061828540669,
+                "ix": 5,
+                "iy": 42,
+                "log10S2c_edges": [
+                  3.8000000000000003,
+                  3.825
+                ],
+                "nll": 0.10375061828540669,
+                "observed": 0.0,
+                "residual": -0.45552303626799534,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  100.0,
+                  125.0
+                ],
+                "bin": 320,
+                "delta_q": -0.17814252164843847,
+                "expected": 0.0922855783571107,
+                "ix": 5,
+                "iy": 40,
+                "log10S2c_edges": [
+                  3.75,
+                  3.7750000000000004
+                ],
+                "nll": 0.0922855783571107,
+                "observed": 0.0,
+                "residual": -0.42961745392176676,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  80.0,
+                  100.0
+                ],
+                "bin": 265,
+                "delta_q": -0.16808671076220078,
+                "expected": 0.16332714987008848,
+                "ix": 4,
+                "iy": 41,
+                "log10S2c_edges": [
+                  3.7750000000000004,
+                  3.8000000000000003
+                ],
+                "nll": 0.16332714987008848,
+                "observed": 0.0,
+                "residual": -0.5715367877400167,
+                "sample": "science"
+              }
+            ],
+            "q": 7.121421292264358,
+            "q_aux": 1.248753341764207,
+            "q_bins": 5.872667950500068,
+            "reconstruction_error": -8.348877145181177e-14,
+            "samples": [
+              {
+                "layout": "S1c_log10S2c",
+                "name": "science",
+                "shape": [
+                  17,
+                  56
+                ],
+                "totals": {
+                  "delta_q": 4.915020080957611,
+                  "expected": 1714.2073337657941,
+                  "expected_null": 1711.849348948987,
+                  "nll": 370.9604716962384,
+                  "nll_null": 373.4179817367172,
+                  "observed": 1710
+                }
+              },
+              {
+                "layout": "S1c_log10S2c",
+                "name": "prompt",
+                "shape": [
+                  17,
+                  56
+                ],
+                "totals": {
+                  "delta_q": -0.11335521909476541,
+                  "expected": 66.00575519153264,
+                  "expected_null": 65.94788852321767,
+                  "nll": 101.16141439286763,
+                  "nll_null": 101.10473678332025,
+                  "observed": 66
+                }
+              },
+              {
+                "layout": "S1c_log10S2c",
+                "name": "delayed",
+                "shape": [
+                  17,
+                  56
+                ],
+                "totals": {
+                  "delta_q": 1.073188521056903,
+                  "expected": 50.931841252858675,
+                  "expected_null": 52.237324427490215,
+                  "nll": 98.48669922654491,
+                  "nll_null": 99.02329348707336,
+                  "observed": 55
+                }
+              },
+              {
+                "layout": "indexed_control",
+                "name": "AC_UDT",
+                "shape": [
+                  1
+                ],
+                "totals": {
+                  "delta_q": -0.001954434128243032,
+                  "expected": 1.9566230159253366,
+                  "expected_null": 1.9584580432433059,
+                  "nll": 1.7347223765634467,
+                  "nll_null": 1.7337451594993252,
+                  "observed": 3
+                }
+              },
+              {
+                "layout": "indexed_control",
+                "name": "MSSI_disjoint",
+                "shape": [
+                  12
+                ],
+                "totals": {
+                  "delta_q": -0.00023099829143627057,
+                  "expected": 24.965203456731683,
+                  "expected_null": 24.97295965530127,
+                  "nll": 12.696008019815649,
+                  "nll_null": 12.69589252066993,
+                  "observed": 25
+                }
+              }
+            ],
+            "worst_residuals": [
+              {
+                "S1c_edges": [
+                  150.0,
+                  175.0
+                ],
+                "bin": 443,
+                "delta_q": -0.06775212522636131,
+                "expected": 1.4576346944557785,
+                "ix": 7,
+                "iy": 51,
+                "log10S2c_edges": [
+                  4.025,
+                  4.050000000000001
+                ],
+                "nll": 7.345090707666841,
+                "observed": 7.0,
+                "residual": 3.29887871556037,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  175.0,
+                  200.0
+                ],
+                "bin": 498,
+                "delta_q": -0.037285573743123024,
+                "expected": 0.060728445534827716,
+                "ix": 8,
+                "iy": 50,
+                "log10S2c_edges": [
+                  4.0,
+                  4.025
+                ],
+                "nll": 6.356561757556955,
+                "observed": 2.0,
+                "residual": 3.1779581300315773,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  100.0,
+                  125.0
+                ],
+                "bin": 325,
+                "delta_q": 0.12637993431181016,
+                "expected": 0.2412714153653344,
+                "ix": 5,
+                "iy": 45,
+                "log10S2c_edges": [
+                  3.875,
+                  3.9000000000000004
+                ],
+                "nll": 6.298529207640392,
+                "observed": 3.0,
+                "residual": 3.0992278407424863,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  3.0,
+                  20.0
+                ],
+                "bin": 34,
+                "delta_q": 0.0036719935831399653,
+                "expected": 0.5812430453065986,
+                "ix": 0,
+                "iy": 34,
+                "log10S2c_edges": [
+                  3.6,
+                  3.625
+                ],
+                "nll": 5.929642024518822,
+                "observed": 4.0,
+                "residual": 2.9314725441833627,
+                "sample": "delayed"
+              },
+              {
+                "S1c_edges": [
+                  100.0,
+                  125.0
+                ],
+                "bin": 324,
+                "delta_q": -1.4767751238300422,
+                "expected": 0.005068804815606632,
+                "ix": 5,
+                "iy": 44,
+                "log10S2c_edges": [
+                  3.8500000000000005,
+                  3.875
+                ],
+                "nll": 5.289719030551623,
+                "observed": 1.0,
+                "residual": 2.929067780216642,
+                "sample": "delayed"
+              },
+              {
+                "S1c_edges": [
+                  20.0,
+                  40.0
+                ],
+                "bin": 103,
+                "delta_q": 0.09897862396008605,
+                "expected": 6.385232944571153,
+                "ix": 1,
+                "iy": 47,
+                "log10S2c_edges": [
+                  3.9250000000000003,
+                  3.95
+                ],
+                "nll": 5.620622520492688,
+                "observed": 14.0,
+                "residual": 2.598539571516132,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  40.0,
+                  60.0
+                ],
+                "bin": 155,
+                "delta_q": 0.05095792915956565,
+                "expected": 24.64978634159534,
+                "ix": 2,
+                "iy": 43,
+                "log10S2c_edges": [
+                  3.825,
+                  3.8500000000000005
+                ],
+                "nll": 5.539963168742883,
+                "observed": 13.0,
+                "residual": -2.581527052974437,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  500.0,
+                  550.0
+                ],
+                "bin": 888,
+                "delta_q": 7.522447025278664,
+                "expected": 0.013400209974748487,
+                "ix": 15,
+                "iy": 48,
+                "log10S2c_edges": [
+                  3.95,
+                  3.9750000000000005
+                ],
+                "nll": 4.325885112365439,
+                "observed": 1.0,
+                "residual": 2.5791026006599425,
+                "sample": "science"
+              }
+            ]
+          },
+          "fitted_partial_wave": 1.9060001856209375e-07,
+          "normalization": "profiled_amplitude",
+          "normalization_cap": {
+            "active": false,
+            "maximum_amplitude_scale": 2538114.5933730514,
+            "meaning": "Hard feasible interval, not a penalty or repair of fixed-particle normalization",
+            "profile_upper": 100.0,
+            "selected_count": 33552689819182.45
+          },
+          "paired_null_hash": "9df4ed468b1542b208e71a4574f220e363617a6c47e3f1bfd717743ad0b6ec45",
+          "paired_null_nll": 590.6686059238053,
+          "population": {
+            "fixed_particle_normalization": false,
+            "incoming_mass_fraction": 1.0,
+            "log_incoming_mass_fraction": 0.0,
+            "mode": "conditional",
+            "relic_density_predicted": false,
+            "status": "conditional_assumption"
+          },
+          "profile_limit_active": false,
+          "q": 7.121421292264358,
+          "q_definition": "2*(NLL_H0_same_background - NLL_H1_same_background)",
+          "reward": 6.771421292264359,
+          "scenario_tier": "reference_conditional_recast",
+          "selected_signal_count": 4.875657728536329,
+          "spin": 0.0,
+          "status": "scored",
+          "unitarity_summary": {
+            "channels": {
+              "dark_states": 1,
+              "diagonal_tree_amplitudes": "supplied_elastic_amplitude",
+              "full_s_matrix_certificate": false,
+              "included": [
+                "chi N -> chi N"
+              ],
+              "loop_diagonal_zero_assumed": false,
+              "omitted": "additional elastic interactions, other species, hadronic production, crossed high-energy channels, radiation",
+              "scope": "minimal_nucleon_tree",
+              "separate_charge_sectors": [
+                "proton",
+                "neutron"
+              ]
+            },
+            "continuous_energy_certificate": false,
+            "full_s_matrix_certificate": false,
+            "limit": 0.5,
+            "margin": 0.49999980939998145,
+            "measured_norm": 1.9060001856209375e-07,
+            "policy_hash": "7a85333f6168e0fd58123e691fcddbff6db069b685e98bc8f85adf0e4fe26cb5",
+            "status": "passed_tested_hard_gate",
+            "witness": {
+              "J": 0.5,
+              "Jmax": 4.5,
+              "bound": 1.9699662154951022e-07,
+              "channel_dimension": 2,
+              "forward_reconstruction": 2.7331332257196157e-14,
+              "hermiticity": 3.900979173128388e-17,
+              "kinetic_GeV": 0.5,
+              "nucleon": "proton",
+              "quadrature": 3.0966626040444063e-15,
+              "quadrature_order": 64,
+              "reconstruction": 2.7331332257196157e-14,
+              "reverse_reconstruction": null,
+              "sqrt_s_GeV": 947.5407755284998
+            }
+          }
+        },
+        "best_reward": {
+          "amplitude_scale": 0.9675293772192491,
+          "background_scenario": "reference",
+          "card": {
+            "coefficient_GeV_minus2": 1e-08,
+            "delta_keV": 0.0,
+            "exchanges": [],
+            "halo": {
+              "rho_GeV_cm3": 0.3,
+              "scenario": "SHM",
+              "v0_kms": 220.0,
+              "vesc_kms": 544.0,
+              "vlab_kms": 232.0
+            },
+            "mass_GeV": 946.1018567741598,
+            "max_dimension": 12,
+            "name": "joint_A_10",
+            "population": {
+              "age_seconds": 0.0,
+              "decay_model": "specified_lifetime",
+              "incoming_mass_fraction": 1.0,
+              "initial_excited_number_fraction": 0.5,
+              "lifetime_seconds": null,
+              "mode": "conditional",
+              "total_mass_fraction": 1.0
+            },
+            "reference_GeV": 0.25,
+            "species": "complex_elastic",
+            "terms": [
+              {
+                "direction": "S",
+                "neutron": {
+                  "args": [],
+                  "op": "constant",
+                  "power": null,
+                  "value": 3.036658748166605
+                },
+                "neutron_imag": {
+                  "args": [],
+                  "op": "constant",
+                  "power": null,
+                  "value": 0.0
+                },
+                "proton": {
+                  "args": [],
+                  "op": "constant",
+                  "power": null,
+                  "value": -0.15244428326756232
+                },
+                "proton_imag": {
+                  "args": [],
+                  "op": "constant",
+                  "power": null,
+                  "value": 0.0
+                }
+              },
+              {
+                "direction": "V",
+                "neutron": {
+                  "args": [
+                    {
+                      "args": [],
+                      "op": "constant",
+                      "power": null,
+                      "value": -2.942921974252694
+                    },
+                    {
+                      "args": [
+                        {
+                          "args": [],
+                          "op": "constant",
+                          "power": null,
+                          "value": 0.6193988998694735
+                        },
+                        {
+                          "args": [],
+                          "op": "x",
+                          "power": null,
+                          "value": null
+                        }
+                      ],
+                      "op": "multiply",
+                      "power": null,
+                      "value": null
+                    }
+                  ],
+                  "op": "add",
+                  "power": null,
+                  "value": null
+                },
+                "neutron_imag": {
+                  "args": [],
+                  "op": "constant",
+                  "power": null,
+                  "value": 0.0
+                },
+                "proton": {
+                  "args": [
+                    {
+                      "args": [],
+                      "op": "constant",
+                      "power": null,
+                      "value": 0.048084849868685
+                    },
+                    {
+                      "args": [
+                        {
+                          "args": [],
+                          "op": "constant",
+                          "power": null,
+                          "value": -2.705589254205817
+                        },
+                        {
+                          "args": [],
+                          "op": "x",
+                          "power": null,
+                          "value": null
+                        }
+                      ],
+                      "op": "multiply",
+                      "power": null,
+                      "value": null
+                    }
+                  ],
+                  "op": "add",
+                  "power": null,
+                  "value": null
+                },
+                "proton_imag": {
+                  "args": [],
+                  "op": "constant",
+                  "power": null,
+                  "value": 0.0
+                }
+              }
+            ]
+          },
+          "complexity": {
+            "components": {
+              "covariants": 2,
+              "exchange_blocks": 0,
+              "mass_scale": 1,
+              "normalization_scale": 1,
+              "polynomial_slots": 6,
+              "transition_splitting": 0
+            },
+            "coordinate_dependent": true,
+            "definition": "evaluated nonzero native covariants + 0.5 real polynomial slots + 4 exchanges + mass + normalization + nonzero splitting; fixed and optimized slots charged alike; not AIC/BIC",
+            "equivalence_scope": "exact polynomial algebra and identical-covariant grouping; not a general on-shell/basis quotient",
+            "optimizer_subset_dependent": false,
+            "score": 7.0,
+            "seed_dependent": false,
+            "version": "evaluated-structural-cost-2"
+          },
+          "cross_background_model_rank": false,
+          "family": "scalar",
+          "fit_feedback_ref": {
+            "hash": "0f9227e36830bdd40d40b5cd05309dff57b4d6ce3b76504e966663e355399a88",
+            "path": "work/physics/f9329f7b1f8fcf40790bb2841e62e8d6ec69f9953ce330e3739c89a2aae1ad94.json"
+          },
+          "fit_feedback_summary": {
+            "auxiliary_nll": 2.0685795656432067,
+            "auxiliary_nll_null": 2.69295623652531,
+            "largest_gains": [
+              {
+                "S1c_edges": [
+                  500.0,
+                  550.0
+                ],
+                "bin": 888,
+                "delta_q": 7.522447025278664,
+                "expected": 0.013400209974748487,
+                "ix": 15,
+                "iy": 48,
+                "log10S2c_edges": [
+                  3.95,
+                  3.9750000000000005
+                ],
+                "nll": 4.325885112365439,
+                "observed": 1.0,
+                "residual": 2.5791026006599425,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  60.0,
+                  80.0
+                ],
+                "bin": 204,
+                "delta_q": 0.7375940603189974,
+                "expected": 0.21381941897899182,
+                "ix": 3,
+                "iy": 36,
+                "log10S2c_edges": [
+                  3.6500000000000004,
+                  3.6750000000000003
+                ],
+                "nll": 3.992213513013989,
+                "observed": 2.0,
+                "residual": 2.317481690790214,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  40.0,
+                  60.0
+                ],
+                "bin": 147,
+                "delta_q": 0.6244709256410772,
+                "expected": 0.5273448175560962,
+                "ix": 2,
+                "iy": 35,
+                "log10S2c_edges": [
+                  3.625,
+                  3.6500000000000004
+                ],
+                "nll": 2.500293281397063,
+                "observed": 2.0,
+                "residual": 1.544953372731364,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  40.0,
+                  60.0
+                ],
+                "bin": 146,
+                "delta_q": 0.5704654965231302,
+                "expected": 0.30510615018505804,
+                "ix": 2,
+                "iy": 34,
+                "log10S2c_edges": [
+                  3.6,
+                  3.625
+                ],
+                "nll": 1.4922016797157236,
+                "observed": 1.0,
+                "residual": 0.99217103335637,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  80.0,
+                  100.0
+                ],
+                "bin": 266,
+                "delta_q": 0.4315881850717689,
+                "expected": 0.20682105416941826,
+                "ix": 4,
+                "iy": 42,
+                "log10S2c_edges": [
+                  3.8000000000000003,
+                  3.825
+                ],
+                "nll": 1.7827223863696238,
+                "observed": 1.0,
+                "residual": 1.251177354630129,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  20.0,
+                  40.0
+                ],
+                "bin": 86,
+                "delta_q": 0.2805206577029489,
+                "expected": 0.6241137746718068,
+                "ix": 1,
+                "iy": 30,
+                "log10S2c_edges": [
+                  3.5,
+                  3.5250000000000004
+                ],
+                "nll": 2.260106147288161,
+                "observed": 2.0,
+                "residual": 1.3807630700798068,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  100.0,
+                  125.0
+                ],
+                "bin": 325,
+                "delta_q": 0.12637993431181016,
+                "expected": 0.2412714153653344,
+                "ix": 5,
+                "iy": 45,
+                "log10S2c_edges": [
+                  3.875,
+                  3.9000000000000004
+                ],
+                "nll": 6.298529207640392,
+                "observed": 3.0,
+                "residual": 3.0992278407424863,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  20.0,
+                  40.0
+                ],
+                "bin": 103,
+                "delta_q": 0.09897862396008605,
+                "expected": 6.385232944571153,
+                "ix": 1,
+                "iy": 47,
+                "log10S2c_edges": [
+                  3.9250000000000003,
+                  3.95
+                ],
+                "nll": 5.620622520492688,
+                "observed": 14.0,
+                "residual": 2.598539571516132,
+                "sample": "science"
+              }
+            ],
+            "largest_losses": [
+              {
+                "S1c_edges": [
+                  100.0,
+                  125.0
+                ],
+                "bin": 324,
+                "delta_q": -1.4767751238300422,
+                "expected": 0.005068804815606632,
+                "ix": 5,
+                "iy": 44,
+                "log10S2c_edges": [
+                  3.8500000000000005,
+                  3.875
+                ],
+                "nll": 5.289719030551623,
+                "observed": 1.0,
+                "residual": 2.929067780216642,
+                "sample": "delayed"
+              },
+              {
+                "S1c_edges": [
+                  3.0,
+                  20.0
+                ],
+                "bin": 19,
+                "delta_q": -0.28810747950257465,
+                "expected": 0.013623405538791388,
+                "ix": 0,
+                "iy": 19,
+                "log10S2c_edges": [
+                  3.225,
+                  3.25
+                ],
+                "nll": 4.309589375495404,
+                "observed": 1.0,
+                "residual": 2.5727764673579414,
+                "sample": "prompt"
+              },
+              {
+                "S1c_edges": [
+                  80.0,
+                  100.0
+                ],
+                "bin": 264,
+                "delta_q": -0.2179636538400157,
+                "expected": 0.16667072214528256,
+                "ix": 4,
+                "iy": 40,
+                "log10S2c_edges": [
+                  3.75,
+                  3.7750000000000004
+                ],
+                "nll": 0.16667072214528256,
+                "observed": 0.0,
+                "residual": -0.5773572934419077,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  100.0,
+                  125.0
+                ],
+                "bin": 321,
+                "delta_q": -0.21540524544818762,
+                "expected": 0.11225673864152279,
+                "ix": 5,
+                "iy": 41,
+                "log10S2c_edges": [
+                  3.7750000000000004,
+                  3.8000000000000003
+                ],
+                "nll": 0.11225673864152279,
+                "observed": 0.0,
+                "residual": -0.4738285315206816,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  80.0,
+                  100.0
+                ],
+                "bin": 263,
+                "delta_q": -0.2148507125501054,
+                "expected": 0.15643117754596564,
+                "ix": 4,
+                "iy": 39,
+                "log10S2c_edges": [
+                  3.725,
+                  3.75
+                ],
+                "nll": 0.15643117754596564,
+                "observed": 0.0,
+                "residual": -0.5593410007248988,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  100.0,
+                  125.0
+                ],
+                "bin": 322,
+                "delta_q": -0.1922634777012412,
+                "expected": 0.10375061828540669,
+                "ix": 5,
+                "iy": 42,
+                "log10S2c_edges": [
+                  3.8000000000000003,
+                  3.825
+                ],
+                "nll": 0.10375061828540669,
+                "observed": 0.0,
+                "residual": -0.45552303626799534,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  100.0,
+                  125.0
+                ],
+                "bin": 320,
+                "delta_q": -0.17814252164843847,
+                "expected": 0.0922855783571107,
+                "ix": 5,
+                "iy": 40,
+                "log10S2c_edges": [
+                  3.75,
+                  3.7750000000000004
+                ],
+                "nll": 0.0922855783571107,
+                "observed": 0.0,
+                "residual": -0.42961745392176676,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  80.0,
+                  100.0
+                ],
+                "bin": 265,
+                "delta_q": -0.16808671076220078,
+                "expected": 0.16332714987008848,
+                "ix": 4,
+                "iy": 41,
+                "log10S2c_edges": [
+                  3.7750000000000004,
+                  3.8000000000000003
+                ],
+                "nll": 0.16332714987008848,
+                "observed": 0.0,
+                "residual": -0.5715367877400167,
+                "sample": "science"
+              }
+            ],
+            "q": 7.121421292264358,
+            "q_aux": 1.248753341764207,
+            "q_bins": 5.872667950500068,
+            "reconstruction_error": -8.348877145181177e-14,
+            "samples": [
+              {
+                "layout": "S1c_log10S2c",
+                "name": "science",
+                "shape": [
+                  17,
+                  56
+                ],
+                "totals": {
+                  "delta_q": 4.915020080957611,
+                  "expected": 1714.2073337657941,
+                  "expected_null": 1711.849348948987,
+                  "nll": 370.9604716962384,
+                  "nll_null": 373.4179817367172,
+                  "observed": 1710
+                }
+              },
+              {
+                "layout": "S1c_log10S2c",
+                "name": "prompt",
+                "shape": [
+                  17,
+                  56
+                ],
+                "totals": {
+                  "delta_q": -0.11335521909476541,
+                  "expected": 66.00575519153264,
+                  "expected_null": 65.94788852321767,
+                  "nll": 101.16141439286763,
+                  "nll_null": 101.10473678332025,
+                  "observed": 66
+                }
+              },
+              {
+                "layout": "S1c_log10S2c",
+                "name": "delayed",
+                "shape": [
+                  17,
+                  56
+                ],
+                "totals": {
+                  "delta_q": 1.073188521056903,
+                  "expected": 50.931841252858675,
+                  "expected_null": 52.237324427490215,
+                  "nll": 98.48669922654491,
+                  "nll_null": 99.02329348707336,
+                  "observed": 55
+                }
+              },
+              {
+                "layout": "indexed_control",
+                "name": "AC_UDT",
+                "shape": [
+                  1
+                ],
+                "totals": {
+                  "delta_q": -0.001954434128243032,
+                  "expected": 1.9566230159253366,
+                  "expected_null": 1.9584580432433059,
+                  "nll": 1.7347223765634467,
+                  "nll_null": 1.7337451594993252,
+                  "observed": 3
+                }
+              },
+              {
+                "layout": "indexed_control",
+                "name": "MSSI_disjoint",
+                "shape": [
+                  12
+                ],
+                "totals": {
+                  "delta_q": -0.00023099829143627057,
+                  "expected": 24.965203456731683,
+                  "expected_null": 24.97295965530127,
+                  "nll": 12.696008019815649,
+                  "nll_null": 12.69589252066993,
+                  "observed": 25
+                }
+              }
+            ],
+            "worst_residuals": [
+              {
+                "S1c_edges": [
+                  150.0,
+                  175.0
+                ],
+                "bin": 443,
+                "delta_q": -0.06775212522636131,
+                "expected": 1.4576346944557785,
+                "ix": 7,
+                "iy": 51,
+                "log10S2c_edges": [
+                  4.025,
+                  4.050000000000001
+                ],
+                "nll": 7.345090707666841,
+                "observed": 7.0,
+                "residual": 3.29887871556037,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  175.0,
+                  200.0
+                ],
+                "bin": 498,
+                "delta_q": -0.037285573743123024,
+                "expected": 0.060728445534827716,
+                "ix": 8,
+                "iy": 50,
+                "log10S2c_edges": [
+                  4.0,
+                  4.025
+                ],
+                "nll": 6.356561757556955,
+                "observed": 2.0,
+                "residual": 3.1779581300315773,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  100.0,
+                  125.0
+                ],
+                "bin": 325,
+                "delta_q": 0.12637993431181016,
+                "expected": 0.2412714153653344,
+                "ix": 5,
+                "iy": 45,
+                "log10S2c_edges": [
+                  3.875,
+                  3.9000000000000004
+                ],
+                "nll": 6.298529207640392,
+                "observed": 3.0,
+                "residual": 3.0992278407424863,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  3.0,
+                  20.0
+                ],
+                "bin": 34,
+                "delta_q": 0.0036719935831399653,
+                "expected": 0.5812430453065986,
+                "ix": 0,
+                "iy": 34,
+                "log10S2c_edges": [
+                  3.6,
+                  3.625
+                ],
+                "nll": 5.929642024518822,
+                "observed": 4.0,
+                "residual": 2.9314725441833627,
+                "sample": "delayed"
+              },
+              {
+                "S1c_edges": [
+                  100.0,
+                  125.0
+                ],
+                "bin": 324,
+                "delta_q": -1.4767751238300422,
+                "expected": 0.005068804815606632,
+                "ix": 5,
+                "iy": 44,
+                "log10S2c_edges": [
+                  3.8500000000000005,
+                  3.875
+                ],
+                "nll": 5.289719030551623,
+                "observed": 1.0,
+                "residual": 2.929067780216642,
+                "sample": "delayed"
+              },
+              {
+                "S1c_edges": [
+                  20.0,
+                  40.0
+                ],
+                "bin": 103,
+                "delta_q": 0.09897862396008605,
+                "expected": 6.385232944571153,
+                "ix": 1,
+                "iy": 47,
+                "log10S2c_edges": [
+                  3.9250000000000003,
+                  3.95
+                ],
+                "nll": 5.620622520492688,
+                "observed": 14.0,
+                "residual": 2.598539571516132,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  40.0,
+                  60.0
+                ],
+                "bin": 155,
+                "delta_q": 0.05095792915956565,
+                "expected": 24.64978634159534,
+                "ix": 2,
+                "iy": 43,
+                "log10S2c_edges": [
+                  3.825,
+                  3.8500000000000005
+                ],
+                "nll": 5.539963168742883,
+                "observed": 13.0,
+                "residual": -2.581527052974437,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  500.0,
+                  550.0
+                ],
+                "bin": 888,
+                "delta_q": 7.522447025278664,
+                "expected": 0.013400209974748487,
+                "ix": 15,
+                "iy": 48,
+                "log10S2c_edges": [
+                  3.95,
+                  3.9750000000000005
+                ],
+                "nll": 4.325885112365439,
+                "observed": 1.0,
+                "residual": 2.5791026006599425,
+                "sample": "science"
+              }
+            ]
+          },
+          "fitted_partial_wave": 1.9060001856209375e-07,
+          "normalization": "profiled_amplitude",
+          "normalization_cap": {
+            "active": false,
+            "maximum_amplitude_scale": 2538114.5933730514,
+            "meaning": "Hard feasible interval, not a penalty or repair of fixed-particle normalization",
+            "profile_upper": 100.0,
+            "selected_count": 33552689819182.45
+          },
+          "paired_null_hash": "9df4ed468b1542b208e71a4574f220e363617a6c47e3f1bfd717743ad0b6ec45",
+          "paired_null_nll": 590.6686059238053,
+          "population": {
+            "fixed_particle_normalization": false,
+            "incoming_mass_fraction": 1.0,
+            "log_incoming_mass_fraction": 0.0,
+            "mode": "conditional",
+            "relic_density_predicted": false,
+            "status": "conditional_assumption"
+          },
+          "profile_limit_active": false,
+          "q": 7.121421292264358,
+          "q_definition": "2*(NLL_H0_same_background - NLL_H1_same_background)",
+          "reward": 6.771421292264359,
+          "scenario_tier": "reference_conditional_recast",
+          "selected_signal_count": 4.875657728536329,
+          "spin": 0.0,
+          "status": "scored",
+          "unitarity_summary": {
+            "channels": {
+              "dark_states": 1,
+              "diagonal_tree_amplitudes": "supplied_elastic_amplitude",
+              "full_s_matrix_certificate": false,
+              "included": [
+                "chi N -> chi N"
+              ],
+              "loop_diagonal_zero_assumed": false,
+              "omitted": "additional elastic interactions, other species, hadronic production, crossed high-energy channels, radiation",
+              "scope": "minimal_nucleon_tree",
+              "separate_charge_sectors": [
+                "proton",
+                "neutron"
+              ]
+            },
+            "continuous_energy_certificate": false,
+            "full_s_matrix_certificate": false,
+            "limit": 0.5,
+            "margin": 0.49999980939998145,
+            "measured_norm": 1.9060001856209375e-07,
+            "policy_hash": "7a85333f6168e0fd58123e691fcddbff6db069b685e98bc8f85adf0e4fe26cb5",
+            "status": "passed_tested_hard_gate",
+            "witness": {
+              "J": 0.5,
+              "Jmax": 4.5,
+              "bound": 1.9699662154951022e-07,
+              "channel_dimension": 2,
+              "forward_reconstruction": 2.7331332257196157e-14,
+              "hermiticity": 3.900979173128388e-17,
+              "kinetic_GeV": 0.5,
+              "nucleon": "proton",
+              "quadrature": 3.0966626040444063e-15,
+              "quadrature_order": 64,
+              "reconstruction": 2.7331332257196157e-14,
+              "reverse_reconstruction": null,
+              "sqrt_s_GeV": 947.5407755284998
+            }
+          }
+        },
+        "failures": [
+          {
+            "background_scenario": "reference",
+            "card": {
+              "coefficient_GeV_minus2": 1e-08,
+              "delta_keV": 0.0,
+              "exchanges": [],
+              "halo": {
+                "rho_GeV_cm3": 0.3,
+                "scenario": "SHM",
+                "v0_kms": 220.0,
+                "vesc_kms": 544.0,
+                "vlab_kms": 232.0
+              },
+              "mass_GeV": 2487.756420126996,
+              "max_dimension": 12,
+              "name": "joint_A_10",
+              "population": {
+                "age_seconds": 0.0,
+                "decay_model": "specified_lifetime",
+                "incoming_mass_fraction": 1.0,
+                "initial_excited_number_fraction": 0.5,
+                "lifetime_seconds": null,
+                "mode": "conditional",
+                "total_mass_fraction": 1.0
+              },
+              "reference_GeV": 0.25,
+              "species": "complex_elastic",
+              "terms": [
+                {
+                  "direction": "S",
+                  "neutron": {
+                    "args": [],
+                    "op": "constant",
+                    "power": null,
+                    "value": -2.1198742702998405
+                  },
+                  "neutron_imag": {
+                    "args": [],
+                    "op": "constant",
+                    "power": null,
+                    "value": 0.0
+                  },
+                  "proton": {
+                    "args": [],
+                    "op": "constant",
+                    "power": null,
+                    "value": 2.9254363794532923
+                  },
+                  "proton_imag": {
+                    "args": [],
+                    "op": "constant",
+                    "power": null,
+                    "value": 0.0
+                  }
+                },
+                {
+                  "direction": "V",
+                  "neutron": {
+                    "args": [
+                      {
+                        "args": [],
+                        "op": "constant",
+                        "power": null,
+                        "value": 2.1109591180283056
+                      },
+                      {
+                        "args": [
+                          {
+                            "args": [],
+                            "op": "constant",
+                            "power": null,
+                            "value": 3.8013837260749828
+                          },
+                          {
+                            "args": [],
+                            "op": "x",
+                            "power": null,
+                            "value": null
+                          }
+                        ],
+                        "op": "multiply",
+                        "power": null,
+                        "value": null
+                      }
+                    ],
+                    "op": "add",
+                    "power": null,
+                    "value": null
+                  },
+                  "neutron_imag": {
+                    "args": [],
+                    "op": "constant",
+                    "power": null,
+                    "value": 0.0
+                  },
+                  "proton": {
+                    "args": [
+                      {
+                        "args": [],
+                        "op": "constant",
+                        "power": null,
+                        "value": -3.5183753316147897
+                      },
+                      {
+                        "args": [
+                          {
+                            "args": [],
+                            "op": "constant",
+                            "power": null,
+                            "value": 0.8212109281751054
+                          },
+                          {
+                            "args": [],
+                            "op": "x",
+                            "power": null,
+                            "value": null
+                          }
+                        ],
+                        "op": "multiply",
+                        "power": null,
+                        "value": null
+                      }
+                    ],
+                    "op": "add",
+                    "power": null,
+                    "value": null
+                  },
+                  "proton_imag": {
+                    "args": [],
+                    "op": "constant",
+                    "power": null,
+                    "value": 0.0
+                  }
+                }
+              ]
+            },
+            "complexity": {
+              "components": {
+                "covariants": 2,
+                "exchange_blocks": 0,
+                "mass_scale": 1,
+                "normalization_scale": 1,
+                "polynomial_slots": 6,
+                "transition_splitting": 0
+              },
+              "coordinate_dependent": true,
+              "definition": "evaluated nonzero native covariants + 0.5 real polynomial slots + 4 exchanges + mass + normalization + nonzero splitting; fixed and optimized slots charged alike; not AIC/BIC",
+              "equivalence_scope": "exact polynomial algebra and identical-covariant grouping; not a general on-shell/basis quotient",
+              "optimizer_subset_dependent": false,
+              "score": 7.0,
+              "seed_dependent": false,
+              "version": "evaluated-structural-cost-2"
+            },
+            "cross_background_model_rank": false,
+            "failure": {
+              "code": "amplitude_numerics",
+              "failure_class": "numerical_unresolved",
+              "kinetic_GeV": 3.1622776601683795e-05,
+              "nucleon": "neutron",
+              "reason": "Coherent cancellation unresolved at declared precision; use a correlated stable construction",
+              "stage": "unitarity"
+            },
+            "failure_class": "numerical_unresolved",
+            "family": "scalar",
+            "optimizer_action": "reject_parameter_point",
+            "paired_null_hash": "9df4ed468b1542b208e71a4574f220e363617a6c47e3f1bfd717743ad0b6ec45",
+            "paired_null_nll": 590.6686059238053,
+            "q": null,
+            "q_definition": "2*(NLL_H0_same_background - NLL_H1_same_background)",
+            "reason": "Coherent cancellation unresolved at declared precision; use a correlated stable construction",
+            "reward": null,
+            "scenario_tier": "reference_conditional_recast",
+            "spin": 0.0,
+            "status": "numerical_unresolved"
+          },
+          {
+            "background_scenario": "reference",
+            "card": {
+              "coefficient_GeV_minus2": 1e-08,
+              "delta_keV": 0.0,
+              "exchanges": [],
+              "halo": {
+                "rho_GeV_cm3": 0.3,
+                "scenario": "SHM",
+                "v0_kms": 220.0,
+                "vesc_kms": 544.0,
+                "vlab_kms": 232.0
+              },
+              "mass_GeV": 1.2244298311256652,
+              "max_dimension": 12,
+              "name": "joint_A_10",
+              "population": {
+                "age_seconds": 0.0,
+                "decay_model": "specified_lifetime",
+                "incoming_mass_fraction": 1.0,
+                "initial_excited_number_fraction": 0.5,
+                "lifetime_seconds": null,
+                "mode": "conditional",
+                "total_mass_fraction": 1.0
+              },
+              "reference_GeV": 0.25,
+              "species": "complex_elastic",
+              "terms": [
+                {
+                  "direction": "S",
+                  "neutron": {
+                    "args": [],
+                    "op": "constant",
+                    "power": null,
+                    "value": 2.8266941251363935
+                  },
+                  "neutron_imag": {
+                    "args": [],
+                    "op": "constant",
+                    "power": null,
+                    "value": 0.0
+                  },
+                  "proton": {
+                    "args": [],
+                    "op": "constant",
+                    "power": null,
+                    "value": -0.7847532905631676
+                  },
+                  "proton_imag": {
+                    "args": [],
+                    "op": "constant",
+                    "power": null,
+                    "value": 0.0
+                  }
+                },
+                {
+                  "direction": "V",
+                  "neutron": {
+                    "args": [
+                      {
+                        "args": [],
+                        "op": "constant",
+                        "power": null,
+                        "value": -3.205445759394597
+                      },
+                      {
+                        "args": [
+                          {
+                            "args": [],
+                            "op": "constant",
+                            "power": null,
+                            "value": 3.3776500173857427
+                          },
+                          {
+                            "args": [],
+                            "op": "x",
+                            "power": null,
+                            "value": null
+                          }
+                        ],
+                        "op": "multiply",
+                        "power": null,
+                        "value": null
+                      }
+                    ],
+                    "op": "add",
+                    "power": null,
+                    "value": null
+                  },
+                  "neutron_imag": {
+                    "args": [],
+                    "op": "constant",
+                    "power": null,
+                    "value": 0.0
+                  },
+                  "proton": {
+                    "args": [
+                      {
+                        "args": [],
+                        "op": "constant",
+                        "power": null,
+                        "value": -1.5663121226655372
+                      },
+                      {
+                        "args": [
+                          {
+                            "args": [],
+                            "op": "constant",
+                            "power": null,
+                            "value": -0.17791295754258574
+                          },
+                          {
+                            "args": [],
+                            "op": "x",
+                            "power": null,
+                            "value": null
+                          }
+                        ],
+                        "op": "multiply",
+                        "power": null,
+                        "value": null
+                      }
+                    ],
+                    "op": "add",
+                    "power": null,
+                    "value": null
+                  },
+                  "proton_imag": {
+                    "args": [],
+                    "op": "constant",
+                    "power": null,
+                    "value": 0.0
+                  }
+                }
+              ]
+            },
+            "complexity": {
+              "components": {
+                "covariants": 2,
+                "exchange_blocks": 0,
+                "mass_scale": 1,
+                "normalization_scale": 1,
+                "polynomial_slots": 6,
+                "transition_splitting": 0
+              },
+              "coordinate_dependent": true,
+              "definition": "evaluated nonzero native covariants + 0.5 real polynomial slots + 4 exchanges + mass + normalization + nonzero splitting; fixed and optimized slots charged alike; not AIC/BIC",
+              "equivalence_scope": "exact polynomial algebra and identical-covariant grouping; not a general on-shell/basis quotient",
+              "optimizer_subset_dependent": false,
+              "score": 7.0,
+              "seed_dependent": false,
+              "version": "evaluated-structural-cost-2"
+            },
+            "cross_background_model_rank": false,
+            "failure": {
+              "code": "no_kinematic_support_in_response_window",
+              "stage": "kinematic_screen",
+              "witness": {
+                "code": "no_kinematic_support_in_response_window",
+                "delta_keV": 0.0,
+                "full_NR_certificate": false,
+                "halo_max_kms": 776.0,
+                "incoming_mass_GeV": 1.2244298311256652,
+                "isotope_overlaps": [],
+                "outgoing_mass_GeV": 1.2244298311256652,
+                "physical_exclusion": false,
+                "reason": "No exact recoil support inside the frozen 1..700 keV response; outside-window migration is not modeled",
+                "response_window_keV": [
+                  1.0,
+                  700.0
+                ],
+                "status": "unsupported_physics",
+                "version": "branch-splitting-1"
+              }
+            },
+            "failure_class": "unsupported_physics",
+            "family": "scalar",
+            "optimizer_action": "Retain as unsupported; select a covered point or extend validated physics/response. Not a physical exclusion.",
+            "paired_null_hash": "9df4ed468b1542b208e71a4574f220e363617a6c47e3f1bfd717743ad0b6ec45",
+            "paired_null_nll": 590.6686059238053,
+            "q": null,
+            "q_definition": "2*(NLL_H0_same_background - NLL_H1_same_background)",
+            "reason": "No exact recoil support inside the frozen 1..700 keV response; outside-window migration is not modeled",
+            "reward": null,
+            "scenario_tier": "reference_conditional_recast",
+            "spin": 0.0,
+            "status": "unsupported_physics"
+          },
+          {
+            "background_scenario": "reference",
+            "card": {
+              "coefficient_GeV_minus2": 1e-08,
+              "delta_keV": 0.0,
+              "exchanges": [],
+              "halo": {
+                "rho_GeV_cm3": 0.3,
+                "scenario": "SHM",
+                "v0_kms": 220.0,
+                "vesc_kms": 544.0,
+                "vlab_kms": 232.0
+              },
+              "mass_GeV": 18.89063678520728,
+              "max_dimension": 12,
+              "name": "joint_A_10",
+              "population": {
+                "age_seconds": 0.0,
+                "decay_model": "specified_lifetime",
+                "incoming_mass_fraction": 1.0,
+                "initial_excited_number_fraction": 0.5,
+                "lifetime_seconds": null,
+                "mode": "conditional",
+                "total_mass_fraction": 1.0
+              },
+              "reference_GeV": 0.25,
+              "species": "complex_elastic",
+              "terms": [
+                {
+                  "direction": "S",
+                  "neutron": {
+                    "args": [],
+                    "op": "constant",
+                    "power": null,
+                    "value": -0.2853025268932008
+                  },
+                  "neutron_imag": {
+                    "args": [],
+                    "op": "constant",
+                    "power": null,
+                    "value": 0.0
+                  },
+                  "proton": {
+                    "args": [],
+                    "op": "constant",
+                    "power": null,
+                    "value": -1.036825968295294
+                  },
+                  "proton_imag": {
+                    "args": [],
+                    "op": "constant",
+                    "power": null,
+                    "value": 0.0
+                  }
+                },
+                {
+                  "direction": "V",
+                  "neutron": {
+                    "args": [
+                      {
+                        "args": [],
+                        "op": "constant",
+                        "power": null,
+                        "value": -1.5271561407816883
+                      },
+                      {
+                        "args": [
+                          {
+                            "args": [],
+                            "op": "constant",
+                            "power": null,
+                            "value": -3.300543499398797
+                          },
+                          {
+                            "args": [],
+                            "op": "x",
+                            "power": null,
+                            "value": null
+                          }
+                        ],
+                        "op": "multiply",
+                        "power": null,
+                        "value": null
+                      }
+                    ],
+                    "op": "add",
+                    "power": null,
+                    "value": null
+                  },
+                  "neutron_imag": {
+                    "args": [],
+                    "op": "constant",
+                    "power": null,
+                    "value": 0.0
+                  },
+                  "proton": {
+                    "args": [
+                      {
+                        "args": [],
+                        "op": "constant",
+                        "power": null,
+                        "value": 3.691625307564001
+                      },
+                      {
+                        "args": [
+                          {
+                            "args": [],
+                            "op": "constant",
+                            "power": null,
+                            "value": -1.8615664294659862
+                          },
+                          {
+                            "args": [],
+                            "op": "x",
+                            "power": null,
+                            "value": null
+                          }
+                        ],
+                        "op": "multiply",
+                        "power": null,
+                        "value": null
+                      }
+                    ],
+                    "op": "add",
+                    "power": null,
+                    "value": null
+                  },
+                  "proton_imag": {
+                    "args": [],
+                    "op": "constant",
+                    "power": null,
+                    "value": 0.0
+                  }
+                }
+              ]
+            },
+            "complexity": {
+              "components": {
+                "covariants": 2,
+                "exchange_blocks": 0,
+                "mass_scale": 1,
+                "normalization_scale": 1,
+                "polynomial_slots": 6,
+                "transition_splitting": 0
+              },
+              "coordinate_dependent": true,
+              "definition": "evaluated nonzero native covariants + 0.5 real polynomial slots + 4 exchanges + mass + normalization + nonzero splitting; fixed and optimized slots charged alike; not AIC/BIC",
+              "equivalence_scope": "exact polynomial algebra and identical-covariant grouping; not a general on-shell/basis quotient",
+              "optimizer_subset_dependent": false,
+              "score": 7.0,
+              "seed_dependent": false,
+              "version": "evaluated-structural-cost-2"
+            },
+            "cross_background_model_rank": false,
+            "failure": {
+              "code": "unsupported_physics",
+              "reason": "Full scalar remainder 0.336605>0.1; higher-order/cancellation unresolved",
+              "stage": "physics"
+            },
+            "failure_class": "unsupported_physics",
+            "family": "scalar",
+            "paired_null_hash": "9df4ed468b1542b208e71a4574f220e363617a6c47e3f1bfd717743ad0b6ec45",
+            "paired_null_nll": 590.6686059238053,
+            "q": null,
+            "q_definition": "2*(NLL_H0_same_background - NLL_H1_same_background)",
+            "reason": "Full scalar remainder 0.336605>0.1; higher-order/cancellation unresolved",
+            "reward": null,
+            "scenario_tier": "reference_conditional_recast",
+            "status": "unsupported_physics"
+          }
+        ]
+      },
+      "points_sha256": "b16c1cd89eab9fd2d636ea3fd35aceac0f29daa1785936bbdce51966d7d9ede5",
+      "numerical_failures": [
+        {
+          "index": 202,
+          "point": {
+            "active_terms": 2,
+            "background_scenario": "reference",
+            "branch": "elastic",
+            "coordinate_values": [
+              3.3958078556918596,
+              2.9254363794532923,
+              -2.1198742702998405,
+              -3.5183753316147897,
+              0.8212109281751054,
+              2.1109591180283056,
+              3.8013837260749828
+            ],
+            "delta_keV": 0.0,
+            "family": "scalar",
+            "id": "r0010_p0202",
+            "label": "de_202",
+            "origin": "de",
+            "parameters": {
+              "label": "de_202",
+              "mass_GeV": 2487.756420126996,
+              "selected": [
+                {
+                  "degree": 0,
+                  "neutron0": -2.1198742702998405,
+                  "neutron1": 0.0,
+                  "proton0": 2.9254363794532923,
+                  "proton1": 0.0,
+                  "tensor_id": "s0_S"
+                },
+                {
+                  "degree": 1,
+                  "neutron0": 2.1109591180283056,
+                  "neutron1": 3.8013837260749828,
+                  "proton0": -3.5183753316147897,
+                  "proton1": 0.8212109281751054,
+                  "tensor_id": "s0_V"
+                }
+              ],
+              "splitting_coordinate": 0.0
+            },
+            "q": null,
+            "result": {
+              "background_scenario": "reference",
+              "card": {
+                "coefficient_GeV_minus2": 1e-08,
+                "delta_keV": 0.0,
+                "exchanges": [],
+                "halo": {
+                  "rho_GeV_cm3": 0.3,
+                  "scenario": "SHM",
+                  "v0_kms": 220.0,
+                  "vesc_kms": 544.0,
+                  "vlab_kms": 232.0
+                },
+                "mass_GeV": 2487.756420126996,
+                "max_dimension": 12,
+                "name": "joint_A_10",
+                "population": {
+                  "age_seconds": 0.0,
+                  "decay_model": "specified_lifetime",
+                  "incoming_mass_fraction": 1.0,
+                  "initial_excited_number_fraction": 0.5,
+                  "lifetime_seconds": null,
+                  "mode": "conditional",
+                  "total_mass_fraction": 1.0
+                },
+                "reference_GeV": 0.25,
+                "species": "complex_elastic",
+                "terms": [
+                  {
+                    "direction": "S",
+                    "neutron": {
+                      "args": [],
+                      "op": "constant",
+                      "power": null,
+                      "value": -2.1198742702998405
+                    },
+                    "neutron_imag": {
+                      "args": [],
+                      "op": "constant",
+                      "power": null,
+                      "value": 0.0
+                    },
+                    "proton": {
+                      "args": [],
+                      "op": "constant",
+                      "power": null,
+                      "value": 2.9254363794532923
+                    },
+                    "proton_imag": {
+                      "args": [],
+                      "op": "constant",
+                      "power": null,
+                      "value": 0.0
+                    }
+                  },
+                  {
+                    "direction": "V",
+                    "neutron": {
+                      "args": [
+                        {
+                          "args": [],
+                          "op": "constant",
+                          "power": null,
+                          "value": 2.1109591180283056
+                        },
+                        {
+                          "args": [
+                            {
+                              "args": [],
+                              "op": "constant",
+                              "power": null,
+                              "value": 3.8013837260749828
+                            },
+                            {
+                              "args": [],
+                              "op": "x",
+                              "power": null,
+                              "value": null
+                            }
+                          ],
+                          "op": "multiply",
+                          "power": null,
+                          "value": null
+                        }
+                      ],
+                      "op": "add",
+                      "power": null,
+                      "value": null
+                    },
+                    "neutron_imag": {
+                      "args": [],
+                      "op": "constant",
+                      "power": null,
+                      "value": 0.0
+                    },
+                    "proton": {
+                      "args": [
+                        {
+                          "args": [],
+                          "op": "constant",
+                          "power": null,
+                          "value": -3.5183753316147897
+                        },
+                        {
+                          "args": [
+                            {
+                              "args": [],
+                              "op": "constant",
+                              "power": null,
+                              "value": 0.8212109281751054
+                            },
+                            {
+                              "args": [],
+                              "op": "x",
+                              "power": null,
+                              "value": null
+                            }
+                          ],
+                          "op": "multiply",
+                          "power": null,
+                          "value": null
+                        }
+                      ],
+                      "op": "add",
+                      "power": null,
+                      "value": null
+                    },
+                    "proton_imag": {
+                      "args": [],
+                      "op": "constant",
+                      "power": null,
+                      "value": 0.0
+                    }
+                  }
+                ]
+              },
+              "complexity": {
+                "components": {
+                  "covariants": 2,
+                  "exchange_blocks": 0,
+                  "mass_scale": 1,
+                  "normalization_scale": 1,
+                  "polynomial_slots": 6,
+                  "transition_splitting": 0
+                },
+                "coordinate_dependent": true,
+                "definition": "evaluated nonzero native covariants + 0.5 real polynomial slots + 4 exchanges + mass + normalization + nonzero splitting; fixed and optimized slots charged alike; not AIC/BIC",
+                "equivalence_scope": "exact polynomial algebra and identical-covariant grouping; not a general on-shell/basis quotient",
+                "optimizer_subset_dependent": false,
+                "score": 7.0,
+                "seed_dependent": false,
+                "version": "evaluated-structural-cost-2"
+              },
+              "cross_background_model_rank": false,
+              "failure": {
+                "code": "amplitude_numerics",
+                "failure_class": "numerical_unresolved",
+                "kinetic_GeV": 3.1622776601683795e-05,
+                "nucleon": "neutron",
+                "reason": "Coherent cancellation unresolved at declared precision; use a correlated stable construction",
+                "stage": "unitarity"
+              },
+              "failure_class": "numerical_unresolved",
+              "family": "scalar",
+              "optimizer_action": "reject_parameter_point",
+              "paired_null_hash": "9df4ed468b1542b208e71a4574f220e363617a6c47e3f1bfd717743ad0b6ec45",
+              "paired_null_nll": 590.6686059238053,
+              "q": null,
+              "q_definition": "2*(NLL_H0_same_background - NLL_H1_same_background)",
+              "reason": "Coherent cancellation unresolved at declared precision; use a correlated stable construction",
+              "reward": null,
+              "scenario_tier": "reference_conditional_recast",
+              "spin": 0.0,
+              "status": "numerical_unresolved"
+            },
+            "reward": null,
+            "round": 10,
+            "spin": 0.0,
+            "status": "numerical_unresolved",
+            "structure_id": "0b26075a00ce8be6cfafcd2b8c776224fe94678031e5c85134f1b6fdd641aa65"
+          }
+        }
+      ]
+    },
+    "C": {
+      "rounds": [
+        {
+          "round": 1,
+          "evaluations": null,
+          "outcome_counts": null,
+          "validation_error": null,
+          "provider_failure": {
+            "code": "http_error",
+            "error_type": "invalid_request_error",
+            "http_status": 400,
+            "message": "The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools.",
+            "outcome_unknown": false
+          },
+          "sm_choice": null
+        },
+        {
+          "round": 2,
+          "evaluations": null,
+          "outcome_counts": null,
+          "validation_error": "proposal_transport: [{\"type\": \"string_too_short\", \"loc\": [\"companion_prediction\"], \"msg\": \"String should have at least 1 character\", \"ctx\": {\"min_length\": 1}}]",
+          "provider_failure": null,
+          "sm_choice": null
+        },
+        {
+          "round": 3,
+          "evaluations": 1000,
+          "outcome_counts": {
+            "scored": 961,
+            "unsupported_physics": 39
+          },
+          "validation_error": null,
+          "provider_failure": null,
+          "sm_choice": {
+            "companion_prediction": "The best points should show positive q mainly from the few high-recoil science-sample bins, with a small NR-band bin pull compared with the reference background. Control-sample and auxiliary (neutron-veto, EC, atmospheric) NLL changes should stay near zero. Neutron-heavy and proton-heavy directions should shift the A-weighted rate through Xe coherent cancellation, giving different q at equal mass.",
+            "focus": "neutron",
+            "kind": "dm_plus_background",
+            "process": null,
+            "rationale": "Category-coverage batch for vector:elastic:C:single:any. The structure is a single degree-0 regular vector-current contact, s1_I_V, with no poles. It has a small finite-matching error at the control point. Mass is scanned from 20 GeV to 10 TeV, where heavy elastic DM can reach the rare high-recoil NR region. The proton/neutron coefficient direction is scanned over a full half-circle (the overall sign does not matter for a single term). This tests isospin-conserving, proton-dominated, neutron-dominated and isospin-violating directions. No prior scores exist, so this is an unbiased category scan.",
+            "required_inputs": [],
+            "scenario": "reference"
+          }
+        },
+        {
+          "round": 4,
+          "evaluations": 1000,
+          "outcome_counts": {
+            "scored": 967,
+            "unsupported_physics": 33
+          },
+          "validation_error": null,
+          "provider_failure": null,
+          "sm_choice": {
+            "companion_prediction": "Best points should gain q mainly from a few high-S1 science bins (S1c above about 400 phd, log10S2c about 3.9-4.0) and from the high-S1 tail of the NR band. Prompt, delayed, AC_UDT and MSSI_disjoint controls should stay near zero delta_q. Neutron-veto, EC and atmospheric auxiliary terms should shift only slightly, so q_aux stays small compared with q_bins. Heavier masses with larger splitting fraction should favor high-energy recoils, and the proton/neutron direction should change q through A-weighted coherent scaling.",
+            "focus": "neutron",
+            "kind": "dm_plus_background",
+            "process": null,
+            "rationale": "Only eligible cell is scalar:endo:C:single:any. I choose the single degree-0 scalar-density contact s0_S with no poles. The endothermic branch selects only the high-speed halo tail, which pushes recoils toward the rare high-S1 events. The grid has 15 masses from 8 GeV to 80 TeV, 10 splitting fractions from 0.05 to 0.95, and 5 proton/neutron directions (isoscalar, Xe-cancelling, and proton- or neutron-dominated). Vector elastic round 3 reached q about 5.2 from the high-S1 bin plus a bin-versus-auxiliary trade-off. This tests whether endothermic kinematics reaches similar bins. The batch is a structured scan with no intra-batch feedback.",
+            "required_inputs": [],
+            "scenario": "reference"
+          }
+        },
+        {
+          "round": 5,
+          "evaluations": 1000,
+          "outcome_counts": {
+            "scored": 970,
+            "unsupported_physics": 30
+          },
+          "validation_error": null,
+          "provider_failure": null,
+          "sm_choice": {
+            "companion_prediction": "The best points should gain q mainly from a few high-S1 science bins (S1c above about 400 phd, log10S2c about 3.9-4.0), with similar q to the scalar s0_S endothermic result near 8. The prompt, delayed, AC_UDT and MSSI_disjoint controls should stay near zero delta_q, and q_aux should stay small against q_bins. At large mass, q should rise with splitting fraction toward 0.95, and the proton/neutron direction should change q only through A-weighted coherent scaling.",
+            "focus": "neutron",
+            "kind": "dm_plus_background",
+            "process": null,
+            "rationale": "The only eligible cell is fermion:endo:C:single:any. I use one degree-0 Dirac scalar-scalar contact (SS), the fermionic counterpart of the scalar-density s0_S contact that gave the best q so far (8.67) at heavy mass and near-maximal endothermic splitting. Prior rounds sent the high-S1 science bins into the endothermic tail with small control and auxiliary shifts. The grid covers 15 masses from 200 GeV to 100 TeV, 5 splitting fractions from 0.72 to 0.98 and 10 proton/neutron directions. The directions include isoscalar, Xe-cancelling and proton- or neutron-dominated cases, with a few sign flips. The fitted overall scale is profiled. The SS matching error at the control point is about 2.8%.",
+            "required_inputs": [],
+            "scenario": "reference"
+          }
+        }
+      ],
+      "latest_round_sha256": "3cef6f631385af09c866581985551a0073f00fb333c3276199d324ce4e3c7aab",
+      "latest_details": {
+        "family": "fermion",
+        "branch": "endo",
+        "interaction_class": "C",
+        "poles": [],
+        "points_ref": {
+          "hash": "0952b6ae23870b03d72ceaba5f2e943822d611e08dff7bd7d21d05e4b477d582",
+          "path": "points/0005.json"
+        },
+        "best_q": {
+          "amplitude_scale": 2640.09472329515,
+          "background_scenario": "reference",
+          "card": {
+            "blocks": [
+              {
+                "contact": {
+                  "epsilon": [],
+                  "h": 1.0,
+                  "left": "S",
+                  "momenta": [],
+                  "pairs": [],
+                  "right": "S",
+                  "s_power": 0,
+                  "t_power": 0
+                },
+                "direction": null,
+                "neutron": {
+                  "args": [],
+                  "op": "constant",
+                  "power": null,
+                  "value": 1.2
+                },
+                "proton": {
+                  "args": [],
+                  "op": "constant",
+                  "power": null,
+                  "value": 3.0
+                }
+              }
+            ],
+            "coefficient_GeV_minus2": 1e-08,
+            "delta_keV": 340.56929153856,
+            "exchanges": [],
+            "halo": {
+              "rho_GeV_cm3": 0.3,
+              "scenario": "SHM",
+              "v0_kms": 220.0,
+              "vesc_kms": 544.0,
+              "vlab_kms": 232.0
+            },
+            "mass_GeV": 575.0000000000001,
+            "max_degree": 1,
+            "name": "joint_C_5",
+            "population": {
+              "age_seconds": 0.0,
+              "decay_model": "specified_lifetime",
+              "incoming_mass_fraction": 1.0,
+              "initial_excited_number_fraction": 0.5,
+              "lifetime_seconds": null,
+              "mode": "conditional",
+              "total_mass_fraction": 1.0
+            },
+            "reference_GeV": 0.25,
+            "species": "Dirac"
+          },
+          "complexity": {
+            "components": {
+              "covariants": 1,
+              "exchange_blocks": 0,
+              "mass_scale": 1,
+              "normalization_scale": 1,
+              "polynomial_slots": 2,
+              "transition_splitting": 1
+            },
+            "coordinate_dependent": true,
+            "definition": "evaluated nonzero native covariants + 0.5 real polynomial slots + 4 exchanges + mass + normalization + nonzero splitting; fixed and optimized slots charged alike; not AIC/BIC",
+            "equivalence_scope": "exact polynomial algebra and identical-covariant grouping; not a general on-shell/basis quotient",
+            "optimizer_subset_dependent": false,
+            "score": 5.0,
+            "seed_dependent": false,
+            "version": "evaluated-structural-cost-2"
+          },
+          "cross_background_model_rank": false,
+          "family": "fermion",
+          "fit_feedback_ref": {
+            "hash": "120204009880720d2ca043499694b1dd16563f52ba477bf274d8d648096ea5f9",
+            "path": "work/physics/6d5ed72eaf64912708568524b86eea437535faec4cb1a9f8732e667139e0e5c4.json"
+          },
+          "fit_feedback_summary": {
+            "auxiliary_nll": 2.6245397398835575,
+            "auxiliary_nll_null": 2.69295623652531,
+            "largest_gains": [
+              {
+                "S1c_edges": [
+                  500.0,
+                  550.0
+                ],
+                "bin": 888,
+                "delta_q": 9.80850500023782,
+                "expected": 0.04330210549565395,
+                "ix": 15,
+                "iy": 48,
+                "log10S2c_edges": [
+                  3.95,
+                  3.9750000000000005
+                ],
+                "nll": 3.182856124885861,
+                "observed": 1.0,
+                "residual": 2.0894286898029617,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  3.0,
+                  20.0
+                ],
+                "bin": 17,
+                "delta_q": 0.06149477882221046,
+                "expected": 0.022602557395034032,
+                "ix": 0,
+                "iy": 17,
+                "log10S2c_edges": [
+                  3.1750000000000003,
+                  3.2
+                ],
+                "nll": 0.022602557395034032,
+                "observed": 0.0,
+                "residual": -0.21261494488880142,
+                "sample": "delayed"
+              },
+              {
+                "S1c_edges": [
+                  3.0,
+                  20.0
+                ],
+                "bin": 18,
+                "delta_q": 0.06122282411782702,
+                "expected": 0.026040378487954555,
+                "ix": 0,
+                "iy": 18,
+                "log10S2c_edges": [
+                  3.2,
+                  3.225
+                ],
+                "nll": 0.026040378487954555,
+                "observed": 0.0,
+                "residual": -0.2282120877077047,
+                "sample": "delayed"
+              },
+              {
+                "S1c_edges": [
+                  3.0,
+                  20.0
+                ],
+                "bin": 16,
+                "delta_q": 0.06013700253914117,
+                "expected": 0.02051670924771279,
+                "ix": 0,
+                "iy": 16,
+                "log10S2c_edges": [
+                  3.15,
+                  3.1750000000000003
+                ],
+                "nll": 0.02051670924771279,
+                "observed": 0.0,
+                "residual": -0.20256707159710233,
+                "sample": "delayed"
+              },
+              {
+                "S1c_edges": [
+                  3.0,
+                  20.0
+                ],
+                "bin": 19,
+                "delta_q": 0.059328464896862,
+                "expected": 0.03164974995355796,
+                "ix": 0,
+                "iy": 19,
+                "log10S2c_edges": [
+                  3.225,
+                  3.25
+                ],
+                "nll": 0.03164974995355796,
+                "observed": 0.0,
+                "residual": -0.25159391866083713,
+                "sample": "delayed"
+              },
+              {
+                "S1c_edges": [
+                  3.0,
+                  20.0
+                ],
+                "bin": 15,
+                "delta_q": 0.05725618234060346,
+                "expected": 0.018904871739079256,
+                "ix": 0,
+                "iy": 15,
+                "log10S2c_edges": [
+                  3.125,
+                  3.15
+                ],
+                "nll": 0.018904871739079256,
+                "observed": 0.0,
+                "residual": -0.19444727685971464,
+                "sample": "delayed"
+              },
+              {
+                "S1c_edges": [
+                  3.0,
+                  20.0
+                ],
+                "bin": 20,
+                "delta_q": 0.05589746206482968,
+                "expected": 0.03951406588768355,
+                "ix": 0,
+                "iy": 20,
+                "log10S2c_edges": [
+                  3.25,
+                  3.2750000000000004
+                ],
+                "nll": 0.03951406588768355,
+                "observed": 0.0,
+                "residual": -0.28111942617927904,
+                "sample": "delayed"
+              },
+              {
+                "S1c_edges": [
+                  3.0,
+                  20.0
+                ],
+                "bin": 14,
+                "delta_q": 0.0530648711524467,
+                "expected": 0.017278755481260937,
+                "ix": 0,
+                "iy": 14,
+                "log10S2c_edges": [
+                  3.1,
+                  3.125
+                ],
+                "nll": 0.017278755481260937,
+                "observed": 0.0,
+                "residual": -0.18589650605248575,
+                "sample": "delayed"
+              }
+            ],
+            "largest_losses": [
+              {
+                "S1c_edges": [
+                  100.0,
+                  125.0
+                ],
+                "bin": 324,
+                "delta_q": -1.5669651161013904,
+                "expected": 0.004844216254835252,
+                "ix": 5,
+                "iy": 44,
+                "log10S2c_edges": [
+                  3.8500000000000005,
+                  3.875
+                ],
+                "nll": 5.334814026687297,
+                "observed": 1.0,
+                "residual": 2.944423212341357,
+                "sample": "delayed"
+              },
+              {
+                "S1c_edges": [
+                  500.0,
+                  550.0
+                ],
+                "bin": 890,
+                "delta_q": -0.2073772783511902,
+                "expected": 0.10431554243291642,
+                "ix": 15,
+                "iy": 50,
+                "log10S2c_edges": [
+                  4.0,
+                  4.025
+                ],
+                "nll": 0.10431554243291642,
+                "observed": 0.0,
+                "residual": -0.4567615185913026,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  500.0,
+                  550.0
+                ],
+                "bin": 889,
+                "delta_q": -0.2020009429101239,
+                "expected": 0.10165881388197456,
+                "ix": 15,
+                "iy": 49,
+                "log10S2c_edges": [
+                  3.9750000000000005,
+                  4.0
+                ],
+                "nll": 0.10165881388197456,
+                "observed": 0.0,
+                "residual": -0.45090756010955185,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  450.0,
+                  500.0
+                ],
+                "bin": 833,
+                "delta_q": -0.1868220520849887,
+                "expected": 0.09420705436704963,
+                "ix": 14,
+                "iy": 49,
+                "log10S2c_edges": [
+                  3.9750000000000005,
+                  4.0
+                ],
+                "nll": 0.09420705436704963,
+                "observed": 0.0,
+                "residual": -0.43406694038373766,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  3.0,
+                  20.0
+                ],
+                "bin": 19,
+                "delta_q": -0.18622013290080286,
+                "expected": 0.014345773224643253,
+                "ix": 0,
+                "iy": 19,
+                "log10S2c_edges": [
+                  3.225,
+                  3.25
+                ],
+                "nll": 4.258645702194518,
+                "observed": 1.0,
+                "residual": 2.5528986279108374,
+                "sample": "prompt"
+              },
+              {
+                "S1c_edges": [
+                  450.0,
+                  500.0
+                ],
+                "bin": 834,
+                "delta_q": -0.1729312555132351,
+                "expected": 0.08710005782737083,
+                "ix": 14,
+                "iy": 50,
+                "log10S2c_edges": [
+                  4.0,
+                  4.025
+                ],
+                "nll": 0.08710005782737083,
+                "observed": 0.0,
+                "residual": -0.4173728736450677,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  550.0,
+                  600.0
+                ],
+                "bin": 946,
+                "delta_q": -0.148449635595974,
+                "expected": 0.07459115904329462,
+                "ix": 16,
+                "iy": 50,
+                "log10S2c_edges": [
+                  4.0,
+                  4.025
+                ],
+                "nll": 0.07459115904329462,
+                "observed": 0.0,
+                "residual": -0.3862412692690791,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  550.0,
+                  600.0
+                ],
+                "bin": 945,
+                "delta_q": -0.12424337915219529,
+                "expected": 0.062468021857537775,
+                "ix": 16,
+                "iy": 49,
+                "log10S2c_edges": [
+                  3.9750000000000005,
+                  4.0
+                ],
+                "nll": 0.062468021857537775,
+                "observed": 0.0,
+                "residual": -0.35346293117535754,
+                "sample": "science"
+              }
+            ],
+            "q": 8.761288806801758,
+            "q_aux": 0.1368329932835053,
+            "q_bins": 8.62445581351822,
+            "reconstruction_error": -3.375077994860476e-14,
+            "samples": [
+              {
+                "layout": "S1c_log10S2c",
+                "name": "science",
+                "shape": [
+                  17,
+                  56
+                ],
+                "totals": {
+                  "delta_q": 7.965577824344855,
+                  "expected": 1713.044467963999,
+                  "expected_null": 1711.849348948987,
+                  "nll": 369.4351928245448,
+                  "nll_null": 373.4179817367172,
+                  "observed": 1710
+                }
+              },
+              {
+                "layout": "S1c_log10S2c",
+                "name": "prompt",
+                "shape": [
+                  17,
+                  56
+                ],
+                "totals": {
+                  "delta_q": -0.11575596789104946,
+                  "expected": 65.98479238143429,
+                  "expected_null": 65.94788852321767,
+                  "nll": 101.16261476726577,
+                  "nll_null": 101.10473678332025,
+                  "observed": 66
+                }
+              },
+              {
+                "layout": "S1c_log10S2c",
+                "name": "delayed",
+                "shape": [
+                  17,
+                  56
+                ],
+                "totals": {
+                  "delta_q": 0.7746170888985873,
+                  "expected": 51.05147300533506,
+                  "expected_null": 52.237324427490215,
+                  "nll": 98.63598494262408,
+                  "nll_null": 99.02329348707336,
+                  "observed": 55
+                }
+              },
+              {
+                "layout": "indexed_control",
+                "name": "AC_UDT",
+                "shape": [
+                  1
+                ],
+                "totals": {
+                  "delta_q": 0.00025289276798545757,
+                  "expected": 1.9586958476308316,
+                  "expected_null": 1.9584580432433059,
+                  "nll": 1.7336187131153324,
+                  "nll_null": 1.7337451594993252,
+                  "observed": 3
+                }
+              },
+              {
+                "layout": "indexed_control",
+                "name": "MSSI_disjoint",
+                "shape": [
+                  12
+                ],
+                "totals": {
+                  "delta_q": -0.00023602460216312973,
+                  "expected": 24.96504952861547,
+                  "expected_null": 24.97295965530127,
+                  "nll": 12.696010532971012,
+                  "nll_null": 12.69589252066993,
+                  "observed": 25
+                }
+              }
+            ],
+            "worst_residuals": [
+              {
+                "S1c_edges": [
+                  150.0,
+                  175.0
+                ],
+                "bin": 443,
+                "delta_q": 0.024749696417622147,
+                "expected": 1.4698630451952774,
+                "ix": 7,
+                "iy": 51,
+                "log10S2c_edges": [
+                  4.025,
+                  4.050000000000001
+                ],
+                "nll": 7.298839796844849,
+                "observed": 7.0,
+                "residual": 3.2848286041029984,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  175.0,
+                  200.0
+                ],
+                "bin": 498,
+                "delta_q": 0.014837904512765121,
+                "expected": 0.06155025448894859,
+                "ix": 8,
+                "iy": 50,
+                "log10S2c_edges": [
+                  4.0,
+                  4.025
+                ],
+                "nll": 6.330500018429011,
+                "observed": 2.0,
+                "residual": 3.1697467403529123,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  100.0,
+                  125.0
+                ],
+                "bin": 325,
+                "delta_q": 0.020860970485365726,
+                "expected": 0.23670480267054453,
+                "ix": 5,
+                "iy": 45,
+                "log10S2c_edges": [
+                  3.875,
+                  3.9000000000000004
+                ],
+                "nll": 6.3512886895536145,
+                "observed": 3.0,
+                "residual": 3.1162047706560907,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  100.0,
+                  125.0
+                ],
+                "bin": 324,
+                "delta_q": -1.5669651161013904,
+                "expected": 0.004844216254835252,
+                "ix": 5,
+                "iy": 44,
+                "log10S2c_edges": [
+                  3.8500000000000005,
+                  3.875
+                ],
+                "nll": 5.334814026687297,
+                "observed": 1.0,
+                "residual": 2.944423212341357,
+                "sample": "delayed"
+              },
+              {
+                "S1c_edges": [
+                  3.0,
+                  20.0
+                ],
+                "bin": 34,
+                "delta_q": -0.004179001516778413,
+                "expected": 0.580576096347155,
+                "ix": 0,
+                "iy": 34,
+                "log10S2c_edges": [
+                  3.6,
+                  3.625
+                ],
+                "nll": 5.933567522068781,
+                "observed": 4.0,
+                "residual": 2.9328113257420423,
+                "sample": "delayed"
+              },
+              {
+                "S1c_edges": [
+                  20.0,
+                  40.0
+                ],
+                "bin": 103,
+                "delta_q": -0.05159956790593867,
+                "expected": 6.322667812759768,
+                "ix": 1,
+                "iy": 47,
+                "log10S2c_edges": [
+                  3.9250000000000003,
+                  3.95
+                ],
+                "nll": 5.6959116164257,
+                "observed": 14.0,
+                "residual": 2.627353439604437,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  40.0,
+                  60.0
+                ],
+                "bin": 155,
+                "delta_q": -0.028636816491882655,
+                "expected": 24.733834082184142,
+                "ix": 2,
+                "iy": 43,
+                "log10S2c_edges": [
+                  3.825,
+                  3.8500000000000005
+                ],
+                "nll": 5.579760541568607,
+                "observed": 13.0,
+                "residual": -2.5968975087381345,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  3.0,
+                  20.0
+                ],
+                "bin": 19,
+                "delta_q": -0.18622013290080286,
+                "expected": 0.014345773224643253,
+                "ix": 0,
+                "iy": 19,
+                "log10S2c_edges": [
+                  3.225,
+                  3.25
+                ],
+                "nll": 4.258645702194518,
+                "observed": 1.0,
+                "residual": 2.5528986279108374,
+                "sample": "prompt"
+              }
+            ]
+          },
+          "fitted_partial_wave": 1.627772026810671e-05,
+          "normalization": "profiled_amplitude",
+          "normalization_cap": {
+            "active": false,
+            "maximum_amplitude_scale": 81095346.27118346,
+            "meaning": "Hard feasible interval, not a penalty or repair of fixed-particle normalization",
+            "profile_upper": 100.0,
+            "selected_count": 914993083.7817656
+          },
+          "paired_null_hash": "9df4ed468b1542b208e71a4574f220e363617a6c47e3f1bfd717743ad0b6ec45",
+          "paired_null_nll": 590.6686059238053,
+          "population": {
+            "fixed_particle_normalization": false,
+            "incoming_mass_fraction": 1.0,
+            "log_incoming_mass_fraction": 0.0,
+            "mode": "conditional",
+            "relic_density_predicted": false,
+            "status": "conditional_assumption"
+          },
+          "profile_limit_active": false,
+          "q": 8.761288806801758,
+          "q_definition": "2*(NLL_H0_same_background - NLL_H1_same_background)",
+          "reward": 8.511288806801758,
+          "scenario_tier": "reference_conditional_recast",
+          "selected_signal_count": 0.9697615580835459,
+          "spin": 0.5,
+          "status": "scored",
+          "unitarity_summary": {
+            "channels": {
+              "dark_states": 2,
+              "diagonal_tree_amplitudes": "explicitly_zero_by_run_hypothesis",
+              "full_s_matrix_certificate": false,
+              "included": [
+                "chi_1 N -> chi_2 N",
+                "chi_2 N -> chi_1 N"
+              ],
+              "loop_diagonal_zero_assumed": false,
+              "omitted": "additional elastic interactions, other species, hadronic production, crossed high-energy channels, radiation",
+              "scope": "minimal_nucleon_tree",
+              "separate_charge_sectors": [
+                "proton",
+                "neutron"
+              ]
+            },
+            "continuous_energy_certificate": false,
+            "full_s_matrix_certificate": false,
+            "limit": 0.5,
+            "margin": 0.49998372227973187,
+            "measured_norm": 1.627772026810671e-05,
+            "policy_hash": "7a85333f6168e0fd58123e691fcddbff6db069b685e98bc8f85adf0e4fe26cb5",
+            "status": "passed_tested_hard_gate",
+            "witness": {
+              "J": 0.0,
+              "Jmax": 4,
+              "bound": 6.165581910557434e-09,
+              "channel_dimension": 8,
+              "forward_reconstruction": 7.653271114533529e-15,
+              "hermiticity": 5.5438898073531284e-17,
+              "kinetic_GeV": 0.5,
+              "nucleon": "proton",
+              "quadrature": 2.386425673000238e-15,
+              "quadrature_order": 64,
+              "reconstruction": 7.653271114533529e-15,
+              "reverse_reconstruction": 7.564950938013926e-15,
+              "sqrt_s_GeV": 576.4392593236316
+            }
+          }
+        },
+        "best_reward": {
+          "amplitude_scale": 2640.09472329515,
+          "background_scenario": "reference",
+          "card": {
+            "blocks": [
+              {
+                "contact": {
+                  "epsilon": [],
+                  "h": 1.0,
+                  "left": "S",
+                  "momenta": [],
+                  "pairs": [],
+                  "right": "S",
+                  "s_power": 0,
+                  "t_power": 0
+                },
+                "direction": null,
+                "neutron": {
+                  "args": [],
+                  "op": "constant",
+                  "power": null,
+                  "value": 1.2
+                },
+                "proton": {
+                  "args": [],
+                  "op": "constant",
+                  "power": null,
+                  "value": 3.0
+                }
+              }
+            ],
+            "coefficient_GeV_minus2": 1e-08,
+            "delta_keV": 340.56929153856,
+            "exchanges": [],
+            "halo": {
+              "rho_GeV_cm3": 0.3,
+              "scenario": "SHM",
+              "v0_kms": 220.0,
+              "vesc_kms": 544.0,
+              "vlab_kms": 232.0
+            },
+            "mass_GeV": 575.0000000000001,
+            "max_degree": 1,
+            "name": "joint_C_5",
+            "population": {
+              "age_seconds": 0.0,
+              "decay_model": "specified_lifetime",
+              "incoming_mass_fraction": 1.0,
+              "initial_excited_number_fraction": 0.5,
+              "lifetime_seconds": null,
+              "mode": "conditional",
+              "total_mass_fraction": 1.0
+            },
+            "reference_GeV": 0.25,
+            "species": "Dirac"
+          },
+          "complexity": {
+            "components": {
+              "covariants": 1,
+              "exchange_blocks": 0,
+              "mass_scale": 1,
+              "normalization_scale": 1,
+              "polynomial_slots": 2,
+              "transition_splitting": 1
+            },
+            "coordinate_dependent": true,
+            "definition": "evaluated nonzero native covariants + 0.5 real polynomial slots + 4 exchanges + mass + normalization + nonzero splitting; fixed and optimized slots charged alike; not AIC/BIC",
+            "equivalence_scope": "exact polynomial algebra and identical-covariant grouping; not a general on-shell/basis quotient",
+            "optimizer_subset_dependent": false,
+            "score": 5.0,
+            "seed_dependent": false,
+            "version": "evaluated-structural-cost-2"
+          },
+          "cross_background_model_rank": false,
+          "family": "fermion",
+          "fit_feedback_ref": {
+            "hash": "120204009880720d2ca043499694b1dd16563f52ba477bf274d8d648096ea5f9",
+            "path": "work/physics/6d5ed72eaf64912708568524b86eea437535faec4cb1a9f8732e667139e0e5c4.json"
+          },
+          "fit_feedback_summary": {
+            "auxiliary_nll": 2.6245397398835575,
+            "auxiliary_nll_null": 2.69295623652531,
+            "largest_gains": [
+              {
+                "S1c_edges": [
+                  500.0,
+                  550.0
+                ],
+                "bin": 888,
+                "delta_q": 9.80850500023782,
+                "expected": 0.04330210549565395,
+                "ix": 15,
+                "iy": 48,
+                "log10S2c_edges": [
+                  3.95,
+                  3.9750000000000005
+                ],
+                "nll": 3.182856124885861,
+                "observed": 1.0,
+                "residual": 2.0894286898029617,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  3.0,
+                  20.0
+                ],
+                "bin": 17,
+                "delta_q": 0.06149477882221046,
+                "expected": 0.022602557395034032,
+                "ix": 0,
+                "iy": 17,
+                "log10S2c_edges": [
+                  3.1750000000000003,
+                  3.2
+                ],
+                "nll": 0.022602557395034032,
+                "observed": 0.0,
+                "residual": -0.21261494488880142,
+                "sample": "delayed"
+              },
+              {
+                "S1c_edges": [
+                  3.0,
+                  20.0
+                ],
+                "bin": 18,
+                "delta_q": 0.06122282411782702,
+                "expected": 0.026040378487954555,
+                "ix": 0,
+                "iy": 18,
+                "log10S2c_edges": [
+                  3.2,
+                  3.225
+                ],
+                "nll": 0.026040378487954555,
+                "observed": 0.0,
+                "residual": -0.2282120877077047,
+                "sample": "delayed"
+              },
+              {
+                "S1c_edges": [
+                  3.0,
+                  20.0
+                ],
+                "bin": 16,
+                "delta_q": 0.06013700253914117,
+                "expected": 0.02051670924771279,
+                "ix": 0,
+                "iy": 16,
+                "log10S2c_edges": [
+                  3.15,
+                  3.1750000000000003
+                ],
+                "nll": 0.02051670924771279,
+                "observed": 0.0,
+                "residual": -0.20256707159710233,
+                "sample": "delayed"
+              },
+              {
+                "S1c_edges": [
+                  3.0,
+                  20.0
+                ],
+                "bin": 19,
+                "delta_q": 0.059328464896862,
+                "expected": 0.03164974995355796,
+                "ix": 0,
+                "iy": 19,
+                "log10S2c_edges": [
+                  3.225,
+                  3.25
+                ],
+                "nll": 0.03164974995355796,
+                "observed": 0.0,
+                "residual": -0.25159391866083713,
+                "sample": "delayed"
+              },
+              {
+                "S1c_edges": [
+                  3.0,
+                  20.0
+                ],
+                "bin": 15,
+                "delta_q": 0.05725618234060346,
+                "expected": 0.018904871739079256,
+                "ix": 0,
+                "iy": 15,
+                "log10S2c_edges": [
+                  3.125,
+                  3.15
+                ],
+                "nll": 0.018904871739079256,
+                "observed": 0.0,
+                "residual": -0.19444727685971464,
+                "sample": "delayed"
+              },
+              {
+                "S1c_edges": [
+                  3.0,
+                  20.0
+                ],
+                "bin": 20,
+                "delta_q": 0.05589746206482968,
+                "expected": 0.03951406588768355,
+                "ix": 0,
+                "iy": 20,
+                "log10S2c_edges": [
+                  3.25,
+                  3.2750000000000004
+                ],
+                "nll": 0.03951406588768355,
+                "observed": 0.0,
+                "residual": -0.28111942617927904,
+                "sample": "delayed"
+              },
+              {
+                "S1c_edges": [
+                  3.0,
+                  20.0
+                ],
+                "bin": 14,
+                "delta_q": 0.0530648711524467,
+                "expected": 0.017278755481260937,
+                "ix": 0,
+                "iy": 14,
+                "log10S2c_edges": [
+                  3.1,
+                  3.125
+                ],
+                "nll": 0.017278755481260937,
+                "observed": 0.0,
+                "residual": -0.18589650605248575,
+                "sample": "delayed"
+              }
+            ],
+            "largest_losses": [
+              {
+                "S1c_edges": [
+                  100.0,
+                  125.0
+                ],
+                "bin": 324,
+                "delta_q": -1.5669651161013904,
+                "expected": 0.004844216254835252,
+                "ix": 5,
+                "iy": 44,
+                "log10S2c_edges": [
+                  3.8500000000000005,
+                  3.875
+                ],
+                "nll": 5.334814026687297,
+                "observed": 1.0,
+                "residual": 2.944423212341357,
+                "sample": "delayed"
+              },
+              {
+                "S1c_edges": [
+                  500.0,
+                  550.0
+                ],
+                "bin": 890,
+                "delta_q": -0.2073772783511902,
+                "expected": 0.10431554243291642,
+                "ix": 15,
+                "iy": 50,
+                "log10S2c_edges": [
+                  4.0,
+                  4.025
+                ],
+                "nll": 0.10431554243291642,
+                "observed": 0.0,
+                "residual": -0.4567615185913026,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  500.0,
+                  550.0
+                ],
+                "bin": 889,
+                "delta_q": -0.2020009429101239,
+                "expected": 0.10165881388197456,
+                "ix": 15,
+                "iy": 49,
+                "log10S2c_edges": [
+                  3.9750000000000005,
+                  4.0
+                ],
+                "nll": 0.10165881388197456,
+                "observed": 0.0,
+                "residual": -0.45090756010955185,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  450.0,
+                  500.0
+                ],
+                "bin": 833,
+                "delta_q": -0.1868220520849887,
+                "expected": 0.09420705436704963,
+                "ix": 14,
+                "iy": 49,
+                "log10S2c_edges": [
+                  3.9750000000000005,
+                  4.0
+                ],
+                "nll": 0.09420705436704963,
+                "observed": 0.0,
+                "residual": -0.43406694038373766,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  3.0,
+                  20.0
+                ],
+                "bin": 19,
+                "delta_q": -0.18622013290080286,
+                "expected": 0.014345773224643253,
+                "ix": 0,
+                "iy": 19,
+                "log10S2c_edges": [
+                  3.225,
+                  3.25
+                ],
+                "nll": 4.258645702194518,
+                "observed": 1.0,
+                "residual": 2.5528986279108374,
+                "sample": "prompt"
+              },
+              {
+                "S1c_edges": [
+                  450.0,
+                  500.0
+                ],
+                "bin": 834,
+                "delta_q": -0.1729312555132351,
+                "expected": 0.08710005782737083,
+                "ix": 14,
+                "iy": 50,
+                "log10S2c_edges": [
+                  4.0,
+                  4.025
+                ],
+                "nll": 0.08710005782737083,
+                "observed": 0.0,
+                "residual": -0.4173728736450677,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  550.0,
+                  600.0
+                ],
+                "bin": 946,
+                "delta_q": -0.148449635595974,
+                "expected": 0.07459115904329462,
+                "ix": 16,
+                "iy": 50,
+                "log10S2c_edges": [
+                  4.0,
+                  4.025
+                ],
+                "nll": 0.07459115904329462,
+                "observed": 0.0,
+                "residual": -0.3862412692690791,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  550.0,
+                  600.0
+                ],
+                "bin": 945,
+                "delta_q": -0.12424337915219529,
+                "expected": 0.062468021857537775,
+                "ix": 16,
+                "iy": 49,
+                "log10S2c_edges": [
+                  3.9750000000000005,
+                  4.0
+                ],
+                "nll": 0.062468021857537775,
+                "observed": 0.0,
+                "residual": -0.35346293117535754,
+                "sample": "science"
+              }
+            ],
+            "q": 8.761288806801758,
+            "q_aux": 0.1368329932835053,
+            "q_bins": 8.62445581351822,
+            "reconstruction_error": -3.375077994860476e-14,
+            "samples": [
+              {
+                "layout": "S1c_log10S2c",
+                "name": "science",
+                "shape": [
+                  17,
+                  56
+                ],
+                "totals": {
+                  "delta_q": 7.965577824344855,
+                  "expected": 1713.044467963999,
+                  "expected_null": 1711.849348948987,
+                  "nll": 369.4351928245448,
+                  "nll_null": 373.4179817367172,
+                  "observed": 1710
+                }
+              },
+              {
+                "layout": "S1c_log10S2c",
+                "name": "prompt",
+                "shape": [
+                  17,
+                  56
+                ],
+                "totals": {
+                  "delta_q": -0.11575596789104946,
+                  "expected": 65.98479238143429,
+                  "expected_null": 65.94788852321767,
+                  "nll": 101.16261476726577,
+                  "nll_null": 101.10473678332025,
+                  "observed": 66
+                }
+              },
+              {
+                "layout": "S1c_log10S2c",
+                "name": "delayed",
+                "shape": [
+                  17,
+                  56
+                ],
+                "totals": {
+                  "delta_q": 0.7746170888985873,
+                  "expected": 51.05147300533506,
+                  "expected_null": 52.237324427490215,
+                  "nll": 98.63598494262408,
+                  "nll_null": 99.02329348707336,
+                  "observed": 55
+                }
+              },
+              {
+                "layout": "indexed_control",
+                "name": "AC_UDT",
+                "shape": [
+                  1
+                ],
+                "totals": {
+                  "delta_q": 0.00025289276798545757,
+                  "expected": 1.9586958476308316,
+                  "expected_null": 1.9584580432433059,
+                  "nll": 1.7336187131153324,
+                  "nll_null": 1.7337451594993252,
+                  "observed": 3
+                }
+              },
+              {
+                "layout": "indexed_control",
+                "name": "MSSI_disjoint",
+                "shape": [
+                  12
+                ],
+                "totals": {
+                  "delta_q": -0.00023602460216312973,
+                  "expected": 24.96504952861547,
+                  "expected_null": 24.97295965530127,
+                  "nll": 12.696010532971012,
+                  "nll_null": 12.69589252066993,
+                  "observed": 25
+                }
+              }
+            ],
+            "worst_residuals": [
+              {
+                "S1c_edges": [
+                  150.0,
+                  175.0
+                ],
+                "bin": 443,
+                "delta_q": 0.024749696417622147,
+                "expected": 1.4698630451952774,
+                "ix": 7,
+                "iy": 51,
+                "log10S2c_edges": [
+                  4.025,
+                  4.050000000000001
+                ],
+                "nll": 7.298839796844849,
+                "observed": 7.0,
+                "residual": 3.2848286041029984,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  175.0,
+                  200.0
+                ],
+                "bin": 498,
+                "delta_q": 0.014837904512765121,
+                "expected": 0.06155025448894859,
+                "ix": 8,
+                "iy": 50,
+                "log10S2c_edges": [
+                  4.0,
+                  4.025
+                ],
+                "nll": 6.330500018429011,
+                "observed": 2.0,
+                "residual": 3.1697467403529123,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  100.0,
+                  125.0
+                ],
+                "bin": 325,
+                "delta_q": 0.020860970485365726,
+                "expected": 0.23670480267054453,
+                "ix": 5,
+                "iy": 45,
+                "log10S2c_edges": [
+                  3.875,
+                  3.9000000000000004
+                ],
+                "nll": 6.3512886895536145,
+                "observed": 3.0,
+                "residual": 3.1162047706560907,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  100.0,
+                  125.0
+                ],
+                "bin": 324,
+                "delta_q": -1.5669651161013904,
+                "expected": 0.004844216254835252,
+                "ix": 5,
+                "iy": 44,
+                "log10S2c_edges": [
+                  3.8500000000000005,
+                  3.875
+                ],
+                "nll": 5.334814026687297,
+                "observed": 1.0,
+                "residual": 2.944423212341357,
+                "sample": "delayed"
+              },
+              {
+                "S1c_edges": [
+                  3.0,
+                  20.0
+                ],
+                "bin": 34,
+                "delta_q": -0.004179001516778413,
+                "expected": 0.580576096347155,
+                "ix": 0,
+                "iy": 34,
+                "log10S2c_edges": [
+                  3.6,
+                  3.625
+                ],
+                "nll": 5.933567522068781,
+                "observed": 4.0,
+                "residual": 2.9328113257420423,
+                "sample": "delayed"
+              },
+              {
+                "S1c_edges": [
+                  20.0,
+                  40.0
+                ],
+                "bin": 103,
+                "delta_q": -0.05159956790593867,
+                "expected": 6.322667812759768,
+                "ix": 1,
+                "iy": 47,
+                "log10S2c_edges": [
+                  3.9250000000000003,
+                  3.95
+                ],
+                "nll": 5.6959116164257,
+                "observed": 14.0,
+                "residual": 2.627353439604437,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  40.0,
+                  60.0
+                ],
+                "bin": 155,
+                "delta_q": -0.028636816491882655,
+                "expected": 24.733834082184142,
+                "ix": 2,
+                "iy": 43,
+                "log10S2c_edges": [
+                  3.825,
+                  3.8500000000000005
+                ],
+                "nll": 5.579760541568607,
+                "observed": 13.0,
+                "residual": -2.5968975087381345,
+                "sample": "science"
+              },
+              {
+                "S1c_edges": [
+                  3.0,
+                  20.0
+                ],
+                "bin": 19,
+                "delta_q": -0.18622013290080286,
+                "expected": 0.014345773224643253,
+                "ix": 0,
+                "iy": 19,
+                "log10S2c_edges": [
+                  3.225,
+                  3.25
+                ],
+                "nll": 4.258645702194518,
+                "observed": 1.0,
+                "residual": 2.5528986279108374,
+                "sample": "prompt"
+              }
+            ]
+          },
+          "fitted_partial_wave": 1.627772026810671e-05,
+          "normalization": "profiled_amplitude",
+          "normalization_cap": {
+            "active": false,
+            "maximum_amplitude_scale": 81095346.27118346,
+            "meaning": "Hard feasible interval, not a penalty or repair of fixed-particle normalization",
+            "profile_upper": 100.0,
+            "selected_count": 914993083.7817656
+          },
+          "paired_null_hash": "9df4ed468b1542b208e71a4574f220e363617a6c47e3f1bfd717743ad0b6ec45",
+          "paired_null_nll": 590.6686059238053,
+          "population": {
+            "fixed_particle_normalization": false,
+            "incoming_mass_fraction": 1.0,
+            "log_incoming_mass_fraction": 0.0,
+            "mode": "conditional",
+            "relic_density_predicted": false,
+            "status": "conditional_assumption"
+          },
+          "profile_limit_active": false,
+          "q": 8.761288806801758,
+          "q_definition": "2*(NLL_H0_same_background - NLL_H1_same_background)",
+          "reward": 8.511288806801758,
+          "scenario_tier": "reference_conditional_recast",
+          "selected_signal_count": 0.9697615580835459,
+          "spin": 0.5,
+          "status": "scored",
+          "unitarity_summary": {
+            "channels": {
+              "dark_states": 2,
+              "diagonal_tree_amplitudes": "explicitly_zero_by_run_hypothesis",
+              "full_s_matrix_certificate": false,
+              "included": [
+                "chi_1 N -> chi_2 N",
+                "chi_2 N -> chi_1 N"
+              ],
+              "loop_diagonal_zero_assumed": false,
+              "omitted": "additional elastic interactions, other species, hadronic production, crossed high-energy channels, radiation",
+              "scope": "minimal_nucleon_tree",
+              "separate_charge_sectors": [
+                "proton",
+                "neutron"
+              ]
+            },
+            "continuous_energy_certificate": false,
+            "full_s_matrix_certificate": false,
+            "limit": 0.5,
+            "margin": 0.49998372227973187,
+            "measured_norm": 1.627772026810671e-05,
+            "policy_hash": "7a85333f6168e0fd58123e691fcddbff6db069b685e98bc8f85adf0e4fe26cb5",
+            "status": "passed_tested_hard_gate",
+            "witness": {
+              "J": 0.0,
+              "Jmax": 4,
+              "bound": 6.165581910557434e-09,
+              "channel_dimension": 8,
+              "forward_reconstruction": 7.653271114533529e-15,
+              "hermiticity": 5.5438898073531284e-17,
+              "kinetic_GeV": 0.5,
+              "nucleon": "proton",
+              "quadrature": 2.386425673000238e-15,
+              "quadrature_order": 64,
+              "reconstruction": 7.653271114533529e-15,
+              "reverse_reconstruction": 7.564950938013926e-15,
+              "sqrt_s_GeV": 576.4392593236316
+            }
+          }
+        },
+        "failures": [
+          {
+            "background_scenario": "reference",
+            "card": {
+              "blocks": [
+                {
+                  "contact": {
+                    "epsilon": [],
+                    "h": 1.0,
+                    "left": "S",
+                    "momenta": [],
+                    "pairs": [],
+                    "right": "S",
+                    "s_power": 0,
+                    "t_power": 0
+                  },
+                  "direction": null,
+                  "neutron": {
+                    "args": [],
+                    "op": "constant",
+                    "power": null,
+                    "value": -1.4300647895677043
+                  },
+                  "proton": {
+                    "args": [],
+                    "op": "constant",
+                    "power": null,
+                    "value": -0.017145289699673327
+                  }
+                }
+              ],
+              "coefficient_GeV_minus2": 1e-08,
+              "delta_keV": 0.8772086767513237,
+              "exchanges": [],
+              "halo": {
+                "rho_GeV_cm3": 0.3,
+                "scenario": "SHM",
+                "v0_kms": 220.0,
+                "vesc_kms": 544.0,
+                "vlab_kms": 232.0
+              },
+              "mass_GeV": 1.3067851057742597,
+              "max_degree": 1,
+              "name": "joint_C_5",
+              "population": {
+                "age_seconds": 0.0,
+                "decay_model": "specified_lifetime",
+                "incoming_mass_fraction": 1.0,
+                "initial_excited_number_fraction": 0.5,
+                "lifetime_seconds": null,
+                "mode": "conditional",
+                "total_mass_fraction": 1.0
+              },
+              "reference_GeV": 0.25,
+              "species": "Dirac"
+            },
+            "complexity": {
+              "components": {
+                "covariants": 1,
+                "exchange_blocks": 0,
+                "mass_scale": 1,
+                "normalization_scale": 1,
+                "polynomial_slots": 2,
+                "transition_splitting": 1
+              },
+              "coordinate_dependent": true,
+              "definition": "evaluated nonzero native covariants + 0.5 real polynomial slots + 4 exchanges + mass + normalization + nonzero splitting; fixed and optimized slots charged alike; not AIC/BIC",
+              "equivalence_scope": "exact polynomial algebra and identical-covariant grouping; not a general on-shell/basis quotient",
+              "optimizer_subset_dependent": false,
+              "score": 5.0,
+              "seed_dependent": false,
+              "version": "evaluated-structural-cost-2"
+            },
+            "cross_background_model_rank": false,
+            "failure": {
+              "code": "no_kinematic_support_in_response_window",
+              "stage": "kinematic_screen",
+              "witness": {
+                "code": "no_kinematic_support_in_response_window",
+                "delta_keV": 0.8772086767513237,
+                "full_NR_certificate": false,
+                "halo_max_kms": 776.0,
+                "incoming_mass_GeV": 1.3067851057742597,
+                "isotope_overlaps": [],
+                "outgoing_mass_GeV": 1.3067859829829365,
+                "physical_exclusion": false,
+                "reason": "No exact recoil support inside the frozen 1..700 keV response; outside-window migration is not modeled",
+                "response_window_keV": [
+                  1.0,
+                  700.0
+                ],
+                "status": "unsupported_physics",
+                "version": "branch-splitting-1"
+              }
+            },
+            "failure_class": "unsupported_physics",
+            "family": "fermion",
+            "optimizer_action": "Retain as unsupported; select a covered point or extend validated physics/response. Not a physical exclusion.",
+            "paired_null_hash": "9df4ed468b1542b208e71a4574f220e363617a6c47e3f1bfd717743ad0b6ec45",
+            "paired_null_nll": 590.6686059238053,
+            "q": null,
+            "q_definition": "2*(NLL_H0_same_background - NLL_H1_same_background)",
+            "reason": "No exact recoil support inside the frozen 1..700 keV response; outside-window migration is not modeled",
+            "reward": null,
+            "scenario_tier": "reference_conditional_recast",
+            "spin": 0.5,
+            "status": "unsupported_physics"
+          }
+        ]
+      },
+      "points_sha256": "ab44168e7c18a844c64813b03772b6f5cc21f88e79279e2e8999c38cb499c100",
+      "numerical_failures": []
+    }
+  },
+  "read_only": true
+}

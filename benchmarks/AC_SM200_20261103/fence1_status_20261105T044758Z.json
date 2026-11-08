@@ -1,0 +1,150 @@
+{
+  "at_utc": "2026-11-05T04:47:58.657716+00:00",
+  "project": "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project_fence1",
+  "base": "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/fence_campaign1",
+  "jobs": [
+    "8376546",
+    "8376547",
+    "8376548"
+  ],
+  "queue": {
+    "returncode": 0,
+    "stdout": "JOBID|NAME|STATE|CPUS|TIME|NODELIST(REASON)\n8376548|AImplitude-C-SM200|PENDING|8|0:00|(Dependency)\n8376547|AImplitude-A-SM200|PENDING|8|0:00|(Dependency)\n8376546|AImplitude-SM200-check|RUNNING|8|40:59|node1918",
+    "stderr": ""
+  },
+  "accounting": {
+    "returncode": 0,
+    "stdout": "JobID|State|ExitCode|Elapsed|AllocCPUS|TotalCPU\n8376546|RUNNING|0:0|00:40:59|8|00:00:00\n8376547|PENDING|0:0|00:00:00|0|00:00:00\n8376548|PENDING|0:0|00:00:00|0|00:00:00",
+    "stderr": ""
+  },
+  "stop": null,
+  "validation": {
+    "coverage_complete": true,
+    "failed": 0,
+    "official_reproduction": "blocked",
+    "passed": 1976,
+    "phases": [
+      {
+        "collected": 1600,
+        "coverage_complete": true,
+        "exit_code": 0,
+        "finished": 1600,
+        "name": "parallel",
+        "pytest_workers": 8,
+        "wall_seconds": 1256.7616036776453
+      },
+      {
+        "collected": 376,
+        "coverage_complete": true,
+        "exit_code": 0,
+        "finished": 376,
+        "name": "internal_pools",
+        "pytest_workers": 1,
+        "wall_seconds": 526.7871902994812
+      }
+    ],
+    "requested_workers": 8,
+    "run_directory": "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project_fence1/logs/validation_runs/20261105T040728Z_1303e1f9",
+    "skipped": 0,
+    "source_hash": "d55f14e6f7a5df3867414e4a0571093aa73110c43c99077676f765e4bd5301e3",
+    "source_unchanged": true,
+    "status": "passed",
+    "tests": 1976,
+    "unsupported": [
+      "natural-Xe archive completion",
+      "high-energy LZ reproduction",
+      "general UV grammar",
+      "live-provider search-quality validation"
+    ],
+    "wall_seconds": 1783.6931418534368
+  },
+  "arms": {},
+  "logs": {
+    "check_8376546.err": {
+      "bytes": 0,
+      "tail": ""
+    },
+    "check_8376546.out": {
+      "bytes": 392030,
+      "tail": "5d646815ed4f968649b7303b7eac9fd0a6faef95bf1ec15da3d16580b\",\n    \"benchmarks/AC_SM200_checks/8376546/fixed_forward/numerical_repair_comparison.json\": \"f5e9c6e1d8acb83268f4ab0e0ba4562f52404175938922c6f097b22dbd51edeb\"\n  },\n  \"offline_wire_checks\": [\n    {\n      \"arm\": \"A\",\n      \"round\": 1,\n      \"kind\": \"dm_plus_background\",\n      \"wire_bytes\": 72390,\n      \"schema_bytes\": 4135,\n      \"server_grammar_requested\": false,\n      \"mock_points\": 1,\n      \"actual_provider_calls\": 0\n    },\n    {\n      \"arm\": \"A\",\n      \"round\": 1,\n      \"kind\": \"sm_process\",\n      \"wire_bytes\": 72390,\n      \"schema_bytes\": 4135,\n      \"server_grammar_requested\": false,\n      \"mock_points\": 0,\n      \"actual_provider_calls\": 0\n    },\n    {\n      \"arm\": \"A\",\n      \"round\": 200,\n      \"kind\": \"dm_plus_background\",\n      \"wire_bytes\": 75959,\n      \"schema_bytes\": 4135,\n      \"server_grammar_requested\": false,\n      \"mock_points\": 1,\n      \"actual_provider_calls\": 0\n    },\n    {\n      \"arm\": \"C\",\n      \"round\": 1,\n      \"kind\": \"dm_plus_background\",\n      \"wire_bytes\": 83292,\n      \"schema_bytes\": 4214,\n      \"server_grammar_requested\": false,\n      \"mock_points\": 750,\n      \"actual_provider_calls\": 0\n    },\n    {\n      \"arm\": \"C\",\n      \"round\": 1,\n      \"kind\": \"sm_process\",\n      \"wire_bytes\": 83292,\n      \"schema_bytes\": 4214,\n      \"server_grammar_requested\": false,\n      \"mock_points\": 0,\n      \"actual_provider_calls\": 0\n    },\n    {\n      \"arm\": \"C\",\n      \"round\": 200,\n      \"kind\": \"dm_plus_background\",\n      \"wire_bytes\": 86863,\n      \"schema_bytes\": 4214,\n      \"server_grammar_requested\": false,\n      \"mock_points\": 750,\n      \"actual_provider_calls\": 0\n    }\n  ],\n  \"real_provider_calls\": 0,\n  \"search_parameter_points\": 0,\n  \"inference_tier\": \"approximate_recast\",\n  \"global_pvalue\": null\n}\n"
+    }
+  },
+  "ac_sm200_preparation.json": {
+    "status": "passed",
+    "source_hash": "d55f14e6f7a5df3867414e4a0571093aa73110c43c99077676f765e4bd5301e3",
+    "checks": "benchmarks/AC_SM200_checks/8376546",
+    "base": "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/fence_campaign1",
+    "real_provider_calls": 0
+  },
+  "validation_progress": {
+    "internal_pools/pytest.log": {
+      "bytes": 39554,
+      "tail": "/test_three_spin_poles.py::test_DE_generations_include_pole_coordinates[D] PASSED [ 98%]\ntests/test_three_spin_poles.py::test_feedback_records_pole_changes_not_identical_contacts PASSED [ 98%]\ntests/test_three_spin_poles.py::test_C_parallel_pole_only_and_resume PASSED [ 98%]\ntests/test_validation_parallel.py::test_partition_and_allocation_limit PASSED [ 99%]\ntests/test_validation_parallel.py::test_serial_parallel_coverage_and_worker_evidence PASSED [ 99%]\ntests/test_validation_parallel.py::test_failure_does_not_publish_pass PASSED [ 99%]\ntests/test_validation_parallel.py::test_source_change_invalidates_otherwise_passing_run PASSED [100%]\n\n- generated xml file: /oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project_fence1/logs/validation_runs/20261105T040728Z_1303e1f9/internal_pools/pytest.xml -\n======================= 376 passed in 523.98s (0:08:43) ========================\n"
+    },
+    "parallel/pytest.log": {
+      "bytes": 321690,
+      "tail": "ne_operators_against_explicit_spin_sum \n[gw7] [ 99%] PASSED tests/test_vector_currents.py::test_all_standard_spin_one_operators_against_explicit_spin_sum \n[gw3] [ 99%] PASSED tests/test_vector_extension.py::test_symmetric_polarization_currents_full_matrix[TA-350] \n[gw2] [ 99%] PASSED tests/test_vector_extension.py::test_symmetric_polarization_currents_full_matrix[TV-0] \n[gw4] [ 99%] PASSED tests/test_live500_campaign.py::test_500_slots_schema_and_uninterrupted_graph \ntests/test_live500_campaign.py::test_500_live_contract_and_payload_are_bounded \n[gw4] [100%] PASSED tests/test_live500_campaign.py::test_500_live_contract_and_payload_are_bounded \n\n- generated xml file: /oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project_fence1/logs/validation_runs/20261105T040728Z_1303e1f9/parallel/pytest.xml -\n====================== 1600 passed in 1253.97s (0:20:53) =======================\n"
+    }
+  },
+  "phase_progress": {
+    "internal_pools": {
+      "collected": 376,
+      "completed": 376,
+      "workers_seen": [
+        "main"
+      ],
+      "last_test": "tests/test_validation_parallel.py::test_source_change_invalidates_otherwise_passing_run",
+      "time": 1793853431.6507092
+    },
+    "parallel": {
+      "collected": 1600,
+      "completed": 1600,
+      "workers_seen": [
+        "gw0",
+        "gw1",
+        "gw2",
+        "gw3",
+        "gw4",
+        "gw5",
+        "gw6",
+        "gw7"
+      ],
+      "last_test": "tests/test_live500_campaign.py::test_500_live_contract_and_payload_are_bounded",
+      "time": 1793852904.6088314
+    }
+  },
+  "test_failures": [],
+  "cpu_stats": {
+    "returncode": 0,
+    "stdout": "JobID|AveCPU|AveRSS|MaxRSS\n8376546.batch|00:48:57|2786296K|10128564K",
+    "stderr": ""
+  },
+  "checks": {
+    "matching": {
+      "status": "passed",
+      "source_hash": "d55f14e6f7a5df3867414e4a0571093aa73110c43c99077676f765e4bd5301e3",
+      "failed": null
+    },
+    "poles": {
+      "status": "passed",
+      "source_hash": "d55f14e6f7a5df3867414e4a0571093aa73110c43c99077676f765e4bd5301e3",
+      "failed": null
+    },
+    "fixed_forward": {
+      "status": "passed",
+      "source_hash": "d55f14e6f7a5df3867414e4a0571093aa73110c43c99077676f765e4bd5301e3",
+      "failed": null
+    },
+    "sm_profiles": {
+      "status": "passed",
+      "source_hash": "d55f14e6f7a5df3867414e4a0571093aa73110c43c99077676f765e4bd5301e3",
+      "failed": null
+    }
+  },
+  "related_tests": {
+    "tests": 211,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

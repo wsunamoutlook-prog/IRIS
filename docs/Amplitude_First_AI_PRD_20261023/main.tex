@@ -1,0 +1,240 @@
+% !TeX program = pdflatex
+% Main file: main.tex
+% Working manuscript template for Physical Review D.
+% Change "reprint" to "preprint" for a single-column draft.
+\documentclass[
+  aps,
+  prd,
+  reprint,
+  superscriptaddress,
+  amsmath,
+  amssymb
+]{revtex4-2}
+
+\usepackage{graphicx}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+% Add figures under images/ and refer to them by filename.
+\graphicspath{{images/}}
+
+% Project notation; revise once conventions are fixed.
+\newcommand{\amp}{\mathcal{M}}
+\newcommand{\basisamp}{\mathcal{A}}
+\newcommand{\GeV}{\mathrm{GeV}}
+\newcommand{\keV}{\mathrm{keV}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\draftnote}[1]{\par\noindent\textit{[To be written: #1]}\par}
+
+\begin{document}
+
+\title{Amplitude-First AI: An Agent Framework for Dark Matter Searches}
+
+% Confirm the complete author list, order, affiliations, and corresponding author.
+\author{Wenrong Sun}
+% \email{corresponding.author@example.edu}
+\affiliation{Affiliation to be completed}
+
+% \author{Coauthor Name}
+% \affiliation{Department, Institution, City, Postal Code, Country}
+
+\date{\today}
+
+\begin{abstract}
+\draftnote{Motivation; definition of the amplitude-first approach;
+the role of the AI agent; the analysis setting; the main validated
+result; and the scope of the conclusion.}
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:introduction}
+The nature of dark matter remains an open question in cosmology and
+fundamental physics. Galactic dynamics, gravitational lensing and
+measurements of the cosmic microwave background provide compelling evidence
+for a nonluminous matter component but do not identify its
+constituents~\cite{BertoneHooperSilk2005,Planck2018VI}.
+Candidates span a wide range of masses. They include macroscopic primordial
+black holes~\cite{CarrKuhnel2020}, weakly interacting massive particles
+(WIMPs) near the GeV--TeV scale~\cite{BertoneHooperSilk2005} and sub-eV
+QCD axions or ultralight axionlike particles~\cite{Marsh2016}.
+For particle candidates the experimental signatures also depend on spin
+and interactions with ordinary matter. Searches must therefore examine
+interaction structure as well as mass.
+
+The recent LUX-ZEPLIN (LZ) result illustrates this dependence on the
+interaction. The collaboration extended its nuclear recoil window to
+approximately $270\,\mathrm{keV}$ and reported a candidate at
+$E_R=248\pm23\,\mathrm{(stat)}\pm23\,\mathrm{(sys)}\,\mathrm{keV}$
+in a $2.84$ tonne-year exposure.
+Among the tested interaction models the maximum local significance was
+$3.4\sigma$. The global significance was $2.6\sigma$ after accounting for
+the look-elsewhere effect~\cite{LZExtended2026}.
+Proposed interpretations enhance the recoil spectrum at high energies.
+One example is endothermic scattering of a thermal higgsino with a mass
+near $1.1\,\mathrm{TeV}$ and a splitting of several hundred keV between
+its neutral states. The inferred splitting depends sensitively on the
+high velocity tail of the halo distribution~\cite{FanReece2026Higgsino}.
+Other explanations include inelastic singlet--doublet scalar dark
+matter~\cite{Bandyopadhyay2026LZ} and light boosted dark matter.
+The latter can produce the event through elastic scattering with momentum
+dependence or inelastic scattering near
+threshold~\cite{Alhazmi2026BoostedLZ}.
+The range of interpretations calls for a systematic comparison of
+scattering hypotheses.
+
+AI methods have been developed for systematic searches in particle physics
+and cosmology. \textsc{FERMIACC} and \textsc{ALBERT} address particle physics
+model construction~\cite{Agrawal2026Fermiacc,Alexander2026Albert}.
+\texttt{llm4smeft} proposes EFT operator combinations~\cite{Hammad2026SMEFT}
+and \texttt{CosmoAgent} explores cosmological
+theories~\cite{Alexander2026CosmoAgent}.
+Other examples include graph reinforcement learning for theories beyond
+the Standard Model~\cite{Wojcik2025GraphRL} and \texttt{AMBer} for neutrino
+flavor models~\cite{Baretz2026AMBer}.
+Most of these searches begin with a Lagrangian or an operator basis.
+The fields and interactions are specified before their observable
+consequences are calculated.
+
+We adopt an amplitude-first approach in which an AI agent proposes on-shell
+scattering amplitudes. The Lagrangian description of a scattering process
+is not unique: local perturbative field redefinitions leave the $S$-matrix
+unchanged when the expansion is treated
+consistently~\cite{Criado2019FieldRedefinitions}.
+At the operator level, integration by parts and relations following from
+the equations of motion connect equivalent descriptions~\cite{Ma2023OnShellEFT}.
+This redundancy is distinct from the observational degeneracy of physically
+different theories.
+We specify the external particle states and expand each amplitude in
+independent covariant spin
+structures~\cite{ArkaniHamed2021Amplitudes,Durieux2020ContactTerms}.
+Correlated scalar coefficient functions encode the dynamics.
+Locality, factorization and unitarity constrain these functions.
+The representation retains spin correlations and interference as well as
+momentum dependence. Contact contributions enter as analytic terms.
+Particle exchange and multiparticle thresholds appear through poles and
+cuts. These features can be explored without first choosing an off-shell
+Lagrangian.
+
+% Subsequent introduction paragraphs remain to be written.
+% End with a short outline of the paper.
+
+\section{Amplitude-first framework}
+\label{sec:amplitudes}
+
+\subsection{Physical setup and amplitude representation}
+\label{sec:representation}
+\draftnote{External states, kinematics, conventions, amplitude basis,
+and coefficient functions.}
+% Optional notation example, to be defined and justified in the text:
+% \begin{equation}
+%   \amp_N = \sum_a F_a^N \basisamp_a .
+%   \label{eq:amplitude}
+% \end{equation}
+
+\subsection{Search space and consistency conditions}
+\label{sec:consistency}
+\draftnote{Allowed structures, parameter domains, validity conditions,
+and the checks applied to proposed amplitudes.}
+
+\subsection{From amplitudes to observables}
+\label{sec:observables}
+\draftnote{Matching, nuclear responses, detector response, and the
+approximations used at each stage.}
+
+\section{AI agent and search strategy}
+\label{sec:agent}
+
+\subsection{Agent workflow and tool interface}
+\label{sec:workflow}
+\draftnote{Agent inputs, proposal format, available tools, feedback,
+and stopping criteria.}
+
+\subsection{Candidate evaluation and optimization}
+\label{sec:optimization}
+\draftnote{The deterministic evaluator, numerical optimization,
+candidate selection, and computational budget.}
+% Separate structural proposals from numerical parameter optimization.
+
+\section{Data and statistical analysis}
+\label{sec:analysis}
+
+\subsection{Data sets and forward model}
+\label{sec:data}
+\draftnote{Data provenance, event selection, backgrounds, signal
+prediction, and nuisance parameters.}
+
+\subsection{Likelihood and inference}
+\label{sec:likelihood}
+\draftnote{Likelihood definition, parameter treatment, reported
+statistics, and calibration where applicable.}
+% Identify approximate recasts explicitly.
+% Do not interpret an uncalibrated search improvement as a significance.
+
+\section{Validation and benchmarks}
+\label{sec:validation}
+\draftnote{Physics validation, reference calculations, comparison
+methods, matched search budgets, and relevant ablations.}
+% Include agent comparisons only when supported by completed experiments.
+
+\section{Results}
+\label{sec:results}
+\draftnote{Validated findings, representative amplitudes, observable
+predictions, benchmark comparisons, and robustness checks.}
+% For each result, record its dataset hash, evaluator version, and inference tier.
+% Link numerical claims to saved outputs; do not fill placeholders with estimates.
+
+\section{Discussion and conclusions}
+\label{sec:conclusions}
+\draftnote{What the evidence establishes, limitations, implications,
+and concrete extensions.}
+
+\section*{Data availability}
+\draftnote{Data and code locations, archived versions, and any access
+conditions needed to reproduce the results.}
+
+\begin{acknowledgments}
+\draftnote{Acknowledgments and funding information.}
+% Add an accurate AI-use disclosure where applicable, following APS guidance.
+\end{acknowledgments}
+
+\appendix
+
+\section{Amplitude conventions and derivations}
+\label{app:amplitudes}
+\draftnote{Supporting definitions, derivations, and amplitude tables.}
+
+\section{Implementation and reproducibility}
+\label{app:reproducibility}
+\draftnote{Configurations, seeds, software and model versions, evaluator
+settings, dataset hashes, inference tiers, and run identifiers.}
+
+% Figure example (uncomment after adding the file):
+% \begin{figure}[t]
+%   \centering
+%   \includegraphics[width=\columnwidth]{workflow.pdf}
+%   \caption{Describe the workflow and define all symbols.}
+%   \label{fig:workflow}
+% \end{figure}
+% For a full-width figure, use figure* and width=\textwidth.
+
+% Table example:
+% \begin{table}[t]
+%   \caption{Replace this caption and all entries with verified results.}
+%   \label{tab:comparison}
+%   \begin{ruledtabular}
+%     \begin{tabular}{lcc}
+%       Method & Budget & Metric \\
+%       \colrule
+%       Baseline & -- & -- \\
+%       Agent    & -- & --
+%     \end{tabular}
+%   \end{ruledtabular}
+% \end{table}
+
+\bibliographystyle{apsrev4-2}
+\bibliography{references}
+
+\end{document}

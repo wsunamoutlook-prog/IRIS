@@ -92,7 +92,7 @@ def test_trusted_artifact_to_provider_and_explicit_rounding(tmp_path):
     e,n,f,g=fixture();d=build_feedback(e,n,f,g);key='a'*64
     path='work/physics/'+key+'.json';immutable(tmp_path/path,dict(value=dict(fit_feedback=d)))
     ref=dict(path=path,hash=digest(d))
-    memory=[dict(round=1,candidate_id='s0',family='scalar',best=dict(reward=1.,fit_feedback_ref=ref))]
+    memory=[dict(round=1,candidate_id='s0',family='scalar',best=dict(q=1.,reward=1.,fit_feedback_ref=ref))]
     view=latest_feedback(memory,tmp_path)
     assert view['precision']['significant_digits']==6
     assert view['precision']['full_precision_hash']==digest(d)
