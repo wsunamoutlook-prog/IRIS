@@ -12,8 +12,12 @@ checks; it is not labeled as a fresh scientific run. `validation.json` records
 the current evidence. The previous publication's validation records remain with
 their historical status.
 
-Migration is in progress; the A/C jobs wait on its success. Actual C47/C48 live
-verification is pending. `current_campaign.json` identifies the current jobs and
+Migration completed and A/C resumed. Actual A94/C47 inputs match reconstruction
+from their original checkpoints. Scientific values and selected history match
+the preflight; independently verified encoding-size metadata accounts for
+dictionary key order. C47 was charged and skipped for an invalid proposal; C48
+returned a valid proposal and is evaluating new points. The live C47/C48
+verification passed. `current_campaign.json` identifies the current jobs and
 last observed state. Periodic monitoring stays disabled.
 
 `manifest.json` hashes the selected materialized files, excluding itself and

@@ -1,13 +1,33 @@
 # A/C SM200 deployment status
 
-Current context repair snapshot: **2026-11-09T04:22:30.986243+00:00 / 2026-11-08 22:22:30 CST**.
+Current verified snapshot: **2026-11-09T06:25:23.523016+00:00 / 2026-11-09 00:25:23 CST**.
 Protocol `AC-SM200-context-budget-5` passed 367 fresh operational tests locally
-and 367 on the cluster. The original A93/C46 campaign remains unchanged.
-Validation job 8654020 completed successfully. Migration 8654292 is running;
-A8654293 and C8654294 wait on its successful completion. Actual C47/C48 live
-verification is pending. No standing monitoring automation was restored.
-See [context repair](AC_SM200_CONTEXT_BUDGET_REPORT_20261108.md) and the
-[snapshot](../benchmarks/AC_SM200_context_budget_20261108/context_budget_v2_status_20261109T042231Z.json).
+and 367 on the cluster. Migration 8654292 completed successfully, preserving
+original A1–93/C1–46 history, checkpoint state, scientific identity and charged
+budgets. Preparation and migration made zero paid calls and physical scores.
+
+A8654293/C8654294 resumed. A94/C47 actual context hashes equal reconstruction
+from the original SQLite checkpoints. All scientific values and retained history
+match the JSON-history preflight. A's verified scoreboard byte-count annotation
+differs by 30 bytes because JSON and SQLite preserve different dictionary order;
+each byte count was independently recomputed, and all remaining fields match.
+C47 was charged and skipped for an invalid explanation envelope; C48 returned a
+valid proposal and is evaluating new points. All 2869
+C47 diagnostic bins reconstruct exactly; its wire size is 286095 bytes.
+At this snapshot, A closed 93 rounds / 34000 attempts;
+C closed 47 rounds / 40000 attempts.
+No shared or per-arm context stop exists. No standing monitoring automation was
+restored. This is an observed snapshot, not a guarantee of future progress.
+
+At 06:25:23 UTC, A94 had completed 183/400 new attempts and C48 76/1000.
+Over the preceding 264.58 seconds, sampled Slurm CPU counters imply 87.2% and
+97.4% utilization of the eight allocated CPUs in A and C. C48 supplied 750
+distinct native-validated rows plus 250 baseline exploration points, with no
+fabricated or refilled agent points. See the
+[runtime measurement](../benchmarks/AC_SM200_context_budget_20261108/runtime_cpu_progress_20261109T062538Z.json).
+
+See [context repair](AC_SM200_CONTEXT_BUDGET_REPORT_20261108.md),
+[live proof](../benchmarks/AC_SM200_context_budget_20261108/live_context_repair_verified_20261109T062243Z.json) and [snapshot](../benchmarks/AC_SM200_context_budget_20261108/context_budget_v2_status_20261109T062538Z.json).
 
 ## Previous snapshot (historical record)
 

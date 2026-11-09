@@ -1,6 +1,6 @@
 {
-  "at_utc": "2026-11-09T04:24:06.451523+00:00",
-  "status": "operational_validation_passed_live_continuation_pending",
+  "at_utc": "2026-11-09T06:26:15.829565+00:00",
+  "status": "operational_validation_passed_live_continuation_verified",
   "protocol": "AC-SM200-context-budget-5",
   "source_hash": "d55f14e6f7a5df3867414e4a0571093aa73110c43c99077676f765e4bd5301e3",
   "evaluator_version": "deterministic-evaluator-0.30.1",
@@ -46,8 +46,164 @@
     "A": "8654293",
     "C": "8654294"
   },
-  "live_C47_C48_verification": "pending",
-  "observed_status_snapshot": "benchmarks/AC_SM200_context_budget_20261108/context_budget_v2_status_20261109T042231Z.json",
+  "live_C47_C48_verification": {
+    "status": "passed",
+    "evidence": "benchmarks/AC_SM200_context_budget_20261108/live_context_repair_verified_20261109T062243Z.json",
+    "at_utc": "2026-11-09T06:22:42.843632+00:00"
+  },
+  "observed_status_snapshot": "benchmarks/AC_SM200_context_budget_20261108/context_budget_v2_status_20261109T062538Z.json",
   "periodic_monitoring_enabled": false,
-  "prior_publication_validation": "release/validation.before_context_budget.json"
+  "prior_publication_validation": "release/validation.before_context_budget.json",
+  "actual_history_preflight": {
+    "A": {
+      "actual_point_records": 0,
+      "complete_diagnostic_hash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "context_bytes": 133241,
+      "context_hash": "b3091acddf6b61425eeb2e3447e70e18d9ab96ee1513961dc8c31bc4ecebcbbb",
+      "diagnostic_bins": 0,
+      "exact_contract_and_checkpoint_verified": true,
+      "full_actual_history": true,
+      "mandatory_bytes": null,
+      "memory_selection": null,
+      "mock_points": 1,
+      "next_round": 94,
+      "physical_scores": 0,
+      "real_api_calls": 0,
+      "startup_will_reverify_full_ledger": true,
+      "status": "passed",
+      "wire_bytes": 140101
+    },
+    "C": {
+      "actual_point_records": 40000,
+      "complete_diagnostic_hash": "26901d3c49005f3187daacae9f4b011a6e88d4cc7e138d0f172f7de1bdc04fbe",
+      "context_bytes": 277783,
+      "context_hash": "6bf4584eab055fbfa9829b4d0842ee128ac9f6291202144630943bd7fe2f144f",
+      "diagnostic_bins": 2869,
+      "exact_contract_and_checkpoint_verified": true,
+      "full_actual_history": true,
+      "mandatory_bytes": 250023,
+      "memory_selection": {
+        "context_limit_bytes": 300000,
+        "diagnostic_complete": true,
+        "diagnostic_hash": "26901d3c49005f3187daacae9f4b011a6e88d4cc7e138d0f172f7de1bdc04fbe",
+        "full_records": "Immutable rounds/*.json, points/*.json and work/physics/*.json; hashes verified by coordinator.",
+        "history_hash": "f4af00fae85d3d22ba97b646e32c634e1aa8873c89ab6f571e14ddbcb5c6d0f0",
+        "layers": {
+          "conditional_background_champions": {
+            "available": 1,
+            "selected": 1,
+            "target_slots": 1
+          },
+          "constituent_single": {
+            "available": 0,
+            "selected": 0,
+            "target_slots": 3
+          },
+          "failure_category": {
+            "available": 5,
+            "selected": 3,
+            "target_slots": 3
+          },
+          "multiterm_counterexample": {
+            "available": 2550,
+            "selected": 2,
+            "target_slots": 2
+          },
+          "multiterm_good": {
+            "available": 2550,
+            "selected": 2,
+            "target_slots": 2
+          },
+          "recent": {
+            "available": 14000,
+            "selected": 2,
+            "target_slots": 2
+          },
+          "related": {
+            "available": 12625,
+            "selected": 1,
+            "target_slots": 8
+          }
+        },
+        "mandatory_bytes": 250023,
+        "missing_evidence": [
+          "constituent_single"
+        ],
+        "omitted_points": 39984,
+        "returned_combinations": 3,
+        "returned_points": 16,
+        "returned_relationships": 0,
+        "returned_structures": 1,
+        "search_metric": "q",
+        "selected_point_reasons": {
+          "r0011_p0728": [
+            "multiterm_good"
+          ],
+          "r0011_p0729": [
+            "multiterm_good"
+          ],
+          "r0011_p0793": [
+            "multiterm_counterexample"
+          ],
+          "r0011_p0885": [
+            "multiterm_counterexample"
+          ],
+          "r0038_p0681": [
+            "related"
+          ],
+          "r0040_p0356": [
+            "spin_champion_scalar_reference"
+          ],
+          "r0041_p0404": [
+            "spin_champion_fermion_reference",
+            "conditional_background_champions"
+          ],
+          "r0042_p0382": [
+            "spin_champion_vector_reference",
+            "diverse_retrieval"
+          ],
+          "r0044_p0783": [
+            "failure_category"
+          ],
+          "r0044_p0990": [
+            "failure_category"
+          ],
+          "r0044_p0998": [
+            "recent"
+          ],
+          "r0044_p0999": [
+            "failure_category",
+            "recent"
+          ],
+          "r0046_p0000": [
+            "relationship_evidence"
+          ],
+          "r0046_p0030": [
+            "relationship_evidence"
+          ],
+          "r0046_p0045": [
+            "relationship_evidence"
+          ],
+          "r0046_p0060": [
+            "relationship_evidence"
+          ]
+        },
+        "structure_policy": "agent_structure_c_v1",
+        "total_combinations": 345,
+        "total_points": 40000,
+        "total_relationships": 0,
+        "total_structures": 46,
+        "transport_headroom_bytes": 16000,
+        "version": "BC-layered-combination-context-1"
+      },
+      "mock_points": 750,
+      "next_round": 47,
+      "physical_scores": 0,
+      "real_api_calls": 0,
+      "startup_will_reverify_full_ledger": true,
+      "status": "passed",
+      "wire_bytes": 286095
+    }
+  },
+  "runtime_progress_and_cpu_evidence": "benchmarks/AC_SM200_context_budget_20261108/runtime_cpu_progress_20261109T062538Z.json"
 }

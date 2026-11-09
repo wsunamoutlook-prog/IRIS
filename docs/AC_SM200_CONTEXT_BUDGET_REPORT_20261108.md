@@ -1,8 +1,29 @@
 # A/C SM200 context repair
 
 Status: 367 tests passed locally and 367 on the isolated cluster. Migration
-8654292 is running; A8654293/C8654294 depend on it. Live C47/C48 verification
-is pending. No standing monitoring automation was created.
+8654292 completed and A8654293/C8654294 resumed. Actual A94/C47 inputs match
+exact reconstruction from the original SQLite checkpoints. Their scientific
+values and selected history match the recorded JSON-history preflight. A94's
+encoded scoreboard-size annotation is 7997 rather than 7967 bytes because of
+dictionary key order; both counts were independently recomputed and all other
+decoded fields match. No runtime or historical record was changed for this
+verification. C47's invalid explanation envelope was charged and skipped;
+C48 returned a valid proposal and is evaluating new points. The live
+verification passed at 2026-11-09T06:22:42.843632+00:00.
+C47 wire size is 286095 bytes, with all 2869 latest diagnostic bins
+unchanged and all 40000 original parameter records available to retrieval.
+C47 mandatory content is 250023 bytes,
+down from the original failing 280770 bytes under the same 276000-byte allowance.
+C48 wire size is 285492 bytes. Original histories and charged
+budgets are preserved. No standing monitoring automation was created.
+Evidence: [live verification](../benchmarks/AC_SM200_context_budget_20261108/live_context_repair_verified_20261109T062243Z.json) and [snapshot](../benchmarks/AC_SM200_context_budget_20261108/context_budget_v2_status_20261109T062538Z.json).
+
+JSON/SQLite dictionary order changes presentation hashes in both arms; C's
+encoded size is unchanged. The verifier reconstructs both inputs, checks the
+recorded JSON-preflight hash, requires exact equality with the original SQLite
+checkpoint reconstruction, independently recomputes each size annotation, then
+requires all remaining decoded content to match. It does not accept a changed
+scientific value or different selected history.
 
 The last verified old campaign closed A93/C46. C47 stopped before reserving a
 provider call because fixed context plus full diagnostic maps required 280770
