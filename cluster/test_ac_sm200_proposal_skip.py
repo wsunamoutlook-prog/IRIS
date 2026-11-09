@@ -83,13 +83,21 @@ def parent_protocol(arm='A'):
 
 
 @pytest.mark.parametrize('arm',['A','C'])
-def test_actual_parent_protocol_only_changes_authorized_operation(arm):
-    migration.check_protocol(parent_protocol(arm),driver.protocol(ROOT,arm))
+def test_actual_parent_protocol_only_changes_authorized_operation(arm,monkeypatch):
+    # Verify the historical v3 -> v4 transition against its frozen successor.
+    # The current context v5 transition has a separate, stricter migrator.
+    monkeypatch.setattr(driver,'VERSION','AC-SM200-proposal-skip-4')
+    migration.check_protocol(parent_protocol(arm),proposal_successor(arm))
+
+
+def proposal_successor(arm='A'):
+    return json.loads((ROOT/'cluster/fixtures/context_budget_parent_protocols.json').read_text())['arms'][arm]
 
 
 @pytest.mark.parametrize('change',['budget','physics','refill','numeric_policy','scoring'])
-def test_proposal_continuation_cannot_change_science_or_budget(change):
-    old=parent_protocol();new=copy.deepcopy(driver.protocol(ROOT,'A'))
+def test_proposal_continuation_cannot_change_science_or_budget(change,monkeypatch):
+    monkeypatch.setattr(driver,'VERSION','AC-SM200-proposal-skip-4')
+    old=parent_protocol();new=proposal_successor()
     if change=='budget':new['proposals_per_arm']+=1
     elif change=='physics':new['driver_hashes']['a_de400_20261030.py']='changed'
     elif change=='refill':new['invalid_proposal_policy']['refill']=True

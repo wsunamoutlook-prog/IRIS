@@ -14,13 +14,17 @@ def config(rounds, workers=8, *, sm_competition=False):
     return de400_config(rounds,workers).model_copy(update={'structure_policy':'agent_structure_v1','sm_competition':sm_competition})
 
 
-def context_factory(detail, stop=None):
+def context_factory(detail, stop=None, *, encode_history=True):
     from dm_discovery.agent_structure import cells
     cells(detail)  # Validate the explicit choice before any provider call.
     def build(cfg,r,inventory,memory,out,contract):
         if stop and stop[0]:
             raise BoundaryPause('Boundary stop before next provider call')
         context=build_context(cfg,r,inventory,memory,out,contract,detail=detail)
+        if not encode_history:
+            # The SM200 coordinator adds mandatory feedback before applying
+            # its audited presentation encoding and final byte check.
+            return context
         # Exact wire representation only. Leave room for the provider envelope;
         # do not trim evidence or change the structure/memory selection policy.
         target=cfg.context_bytes-8000

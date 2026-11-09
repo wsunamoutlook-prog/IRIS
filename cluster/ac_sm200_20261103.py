@@ -16,7 +16,7 @@ from cluster.joint_sonnet import MODEL, SonnetProvider, load_private_key
 from cluster.ac100_runner_20261028 import BoundaryPause as APause
 from cluster.c_novelty_20261029 import BoundaryPause as CPause
 
-VERSION='AC-SM200-proposal-skip-4'
+VERSION='AC-SM200-context-budget-5'
 ROUNDS=200
 STOP='STOP_AC.json'
 UNITARITY_SKIP_CODES=frozenset(('amplitude_numerics','partial_wave_not_converged','unresolved_threshold'))
@@ -27,6 +27,14 @@ NUMERICAL_POLICY=dict(version=1,status='numerical_unresolved',stages='all_evalua
 PROPOSAL_POLICY=dict(version=1,known_returned_invalid_proposal='charge_unscored_and_continue',
     physical_exclusion=False,retry=False,budget_refund=False,refill=False,
     physics_validation='unchanged',unknown_provider_or_infrastructure='stop')
+CONTEXT_POLICY=dict(version='AC-readable-context-1',context_bytes=300000,
+    complete_diagnostics=True,lossless_advisory_tables=True,
+    native_registry_bounds_and_coverage='unchanged',
+    preflight='actual_next_context_with_all_points_and_complete_diagnostics',
+    known_local_capacity_failure='pause_affected_arm_without_retry',
+    unknown_integrity_or_provider_failure='shared_stop')
+from cluster.context_presentation import SCOREBOARD_POLICY
+CONTEXT_POLICY['scoreboard_view']=dict(SCOREBOARD_POLICY)
 FAULT_POLICY='skip recorded unscored numerical results and returned invalid proposals; stop for unknown provider, integrity or infrastructure faults; retain all work and budget'
 
 
@@ -40,7 +48,8 @@ def protocol(root,arm,rounds=ROUNDS):
            'a_de400_20261030.py','c_novelty_20261029.py','a_history_transport.py',
            'c_agent_transport.py','joint_sonnet.py','sm_sonnet_transport.py','ac_sm200_schema_repair.py',
            'sm_prompt_json.py','ac_sm200_prompt_repair.py','ac_sm200_validation_repair.py','ac_sm200_fence_repair.py',
-           'ac_sm200_unitarity_skip.py','ac_sm200_numerical_skip.py','ac_sm200_proposal_skip.py']
+           'ac_sm200_unitarity_skip.py','ac_sm200_numerical_skip.py','ac_sm200_proposal_skip.py',
+           'context_presentation.py','ac_sm200_context_repair.py']
     return dict(version=A.VERSION if arm=='A' else C.C_VERSION,
         deployment_protocol=VERSION,sm_competition=SM_VERSION,model=MODEL,
         coverage_detail='54',proposals_per_arm=rounds,
@@ -52,6 +61,7 @@ def protocol(root,arm,rounds=ROUNDS):
         driver_hashes={n:digest((Path(root)/'cluster'/n).read_text()) for n in names},
         fault_policy=FAULT_POLICY,numerical_point_policy=dict(NUMERICAL_POLICY),
         invalid_proposal_policy=dict(PROPOSAL_POLICY),
+        context_policy=dict(CONTEXT_POLICY),
         automatic_retry=False,automatic_monitoring=False,global_pvalue=None)
 
 
@@ -179,7 +189,7 @@ def fault(row,out=None):
     return None
 
 
-def mark_fault(base,arm,why,round_number=None):
+def mark_fault(base,arm,why,round_number=None,*,local_context=False):
     """Atomic publication: the first fault wins, without overwriting evidence."""
     base=Path(base);base.mkdir(parents=True,exist_ok=True)
     value=dict(status='repair_required',arm=arm,round=round_number,reason=why,
@@ -187,7 +197,8 @@ def mark_fault(base,arm,why,round_number=None):
     tmp=base/f'.fault-{arm}-{os.getpid()}.json'
     with tmp.open('x') as f:
         json.dump(value,f,indent=2);f.flush();os.fsync(f.fileno())
-    try:os.link(tmp,base/STOP)
+    destination=f'STOP_CONTEXT_{arm}.json' if local_context else STOP
+    try:os.link(tmp,base/destination)
     except FileExistsError:pass
     finally:tmp.unlink()
     return value
@@ -196,9 +207,30 @@ def mark_fault(base,arm,why,round_number=None):
 class GuardPause(Exception):pass
 
 
+def local_context_capacity_error(exc):
+    """Recognize only a byte guard raised at a verified pre-provider site."""
+    if not isinstance(exc,ValueError):return False
+    message=str(exc)
+    sites={
+        ('dm_discovery.joint_context','bounded_context'):(
+            'Fixed contract plus complete diagnostics need ',
+            'Feedback receipt exceeded its reserved byte allowance',
+            'Context, schema and transport envelope exceed declared bound'),
+        ('dm_discovery.joint_transport','wire_context'):(
+            'Essential context plus compact-wire instructions exceeds original limit',),
+        (__name__,'build'):('Exact A context cannot fit with the provider envelope;',),
+    }
+    tb=exc.__traceback__
+    while tb is not None:
+        site=(tb.tb_frame.f_globals.get('__name__'),tb.tb_frame.f_code.co_name)
+        if any(message.startswith(prefix) for prefix in sites.get(site,())):return True
+        tb=tb.tb_next
+    return False
+
+
 def guarded_context(root,base,arm,stop=None):
-    original=(A.context_factory('54',stop) if arm=='A' else
-              C.context_factory('54',stop,continue_invalid_proposals=True))
+    original=(A.context_factory('54',stop,encode_history=False) if arm=='A' else
+              C.context_factory('54',stop,continue_invalid_proposals=True,encode_history=False))
     def build(cfg,r,inventory,memory,out,contract):
         if memory:
             why=fault(memory[-1],out)
@@ -221,12 +253,22 @@ def guarded_context(root,base,arm,stop=None):
                     previous_round=memory[-1]['round'],reason=memory[-1]['validation_error'],
                     scored_points=0,physical_exclusion=False,retries=0,budget_refunded=False)),flush=True)
         if (Path(base)/STOP).exists():raise GuardPause('Shared campaign stop marker; no next proposal')
+        if (Path(base)/f'STOP_CONTEXT_{arm}.json').exists():
+            raise GuardPause('This arm has a recorded local context-capacity failure')
         if (Path(out)/'STOP_AFTER_ROUND').exists():raise APause('Operator round-boundary stop')
         ctx=original(cfg,r,inventory,memory,out,contract)
         if isinstance(ctx,dict):
             from cluster.c_novelty_20261029 import proposal_repair_feedback
             ctx['mandatory_proposal_repair_feedback']=proposal_repair_feedback(memory)
             ctx['invalid_proposal_policy']=dict(PROPOSAL_POLICY)
+            from cluster.context_presentation import pack as pack_presentation, bound_scoreboard
+            ctx=pack_presentation(bound_scoreboard(ctx))
+            if arm=='A':
+                # The new exact tables replace the older whole-view layer.
+                # Mandatory coordinator feedback is already present here.
+                from cluster.context_presentation import wire
+                if len(wire(ctx))>cfg.context_bytes-8000:
+                    raise ValueError('Exact A context cannot fit with the provider envelope; no history was dropped')
         print(json.dumps(dict(event='starting_round',arm=arm,round=r,
             completed_rounds=len(memory),utc=datetime.now(timezone.utc).isoformat())),flush=True)
         return ctx
@@ -258,6 +300,8 @@ def main():
                 or receipt.get('preparation_hash')!=digest(ready)):
             raise ValueError('Continuation preparation is missing or changed')
     if (a.base/STOP).exists():raise SystemExit('Repair required; shared stop marker remains')
+    if (a.base/f'STOP_CONTEXT_{a.arm}.json').exists():
+        raise SystemExit('Repair required; this arm has a context-capacity stop')
     stop=[False]
     def pause(*_):stop[0]=True
     for sig in (signal.SIGUSR1,signal.SIGTERM):signal.signal(sig,pause)
@@ -284,7 +328,9 @@ def main():
         js.write_json(out/'boundary_pause.json',dict(status='paused_at_round_boundary',reason='operator_or_allocation_signal',budget_preserved=True))
         return 75
     except Exception as exc:
-        mark_fault(a.base,a.arm,dict(kind='launcher_or_infrastructure_failure',exception_type=type(exc).__name__))
+        local=local_context_capacity_error(exc)
+        mark_fault(a.base,a.arm,dict(kind='local_context_capacity_failure' if local else 'launcher_or_infrastructure_failure',
+            exception_type=type(exc).__name__,**({'reason':str(exc)} if local else {})),local_context=local)
         raise
 
 

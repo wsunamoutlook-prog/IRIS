@@ -1,0 +1,70 @@
+{
+  "status": "continuation_queued_from_verified_boundaries",
+  "at_utc": "2026-11-09T04:12:17.213612+00:00",
+  "validation_job": "8654020",
+  "cluster_tests": {
+    "tests": 367,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "parent_jobs": {
+    "A": "8518147",
+    "C": "8518148"
+  },
+  "jobs": {
+    "preparation": {
+      "status": "submitted",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--dependency=afterok:8654020",
+        "--kill-on-invalid-dep=yes",
+        "--output=/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/context_budget_campaign2/scheduler_logs/continue_%j.out",
+        "--error=/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/context_budget_campaign2/scheduler_logs/continue_%j.err",
+        "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project_context_budget2/cluster/ac_sm200_context_continue.sbatch",
+        "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project_context_budget2",
+        "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/context_budget_campaign2",
+        "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/proposal_skip_campaign2"
+      ],
+      "job_id": "8654292"
+    },
+    "A": {
+      "status": "submitted",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--job-name=AImplitude-A-SM200",
+        "--dependency=afterok:8654292",
+        "--kill-on-invalid-dep=yes",
+        "--output=/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/context_budget_campaign2/scheduler_logs/A_%j.out",
+        "--error=/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/context_budget_campaign2/scheduler_logs/A_%j.err",
+        "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project_context_budget2/cluster/ac_sm200_run_20261103.sbatch",
+        "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project_context_budget2",
+        "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/context_budget_campaign2",
+        "A",
+        "--resume"
+      ],
+      "job_id": "8654293"
+    },
+    "C": {
+      "status": "submitted",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--job-name=AImplitude-C-SM200",
+        "--dependency=afterok:8654292",
+        "--kill-on-invalid-dep=yes",
+        "--output=/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/context_budget_campaign2/scheduler_logs/C_%j.out",
+        "--error=/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/context_budget_campaign2/scheduler_logs/C_%j.err",
+        "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project_context_budget2/cluster/ac_sm200_run_20261103.sbatch",
+        "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project_context_budget2",
+        "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/context_budget_campaign2",
+        "C",
+        "--resume"
+      ],
+      "job_id": "8654294"
+    }
+  },
+  "signals": {}
+}

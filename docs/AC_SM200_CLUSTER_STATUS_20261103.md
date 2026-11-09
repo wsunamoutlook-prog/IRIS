@@ -1,5 +1,16 @@
 # A/C SM200 deployment status
 
+Current context repair snapshot: **2026-11-09T04:22:30.986243+00:00 / 2026-11-08 22:22:30 CST**.
+Protocol `AC-SM200-context-budget-5` passed 367 fresh operational tests locally
+and 367 on the cluster. The original A93/C46 campaign remains unchanged.
+Validation job 8654020 completed successfully. Migration 8654292 is running;
+A8654293 and C8654294 wait on its successful completion. Actual C47/C48 live
+verification is pending. No standing monitoring automation was restored.
+See [context repair](AC_SM200_CONTEXT_BUDGET_REPORT_20261108.md) and the
+[snapshot](../benchmarks/AC_SM200_context_budget_20261108/context_budget_v2_status_20261109T042231Z.json).
+
+## Previous snapshot (historical record)
+
 Latest on-demand query: **2026-11-08 05:27:13 UTC / 00:27 EST**.
 Both jobs have stopped. C8518148 failed at C47 context construction: the
 fixed contract plus complete diagnostics needed **280770 bytes**, exceeding

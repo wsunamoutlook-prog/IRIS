@@ -1,101 +1,53 @@
 {
-  "at_utc": "2026-11-08T05:37:15.730363+00:00",
-  "status": "passed",
-  "clean_export": "/private/tmp/dm_discovery_release_20261108",
-  "exported_file_count": 5408,
-  "inputs_unchanged": true,
-  "source": {
-    "imported_from": "/private/tmp/dm_discovery_release_20261108/src/dm_discovery/__init__.py",
-    "source_hash": "d55f14e6f7a5df3867414e4a0571093aa73110c43c99077676f765e4bd5301e3"
-  },
-  "deployed_paths_checked": 4281,
-  "documentation_differences": [
-    "README.md",
-    "docs/AC_SM200_VALIDATION_RECOVERY_REPORT_20261104.md"
-  ],
-  "collection_exit_code": 0,
-  "collection_summary": "1976 tests collected in 2.67s",
-  "operational_exit_code": 1,
-  "operational_tests": {
-    "tests": 327,
-    "failures": 4,
+  "at_utc": "2026-11-09T04:24:06.451523+00:00",
+  "status": "operational_validation_passed_live_continuation_pending",
+  "protocol": "AC-SM200-context-budget-5",
+  "source_hash": "d55f14e6f7a5df3867414e4a0571093aa73110c43c99077676f765e4bd5301e3",
+  "evaluator_version": "deterministic-evaluator-0.30.1",
+  "dataset_hash": "7a59d16e50a64c24278c0e408ab5174a55b9c7e81a5903e5ae9c1e4580b3685e",
+  "inference_tier": "approximate_recast",
+  "global_pvalue": null,
+  "fresh_local_operational_tests": {
+    "tests": 367,
+    "failures": 0,
     "errors": 0,
     "skipped": 0
   },
-  "command": [
-    "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/.venv/bin/python",
-    "-m",
-    "pytest",
-    "-q",
-    "-n",
-    "4",
-    "--dist",
-    "worksteal",
-    "cluster/test_ac_sm200_20261103.py",
-    "cluster/test_sm_sonnet_transport.py",
-    "cluster/test_sm_prompt_json.py",
-    "cluster/test_sm_prompt_constraints.py",
-    "cluster/test_ac_sm200_validation_repair.py",
-    "cluster/test_ac_sm200_fence_repair.py",
-    "cluster/test_ac_sm200_unitarity_skip.py",
-    "cluster/test_ac_sm200_numerical_skip.py",
-    "cluster/test_ac_sm200_proposal_skip.py",
-    "cluster/test_ac_sm200_wrapper_continue.py",
-    "cluster/test_a_history_transport.py",
-    "cluster/test_c_agent_transport.py",
-    "cluster/test_ac_sonnet_20261028.py",
-    "--junitxml=release/operational.xml"
-  ],
-  "wall_seconds": 124.6841538749868,
-  "real_api_calls": 0,
-  "cluster_jobs_changed": false,
+  "fresh_cluster_operational_tests": {
+    "tests": 367,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "local_evidence": "release/context_operational_local.xml",
+  "cluster_evidence": "release/context_operational_cluster.xml",
+  "frozen_cluster_manifest_sha256": "595c70796426759ef7a75970d748ec84ac542eb352fc1c9f78834b0f1b5f1294",
+  "deployed_files_checked": 4292,
+  "scientific_code_inputs_and_environment_unchanged": true,
   "fresh_full_scientific_validation": false,
-  "retained_scientific_validation": {
+  "scientific_validation_origin": {
+    "mode": "reused_verified_unchanged_physics",
+    "parent_project": "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project_proposal_skip2",
+    "source_hash": "d55f14e6f7a5df3867414e4a0571093aa73110c43c99077676f765e4bd5301e3",
+    "evaluator_version": "deterministic-evaluator-0.30.1",
     "tests": 1976,
-    "evidence": "benchmarks/AC_SM200_20261103/bare_wrapper_cluster_evidence_20261107/project/logs/validation_summary.json"
+    "validation_run_directory": "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project_numerical_skip1/logs/validation_runs/20261105T184503Z_7846ecea",
+    "validation_summary_sha256": "37b168e90786bea29e712c25c8c28d706d6fc0d6484284dea55951faaf1a6d05",
+    "original_checks": "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project_proposal_skip2/benchmarks/AC_SM200_checks/8517558",
+    "copied_checks": "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project_context_budget2/benchmarks/AC_SM200_checks/8654020",
+    "fresh_physics_tests": false,
+    "fresh_transport_regression_required": true,
+    "reason": "Only operational proposal/context transport and continuation changed; science, inputs and environment match."
   },
-  "known_unresolved_failure": "C47 context budget overflow; search has not been resumed",
-  "operational_suite_unique_tests": 327,
-  "operational_suite_final_passed": 327,
-  "initial_attempt_evidence": "release/operational.xml",
-  "initial_attempt_summary": "release/validation_initial.json",
-  "permission_retry": {
-    "exit_code": 0,
-    "tests": {
-      "tests": 4,
-      "failures": 0,
-      "errors": 0,
-      "skipped": 0
-    },
-    "exact_initial_failure_set": true,
-    "evidence": "release/operational_permission_retry.xml",
-    "reason": "Initial multiprocessing workers failed with PermissionError under the local sandbox; rerun with process permissions, unchanged code and inputs.",
-    "command": [
-      "/Users/sunwenrong/Desktop/AI WIMP/dm_discovery/.venv/bin/python",
-      "-m",
-      "pytest",
-      "-q",
-      "cluster/test_ac_sm200_numerical_skip.py::test_entire_numerical_batches_sm_background_parallel_and_resume[2-A]",
-      "cluster/test_ac_sm200_numerical_skip.py::test_entire_numerical_batches_sm_background_parallel_and_resume[2-C]",
-      "cluster/test_ac_sonnet_20261028.py::test_real_graph_large_batch_budget_origins_and_resume",
-      "cluster/test_ac_sonnet_20261028.py::test_runner_unequal_budget_explicit_and_fixed_shared_plan",
-      "--junitxml=release/operational_permission_retry.xml"
-    ]
+  "preparation_real_api_calls": 0,
+  "preparation_job": "8654020",
+  "migration_job": "8654292",
+  "search_jobs": {
+    "A": "8654293",
+    "C": "8654294"
   },
-  "publication_finalization": {
-    "at_utc": "2026-11-08T05:39:57.152428+00:00",
-    "additional_files": [
-      "benchmarks/nest_configuration_audit_20261025.cpp",
-      "benchmarks/nest_eft2024_latents.cpp",
-      "benchmarks/nest_eft2024_moments.cpp",
-      "benchmarks/nest_lz_latents.cpp",
-      "benchmarks/nest_lz_means.cpp",
-      "benchmarks/nest_lz_moments.cpp",
-      "benchmarks/requirements-xenon-reference.lock"
-    ],
-    "reason": "Include existing upstream response generation sources and reference dependency lock; no tested Python code, physics inputs or cluster runtime changed.",
-    "manifest_files_checked": 5414,
-    "all_export_hashes_match": true,
-    "code_or_physics_changed": false
-  }
+  "live_C47_C48_verification": "pending",
+  "observed_status_snapshot": "benchmarks/AC_SM200_context_budget_20261108/context_budget_v2_status_20261109T042231Z.json",
+  "periodic_monitoring_enabled": false,
+  "prior_publication_validation": "release/validation.before_context_budget.json"
 }

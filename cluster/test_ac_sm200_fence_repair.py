@@ -72,7 +72,7 @@ def test_guard_continues_only_verified_boundary_and_still_stops_new_fault(tmp_pa
     receipt=dict(version=repair.VERSION,arm='A',new_contract_hash=digest(contract),
         closed_boundary=dict(boundary,counts=repair.COUNTS['A'],next_round=8))
     (tmp_path/repair.RECEIPT).write_text(json.dumps(receipt))
-    monkeypatch.setattr(driver.A,'context_factory',lambda *a:lambda *a:'context-reached')
+    monkeypatch.setattr(driver.A,'context_factory',lambda *a,**kw:lambda *a:'context-reached')
     base=tmp_path/'campaign';base.mkdir()
     ctx=driver.guarded_context(tmp_path,base,'A')
     assert ctx(None,8,[],state.values['memory'],tmp_path,{})=='context-reached'

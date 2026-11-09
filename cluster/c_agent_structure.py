@@ -18,7 +18,7 @@ def config(rounds,workers=8, *, sm_competition=False):
     return old_config(rounds,workers).model_copy(update={'structure_policy':'agent_structure_c_v1','sm_competition':sm_competition})
 
 
-def context_factory(detail='54',stop=None,*,continue_invalid_proposals=False):
+def context_factory(detail='54',stop=None,*,continue_invalid_proposals=False,encode_history=True):
     cells(detail)
     def build(cfg,r,inventory,memory,out,contract):
         if stop and stop[0]:
@@ -44,6 +44,8 @@ def context_factory(detail='54',stop=None,*,continue_invalid_proposals=False):
                  'Historical results remain immutable; all original gates and tolerances apply.')
         # Share A's exact scoreboard representation, not its evidence-selection
         # policy. The existing B/C bounded feedback selector runs AFTER this.
+        if not encode_history:
+            return ctx
         view={'memory':[], 'agent_structure':{'scoreboard':ctx['agent_structure']['scoreboard']}}
         encoded=pack(view,target_bytes=0)
         if META in encoded:

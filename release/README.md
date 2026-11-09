@@ -1,11 +1,24 @@
 # Latest source publication
 
-This publication contains the source used by `project_proposal_skip2`, current tests/configs, all frozen runtime inputs and transitive test fixtures, research documentation, and compact campaign evidence. Large historical run outputs remain on disk; previously committed artifacts also remain in Git history. No history is rewritten.
+This source implements `AC-SM200-context-budget-5`, deployed as
+`project_context_budget2`. It includes bounded advisory history, exact readable
+context encoding, and verified checkpoint continuation. All native coverage,
+seen structure IDs, physical bounds, complete latest bins and archived results
+are preserved. See the [repair report](../docs/AC_SM200_CONTEXT_BUDGET_REPORT_20261108.md).
 
-The cluster stopped at C47 context construction; A closed A93 before exiting. The context-budget failure remains unresolved. Publishing does not submit or restart jobs. See the current [status](../docs/AC_SM200_CLUSTER_STATUS_20261103.md).
+367 operational tests passed locally and 367 on the cluster. The prior 1976-test
+science validation is explicitly reused after exact source/input/environment
+checks; it is not labeled as a fresh scientific run. `validation.json` records
+the current evidence. The previous publication's validation records remain with
+their historical status.
 
-`manifest.json` records the selected files and their content SHA-256 values after Git LFS materialization. It excludes itself and the final publication validation records to avoid circular hashes. `deployment_manifest.proposal_skip2.json` under the campaign evidence is the immutable original cluster manifest; README/status documentation may be newer.
+Migration is in progress; the A/C jobs wait on its success. Actual C47/C48 live
+verification is pending. `current_campaign.json` identifies the current jobs and
+last observed state. Periodic monitoring stays disabled.
 
-The 1976-test science validation and the 327-test cluster operational validation are retained with their original provenance, not relabeled as new runs. Fresh clean-export validation is recorded in `validation.json`. Scientific evaluator, source and input bytes are unchanged by this publication.
-
-Git LFS stores the ENDF archive and EFT2024 response arrays. Run `git lfs pull` after cloning. Historical benchmark scripts may also need their corresponding run artifacts from Git history or local archives. Secrets, live model credentials, environments, caches and checkpoint databases are excluded.
+`manifest.json` hashes the selected materialized files, excluding itself and
+publication validation records. The immutable final cluster deployment manifest
+is `benchmarks/AC_SM200_context_budget_20261108/deployment_manifest.context_budget2.json`.
+Documentation may be newer than that deployment. Frozen scientific inputs and
+required test fixtures are retained. Large old outputs remain locally and in Git
+history. No history is rewritten. Run `git lfs pull` after cloning.

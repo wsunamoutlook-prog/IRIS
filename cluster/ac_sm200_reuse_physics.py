@@ -42,7 +42,7 @@ def reuse(root,prior,checks):
         validation_summary_sha256=sha(root/'logs/validation_summary.json'),
         original_checks=str(original),copied_checks=str(checks),
         fresh_physics_tests=False,fresh_transport_regression_required=True,
-        reason='Only proposal framing and operational continuation changed; science, inputs and environment match.')
+        reason='Only operational proposal/context transport and continuation changed; science, inputs and environment match.')
     with (root/'logs/physics_validation_origin.json').open('x') as f:json.dump(record,f,indent=2)
     print(json.dumps(record),flush=True)
     return record
