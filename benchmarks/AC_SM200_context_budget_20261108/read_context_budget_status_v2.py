@@ -12,6 +12,7 @@ def command(args):
 s=read(B/'submission.json');ids=[v['job_id'] for v in s['jobs'].values() if v.get('job_id')] if s else []
 prep=s['jobs']['preparation']['job_id'] if s else None
 x=dict(at_utc=datetime.now(timezone.utc).isoformat(),project=str(R),base=str(B),jobs=ids,
+ job_by_arm={a:s['jobs'][a]['job_id'] for a in ('A','C')} if s else {},
  queue=command(['squeue','-u','wsun47','-o','%i|%j|%T|%C|%M|%R']),
  accounting=command(['sacct','-X','-j',','.join(ids),'--format=JobID,State,ExitCode,Elapsed,AllocCPUS,TotalCPU','-P']) if ids else None,
  stop=read(B/'STOP_AC.json'),validation=read(R/'logs/validation_summary.json'),arms={},logs={})

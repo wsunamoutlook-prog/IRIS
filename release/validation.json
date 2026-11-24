@@ -1,209 +1,81 @@
 {
-  "at_utc": "2026-11-09T06:26:15.829565+00:00",
-  "status": "operational_validation_passed_live_continuation_verified",
-  "protocol": "AC-SM200-context-budget-5",
+  "at_utc": "2026-11-24T10:44:29.513812+00:00",
+  "protocol": "C231-Astra-warm-1",
+  "focused_history_version": "astra-conditional-history-1",
+  "status": "offline_source_publication_verified",
   "source_hash": "d55f14e6f7a5df3867414e4a0571093aa73110c43c99077676f765e4bd5301e3",
-  "evaluator_version": "deterministic-evaluator-0.30.1",
   "dataset_hash": "7a59d16e50a64c24278c0e408ab5174a55b9c7e81a5903e5ae9c1e4580b3685e",
+  "evaluator_version": "deterministic-evaluator-0.30.1",
   "inference_tier": "approximate_recast",
   "global_pvalue": null,
+  "clean_checkout_verification": {
+    "deployed_base_files": 4292,
+    "recent_startup_files": 6,
+    "c250_runtime_files": 8,
+    "astra_stage_files": 13,
+    "restored_runtime_files": 256,
+    "runtime_stage_inputs": 4,
+    "verification_script": "release/verify_astra_setup.py"
+  },
   "fresh_local_operational_tests": {
-    "tests": 367,
-    "failures": 0,
-    "errors": 0,
-    "skipped": 0
-  },
-  "fresh_cluster_operational_tests": {
-    "tests": 367,
-    "failures": 0,
-    "errors": 0,
-    "skipped": 0
-  },
-  "local_evidence": "release/context_operational_local.xml",
-  "cluster_evidence": "release/context_operational_cluster.xml",
-  "frozen_cluster_manifest_sha256": "595c70796426759ef7a75970d748ec84ac542eb352fc1c9f78834b0f1b5f1294",
-  "deployed_files_checked": 4292,
-  "scientific_code_inputs_and_environment_unchanged": true,
-  "fresh_full_scientific_validation": false,
-  "scientific_validation_origin": {
-    "mode": "reused_verified_unchanged_physics",
-    "parent_project": "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project_proposal_skip2",
-    "source_hash": "d55f14e6f7a5df3867414e4a0571093aa73110c43c99077676f765e4bd5301e3",
-    "evaluator_version": "deterministic-evaluator-0.30.1",
-    "tests": 1976,
-    "validation_run_directory": "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project_numerical_skip1/logs/validation_runs/20261105T184503Z_7846ecea",
-    "validation_summary_sha256": "37b168e90786bea29e712c25c8c28d706d6fc0d6484284dea55951faaf1a6d05",
-    "original_checks": "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project_proposal_skip2/benchmarks/AC_SM200_checks/8517558",
-    "copied_checks": "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project_context_budget2/benchmarks/AC_SM200_checks/8654020",
-    "fresh_physics_tests": false,
-    "fresh_transport_regression_required": true,
-    "reason": "Only operational proposal/context transport and continuation changed; science, inputs and environment match."
-  },
-  "preparation_real_api_calls": 0,
-  "preparation_job": "8654020",
-  "migration_job": "8654292",
-  "search_jobs": {
-    "A": "8654293",
-    "C": "8654294"
-  },
-  "live_C47_C48_verification": {
-    "status": "passed",
-    "evidence": "benchmarks/AC_SM200_context_budget_20261108/live_context_repair_verified_20261109T062243Z.json",
-    "at_utc": "2026-11-09T06:22:42.843632+00:00"
-  },
-  "observed_status_snapshot": "benchmarks/AC_SM200_context_budget_20261108/context_budget_v2_status_20261109T062538Z.json",
-  "periodic_monitoring_enabled": false,
-  "prior_publication_validation": "release/validation.before_context_budget.json",
-  "actual_history_preflight": {
-    "A": {
-      "actual_point_records": 0,
-      "complete_diagnostic_hash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
-      "context_bytes": 133241,
-      "context_hash": "b3091acddf6b61425eeb2e3447e70e18d9ab96ee1513961dc8c31bc4ecebcbbb",
-      "diagnostic_bins": 0,
-      "exact_contract_and_checkpoint_verified": true,
-      "full_actual_history": true,
-      "mandatory_bytes": null,
-      "memory_selection": null,
-      "mock_points": 1,
-      "next_round": 94,
-      "physical_scores": 0,
-      "real_api_calls": 0,
-      "startup_will_reverify_full_ledger": true,
-      "status": "passed",
-      "wire_bytes": 140101
+    "unique_tests": 352,
+    "passed_after_worker_recheck": 352,
+    "failed_after_worker_recheck": 0,
+    "skipped": 0,
+    "deployed_suite_passed": 185,
+    "full_invocation": {
+      "passed": 350,
+      "failed": 2,
+      "xml": "release/astra_operational_local.xml",
+      "sha256": "78b91e08ab2d406ab3e5a5552a7becd46ec2697fd27eced494a94c982aa5def4"
     },
-    "C": {
-      "actual_point_records": 40000,
-      "complete_diagnostic_hash": "26901d3c49005f3187daacae9f4b011a6e88d4cc7e138d0f172f7de1bdc04fbe",
-      "context_bytes": 277783,
-      "context_hash": "6bf4584eab055fbfa9829b4d0842ee128ac9f6291202144630943bd7fe2f144f",
-      "diagnostic_bins": 2869,
-      "exact_contract_and_checkpoint_verified": true,
-      "full_actual_history": true,
-      "mandatory_bytes": 250023,
-      "memory_selection": {
-        "context_limit_bytes": 300000,
-        "diagnostic_complete": true,
-        "diagnostic_hash": "26901d3c49005f3187daacae9f4b011a6e88d4cc7e138d0f172f7de1bdc04fbe",
-        "full_records": "Immutable rounds/*.json, points/*.json and work/physics/*.json; hashes verified by coordinator.",
-        "history_hash": "f4af00fae85d3d22ba97b646e32c634e1aa8873c89ab6f571e14ddbcb5c6d0f0",
-        "layers": {
-          "conditional_background_champions": {
-            "available": 1,
-            "selected": 1,
-            "target_slots": 1
-          },
-          "constituent_single": {
-            "available": 0,
-            "selected": 0,
-            "target_slots": 3
-          },
-          "failure_category": {
-            "available": 5,
-            "selected": 3,
-            "target_slots": 3
-          },
-          "multiterm_counterexample": {
-            "available": 2550,
-            "selected": 2,
-            "target_slots": 2
-          },
-          "multiterm_good": {
-            "available": 2550,
-            "selected": 2,
-            "target_slots": 2
-          },
-          "recent": {
-            "available": 14000,
-            "selected": 2,
-            "target_slots": 2
-          },
-          "related": {
-            "available": 12625,
-            "selected": 1,
-            "target_slots": 8
-          }
-        },
-        "mandatory_bytes": 250023,
-        "missing_evidence": [
-          "constituent_single"
-        ],
-        "omitted_points": 39984,
-        "returned_combinations": 3,
-        "returned_points": 16,
-        "returned_relationships": 0,
-        "returned_structures": 1,
-        "search_metric": "q",
-        "selected_point_reasons": {
-          "r0011_p0728": [
-            "multiterm_good"
-          ],
-          "r0011_p0729": [
-            "multiterm_good"
-          ],
-          "r0011_p0793": [
-            "multiterm_counterexample"
-          ],
-          "r0011_p0885": [
-            "multiterm_counterexample"
-          ],
-          "r0038_p0681": [
-            "related"
-          ],
-          "r0040_p0356": [
-            "spin_champion_scalar_reference"
-          ],
-          "r0041_p0404": [
-            "spin_champion_fermion_reference",
-            "conditional_background_champions"
-          ],
-          "r0042_p0382": [
-            "spin_champion_vector_reference",
-            "diverse_retrieval"
-          ],
-          "r0044_p0783": [
-            "failure_category"
-          ],
-          "r0044_p0990": [
-            "failure_category"
-          ],
-          "r0044_p0998": [
-            "recent"
-          ],
-          "r0044_p0999": [
-            "failure_category",
-            "recent"
-          ],
-          "r0046_p0000": [
-            "relationship_evidence"
-          ],
-          "r0046_p0030": [
-            "relationship_evidence"
-          ],
-          "r0046_p0045": [
-            "relationship_evidence"
-          ],
-          "r0046_p0060": [
-            "relationship_evidence"
-          ]
-        },
-        "structure_policy": "agent_structure_c_v1",
-        "total_combinations": 345,
-        "total_points": 40000,
-        "total_relationships": 0,
-        "total_structures": 46,
-        "transport_headroom_bytes": 16000,
-        "version": "BC-layered-combination-context-1"
-      },
-      "mock_points": 750,
-      "next_round": 47,
-      "physical_scores": 0,
-      "real_api_calls": 0,
-      "startup_will_reverify_full_ledger": true,
-      "status": "passed",
-      "wire_bytes": 286095
+    "worker_recheck": {
+      "passed": 2,
+      "xml": "release/astra_parallel_local.xml",
+      "sha256": "1cc87b20cee96b2a88839c2c770d3724554a23a550722e2f230c6e0947bb733b",
+      "tests": [
+        "test_actual_parallel_workers_match_serial[B]",
+        "test_actual_parallel_workers_match_serial[C]"
+      ],
+      "reason": "The sandbox recorded Worker process lost: PermissionError. Both serial/parallel comparisons passed with local worker processes enabled using the same exported source."
     }
   },
-  "runtime_progress_and_cpu_evidence": "benchmarks/AC_SM200_context_budget_20261108/runtime_cpu_progress_20261109T062538Z.json"
+  "historical_Astra_cluster_verification": {
+    "job_id": "9534177",
+    "observed_utc": "2026-11-23T19:12:44.589003+00:00",
+    "failed": 0,
+    "skipped": 0,
+    "tests": 185,
+    "xml_sha256": "fcefc34527f77e00b393a854de4502b8b7cefce3bff3ace311d5cb2e96fbf5f3",
+    "local_deployment_xml": "benchmarks/AC_SM200_Astra_20261123/recovery_c241_v2/tests_local_01.xml",
+    "local_deployment_xml_sha256": "1029ed2716b429b980cceb9a58ce81ad0d44c0c754c54e37ac17b6d6f8971bab",
+    "archived_observation_sha256": "403a19e94dda4fd4dbf6c4b133b6d0581916d254a89471b0060bcbcbf573ca89"
+  },
+  "historical_OSCAR_runtime": {
+    "job_id": "9534026",
+    "python": "3.13.5",
+    "pinned_packages": 62,
+    "dependency_lock_sha256": "bee5b14cd45c45a9e8c08aea15b112a52e1955f7aac54f98dfc6c56b7a52a24f",
+    "pip_check": "No broken requirements found.",
+    "receipt": "benchmarks/AC_SM200_Astra_20261123/runtime_c241_20261124/verified.json"
+  },
+  "historical_physics_verification": {
+    "tests": 1976,
+    "source_hash": "d55f14e6f7a5df3867414e4a0571093aa73110c43c99077676f765e4bd5301e3",
+    "evaluator_version": "deterministic-evaluator-0.30.1",
+    "validation_summary_sha256": "37b168e90786bea29e712c25c8c28d706d6fc0d6484284dea55951faaf1a6d05",
+    "mode": "reused_verified_unchanged_physics"
+  },
+  "fresh_full_scientific_validation": false,
+  "fresh_cluster_regressions": 0,
+  "publication_paid_requests": 0,
+  "publication_search_submissions": 0,
+  "prior_publication_commit": "1d396a8c38dcdbf285bab3ec73629b215939dc84",
+  "historical_handoff_launcher": {
+    "receipt": "benchmarks/AC_SM200_Astra_20261123/handoff_submission.json",
+    "archived_activate_sha256": "c7e22901cd3673de795fb7f1caaf194e4ff7e11c782bab8bac5030b6834428de",
+    "locally_generated_activate_sha256": "26410af9e94758f3aa25a9f937bd8760183f00594d268a293cc456e0c0c83b33",
+    "run_payload_matches": true,
+    "historical_launcher_reproduced": false
+  }
 }

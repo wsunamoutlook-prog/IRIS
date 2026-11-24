@@ -1,28 +1,63 @@
-# Latest source publication
+# Astra continuation from C231
 
-This source implements `AC-SM200-context-budget-5`, deployed as
-`project_context_budget2`. It includes bounded advisory history, exact readable
-context encoding, and verified checkpoint continuation. All native coverage,
-seen structure IDs, physical bounds, complete latest bins and archived results
-are preserved. See the [repair report](../docs/AC_SM200_CONTEXT_BUDGET_REPORT_20261108.md).
+The `gpt-6.2-astra` stage inherits the C231 archive and checkpoint. The parent
+closed at 231 proposals after using its 200,000 parameter attempts. The new
+stage covers C232–C261 inclusive. Each valid dark-matter proposal evaluates
+750 model-selected points and 250 exploration points. Thirty such proposals
+can use at most 30,000 of the 100,000 additional attempts authorized for this
+stage. The archived A baseline completed 200 proposals and 73,200 parameter
+attempts. See the [authorization](../benchmarks/AC_SM200_Astra_20261123/authorization.json)
+and the [dated observation](current_campaign.json).
 
-367 operational tests passed locally and 367 on the cluster. The prior 1976-test
-science validation is explicitly reused after exact source/input/environment
-checks; it is not labeled as a fresh scientific run. `validation.json` records
-the current evidence. The previous publication's validation records remain with
-their historical status.
+The C241 update bounds the history presented to the model. It keeps q and
+reward leaders separately for each background and paired null, and retains
+the complete latest diagnostics. The deployed C241 request used 24 history
+points and all 2,869 diagnostic bins. The immutable C231 journal, live SQLite
+checkpoint and provider responses reside on OSCAR. Continuing that particular
+run requires those records. The files below suffice for offline verification.
 
-Migration completed and A/C resumed. Actual A94/C47 inputs match reconstruction
-from their original checkpoints. Scientific values and selected history match
-the preflight; independently verified encoding-size metadata accounts for
-dictionary key order. C47 was charged and skipped for an invalid proposal; C48
-returned a valid proposal and is evaluating new points. The live C47/C48
-verification passed. `current_campaign.json` identifies the current jobs and
-last observed state. Periodic monitoring stays disabled.
+| Component | Source or receipt |
+| --- | --- |
+| C250 parent and memory migration | [C250 implementation](../cluster/ac_sm200_c250.py) · [parent preparation](../benchmarks/AC_SM200_C250_20261117/retrieved_proofs_20261117T205109Z/c250_known_history_20261117/preparation_passed.json) |
+| Initial Astra stage | [provider adapter](../benchmarks/AC_SM200_Astra_20261123/astra_provider.py) · [warm start](../benchmarks/AC_SM200_Astra_20261123/warm_start.py) · [submission](../benchmarks/AC_SM200_Astra_20261123/run_submission.json) |
+| C241 focused history | [selection logic](../benchmarks/AC_SM200_Astra_20261123/recovery_c241_v2/focused_history.py) · [deployment receipt](../benchmarks/AC_SM200_Astra_20261123/recovery_c241_v2/submission.json) |
+| Frozen environment and data | [dependency lock](../requirements.lock) · [restoration receipt](../benchmarks/AC_SM200_Astra_20261123/runtime_c241_20261124/verified.json) · [frozen deployment manifest](../benchmarks/AC_SM200_context_budget_20261108/deployment_manifest.context_budget2.json) |
 
-`manifest.json` hashes the selected materialized files, excluding itself and
-publication validation records. The immutable final cluster deployment manifest
-is `benchmarks/AC_SM200_context_budget_20261108/deployment_manifest.context_budget2.json`.
-Documentation may be newer than that deployment. Frozen scientific inputs and
-required test fixtures are retained. Large old outputs remain locally and in Git
-history. No history is rewritten. Run `git lfs pull` after cloning.
+The one-time handoff receipt records a generated `activate.py` launcher.
+The current dispatcher produces different bytes for that historical launcher.
+Its five search payload files match the handoff and run receipts. The
+[handoff receipt](../benchmarks/AC_SM200_Astra_20261123/handoff_submission.json)
+preserves the original digest.
+
+## Check a clean clone
+
+From the repository root, materialize the Git LFS inputs once. The hash check
+uses the Python standard library and reads only local files. Use Python 3.12
+or later as specified in `pyproject.toml`.
+
+```sh
+git lfs pull
+python3 release/verify_astra_setup.py
+```
+
+To repeat the 185 offline regression cases used by the C241 deployment,
+use the project's test environment. The recorded OSCAR interpreter was Python
+3.13.5. The tests use local fixtures and require no provider credentials.
+
+```sh
+stage=benchmarks/AC_SM200_Astra_20261123
+PYTHONPATH="$stage/recovery_c241_v2:$stage/recovery_c241:$stage:.:src" \
+  python -m pytest -q "$stage/recovery_c241_v2/test_focus.py" \
+    "$stage/recovery_c241/test_recovery.py" "$stage/test_astra.py" \
+    cluster/test_ac_sm200_c250.py cluster/test_ac_sm200_feedback_v2.py \
+    cluster/test_recent_rounds_ledger.py cluster/test_sm_sonnet_transport.py \
+    cluster/test_c_agent_transport.py
+```
+
+The [publication checks](validation.json) distinguish this checkout's offline
+regressions from the earlier cluster tests and the 1,976 historical physics
+checks. The scientific evaluator is `deterministic-evaluator-0.30.1` and the
+inference tier is `approximate_recast`, with `global_pvalue=null`. The
+[publication inventory](manifest.json) records materialized SHA-256 values.
+The [November 9 release](https://github.com/wsunamoutlook-prog/dm_discovery/tree/1d396a8c38dcdbf285bab3ec73629b215939dc84/release)
+preserves the A/C context-budget verification at its original revision.

@@ -1,0 +1,46 @@
+{
+  "change": "Depend on active preparation in Slurm; verify completed model access in accounting before and after.",
+  "command": [
+    "sbatch",
+    "--nodes=1",
+    "--dependency=afterok:9519028",
+    "--kill-on-invalid-dep=yes",
+    "--parsable",
+    "--export=NONE",
+    "--output=/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/context_budget_campaign_Astra_20261123/maintenance/handoff/%j.out",
+    "--error=/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/context_budget_campaign_Astra_20261123/maintenance/handoff/%j.err",
+    "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/context_budget_campaign_Astra_20261123/maintenance/handoff/handoff.sbatch",
+    "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/project_context_budget2",
+    "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/context_budget_campaign_Astra_20261123/maintenance/handoff"
+  ],
+  "files_sha256": {
+    "activate.py": "c7e22901cd3673de795fb7f1caaf194e4ff7e11c782bab8bac5030b6834428de",
+    "handoff.sbatch": "6f09c47a0798afa7eff021e5eb8b38a3c2a384a3a8dd5db6e146f72b13355b1e"
+  },
+  "job_id": "9519121",
+  "jobs": {},
+  "model": "gpt-6.2-astra",
+  "model_access_job_id": "9519072",
+  "paid_search": false,
+  "parent": "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/context_budget_campaign_C250_20261117/run_C",
+  "preparation_job_id": "9519028",
+  "previous_diagnostic": {
+    "returncode": 1,
+    "stderr": "sbatch: error: No max_nodes specified, defaulting to -N 1\nsbatch: error: Batch job submission failed: Job dependency problem\n",
+    "stdout": ""
+  },
+  "previous_intent": "submission_intent.json",
+  "prior_handoff_accounting": "",
+  "prior_queue": "9519028|AImplitude-C-SM200-Astra-prepare|RUNNING",
+  "run_files_sha256": {
+    "astra_provider.py": "6d94fb53f78452567ee97eb4704df9cf30530d2f2f74ab158c427ac48c260c77",
+    "authorization.json": "f712019779ce43390f782c80e148d099da480116f55d2ab4e600892f8965a003",
+    "run_astra.sbatch": "1c43556c6e1e3d5d491b480e8229125bc2e362c82a3e3fa19e60dc815f234507",
+    "test_astra.py": "d8e05718430fa2a8de61ac49e2a4680583bf0a946e640dcf55c9beef2a6ee859",
+    "warm_start.py": "f939363dc125d88ae1e933329f2b823d308e1c55d1cb6f59514a0042c0c9308d"
+  },
+  "stage": "handoff",
+  "status": "submitted",
+  "target": "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/context_budget_campaign_Astra_20261123/run_C",
+  "time_utc": "2026-11-23T09:44:08.741881+00:00"
+}
