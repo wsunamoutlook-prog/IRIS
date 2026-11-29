@@ -1,0 +1,66 @@
+{
+  "accounting": [
+    "9646486|RUNNING|0:0|2-19:30:15|8|2026-11-26T16:00:18|3-00:00:00",
+    "9646486.batch|RUNNING|0:0|2-19:30:15|8|2026-11-26T16:00:18|",
+    "9646486.extern|RUNNING|0:0|2-19:30:15|8|2026-11-26T16:00:18|",
+    "9648308|COMPLETED|0:0|00:04:24|8|2026-11-26T17:37:44|00:45:00",
+    "9648308.batch|COMPLETED|0:0|00:04:24|8|2026-11-26T17:37:44|",
+    "9648308.extern|COMPLETED|0:0|00:04:24|8|2026-11-26T17:37:44|",
+    "9648309|PENDING|0:0|00:00:00|0|Unknown|1-00:00:00"
+  ],
+  "checks": {
+    "regressions": {
+      "case_list_sha256": "a0eaa6af7a3186333b5fd1e340ef4487365fcb798d291249db6eb662de083c37",
+      "failed": 0,
+      "job_id": "9648308",
+      "sha256": "eb58f04338db29c99a2729d35cba6d6a66e1cff10e39660cc10c6a5ad4e32c55",
+      "skipped": 0,
+      "tests": 239
+    }
+  },
+  "jobs": {
+    "parent": "9646486",
+    "prepare": "9648309",
+    "verify": "9648308"
+  },
+  "last_new_round": {
+    "extension": null,
+    "parent": 301
+  },
+  "last_request": {
+    "extension": null,
+    "parent": 301
+  },
+  "logs": {
+    "parent": {
+      "base_files_checked": 4292,
+      "event": {
+        "event": "starting_round",
+        "round": 301
+      },
+      "stderr_bytes": 0,
+      "tests_percent": 100
+    },
+    "prepare": {
+      "event": null,
+      "stderr_bytes": null
+    },
+    "verify": {
+      "base_files_checked": 4292,
+      "event": null,
+      "stderr_bytes": 0,
+      "tests_percent": 100
+    }
+  },
+  "observed_utc": "2026-11-29T11:30:33.976494+00:00",
+  "parent_queue_check": {
+    "prepare": {
+      "conflicts_with_C311": false,
+      "job_id": "9648309"
+    }
+  },
+  "queue": [
+    "9648309|AImplitude-Astra-C461-prepare|PENDING|Dependency|afterok:9646486(unfulfilled)",
+    "9646486|AImplitude-C-SM200-Astra-C311|RUNNING|None|(null)"
+  ]
+}

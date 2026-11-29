@@ -1,14 +1,13 @@
 {
-  "observed_at_utc": "2026-11-23T19:16:16.056572+00:00",
-  "observation_finished_utc": "2026-11-23T19:16:18.442428+00:00",
+  "observed_at_utc": "2026-11-29T11:30:33.976494+00:00",
   "status": "archived_observation",
-  "protocol": "C231-Astra-warm-1",
+  "protocol": "Astra-C262-through-C461-v1",
   "model": "gpt-6.2-astra",
-  "source_hash": "d55f14e6f7a5df3867414e4a0571093aa73110c43c99077676f765e4bd5301e3",
   "dataset_hash": "7a59d16e50a64c24278c0e408ab5174a55b9c7e81a5903e5ae9c1e4580b3685e",
   "evaluator_version": "deterministic-evaluator-0.30.1",
-  "inference_tier": "approximate_recast",
   "global_pvalue": null,
+  "inference_tier": "approximate_recast",
+  "source_hash": "d55f14e6f7a5df3867414e4a0571093aa73110c43c99077676f765e4bd5301e3",
   "A_baseline": {
     "attempts": 73200,
     "batches": 183,
@@ -20,58 +19,40 @@
     "status": "completed archived baseline",
     "stop_reason": "requested_rounds"
   },
-  "C250_parent": {
-    "job_id": "9242720",
-    "closed_rounds": 231,
-    "closed_dm_batches": 200,
-    "completed_parameter_attempts": 200000,
-    "stop_reason": "point_budget"
+  "parent": {
+    "rounds": 261,
+    "parameter_attempts": 221003
   },
-  "Astra_warm_continuation": {
-    "authorization": "benchmarks/AC_SM200_Astra_20261123/authorization.json",
-    "inherits_parent_memory": true,
-    "additional_proposal_limit": 30,
-    "additional_point_limit": 100000,
-    "explicit_points_per_dm": 750,
-    "exploration_points_per_dm": 250,
-    "submission": "benchmarks/AC_SM200_Astra_20261123/recovery_c241_v2/submission.json",
-    "job_id": "9534177",
-    "last_closed_round": 241,
-    "observed_round": 242,
-    "round_closed": false,
-    "round_points_completed": 120,
-    "round_points_reserved": 200,
-    "total_completed_parameter_attempts": 203122,
-    "astra_points_completed": 3122
-  },
-  "C241_model_input": {
-    "round": 241,
-    "selected_history_points": 24,
-    "bins": 2869,
-    "input_bytes": 279296,
-    "input_with_instructions_bytes": 281704,
-    "context_hash": "9a84be863d6a446a9e2d3bc3893856da5a81fd6315c2a75a0cfce95ab0db40ba",
-    "wire_hash": "2ae40a7f0da3ea98ac76001e18af69ec186492307503c2b2b92a2702f93fff83",
-    "original_history_hash": "2154a8f6c4b97d258db0cdcfacea2d010152f2c60a7c10438d81eabead802700",
-    "original_diagnostics_hash": "b68e4c4877dc3707267d448b901a6025f63f40af884ea8277f0f01364c02bca6",
-    "actual_request_verified": true
-  },
-  "archived_source_digests": [
+  "additional_proposals": 200,
+  "additional_point_cap": 200000,
+  "cumulative_point_cap": 421003,
+  "explicit_points_per_valid_dm": 750,
+  "exploration_points_per_valid_dm": 250,
+  "inherits_memory": true,
+  "stages": [
     {
-      "filename": "c250_snapshot_20261123T070224Z.json",
-      "sha256": "5a08e73241575ce87c1f9a56d1652946f62ad3b2d8d05390ebd6dbe4dafc6f6d"
+      "rounds": [
+        262,
+        311
+      ],
+      "submission": "benchmarks/AC_SM200_Astra_C311_20261126/submission.json",
+      "job": "9646486",
+      "last_closed_round": 301,
+      "observation": "benchmarks/AC_SM200_Astra_C311_20261126/snapshot_20261129T113033950480Z.json"
     },
     {
-      "filename": "observation_20261123T191244772726Z.json",
-      "sha256": "403a19e94dda4fd4dbf6c4b133b6d0581916d254a89471b0060bcbcbf573ca89"
-    },
-    {
-      "filename": "handoff_20261123T191415587377Z.json",
-      "sha256": "32ad10215184d73fc3d9793e04bb4e3678c221962afeabf1fcdf90a98791ecf3"
-    },
-    {
-      "filename": "live_C242_20261123T191618816274Z.json",
-      "sha256": "0f7e5c81a4280b75f44ae3ab51fe19d28157dcb0379de13afd3982e05adbb901"
+      "rounds": [
+        312,
+        461
+      ],
+      "registration": "benchmarks/AC_SM200_Astra_C461_20261127/receipt_fix_v2/registered.json",
+      "verification_job": "9648308",
+      "preparation_job": "9648309",
+      "queue": [
+        "9648309|AImplitude-Astra-C461-prepare|PENDING|Dependency|afterok:9646486(unfulfilled)",
+        "9646486|AImplitude-C-SM200-Astra-C311|RUNNING|None|(null)"
+      ],
+      "observation": "benchmarks/AC_SM200_Astra_C461_20261127/receipt_fix_v2/snapshot_20261129T113033976494Z.json"
     }
   ]
 }

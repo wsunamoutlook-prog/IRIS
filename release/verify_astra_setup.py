@@ -33,6 +33,30 @@ def check_files(directory, hashes, aliases=None):
     return len(hashes)
 
 
+def check_continuation_stages():
+    phase = BENCH / "AC_SM200_Astra_C311_20261126"
+    extension = BENCH / "AC_SM200_Astra_C461_20261127/receipt_fix_v2"
+    parent = read_json(phase / "submission.json")
+    registration = read_json(extension / "registered.json")
+    authorization = read_json(extension / "authorization.json")
+
+    check_file(phase / "submission.json", authorization["parent_submission_sha256"])
+    check_file(phase / "authorization.json", authorization["parent_authorization_sha256"])
+    check_file(phase / "manifest.json", authorization["parent_release_sha256"])
+    check_file(phase / "local_regressions_01.xml", parent["local_regressions"]["xml_sha256"])
+    for stage, receipt in ((phase, parent), (extension, registration)):
+        check_file(stage / "authorization.json", receipt["authorization_sha256"])
+        check_file(stage / "manifest.json", receipt["manifest_sha256"])
+        count = check_files(stage, read_json(stage / "manifest.json"))
+        print(f"{stage.relative_to(BENCH)}: {count} deployed files.")
+
+    for role, key in (("verify", "verification_job"), ("prepare", "preparation_job")):
+        receipt = read_json(extension / f"{role}_submission.json")
+        if (receipt["role"] != role or receipt["job_id"] != registration[key]
+                or receipt["manifest_sha256"] != registration["manifest_sha256"]):
+            raise SystemExit(f"Registration mismatch for the {role} job.")
+
+
 def main():
     manifest = BASE / "deployment_manifest.context_budget2.json"
     check_file(manifest, BASE_MANIFEST_SHA)
@@ -85,6 +109,7 @@ def main():
     print(f"Frozen deployment: {frozen} files. Recent startup: {recent_count} files.")
     print(f"C250 runtime: {c250_count} files. Astra deployment: {astra_count} files.")
     print(f"Runtime restoration: {restored_count} files and the pinned dependency lock.")
+    check_continuation_stages()
 
 
 if __name__ == "__main__":

@@ -1,0 +1,38 @@
+{
+  "afterok": [
+    "9646486",
+    "9648308"
+  ],
+  "authorization_sha256": "dbf6c865521c22e66558eebb9b6ed5816189c0121179a62eefdfc918f4ee6acc",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--hold",
+    "--export=NONE",
+    "--partition=batch",
+    "--nodes=1",
+    "--ntasks=1",
+    "--cpus-per-task=8",
+    "--mem=128G",
+    "--time=1-00:00:00",
+    "--job-name=AImplitude-Astra-C461-prepare",
+    "--chdir=/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/context_budget_campaign_Astra_C461_20261127/maintenance/extension_v2",
+    "--output=/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/context_budget_campaign_Astra_C461_20261127/maintenance/extension_v2/%j.out",
+    "--error=/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/context_budget_campaign_Astra_C461_20261127/maintenance/extension_v2/%j.err",
+    "--dependency=afterok:9646486:9648308",
+    "--kill-on-invalid-dep=yes",
+    "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/context_budget_campaign_Astra_C461_20261127/maintenance/extension_v2/stage.sbatch",
+    "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/context_budget_campaign_Astra_C461_20261127/maintenance/extension_v2",
+    "prepare"
+  ],
+  "first_round": 312,
+  "job_id": "9648309",
+  "last_round": 461,
+  "manifest_sha256": "87f8fb56de1060915ebe1abe2afa03519b4be09866d3cd1059583a1b343262b0",
+  "model": "gpt-6.2-astra",
+  "paid_search": false,
+  "parent": "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/context_budget_campaign_Astra_C311_20261126/run_C",
+  "role": "prepare",
+  "submitted_utc": "2026-11-26T17:37:40.385817+00:00",
+  "target": "/oscar/scratch/wsun47/aimplitude_ac_sm200_sonnet55_20261103/context_budget_campaign_Astra_C461_20261127/run_C"
+}
