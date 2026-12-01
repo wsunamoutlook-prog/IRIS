@@ -11,6 +11,16 @@ C311 同时取得累计最高 q 和 reward。该点为自旋 1/2 的吸热 Dirac
 
 C314 的模型请求已有回执。12 月 1 日 15:22 UTC 的状态记录显示，400 个预留参数点中有 300 个完成，这 300 个点里的最高 q 为 10.624864。该轮单独列为未闭合，以上累计值截止 C313。
 
+## 下载最新逐点结果
+
+[下载 C311–C314 科研增量（15.9 MB）](https://github.com/wsunamoutlook-prog/dm_discovery/releases/download/sm200-backup-20261201/sm200-results-C313-20261201.tar.gz) · [文件与账本校验回执](https://github.com/wsunamoutlook-prog/dm_discovery/releases/download/sm200-backup-20261201/oscar-c313-verified.json)
+
+- `rounds/` 和 `points/` 保存 C311、C312、C313 的原始轮次记录及每轮 1,000 个参数点。未闭合 C314 的 300 个已评分点单列在 `partial/C314-scored.json`。
+- 包内保留这四轮的上下文、初始参数点、模型请求与返回回执。`manifest.json` 给出每个成员的字节数及 SHA-256。
+- `ledger/work.after-C310.jsonl` 从已备份的 C310 账本尾部起连续追加 20,104 条。离线重建时，只将它接到 C310 基线一次。先前 C311 现场增量的 2,891 条记录已经包含在这段账本内。本包用于科研分析，执行续跑另需匹配的 OSCAR 检查点和中间文件。
+
+压缩包 SHA-256 为 `fbea04c7a2d1bffb582d325fba47ce370de1f12cee35b1d0d01912649e740272`。
+
 ## 论文图表对应的证据
 
 C300 在其拟合归一化和固定探测器响应下，有 86.0% 的入选预期信号来自 30–55 keV 的真实核反冲，9.1% 来自 200–260 keV。事后选择的六个探测器分箱合计观测到 6 个事件，背景拟合预期为 1.78 个，C300 的信号加背景拟合为 4.35 个。这些能谱比例对应 C300。压缩包提供原始诊断、图、C304 的分箱结果及带时间的 C313/C314 状态记录。[证据和逐文件校验值](https://github.com/wsunamoutlook-prog/dm_discovery/releases/download/sm200-backup-20261201/SM200-C313-research-evidence.tar.gz)
