@@ -1,5 +1,7 @@
 # DM Discovery — amplitude-first scattering
 
+[浏览全部 346,500 个暗物质参数点、模型卡与前十名](docs/releases/sm200-c313/README.md)
+
 当前发布包含 OSCAR 上 `gpt-6.2-astra` 从 C262 到 C461 的两段接续配置。
 A 基线在 200 轮完成。C 在 C231 用完首批 200,000 次参数尝试，Astra 从 C232 接续，
 到 C261 累计用去 221,003 次。接下来的 200 轮分为 C262–C311（50 轮）和
