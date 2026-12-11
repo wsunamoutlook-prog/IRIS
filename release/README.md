@@ -83,7 +83,8 @@ PYTHONPATH="$stage/recovery_c241_v2:$stage/recovery_c241:$stage:.:src" \
 The [C241 publication checks](validation.json) distinguish this checkout's offline
 regressions from the earlier cluster tests and the 1,976 historical physics
 checks. The scientific evaluator is `deterministic-evaluator-0.30.1` and the
-inference tier is `approximate_recast`, with `global_pvalue=null`. The
-[publication inventory](manifest.json) records materialized SHA-256 values.
+inference tier is `approximate_recast`, with `global_pvalue=null`. The [publication inventory](manifest.json) records paths and materialized SHA-256
+values from the [November 29 checkout](https://github.com/wsunamoutlook-prog/IRIS/tree/fbbba263caacc25cff10e374e7f86007631ef004).
+Use that revision to check the full inventory.
 The [November 9 release](https://github.com/wsunamoutlook-prog/dm_discovery/tree/1d396a8c38dcdbf285bab3ec73629b215939dc84/release)
 preserves the A/C context-budget verification at its original revision.
