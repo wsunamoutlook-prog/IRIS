@@ -4,6 +4,16 @@ DM Discovery searches dark matter–nucleon scattering amplitudes and fits their
 
 [Browse all 346,500 dark matter parameter points, model cards, and top-ten rankings](docs/releases/sm200-c313/README.md)
 
+## Repository guide
+
+| To find | Start here |
+| --- | --- |
+| Interpretation of the published point tables | [SM200 results summary](docs/releases/sm200-results-C313.md) |
+| Analysis code and reproduction instructions | [Python package](src/dm_discovery/) · [Run configurations](configs/) · [Offline release checks](release/README.md) |
+| Earlier searches and delivery records | [Campaign history](docs/README_HISTORY_THROUGH_20261107.md) · [LZ and nuclear-response delivery manifests](docs/archive/delivery-manifests/) |
+
+Resolve relative paths in archived manifests from the repository root.
+
 ## Search campaign
 
 The release includes the configurations for two stages of the `gpt-6.2-astra` continuation on OSCAR, covering C262 through C461. Arm A completed its baseline run after 200 rounds. Arm C exhausted its initial budget of 200,000 parameter attempts at C231. Astra continued from C232, bringing the cumulative count to 221,003 attempts by C261. The next 200 rounds were allocated in two stages, C262–C311 (50 rounds) and C312–C461 (150 rounds). Each valid dark matter proposal uses 750 model-proposed points and 250 points for broad exploration. Together the two stages allow up to 200,000 additional parameter attempts, for a cumulative limit of 421,003.
